@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home screen widget "streak" (Sobriety Neo): shows the days of the current attempt of one entry.
+  updatePeriodMillis: Android updates it at most every 30 minutes. The app also updates it every
+  time it saves data, so a relapse or an edit shows up right away. The days only change once a
+  day, so 30 minutes are more than enough and cost almost no battery.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.katiearose.sobriety.widget.StreakWidgetConfigure"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/widget_streak"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:previewLayout="@layout/widget_streak"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

@@ -208,6 +208,30 @@
     <string name="timeline_delete_relapse_title">Delete relapse?</string>
     <string name="timeline_delete_relapse_message">The relapse at %1$s will be deleted. Attempt %2$d and attempt %3$d become one attempt. Money and time spent that you entered with this relapse are deleted as well.</string>
     <string name="timeline_add_relapse">Add a past relapse</string>
+
+    <!-- ===== Sobriety Neo: home screen widget ===== -->
+    <string name="widget_name">Streak</string>
+    <string name="widget_description">Shows the days of your current streak for one entry</string>
+    <string name="widget_preview_days">12</string>
+    <string name="widget_preview_unit">days</string>
+    <string name="widget_configure_title">Home screen widget</string>
+    <string name="widget_choose_entry">Which entry should the widget show?</string>
+    <string name="widget_no_entries">There are no entries yet. Add one in the app first, then add the widget again.</string>
+    <string name="widget_show_name">Show the name of the entry</string>
+    <string name="widget_label_hint">Own label (optional)</string>
+    <string name="widget_privacy_note">Everyone who sees your home screen can see the widget. Without the name it only shows the number of days, or your own label (for example an emoji).</string>
+    <string name="widget_add">Add widget</string>
+    <string name="widget_entry_missing">Entry not found</string>
+    <string name="widget_stopped">stopped</string>
+    <string name="widget_not_started">not started yet</string>
+    <string name="widget_next">Next: %s</string>
+    <string name="info_widget">The widget shows the days of the current streak of one entry on your home screen. Tap it to open the app.
+
+It is updated whenever the app saves something (a relapse, an edit) and otherwise about every 30 minutes, which is enough because the number only changes once a day. The bar fills up towards the next milestone.
+
+Privacy: the widget is visible to everyone who sees your home screen, also while the app is locked. By default it shows no name. You can show the name of the entry or an own label instead, for example an emoji only you understand.
+
+Add several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
     <string name="add_note_after_past_relapse">Would you like to write down what happened on %s?\nThis will be saved in the \"Daily notes\" section with that date.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->

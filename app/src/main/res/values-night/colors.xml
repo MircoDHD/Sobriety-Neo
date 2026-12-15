@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark variants of colors that have to change with the theme (Sobriety Neo). -->
+<resources>
+    <color name="widget_background">#F2201D24</color>
+    <color name="widget_text">#FFE6E1E5</color>
+    <color name="widget_text_secondary">#FFCAC4D0</color>
+</resources>

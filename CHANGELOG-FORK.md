@@ -16,6 +16,10 @@ Newest entries first.
   too) or, for the first attempt, change when tracking started. The + button adds a forgotten past
   relapse. Moments in the future, before the first start or in stopped time are refused with an
   explanation; a restart after "Stop" is not a relapse and can not be edited.
+- **Home screen widget "Streak" (both variants):** days of the current attempt of one entry, a bar
+  towards the next milestone and the next milestone. Set-up screen to pick the entry and the label:
+  no name by default (privacy), the entry name, or an own label. Updated whenever the app saves and
+  otherwise every 30 minutes (`widget/StreakWidget.kt`, `widget/StreakWidgetConfigure.kt`).
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 
 ### Fixed

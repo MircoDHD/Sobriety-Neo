@@ -81,6 +81,30 @@
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
+        <!--
+          Home screen widget (Sobriety Neo). exported="true" is required: the launcher sends the
+          update broadcasts and opens the set-up screen. Neither reads or changes anything except
+          the local data of this app.
+        -->
+        <receiver
+            android:name=".widget.StreakWidget"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_widget_info" />
+        </receiver>
+        <activity
+            android:name=".widget.StreakWidgetConfigure"
+            android:exported="true"
+            android:label="@string/widget_configure_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
         <!-- Main screen = the only activity that can be started from outside (launcher icon). -->
         <activity
             android:name=".activities.Main"

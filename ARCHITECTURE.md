@@ -83,6 +83,15 @@ Detail screens receive only the **position** of the addiction in `Main.addiction
 and get the object with `loadAddictionFromIntent()`, which also reloads the data from disk if Android has
 killed the process.
 
+## Home screen widget
+
+`widget/StreakWidget.kt` (AppWidgetProvider) draws one entry per widget; which entry and which label
+is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_…`).
+`widget/StreakWidgetConfigure.kt` is the set-up screen the launcher opens. `CacheHandler.write()`
+(`utils/Utils.kt`) calls `StreakWidget.updateAll()` after every save; Android also updates it every
+30 minutes. Days and progress come from `currentAttemptElapsed()` / `streakProgressPerMille()` in
+`utils/TimeFormat.kt`, the same helpers the neo cards use.
+
 ## The one-second timer
 
 Counters must update every second but only while visible. `Main` and `Summary` each own a `Handler` that

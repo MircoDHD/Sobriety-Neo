@@ -12,4 +12,8 @@
     <color name="green">#00cc00</color>
     <color name="sobriety_bg">#a382ce</color>
     <color name="gray">#a6a6a6</color>
+    <!-- Home screen widget (Sobriety Neo). values-night/colors.xml has the dark variants. -->
+    <color name="widget_background">#F2F3EDF7</color>
+    <color name="widget_text">#FF1C1B1F</color>
+    <color name="widget_text_secondary">#FF5F5A66</color>
 </resources>

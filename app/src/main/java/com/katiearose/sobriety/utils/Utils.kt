@@ -17,6 +17,7 @@ import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.shared.ElapsedTime
 import kotlinx.datetime.DateTimeUnit
 
@@ -239,4 +240,6 @@ fun CacheHandler.write() {
         "ms" to (SystemClock.elapsedRealtime() - start),
         "trackers" to Main.addictions.size
     )
+    // Home screen widgets show the saved data; redraw them so they are never out of date.
+    StreakWidget.updateAll(context)
 }

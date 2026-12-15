@@ -134,3 +134,30 @@ fun Context.cardTimeText(addiction: Addiction, now: Long = System.currentTimeMil
         )
     }
 }
+
+/**
+ * Time of the current attempt as the cards and the home screen widget show it: up to now while
+ * it runs, up to the stop time once stopped, and nothing (0) for a planned start in the future.
+ * One function for both, so the widget never shows a different number of days than the app.
+ */
+fun Addiction.currentAttemptElapsed(now: Long = System.currentTimeMillis()): ElapsedTime {
+    val start = history.keys.last()
+    val end = when (status) {
+        Addiction.Status.Stopped -> history.values.last()
+        Addiction.Status.Future -> start
+        Addiction.Status.Ongoing -> now
+    }
+    return ElapsedTime.between(start, maxOf(start, end))
+}
+
+/**
+ * Progress shown in the ring of a card and the bar of the widget, from 0 to 1000: towards the
+ * next milestone while running, otherwise (no milestones left, or stopped) through the current
+ * month of the streak.
+ */
+fun Addiction.streakProgressPerMille(now: Long = System.currentTimeMillis()): Int {
+    val next = if (status == Addiction.Status.Ongoing) nextMilestone(now) else null
+    if (next != null) return calculateMilestoneProgressionPercentage(next.first).second * 10
+    val elapsed = currentAttemptElapsed(now)
+    return (1000.0 * elapsed.daysIntoCycle / elapsed.daysInCycle).toInt().coerceIn(0, 1000)
+}

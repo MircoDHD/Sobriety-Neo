@@ -19,7 +19,7 @@ import java.io.InputStream
  *  - **export / import** files chosen by the user through the system file picker
  *    ([exportData] / [importData]). They use exactly the same JSON format.
  */
-class CacheHandler(private val context: Context) {
+class CacheHandler(val context: Context) {
 
     companion object {
         /** File name inside `Context.filesDir`. Do not change it, existing users have this file. */

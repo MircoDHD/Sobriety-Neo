@@ -10,9 +10,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.katiearose.sobriety.databinding.CardTrackerBinding
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CardButtons
-import com.katiearose.sobriety.shared.ElapsedTime
 import com.katiearose.sobriety.shared.calculateSavings
-import com.katiearose.sobriety.shared.nextMilestone
+import com.katiearose.sobriety.utils.streakProgressPerMille
+import com.katiearose.sobriety.utils.currentAttemptElapsed
 import com.katiearose.sobriety.utils.cardTimeText
 import com.katiearose.sobriety.utils.savingsCardText
 
@@ -132,23 +132,11 @@ class TrackerCardAdapter(
             b.savings.text = savings
 
             // Ring: number of whole days; it fills up towards the next milestone, or (without
-            // milestones) through the current month.
-            val start = addiction.history.keys.last()
-            val end = when (addiction.status) {
-                Addiction.Status.Stopped -> addiction.history.values.last()
-                Addiction.Status.Future -> start
-                Addiction.Status.Ongoing -> now
-            }
-            val elapsed = ElapsedTime.between(start, maxOf(start, end))
-            val days = elapsed.totalDays.toInt()
+            // milestones) through the current month. Same helpers as the home screen widget.
+            val days = addiction.currentAttemptElapsed(now).totalDays.toInt()
             b.ringNumber.text = days.toString()
             b.ringLabel.text = context.resources.getQuantityString(R.plurals.days_label, days)
-            val next = if (addiction.status == Addiction.Status.Ongoing) addiction.nextMilestone(now) else null
-            b.ring.progress = if (next != null) {
-                addiction.calculateMilestoneProgressionPercentage(next.first).second * 10
-            } else {
-                (1000.0 * elapsed.daysIntoCycle / elapsed.daysInCycle).toInt().coerceIn(0, 1000)
-            }
+            b.ring.progress = addiction.streakProgressPerMille(now)
         }
     }
 }

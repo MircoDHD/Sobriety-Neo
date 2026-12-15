@@ -62,6 +62,7 @@ object TutorialContent {
         savings(),
         milestones(isNewUi),
         looksAndTabs(isNewUi),
+        widget(),
         privacyAndBackup()
     )
 
@@ -163,6 +164,12 @@ object TutorialContent {
                 } else {
                     R.string.tutorial_milestones_p2_body_classic
                 }
+            ),
+            // Added with the milestone notifications (notifications/MilestoneNotifier.kt).
+            TutorialPage(
+                iconRes = R.drawable.emoji_flags,
+                titleRes = R.string.tutorial_milestones_p3_title,
+                bodyRes = R.string.tutorial_milestones_p3_body
             )
         )
     )
@@ -185,6 +192,12 @@ object TutorialContent {
                     iconRes = R.drawable.tune_24px,
                     titleRes = R.string.tutorial_looks_p1_title_neo,
                     bodyRes = R.string.tutorial_looks_p1_body_neo
+                ),
+                // "Largest unit shown" (DisplaySettings.largestUnit): 45 days instead of months.
+                TutorialPage(
+                    iconRes = R.drawable.hourglass_bottom,
+                    titleRes = R.string.tutorial_looks_style_title,
+                    bodyRes = R.string.tutorial_looks_style_body
                 ),
                 TutorialPage(
                     iconRes = R.drawable.more_horiz_24px,
@@ -210,6 +223,12 @@ object TutorialContent {
                     titleRes = R.string.tutorial_looks_p1_title_classic,
                     bodyRes = R.string.tutorial_looks_p1_body_classic
                 ),
+                // "Largest unit shown" (DisplaySettings.largestUnit): 45 days instead of months.
+                TutorialPage(
+                    iconRes = R.drawable.hourglass_bottom,
+                    titleRes = R.string.tutorial_looks_style_title,
+                    bodyRes = R.string.tutorial_looks_style_body
+                ),
                 TutorialPage(
                     iconRes = R.drawable.ic_baseline_settings_24,
                     titleRes = R.string.tutorial_looks_p2_title_classic,
@@ -218,6 +237,26 @@ object TutorialContent {
             )
         )
     }
+
+    /** Topic: the home screen widgets (widget/StreakWidget.kt), added after the first draft. */
+    private fun widget() = TutorialTopic(
+        id = "widget",
+        iconRes = R.drawable.bar_chart_24px,
+        titleRes = R.string.tutorial_topic_widget_title,
+        summaryRes = R.string.tutorial_topic_widget_summary,
+        pages = listOf(
+            TutorialPage(
+                iconRes = R.drawable.bar_chart_24px,
+                titleRes = R.string.tutorial_widget_p1_title,
+                bodyRes = R.string.tutorial_widget_p1_body
+            ),
+            TutorialPage(
+                iconRes = R.drawable.info_24px,
+                titleRes = R.string.tutorial_widget_p2_title,
+                bodyRes = R.string.tutorial_widget_p2_body
+            )
+        )
+    )
 
     /** Topic f: offline privacy, manual export/import backups and opt-in anonymous diagnostics. */
     private fun privacyAndBackup() = TutorialTopic(

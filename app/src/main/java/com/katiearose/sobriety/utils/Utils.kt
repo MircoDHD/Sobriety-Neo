@@ -17,6 +17,7 @@ import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.shared.ElapsedTime
 import kotlinx.datetime.DateTimeUnit
@@ -242,4 +243,6 @@ fun CacheHandler.write() {
     )
     // Home screen widgets show the saved data; redraw them so they are never out of date.
     StreakWidget.updateAll(context)
+    // Relapses and edits move milestones: set the notification alarm again (no-op when off).
+    MilestoneNotifier.reschedule(context)
 }

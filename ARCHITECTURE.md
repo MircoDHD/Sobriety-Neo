@@ -95,6 +95,15 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 30 minutes. Days and progress come from `currentAttemptElapsed()` / `streakProgressPerMille()` in
 `utils/TimeFormat.kt`, the same helpers the neo cards use.
 
+## Milestone notifications
+
+`notifications/MilestoneNotifier.kt` (opt-in, preference `milestone_notifications`): one inexact
+`AlarmManager` alarm at the earliest next milestone of all running entries. `MilestoneAlarmReceiver`
+runs `check()` (announces milestones reached since the last check, max. 7 days back, once per
+attempt via hashed keys in the preferences) and sets the next alarm. `SystemEventsReceiver` (boot,
+app update, time / time zone change), `SobrietyApp.onCreate` and `CacheHandler.write()` call it
+again. The pure logic is `Addiction.milestonesReachedBetween()` in the shared module (tested).
+
 ## The one-second timer
 
 Counters must update every second but only while visible. `Main` and `Summary` each own a `Handler` that

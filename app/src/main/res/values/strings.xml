@@ -209,6 +209,15 @@
     <string name="timeline_delete_relapse_message">The relapse at %1$s will be deleted. Attempt %2$d and attempt %3$d become one attempt. Money and time spent that you entered with this relapse are deleted as well.</string>
     <string name="timeline_add_relapse">Add a past relapse</string>
     <string name="settings_tutorials">Tutorials</string>
+    <string name="notifications">Notifications</string>
+    <string name="milestone_notifications">Milestone notifications</string>
+    <string name="milestone_notifications_summary">A notification when an entry reaches a milestone</string>
+    <string name="milestone_notifications_denied">Notifications are not allowed for this app. You can allow them in Android\'s settings.</string>
+    <string name="milestone_channel_name">Milestones</string>
+    <string name="milestone_channel_description">When an entry reaches one of its milestones</string>
+    <string name="milestone_notification_title">Milestone reached</string>
+    <string name="milestone_notification_text">%1$s: %2$s. Well done, keep going!</string>
+    <string name="milestone_notification_public">You reached a milestone.</string>
     <string name="settings_tutorials_summary">Short guided tours through the app</string>
 
     <!-- ===== Sobriety Neo: home screen widget ===== -->
@@ -404,6 +413,8 @@ There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, 
 <b>Default milestones:</b> new entries automatically get a set of milestones (1 day, 1 week, 1, 3 and 6 months, 1, 2 and 5 years). On by default; you can remove them from an entry at any time.<br>
 <b>Edit default milestones:</b> remove milestones from the set, add your own, or reset to the standard set.<br>
 <b>Add to existing entries:</b> adds the set to all entries you already have.<br><br>
+<b><u>Notifications</u></b><br>
+<b>Milestone notifications:</b> a notification when an entry reaches one of its milestones, for example “1 week”. Off by default. On Android 13 and newer the app asks for permission. On the lock screen the notification does not show the name of the entry. It can arrive a few minutes late, because the app uses no exact alarms (saves battery). After a relapse the milestones count from the new start.<br><br>
 <b><u>Diagnostics</u></b><br>
 <b>Collect diagnostic logs:</b> records anonymous technical data on this phone to find problems. Off by default.<br>
 <b>What is collected?:</b> shows exactly what is (and is not) recorded.<br>

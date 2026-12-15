@@ -194,3 +194,20 @@ fun Addiction.nextMilestone(nowMillis: Long): Pair<Pair<Int, DateTimeUnit>, Long
         .map { it to milestoneGoalMillis(it) }
         .filter { it.second > nowMillis && it.second != Long.MAX_VALUE }
         .minByOrNull { it.second }
+
+/**
+ * The milestones of the running attempt that were reached after [fromExclusive] and not later
+ * than [toInclusive], with their goal times, the earliest first. Used for the milestone
+ * notifications: the app checks the time since its last check. A stopped or waiting entry
+ * reaches no milestones.
+ */
+fun Addiction.milestonesReachedBetween(
+    fromExclusive: Long,
+    toInclusive: Long
+): List<Pair<Pair<Int, DateTimeUnit>, Long>> {
+    if (status != Addiction.Status.Ongoing || toInclusive <= fromExclusive) return emptyList()
+    return milestones
+        .map { it to milestoneGoalMillis(it) }
+        .filter { it.second != Long.MAX_VALUE && it.second > fromExclusive && it.second <= toInclusive }
+        .sortedBy { it.second }
+}

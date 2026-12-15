@@ -28,6 +28,12 @@ Newest entries first.
   milestones, looks, privacy), each with a few pages, an icon and a check mark once viewed. They open
   once on the first start (skippable) and again from Settings → Tutorials
   (`activities/Tutorial.kt`, `utils/TutorialContent.kt`, `utils/TutorialPrefs.kt`).
+- **Milestone notifications (both, opt-in):** Settings → Notifications. One inexact alarm at the
+  next milestone of all running entries (no exact-alarm permission), set again after every save,
+  phone restart, app update and time change. Each milestone is announced once per attempt and only
+  within 7 days; the lock screen shows a version without the entry name
+  (`notifications/MilestoneNotifier.kt`, `milestonesReachedBetween()` in the shared module).
+  New permissions: POST_NOTIFICATIONS (asked when turned on), RECEIVE_BOOT_COMPLETED.
 - **More widget sizes:** "Streak (small)" 1×1 and "Streak (wide)" 4×1 besides the 2×2 widget.
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 

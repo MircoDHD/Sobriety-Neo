@@ -1,5 +1,7 @@
 package com.katiearose.sobriety.activities
 
+import com.katiearose.sobriety.notifications.MilestoneNotifier
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -142,6 +144,7 @@ class Settings : AppCompatActivity() {
                 true
             }
 
+            setUpNotifications()
             setUpDiagnostics()
             setUpDefaultMilestones()
             setUpNewUiPreferences()
@@ -272,6 +275,48 @@ class Settings : AppCompatActivity() {
                 dialog.dismiss()
             }
             dialog.show()
+        }
+
+        /**
+         * Sobriety Neo: the milestone notifications switch. On Android 13+ the app has to ask for
+         * the notification permission first; if the user says no, the switch goes back off and
+         * a short message explains why. See [MilestoneNotifier].
+         */
+        private fun setUpNotifications() {
+            val switch = findPreference<SwitchPreferenceCompat>("milestone_notifications") ?: return
+            val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                if (granted) {
+                    switch.isChecked = true
+                    MilestoneNotifier.onEnabled(requireContext())
+                } else {
+                    Toast.makeText(requireContext(), R.string.milestone_notifications_denied, Toast.LENGTH_LONG).show()
+                }
+            }
+            // The setting may still be on although the permission was taken away in Android's settings.
+            if (switch.isChecked && !MilestoneNotifier.hasPermission(requireContext())) switch.isChecked = false
+            switch.setOnPreferenceChangeListener { _, newValue ->
+                val on = newValue as Boolean
+                when {
+                    !on -> {
+                        // Turned off: the value is stored first, then the alarm is cancelled.
+                        switch.isChecked = false
+                        MilestoneNotifier.reschedule(requireContext())
+                        DiagnosticsLog.event("milestone_notifications", "on" to false)
+                        false
+                    }
+                    MilestoneNotifier.hasPermission(requireContext()) -> {
+                        switch.isChecked = true
+                        MilestoneNotifier.onEnabled(requireContext())
+                        DiagnosticsLog.event("milestone_notifications", "on" to true)
+                        false
+                    }
+                    else -> {
+                        // Android 13+: ask first, the result callback turns the switch on.
+                        askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        false
+                    }
+                }
+            }
         }
 
         /**

@@ -87,4 +87,16 @@
     <string name="tutorial_privacy_p2_body">Go to Settings → Data to export all entries, notes, savings and milestones to a backup file. Export regularly before changing phones, and use Import anytime to add entries from a backup without overwriting existing ones.</string>
     <string name="tutorial_privacy_p3_title">Optional diagnostics log</string>
     <string name="tutorial_privacy_p3_body">The diagnostics log in Settings is off by default and completely anonymous. When turned on, it only records technical timings and crash locations locally—never names, notes, amounts or relapse dates—and only leaves the phone if you export it yourself.</string>
+
+    <!-- Added with later features (milestone notifications, streak style, widget). -->
+    <string name="tutorial_milestones_p3_title">Get notified</string>
+    <string name="tutorial_milestones_p3_body">Turn on Settings → Notifications → Milestone notifications to get a short message when an entry reaches a milestone. The lock screen only says that you reached a milestone, without the name.</string>
+    <string name="tutorial_looks_style_title">Days, weeks or hours</string>
+    <string name="tutorial_looks_style_body">In the display options, \"Largest unit shown\" changes how your streak is counted: for example \"45 days\", \"6 weeks 3 days\" or \"1083 hours\" instead of months and weeks.</string>
+    <string name="tutorial_topic_widget_title">Home screen widget</string>
+    <string name="tutorial_topic_widget_summary">See your streak on the home screen, in three sizes.</string>
+    <string name="tutorial_widget_p1_title">Add a widget</string>
+    <string name="tutorial_widget_p1_body">Hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo. Pick a size, then choose the entry it shows.</string>
+    <string name="tutorial_widget_p2_title">Private by default</string>
+    <string name="tutorial_widget_p2_body">Everyone who sees your home screen sees the widget. It shows no name unless you want it to; you can also give it a label only you understand.</string>
 </resources>

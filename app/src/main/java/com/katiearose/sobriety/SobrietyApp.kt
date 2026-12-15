@@ -5,12 +5,14 @@ import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.os.SystemClock
+import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.DiagnosticsLog
 
 /**
  * Application class of Sobriety Neo (registered in AndroidManifest.xml with android:name).
  *
- * It only exists for the optional diagnostics log (see [DiagnosticsLog]):
+ * It sets up the optional milestone notifications (see [MilestoneNotifier]) and the optional
+ * diagnostics log (see [DiagnosticsLog]):
  *  - it initializes the log,
  *  - records how long each screen takes to appear,
  *  - records crashes before Android shows the "app has stopped" message,
@@ -22,6 +24,9 @@ class SobrietyApp : Application() {
     override fun onCreate() {
         super.onCreate()
         DiagnosticsLog.init(this)
+        // Milestone notifications: Android deletes the alarm when the app is force-stopped, so
+        // check and set it again whenever the app process starts (only reads one setting if off).
+        if (MilestoneNotifier.isEnabled(this)) MilestoneNotifier.check(this)
 
         // Record crashes, then let Android handle them as usual.
         val previous = Thread.getDefaultUncaughtExceptionHandler()

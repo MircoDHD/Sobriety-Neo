@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The app needs no permissions: all data stays on the device (internal storage). Export and import
-  use the system file picker, which does not need a permission either.
+  All data stays on the device (internal storage). Export and import use the system file picker,
+  which needs no permission. There is no internet permission.
+  The only permissions belong to the optional milestone notifications (Sobriety Neo, off by
+  default, see notifications/MilestoneNotifier.kt):
+  - POST_NOTIFICATIONS: Android 13+ asks the user when the setting is turned on,
+  - RECEIVE_BOOT_COMPLETED: to set the milestone alarm again after the phone restarted.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
       Note on privacy: allowBackup="true" lets Android copy the app data to the user's Google
@@ -128,6 +135,23 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+        <!--
+          Milestone notifications (Sobriety Neo). Both receivers are not exported: the alarm comes
+          from this app's own PendingIntent, the other events are system broadcasts.
+        -->
+        <receiver
+            android:name=".notifications.MilestoneAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".notifications.SystemEventsReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
         <!-- Main screen = the only activity that can be started from outside (launcher icon). -->
         <activity
             android:name=".activities.Main"

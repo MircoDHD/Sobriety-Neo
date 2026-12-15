@@ -177,6 +177,18 @@
 
     </PreferenceCategory>
 
+    <!-- Sobriety Neo: milestone notifications (notifications/MilestoneNotifier.kt), off by default. -->
+    <PreferenceCategory app:title="@string/notifications"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:key="milestone_notifications"
+            app:summary="@string/milestone_notifications_summary"
+            app:title="@string/milestone_notifications" />
+    </PreferenceCategory>
+
     <!-- Sobriety Neo: optional, anonymous diagnostics log (see utils/DiagnosticsLog.kt). -->
     <PreferenceCategory app:title="@string/diagnostics"
         app:iconSpaceReserved="false">

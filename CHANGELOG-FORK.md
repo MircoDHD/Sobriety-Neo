@@ -28,13 +28,23 @@ Newest entries first.
   milestones, looks, privacy), each with a few pages, an icon and a check mark once viewed. They open
   once on the first start (skippable) and again from Settings → Tutorials
   (`activities/Tutorial.kt`, `utils/TutorialContent.kt`, `utils/TutorialPrefs.kt`).
+- **App lock (both, opt-in):** Settings → App lock. PIN of 4 to 8 digits, stored only as a salted
+  PBKDF2 hash in its own preferences file; growing wait time after 5 wrong tries; optional
+  fingerprint / face unlock (androidx.biometric); locks on app start and after 0, 1 or 5 minutes in
+  the background; FLAG_SECURE while on (hidden in recent apps, no screenshots). The widget and the
+  notifications are not locked (explained). New dependency `androidx.biometric:biometric:1.1.0`
+  (`utils/AppLock.kt`, `activities/LockScreen.kt`).
 - **Milestone notifications (both, opt-in):** Settings → Notifications. One inexact alarm at the
   next milestone of all running entries (no exact-alarm permission), set again after every save,
   phone restart, app update and time change. Each milestone is announced once per attempt and only
   within 7 days; the lock screen shows a version without the entry name
   (`notifications/MilestoneNotifier.kt`, `milestonesReachedBetween()` in the shared module).
   New permissions: POST_NOTIFICATIONS (asked when turned on), RECEIVE_BOOT_COMPLETED.
-- **More widget sizes:** "Streak (small)" 1×1 and "Streak (wide)" 4×1 besides the 2×2 widget.
+- **More widget sizes:** "Streak (small)" 1×1, "Streak (wide)" 4×1 and "Streak (cover screen)" for
+  the outer screen of flip phones (Samsung Galaxy Z Flip "Flex Window": extra meta-data
+  `com.samsung.android.appwidget.provider` with `display="sub_screen"`, 352×339 dp, `keyguard`;
+  white on black, room for the camera cut-out). Without a set-up a widget shows the first entry
+  without a name.
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 
 ### Fixed

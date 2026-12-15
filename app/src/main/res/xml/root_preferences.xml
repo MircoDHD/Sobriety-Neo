@@ -177,6 +177,42 @@
 
     </PreferenceCategory>
 
+    <!-- Sobriety Neo: app lock with PIN / fingerprint (utils/AppLock.kt), off by default. -->
+    <PreferenceCategory app:title="@string/app_lock"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:key="app_lock_enabled"
+            app:summary="@string/app_lock_enabled_summary"
+            app:title="@string/app_lock_enabled" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:dependency="app_lock_enabled"
+            app:iconSpaceReserved="false"
+            app:key="app_lock_biometric"
+            app:summary="@string/app_lock_biometric_summary"
+            app:title="@string/app_lock_biometric" />
+
+        <ListPreference
+            app:defaultValue="0"
+            app:dependency="app_lock_enabled"
+            app:entries="@array/app_lock_timeout_entries"
+            app:entryValues="@array/app_lock_timeout_values"
+            app:iconSpaceReserved="false"
+            app:key="app_lock_timeout"
+            app:title="@string/app_lock_timeout"
+            app:useSimpleSummaryProvider="true" />
+
+        <Preference
+            app:dependency="app_lock_enabled"
+            app:iconSpaceReserved="false"
+            app:key="app_lock_change_pin"
+            app:title="@string/app_lock_change_pin" />
+    </PreferenceCategory>
+
     <!-- Sobriety Neo: milestone notifications (notifications/MilestoneNotifier.kt), off by default. -->
     <PreferenceCategory app:title="@string/notifications"
         app:iconSpaceReserved="false">

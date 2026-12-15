@@ -6,12 +6,14 @@ import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.os.SystemClock
 import com.katiearose.sobriety.notifications.MilestoneNotifier
+import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.DiagnosticsLog
 
 /**
  * Application class of Sobriety Neo (registered in AndroidManifest.xml with android:name).
  *
- * It sets up the optional milestone notifications (see [MilestoneNotifier]) and the optional
+ * It runs the optional app lock for every screen (see [AppLock]), sets up the optional
+ * milestone notifications (see [MilestoneNotifier]) and the optional
  * diagnostics log (see [DiagnosticsLog]):
  *  - it initializes the log,
  *  - records how long each screen takes to appear,
@@ -45,9 +47,12 @@ class SobrietyApp : Application() {
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
                 created[activity] = SystemClock.elapsedRealtime()
+                AppLock.onActivityCreated(activity)
             }
 
             override fun onActivityResumed(activity: Activity) {
+                // App lock: shows the lock screen on top when needed (see AppLock).
+                AppLock.onActivityResumed(activity)
                 val start = created.remove(activity) ?: return
                 DiagnosticsLog.event(
                     "screen_" + activity.javaClass.simpleName.lowercase(),
@@ -59,9 +64,9 @@ class SobrietyApp : Application() {
                 created.remove(activity)
             }
 
-            override fun onActivityStarted(activity: Activity) {}
+            override fun onActivityStarted(activity: Activity) = AppLock.onActivityStarted()
             override fun onActivityPaused(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivityStopped(activity: Activity) = AppLock.onActivityStopped(activity)
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
         })
     }

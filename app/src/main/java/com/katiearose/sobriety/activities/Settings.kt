@@ -1,5 +1,15 @@
 package com.katiearose.sobriety.activities
 
+import android.graphics.Typeface
+import com.katiearose.sobriety.utils.AppLock
+import com.google.android.material.textfield.TextInputLayout
+import com.google.android.material.textfield.TextInputEditText
+import androidx.appcompat.app.AlertDialog
+import android.widget.TextView
+import android.widget.LinearLayout
+import android.view.WindowManager
+import android.view.View
+import android.text.InputFilter
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import android.Manifest
 import android.app.Activity
@@ -144,6 +154,7 @@ class Settings : AppCompatActivity() {
                 true
             }
 
+            setUpAppLock()
             setUpNotifications()
             setUpDiagnostics()
             setUpDefaultMilestones()
@@ -275,6 +286,94 @@ class Settings : AppCompatActivity() {
                 dialog.dismiss()
             }
             dialog.show()
+        }
+
+        /**
+         * Sobriety Neo: the app lock section (see [AppLock]). Turning it on first asks for a new
+         * PIN (twice); the switch only stays on once a PIN is saved. Turning it off deletes the
+         * stored PIN hash. The fingerprint switch can only be turned on when the phone has a
+         * fingerprint or face unlock set up.
+         */
+        private fun setUpAppLock() {
+            val enabled = findPreference<SwitchPreferenceCompat>(AppLock.PREF_ENABLED) ?: return
+            val biometric = findPreference<SwitchPreferenceCompat>(AppLock.PREF_BIOMETRIC)
+            val context = requireContext()
+            // On but without a stored PIN (e.g. data restored on a new phone): show it as off.
+            if (enabled.isChecked && !AppLock.isEnabled(context)) enabled.isChecked = false
+            if (!AppLock.canUseBiometric(context)) {
+                biometric?.isChecked = false
+                biometric?.summary = getString(R.string.app_lock_biometric_unavailable)
+                biometric?.isSelectable = false
+            }
+            enabled.setOnPreferenceChangeListener { _, newValue ->
+                if (newValue as Boolean) {
+                    askForNewPin {
+                        enabled.isChecked = true
+                        AppLock.markUnlocked()
+                        // This screen was created without FLAG_SECURE; hide it from now on, too.
+                        requireActivity().window.setFlags(
+                            WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE
+                        )
+                        DiagnosticsLog.event("app_lock", "on" to true)
+                    }
+                } else {
+                    enabled.isChecked = false
+                    AppLock.clearPin(context)
+                    requireActivity().window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    DiagnosticsLog.event("app_lock", "on" to false)
+                }
+                false
+            }
+            findPreference<Preference>("app_lock_change_pin")?.setOnPreferenceClickListener {
+                askForNewPin { }
+                true
+            }
+        }
+
+        /** Dialog for a new PIN, entered twice; [onSaved] runs after it was stored. */
+        private fun askForNewPin(onSaved: () -> Unit) {
+            val context = requireContext()
+            fun field(hint: Int): Pair<TextInputLayout, TextInputEditText> {
+                val layout = TextInputLayout(context).apply { this.hint = getString(hint) }
+                val input = TextInputEditText(layout.context).apply {
+                    inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                    filters = arrayOf(InputFilter.LengthFilter(AppLock.PIN_MAX))
+                    importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+                    // Password input switches to a monospace font; keep the normal one.
+                    typeface = Typeface.DEFAULT
+                }
+                layout.addView(input)
+                return layout to input
+            }
+            val (firstLayout, first) = field(R.string.app_lock_pin)
+            val (secondLayout, second) = field(R.string.app_lock_pin_repeat)
+            val padding = (20 * resources.displayMetrics.density).toInt()
+            val content = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(padding, padding / 2, padding, 0)
+                addView(TextView(context).apply { setText(R.string.app_lock_set_pin_text) })
+                addView(firstLayout)
+                addView(secondLayout)
+            }
+            val dialog = MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.app_lock_set_pin_title)
+                .setView(content)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.save, null)
+                .show()
+            // Own click handler, so the dialog stays open while the input is wrong.
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val pin = first.text?.toString().orEmpty()
+                firstLayout.error = if (pin.length < AppLock.PIN_MIN || !pin.all { it.isDigit() })
+                    getString(R.string.app_lock_pin_too_short) else null
+                secondLayout.error = if (second.text?.toString() != pin) getString(R.string.app_lock_pin_mismatch) else null
+                if (firstLayout.error == null && secondLayout.error == null) {
+                    AppLock.setPin(context, pin)
+                    Toast.makeText(context, R.string.app_lock_pin_saved, Toast.LENGTH_SHORT).show()
+                    onSaved()
+                    dialog.dismiss()
+                }
+            }
         }
 
         /**

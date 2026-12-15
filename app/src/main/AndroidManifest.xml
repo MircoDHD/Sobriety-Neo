@@ -127,6 +127,21 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/streak_widget_wide_info" />
         </receiver>
+        <!-- Cover screen widget: the second meta-data makes it appear on Samsung's Flex Window. -->
+        <receiver
+            android:name=".widget.StreakWidgetCover"
+            android:exported="true"
+            android:label="@string/widget_cover_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_widget_cover_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/samsung_streak_widget_cover" />
+        </receiver>
         <activity
             android:name=".widget.StreakWidgetConfigure"
             android:exported="true"
@@ -152,6 +167,11 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+        <!-- App lock (Sobriety Neo, utils/AppLock.kt): shown on top of any screen while locked. -->
+        <activity
+            android:name=".activities.LockScreen"
+            android:exported="false"
+            android:launchMode="singleTop" />
         <!-- Main screen = the only activity that can be started from outside (launcher icon). -->
         <activity
             android:name=".activities.Main"

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cover screen variant of the streak widget (Sobriety Neo). The values follow Samsung's guide
+  for the Galaxy Z Flip "Flex Window" (developer.samsung.com/galaxy-z/flex_window.html):
+  minWidth 352dp, minHeight 339dp, resizeMode horizontal|vertical, widgetCategory keyguard.
+  Together with xml/samsung_streak_widget_cover.xml (display="sub_screen") the widget appears in
+  Settings > Cover screen > Widgets. keyguard also allows lock screen widgets on Android versions
+  that support them. The set-up screen is optional (configuration_optional, Android 12+): cover
+  screens may not open it; the widget then shows the first entry without a name.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.katiearose.sobriety.widget.StreakWidgetConfigure"
+    android:description="@string/widget_cover_description"
+    android:initialLayout="@layout/widget_streak_cover"
+    android:minWidth="352dp"
+    android:minHeight="339dp"
+    android:previewLayout="@layout/widget_streak_cover"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="keyguard"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

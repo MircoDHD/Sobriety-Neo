@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Samsung extension for the cover screen widget: display="sub_screen" shows it on the outer
+  "Flex Window" of Galaxy Z Flip phones. Other phones ignore this file.
+-->
+<samsung-appwidget-provider display="sub_screen" />

@@ -279,6 +279,12 @@ object TutorialContent {
                 iconRes = R.drawable.edit_note_24px,
                 titleRes = R.string.tutorial_privacy_p3_title,
                 bodyRes = R.string.tutorial_privacy_p3_body
+            ),
+            // Added with the app lock (utils/AppLock.kt).
+            TutorialPage(
+                iconRes = R.drawable.ic_baseline_settings_24,
+                titleRes = R.string.tutorial_privacy_lock_title,
+                bodyRes = R.string.tutorial_privacy_lock_body
             )
         )
     )

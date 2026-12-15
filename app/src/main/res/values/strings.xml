@@ -210,6 +210,31 @@
     <string name="timeline_add_relapse">Add a past relapse</string>
     <string name="settings_tutorials">Tutorials</string>
     <string name="notifications">Notifications</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_enabled">Lock the app with a PIN</string>
+    <string name="app_lock_enabled_summary">Asks for your PIN when the app is opened. Also hides the app in the list of recent apps.</string>
+    <string name="app_lock_biometric">Unlock with fingerprint</string>
+    <string name="app_lock_biometric_summary">Use the fingerprint (or face unlock) set up on this phone instead of the PIN</string>
+    <string name="app_lock_biometric_unavailable">No fingerprint or face unlock is set up on this phone</string>
+    <string name="app_lock_timeout">Lock again after</string>
+    <string name="app_lock_timeout_immediately">Leaving the app</string>
+    <string name="app_lock_timeout_1min">1 minute in the background</string>
+    <string name="app_lock_timeout_5min">5 minutes in the background</string>
+    <string name="app_lock_change_pin">Change PIN</string>
+    <string name="app_lock_set_pin_title">Set your PIN</string>
+    <string name="app_lock_set_pin_text">4 to 8 digits. Important: a forgotten PIN can not be recovered. The only way back is to clear the app data in Android\'s settings, which deletes all entries. Export a backup first (Settings → Data → Export).</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pin_repeat">Repeat the PIN</string>
+    <string name="app_lock_pin_too_short">Use 4 to 8 digits</string>
+    <string name="app_lock_pin_mismatch">The two PINs are not the same</string>
+    <string name="app_lock_pin_saved">PIN saved</string>
+    <string name="lock_title">Sobriety Neo is locked</string>
+    <string name="lock_pin_hint">PIN</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_use_fingerprint">Use fingerprint</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_wrong_pin">Wrong PIN</string>
+    <string name="lock_wait">Too many wrong tries. Try again in %d s.</string>
     <string name="milestone_notifications">Milestone notifications</string>
     <string name="milestone_notifications_summary">A notification when an entry reaches a milestone</string>
     <string name="milestone_notifications_denied">Notifications are not allowed for this app. You can allow them in Android\'s settings.</string>
@@ -227,6 +252,8 @@
     <string name="widget_small_description">Only the number of days, for a single cell</string>
     <string name="widget_wide_name">Streak (wide)</string>
     <string name="widget_wide_description">Days, label and progress in one row</string>
+    <string name="widget_cover_name">Streak (cover screen)</string>
+    <string name="widget_cover_description">Large and high-contrast, for the outer screen of flip phones</string>
     <string name="widget_preview_days">12</string>
     <string name="widget_preview_unit">days</string>
     <string name="widget_configure_title">Home screen widget</string>
@@ -246,7 +273,7 @@ It is updated whenever the app saves something (a relapse, an edit) and otherwis
 
 Privacy: the widget is visible to everyone who sees your home screen, also while the app is locked. By default it shows no name. You can show the name of the entry or an own label instead, for example an emoji only you understand.
 
-There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, \"Streak (small)\" (1×1) with only the number, and \"Streak (wide)\" (4×1) with everything in one row.\n\nAdd several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
+There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, \"Streak (small)\" (1×1) with only the number, and \"Streak (wide)\" (4×1) with everything in one row, and \"Streak (cover screen)\" for the small outer screen of flip phones: large white numbers on black. On a Samsung Galaxy Z Flip you find it in Android\'s settings under Cover screen → Widgets. Without a set-up it shows your first entry, without a name.\n\nAdd several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
     <string name="add_note_after_past_relapse">Would you like to write down what happened on %s?\nThis will be saved in the \"Daily notes\" section with that date.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -413,6 +440,12 @@ There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, 
 <b>Default milestones:</b> new entries automatically get a set of milestones (1 day, 1 week, 1, 3 and 6 months, 1, 2 and 5 years). On by default; you can remove them from an entry at any time.<br>
 <b>Edit default milestones:</b> remove milestones from the set, add your own, or reset to the standard set.<br>
 <b>Add to existing entries:</b> adds the set to all entries you already have.<br><br>
+<b><u>App lock</u></b><br>
+<b>Lock the app with a PIN:</b> the app asks for your PIN (4 to 8 digits) when it is opened. The PIN itself is never stored, only a protected fingerprint of it (a salted hash). After 5 wrong tries you have to wait, longer after each further mistake. While the lock is on, the app is hidden in the list of recent apps and screenshots of it are blocked. Off by default.<br>
+<b>Unlock with fingerprint:</b> uses the fingerprint or face unlock of your phone instead of the PIN. The PIN always works too.<br>
+<b>Lock again after:</b> right away when you leave the app, or after 1 or 5 minutes in the background.<br>
+<b>Change PIN:</b> sets a new PIN.<br>
+<b>Good to know:</b> a forgotten PIN can not be recovered (only clearing the app data in Android\'s settings helps, which deletes all entries), so export a backup first. The home screen widget and the milestone notifications are shown by Android outside the app and are not locked; they do not show names unless you chose so.<br><br>
 <b><u>Notifications</u></b><br>
 <b>Milestone notifications:</b> a notification when an entry reaches one of its milestones, for example “1 week”. Off by default. On Android 13 and newer the app asks for permission. On the lock screen the notification does not show the name of the entry. It can arrive a few minutes late, because the app uses no exact alarms (saves battery). After a relapse the milestones count from the new start.<br><br>
 <b><u>Diagnostics</u></b><br>

@@ -99,4 +99,6 @@
     <string name="tutorial_widget_p1_body">Hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo. Pick a size, then choose the entry it shows.</string>
     <string name="tutorial_widget_p2_title">Private by default</string>
     <string name="tutorial_widget_p2_body">Everyone who sees your home screen sees the widget. It shows no name unless you want it to; you can also give it a label only you understand.</string>
+    <string name="tutorial_privacy_lock_title">Lock the app</string>
+    <string name="tutorial_privacy_lock_body">Settings → App lock asks for a PIN (or your fingerprint) when the app is opened and hides it in the list of recent apps. Export a backup first: a forgotten PIN can not be recovered.</string>
 </resources>

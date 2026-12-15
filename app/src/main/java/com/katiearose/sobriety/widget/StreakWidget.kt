@@ -26,7 +26,7 @@ import com.katiearose.sobriety.utils.streakProgressPerMille
  *
  * There are several variants (sizes), each its own provider class because Android lists every
  * provider as a separate widget: [StreakWidget] (2x2), [StreakWidgetSmall] (1x1, number only) and
- * [StreakWidgetWide] (4x1). All share this code and the set-up screen; [Variant] says which parts
+ * [StreakWidgetWide] (4x1) and [StreakWidgetCover] (cover screen of flip phones). All share this code and the set-up screen; [Variant] says which parts
  * a layout has room for. Every layout has the same view ids.
  *
  * Which entry a widget shows and which label it has is chosen in [StreakWidgetConfigure] and
@@ -58,7 +58,8 @@ open class StreakWidget : AppWidgetProvider() {
     enum class Variant(val layout: Int, val label: Boolean, val bar: Boolean, val next: Boolean) {
         NORMAL(R.layout.widget_streak, label = true, bar = true, next = true),
         SMALL(R.layout.widget_streak_small, label = false, bar = false, next = false),
-        WIDE(R.layout.widget_streak_wide, label = true, bar = true, next = true);
+        WIDE(R.layout.widget_streak_wide, label = true, bar = true, next = true),
+        COVER(R.layout.widget_streak_cover, label = true, bar = true, next = true);
 
         companion object {
             /** The variant of a placed widget, from the layout Android has on record for it. */
@@ -73,7 +74,8 @@ open class StreakWidget : AppWidgetProvider() {
 
         /** All provider classes; a new variant must be added here and in the manifest. */
         private val PROVIDERS = listOf(
-            StreakWidget::class.java, StreakWidgetSmall::class.java, StreakWidgetWide::class.java
+            StreakWidget::class.java, StreakWidgetSmall::class.java, StreakWidgetWide::class.java,
+            StreakWidgetCover::class.java
         )
 
         /** Redraws every streak widget of every variant, e.g. after the app saved. Never throws. */
@@ -104,9 +106,12 @@ open class StreakWidget : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, open)
 
-            val addiction = settings?.let { s -> Trackers.addictions.firstOrNull { it.name == s.entryName } }
-            if (settings == null || addiction == null) {
-                // Not set up yet, or the entry was deleted / renamed.
+            // Without settings (a cover screen or launcher that skips the set-up screen) the first
+            // entry is shown, without a name. With settings, the chosen entry.
+            val addiction = if (settings == null) Trackers.addictions.firstOrNull()
+            else Trackers.addictions.firstOrNull { it.name == settings.entryName }
+            if (addiction == null) {
+                // No entries at all, or the chosen entry was deleted.
                 views.setViewVisibility(R.id.widget_label, View.GONE)
                 views.setTextViewText(R.id.widget_days, "–")
                 views.setTextViewText(R.id.widget_unit, context.getString(R.string.widget_entry_missing))
@@ -118,6 +123,7 @@ open class StreakWidget : AppWidgetProvider() {
 
             // Label: the name, an own label, or nothing (the default, for privacy).
             val label = when {
+                settings == null -> null
                 settings.showName -> addiction.name
                 settings.ownLabel.isNotBlank() -> settings.ownLabel
                 else -> null
@@ -154,6 +160,12 @@ class StreakWidgetSmall : StreakWidget()
 
 /** 4x1 variant of [StreakWidget]: days, label, bar and next milestone in one row. */
 class StreakWidgetWide : StreakWidget()
+
+/**
+ * Variant for the cover screen of flip phones (Samsung Galaxy Z Flip "Flex Window"): large,
+ * white on black. Registered with Samsung's extra meta-data in the manifest.
+ */
+class StreakWidgetCover : StreakWidget()
 
 /**
  * What one widget shows. Stored in the app preferences with the widget id in the key, because

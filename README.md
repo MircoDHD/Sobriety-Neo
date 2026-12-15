@@ -72,7 +72,9 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
 - **Correct your history.** In the timeline, tap an attempt to change the time of a relapse, delete
   a relapse, or change when you started. The + button adds a past relapse.
 - **Home screen widget.** Your streak in days on the home screen, with a bar towards the next
-  milestone, in three sizes. It shows no name unless you want it to, or a label of your own.
+  milestone, in several sizes, including one for the outer screen of flip phones. It shows no name unless you want it to, or a label of your own.
+- **App lock.** Protect the app with a PIN or your fingerprint. It is also hidden in the list of
+  recent apps while the lock is on.
 - **Milestone notifications.** Turn them on in the settings and get a short message when an entry
   reaches a milestone. The lock screen does not show the name.
 - **Tutorials.** Short guided tours, one topic at a time. Skip them, or open them later in the settings.
@@ -182,7 +184,7 @@ and the true black theme.
 | ![3](https://img.shields.io/badge/3-80c22a?style=flat-square) | ✅ Show the streak in different ways, for example as total days ("45 days") (next version) |
 | ![4](https://img.shields.io/badge/4-aacf1c?style=flat-square) | ✅ Tutorials on first start, split into short topics, skippable and available again in the settings (next version) |
 | ![5](https://img.shields.io/badge/5-d4d212?style=flat-square) | ✅ Notification when a milestone is reached (next version) |
-| ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | App lock with PIN or fingerprint |
+| ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | ✅ App lock with PIN or fingerprint (next version) |
 
 **Planned next**
 - Achievement badges

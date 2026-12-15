@@ -88,7 +88,7 @@ killed the process.
 
 ## Home screen widget
 
-`widget/StreakWidget.kt` (AppWidgetProvider) draws one entry per widget, in three sizes (`StreakWidget`, `StreakWidgetSmall`, `StreakWidgetWide`, each its own provider in the manifest; `StreakWidget.Variant` says what each layout shows); which entry and which label
+`widget/StreakWidget.kt` (AppWidgetProvider) draws one entry per widget, in three sizes (`StreakWidget`, `StreakWidgetSmall`, `StreakWidgetWide`, `StreakWidgetCover` for flip phone cover screens with Samsung's extra meta-data, each its own provider in the manifest; `StreakWidget.Variant` says what each layout shows); which entry and which label
 is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_…`).
 `widget/StreakWidgetConfigure.kt` is the set-up screen the launcher opens. `CacheHandler.write()`
 (`utils/Utils.kt`) calls `StreakWidget.updateAll()` after every save; Android also updates it every
@@ -103,6 +103,14 @@ runs `check()` (announces milestones reached since the last check, max. 7 days b
 attempt via hashed keys in the preferences) and sets the next alarm. `SystemEventsReceiver` (boot,
 app update, time / time zone change), `SobrietyApp.onCreate` and `CacheHandler.write()` call it
 again. The pure logic is `Addiction.milestonesReachedBetween()` in the shared module (tested).
+
+## App lock
+
+`utils/AppLock.kt` (opt-in, preference `app_lock_enabled`): PIN hash (PBKDF2, salt, algorithm,
+failed tries) in the private preferences file `app_lock`. `SobrietyApp` passes every activity's
+created / started / stopped / resumed events to it: FLAG_SECURE while the lock is on, and the
+`LockScreen` activity is started on top when the app is locked (new process, or longer in the
+background than `app_lock_timeout`). Rotations are not counted as "background".
 
 ## The one-second timer
 

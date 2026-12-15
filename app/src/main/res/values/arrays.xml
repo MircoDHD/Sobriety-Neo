@@ -97,6 +97,17 @@
         <item>@string/unit_day</item>
         <item>@string/unit_hour</item>
     </string-array>
+    <!-- App lock: lock again after this many seconds in the background. -->
+    <string-array name="app_lock_timeout_entries">
+        <item>@string/app_lock_timeout_immediately</item>
+        <item>@string/app_lock_timeout_1min</item>
+        <item>@string/app_lock_timeout_5min</item>
+    </string-array>
+    <string-array name="app_lock_timeout_values" translatable="false">
+        <item>0</item>
+        <item>60</item>
+        <item>300</item>
+    </string-array>
     <string-array name="card_sort_entries">
         <item>@string/sort_priority</item>
         <item>@string/sort_streak_desc</item>

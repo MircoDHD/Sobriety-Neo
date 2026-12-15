@@ -6,6 +6,8 @@
   default, see notifications/MilestoneNotifier.kt):
   - POST_NOTIFICATIONS: Android 13+ asks the user when the setting is turned on,
   - RECEIVE_BOOT_COMPLETED: to set the milestone alarm again after the phone restarted.
+  The library androidx.biometric (optional fingerprint unlock of the app lock) adds
+  USE_BIOMETRIC / USE_FINGERPRINT by itself; they only allow showing Android's fingerprint dialog.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

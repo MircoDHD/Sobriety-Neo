@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.github.vipulasri.timelineview.TimelineView
 import com.katiearose.sobriety.databinding.ListItemTimelineAltBinding
 import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.shared.isRelapseBoundary
 import com.katiearose.sobriety.utils.convertSecondsToString
 import com.katiearose.sobriety.utils.getDateFormatPattern
 import com.katiearose.sobriety.utils.getSharedPref
@@ -25,7 +26,7 @@ import java.time.format.DateTimeFormatter
  *
  * @param onAttemptClick called with an attempt index (0 = first attempt) when a moment is tapped:
  *   a start belongs to its own attempt; an end that is directly followed by the next start is
- *   the relapse that started the next attempt, any other end belongs to its own attempt
+ *   the relapse that started the next attempt; other ends (a stop, "present") do nothing
  */
 class TimelineAdapterAlt(
     context: Context,
@@ -71,10 +72,15 @@ class TimelineAdapterAlt(
             val pos = holder.adapterPosition
             if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
             val attempt = pos / 2
-            val isEnd = pos % 2 == 1
-            // An end that equals the next start is the relapse that began the next attempt.
-            val endIsRelapse = isEnd && pos + 1 < itemCount && getItem(pos) == getItem(pos + 1)
-            onAttemptClick(if (endIsRelapse) attempt + 1 else attempt)
+            when {
+                // A start belongs to its own attempt.
+                pos % 2 == 0 -> onAttemptClick(attempt)
+                // An end that touches the next start is the relapse that began the next attempt.
+                pos + 1 < itemCount && isRelapseBoundary(getItem(pos), getItem(pos + 1)) ->
+                    onAttemptClick(attempt + 1)
+                // A stop or "present": nothing to edit here.
+                else -> Unit
+            }
         }
         holder.binding.date.text = if (getItem(position) != 0L) dateFormat.format(Instant.ofEpochMilli(getItem(position)).atZone(
             ZoneId.systemDefault())) else context.getString(R.string.present)

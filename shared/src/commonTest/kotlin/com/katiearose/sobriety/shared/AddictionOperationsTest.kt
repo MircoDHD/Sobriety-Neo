@@ -304,10 +304,8 @@ class AddictionOperationsTest {
         assertTrue(ongoingNeg.relapseCosts.isEmpty())
     }
 
-    // POSSIBLE BUG: Addiction.history is a LinkedHashMap keyed by start epoch milliseconds, and
-    // relapse() reads Clock.System.now().toEpochMilliseconds() directly. Two relapses occurring
-    // within the same millisecond overwrite the same map key instead of preserving both attempts.
-    @Ignore
+    // Was a POSSIBLE BUG: two relapses within the same millisecond overwrote each other. relapse()
+    // now never uses a moment before the start of the running attempt + 1 ms.
     @Test
     fun consecutiveRelapsesInSameMillisecondKeepAllAttempts() {
         val a = Addiction.newInstance("x", 946_684_800_000L, Addiction.Priority.LOW)

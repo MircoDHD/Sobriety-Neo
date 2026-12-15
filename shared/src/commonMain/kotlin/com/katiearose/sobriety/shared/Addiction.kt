@@ -183,7 +183,19 @@ data class Addiction(
         // Read the clock only once: the end of the old attempt, the start of the new one and the
         // stored cost must be exactly the same moment. (Older versions read it three times, so
         // these values could differ by a few milliseconds; HistoryEdit.kt tolerates that.)
-        val now = Clock.System.now().toEpochMilliseconds()
+        //
+        // The moment is also never earlier than the history allows: a second relapse within the
+        // same millisecond, or a phone clock that was set back, would otherwise overwrite an
+        // attempt or create one that ends before it starts.
+        val clock = Clock.System.now().toEpochMilliseconds()
+        val entries = history.entries.toList()
+        val earliest = when (status) {
+            Status.Ongoing -> entries.last().key + 1
+            Status.Stopped -> maxOf(entries.last().key + 1, entries.last().value)
+            // The waiting attempt is removed below; only the attempt before it counts.
+            Status.Future -> entries.dropLast(1).lastOrNull()?.let { maxOf(it.key + 1, it.value) } ?: Long.MIN_VALUE
+        }
+        val now = maxOf(clock, earliest)
         // Only a real relapse (of a running attempt) can cost something.
         if (status == Status.Ongoing && cost != null && (cost.money > 0.0 || cost.minutes > 0L)) {
             relapseCosts.add(cost.copy(timeMillis = now))

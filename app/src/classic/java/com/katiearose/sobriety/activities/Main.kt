@@ -31,6 +31,7 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.RelapseCost
 import com.katiearose.sobriety.shared.primaryCurrency
+import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
@@ -162,6 +163,8 @@ class Main : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Pickers of the relapse sheet that survived a rotation have lost their callback.
+        dismissOrphanedMomentPickers()
 
         binding.addCardButton.setOnClickListener { newCardDialog() }
         cacheHandler = CacheHandler(this)
@@ -369,6 +372,9 @@ class Main : AppCompatActivity() {
     override fun onResume() {
         updatePromptVisibility()
         super.onResume()
+        // The data may have been changed on another screen (e.g. relapses edited in the
+        // timeline): redraw the whole cards once, the timer below only updates the counters.
+        adapterAddictions.notifyDataSetChanged()
         // Restart the timer; the first run happens right away so the counters are never stale.
         tickHandler.removeCallbacks(tick)
         tickHandler.post(tick)

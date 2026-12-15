@@ -59,6 +59,15 @@ enum class HistoryEditResult {
  */
 private const val COST_MATCH_TOLERANCE_MILLIS = 2_000L
 
+/**
+ * True if an attempt that ended at [previousEnd] and the next one that started at [nextStart] are
+ * connected by a relapse (and not separated by stopped time). Older versions read the clock
+ * several times while logging one relapse, so the two values can be a few milliseconds apart;
+ * anything within [COST_MATCH_TOLERANCE_MILLIS] counts as the same moment.
+ */
+fun isRelapseBoundary(previousEnd: Long, nextStart: Long): Boolean =
+    previousEnd != 0L && nextStart - previousEnd in 0..COST_MATCH_TOLERANCE_MILLIS
+
 /** The history as a list of (start, end) pairs, in order. */
 private fun Addiction.attempts(): List<Pair<Long, Long>> = history.toList()
 
@@ -83,7 +92,7 @@ fun Addiction.isEditableRelapse(startMillis: Long): Boolean {
     if (index < 1) return false
     // A waiting (future) last attempt is a plan, not a relapse.
     if (status == Addiction.Status.Future && index == list.lastIndex) return false
-    return list[index - 1].second == startMillis
+    return isRelapseBoundary(list[index - 1].second, startMillis)
 }
 
 /**
@@ -108,8 +117,13 @@ fun Addiction.relapseAt(timeMillis: Long, nowMillis: Long, cost: RelapseCost? = 
     if (list.any { it.first == timeMillis }) return HistoryEditResult.SAME_TIME
 
     // Find the attempt that contains the moment. The running attempt (end 0) lasts until now.
-    val index = list.indexOfFirst { (start, end) ->
-        start < timeMillis && (if (end == 0L) timeMillis <= nowMillis else timeMillis < end)
+    val waitingIndex = if (status == Addiction.Status.Future) list.lastIndex else -1
+    val index = list.indices.indexOfFirst { i ->
+        val (start, end) = list[i]
+        // A waiting (planned) attempt has not started, even if its time has just passed and
+        // activateIfDue() has not run yet: it can not contain a relapse.
+        i != waitingIndex &&
+            start < timeMillis && (if (end == 0L) timeMillis <= nowMillis else timeMillis < end)
     }
     if (index == -1) {
         // Exactly at the end of an attempt that is followed by stopped time, or inside a gap.
@@ -144,15 +158,16 @@ fun Addiction.moveRelapse(oldMillis: Long, newMillis: Long, nowMillis: Long): Hi
     val index = indexOfStart(oldMillis)
     val previousStart = list[index - 1].first
     val end = list[index].second
-    if (newMillis <= previousStart) return HistoryEditResult.BEFORE_PREVIOUS
+    if (newMillis == previousStart || newMillis == end) return HistoryEditResult.SAME_TIME
+    if (newMillis < previousStart) return HistoryEditResult.BEFORE_PREVIOUS
     // A running attempt is limited by "now" (checked above), a finished one by its end.
-    if (end != 0L && newMillis >= end) return HistoryEditResult.AFTER_NEXT
+    if (end != 0L && newMillis > end) return HistoryEditResult.AFTER_NEXT
 
     val newList = list.toMutableList()
     newList[index - 1] = previousStart to newMillis
     newList[index] = newMillis to end
     replaceHistory(newList)
-    moveCosts(oldMillis, newMillis)
+    moveCosts(oldMillis, newMillis, list.map { it.first })
     return HistoryEditResult.OK
 }
 
@@ -169,7 +184,7 @@ fun Addiction.deleteRelapse(relapseMillis: Long): HistoryEditResult {
     newList[index - 1] = list[index - 1].first to list[index].second
     newList.removeAt(index)
     replaceHistory(newList)
-    relapseCosts.removeAll { abs(it.timeMillis - relapseMillis) <= COST_MATCH_TOLERANCE_MILLIS }
+    relapseCosts.removeAll { belongsTo(it, relapseMillis, list.map { a -> a.first }) }
     return HistoryEditResult.OK
 }
 
@@ -179,13 +194,15 @@ fun Addiction.deleteRelapse(relapseMillis: Long): HistoryEditResult {
  * addiction is changed by creating it again, not here.
  */
 fun Addiction.moveFirstStart(newMillis: Long, nowMillis: Long): HistoryEditResult {
-    if (status == Addiction.Status.Future) return HistoryEditResult.NOT_RUNNING
     val list = attempts()
     if (list.isEmpty()) return HistoryEditResult.NOT_A_RELAPSE
+    // Only the planned attempt itself can not be changed here; older finished ones can.
+    if (status == Addiction.Status.Future && list.size == 1) return HistoryEditResult.NOT_RUNNING
     val (start, end) = list.first()
     if (newMillis == start) return HistoryEditResult.OK
     if (newMillis > nowMillis) return HistoryEditResult.IN_FUTURE
-    if (end != 0L && newMillis >= end) return HistoryEditResult.AFTER_NEXT
+    if (newMillis == end) return HistoryEditResult.SAME_TIME
+    if (end != 0L && newMillis > end) return HistoryEditResult.AFTER_NEXT
 
     val newList = list.toMutableList()
     newList[0] = newMillis to end
@@ -193,11 +210,25 @@ fun Addiction.moveFirstStart(newMillis: Long, nowMillis: Long): HistoryEditResul
     return HistoryEditResult.OK
 }
 
-/** Moves the relapse costs that belong to the relapse at [oldMillis] to [newMillis]. */
-private fun Addiction.moveCosts(oldMillis: Long, newMillis: Long) {
+/**
+ * Moves the relapse costs that belong to the relapse at [oldMillis] to [newMillis].
+ * [starts] are the attempt starts as they were BEFORE the move.
+ */
+private fun Addiction.moveCosts(oldMillis: Long, newMillis: Long, starts: List<Long>) {
     for (i in relapseCosts.indices) {
-        if (abs(relapseCosts[i].timeMillis - oldMillis) <= COST_MATCH_TOLERANCE_MILLIS) {
+        if (belongsTo(relapseCosts[i], oldMillis, starts)) {
             relapseCosts[i] = relapseCosts[i].copy(timeMillis = newMillis)
         }
     }
+}
+
+/**
+ * True if [cost] was stored with the relapse at [relapseMillis]: it lies within the tolerance AND
+ * no other attempt start ([starts]) is at least as close. Without the second rule, two relapses
+ * logged within two seconds of each other could take each other's costs.
+ */
+private fun belongsTo(cost: RelapseCost, relapseMillis: Long, starts: List<Long>): Boolean {
+    val distance = abs(cost.timeMillis - relapseMillis)
+    if (distance > COST_MATCH_TOLERANCE_MILLIS) return false
+    return starts.none { it != relapseMillis && abs(cost.timeMillis - it) <= distance }
 }

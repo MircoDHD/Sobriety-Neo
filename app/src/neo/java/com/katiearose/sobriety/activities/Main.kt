@@ -34,6 +34,7 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.CardButtons
 import com.katiearose.sobriety.shared.DisplaySettings
+import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.TabStore
@@ -152,6 +153,8 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Pickers of the relapse sheet that survived a rotation have lost their callback.
+        dismissOrphanedMomentPickers()
         cacheHandler = CacheHandler(this)
 
         createdAt = SystemClock.elapsedRealtime()

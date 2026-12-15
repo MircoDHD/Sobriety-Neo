@@ -348,18 +348,18 @@ class HistoryEditTest {
         assertEquals(HistoryEditResult.IN_FUTURE, a.moveRelapse(t4, now + 1L, now))
         assertUnchanged(a, historyRef, expectedAttempts, expectedCosts, Addiction.Status.Ongoing)
 
-        // BEFORE_PREVIOUS: equal to or before previousStart (t0 for t1; t3 for t4).
-        assertEquals(HistoryEditResult.BEFORE_PREVIOUS, a.moveRelapse(t1, t0, now))
+        // Equal to the previous start is SAME_TIME, before it BEFORE_PREVIOUS (t0 for t1; t3 for t4).
+        assertEquals(HistoryEditResult.SAME_TIME, a.moveRelapse(t1, t0, now))
         assertUnchanged(a, historyRef, expectedAttempts, expectedCosts, Addiction.Status.Ongoing)
 
         assertEquals(HistoryEditResult.BEFORE_PREVIOUS, a.moveRelapse(t1, t0 - 1L, now))
         assertUnchanged(a, historyRef, expectedAttempts, expectedCosts, Addiction.Status.Ongoing)
 
-        assertEquals(HistoryEditResult.BEFORE_PREVIOUS, a.moveRelapse(t4, t3, now))
+        assertEquals(HistoryEditResult.SAME_TIME, a.moveRelapse(t4, t3, now))
         assertUnchanged(a, historyRef, expectedAttempts, expectedCosts, Addiction.Status.Ongoing)
 
-        // AFTER_NEXT: equal to or after end of finished attempt (t2 for t1).
-        assertEquals(HistoryEditResult.AFTER_NEXT, a.moveRelapse(t1, t2, now))
+        // Equal to the end of the finished attempt is SAME_TIME, after it AFTER_NEXT (t2 for t1).
+        assertEquals(HistoryEditResult.SAME_TIME, a.moveRelapse(t1, t2, now))
         assertUnchanged(a, historyRef, expectedAttempts, expectedCosts, Addiction.Status.Ongoing)
 
         assertEquals(HistoryEditResult.AFTER_NEXT, a.moveRelapse(t1, t2 + 1L, now))
@@ -517,7 +517,7 @@ class HistoryEditTest {
         multi.relapseCosts.add(cost)
         val multiRef = multi.history
 
-        assertEquals(HistoryEditResult.AFTER_NEXT, multi.moveFirstStart(t1, now))
+        assertEquals(HistoryEditResult.SAME_TIME, multi.moveFirstStart(t1, now))
         assertUnchanged(multi, multiRef, listOf(t0 to t1, t1 to 0L), listOf(cost), Addiction.Status.Ongoing)
 
         assertEquals(HistoryEditResult.AFTER_NEXT, multi.moveFirstStart(t1 + 1L, now))
@@ -532,7 +532,7 @@ class HistoryEditTest {
         // Stopped tracker: can move first start while staying < firstEnd and <= nowMillis.
         val stopped = tracker(t0 to t1, status = Addiction.Status.Stopped)
         val stoppedRef = stopped.history
-        assertEquals(HistoryEditResult.AFTER_NEXT, stopped.moveFirstStart(t1, now))
+        assertEquals(HistoryEditResult.SAME_TIME, stopped.moveFirstStart(t1, now))
         assertUnchanged(stopped, stoppedRef, listOf(t0 to t1), emptyList(), Addiction.Status.Stopped)
 
         assertEquals(HistoryEditResult.IN_FUTURE, stopped.moveFirstStart(now + 1L, now))

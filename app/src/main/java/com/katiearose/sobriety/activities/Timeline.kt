@@ -24,6 +24,7 @@ import com.katiearose.sobriety.shared.relapseAt
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.formatMoment
 import com.katiearose.sobriety.utils.historyEditErrorText
+import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.pickMoment
 import com.katiearose.sobriety.utils.write
 import com.katiearose.sobriety.utils.applyThemes
@@ -48,6 +49,7 @@ class Timeline : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityTimelineBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        dismissOrphanedMomentPickers()
         val useAltTimelinePref = getSharedPref().getAltTimelinePref()
         addiction = loadAddictionFromIntent() ?: run {
             finish()
@@ -85,7 +87,7 @@ class Timeline : AppCompatActivity() {
         val labels = mutableListOf<String>()
         val actions = mutableListOf<() -> Unit>()
 
-        if (index == 0 && addiction.status != Addiction.Status.Future) {
+        if (index == 0 && !(addiction.status == Addiction.Status.Future && attempts.size == 1)) {
             labels += getString(R.string.timeline_edit_start_time)
             actions += {
                 pickMoment(start, R.string.pick_start_date, R.string.pick_start_time) { picked ->
@@ -131,8 +133,9 @@ class Timeline : AppCompatActivity() {
         pickMoment(System.currentTimeMillis(), R.string.pick_relapse_date, R.string.pick_relapse_time) { picked ->
             val result = addiction.relapseAt(picked, System.currentTimeMillis())
             applyEdit("add_relapse", result)
-            if (result == HistoryEditResult.OK && addiction.history.keys.last() != picked)
-                toast(R.string.relapse_added_to_history)
+            // "Your current streak did not change" only makes sense while there is a streak.
+            if (result == HistoryEditResult.OK && addiction.status == Addiction.Status.Ongoing &&
+                addiction.history.keys.last() != picked) toast(R.string.relapse_added_to_history)
         }
     }
 

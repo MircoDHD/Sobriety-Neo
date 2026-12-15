@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.DialogFragment
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -72,12 +73,33 @@ fun AppCompatActivity.pickMoment(
             .setMinute(initial.minute)
             .build()
         timePicker.addOnPositiveButtonClickListener {
+            // The pickers only know minutes. If the user kept the day, hour and minute they were
+            // shown, keep the exact moment (with seconds): otherwise confirming an unchanged time
+            // would move a relapse back by up to 59 seconds, possibly before another one.
+            if (date == initial.toLocalDate() && timePicker.hour == initial.hour && timePicker.minute == initial.minute) {
+                onPicked(initialMillis)
+                return@addOnPositiveButtonClickListener
+            }
             val moment = ZonedDateTime.of(date, LocalTime.of(timePicker.hour, timePicker.minute), zone)
             onPicked(moment.toInstant().toEpochMilli())
         }
-        timePicker.show(supportFragmentManager, "history_time")
+        if (!supportFragmentManager.isStateSaved) timePicker.show(supportFragmentManager, TAG_TIME)
     }
-    datePicker.show(supportFragmentManager, "history_date")
+    if (!supportFragmentManager.isStateSaved) datePicker.show(supportFragmentManager, TAG_DATE)
+}
+
+private const val TAG_DATE = "history_date"
+private const val TAG_TIME = "history_time"
+
+/**
+ * Closes date / time pickers of [pickMoment] that Android brought back after the screen was
+ * rotated. Their "OK" callback lived in the old screen and is gone, so they would do nothing;
+ * it is clearer to close them (the user simply starts again). Call after super.onCreate().
+ */
+fun AppCompatActivity.dismissOrphanedMomentPickers() {
+    listOf(TAG_DATE, TAG_TIME).forEach { tag ->
+        (supportFragmentManager.findFragmentByTag(tag) as? DialogFragment)?.dismissAllowingStateLoss()
+    }
 }
 
 /** A short, user-facing explanation why a history edit was refused. */

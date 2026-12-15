@@ -63,6 +63,13 @@
     <PreferenceCategory app:title="@string/general"
         app:iconSpaceReserved="false">
 
+        <!-- Sobriety Neo: opens the modular tutorials again (activities/Tutorial.kt). -->
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="open_tutorials"
+            app:summary="@string/settings_tutorials_summary"
+            app:title="@string/settings_tutorials" />
+
         <ListPreference
             app:key="date_format"
             app:title="@string/date_format"

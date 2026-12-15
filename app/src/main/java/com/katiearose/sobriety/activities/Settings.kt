@@ -146,6 +146,12 @@ class Settings : AppCompatActivity() {
             setUpDefaultMilestones()
             setUpNewUiPreferences()
 
+            // Sobriety Neo: the tutorials can be opened again at any time.
+            findPreference<Preference>("open_tutorials")?.setOnPreferenceClickListener {
+                startActivity(Intent(requireContext(), Tutorial::class.java))
+                true
+            }
+
             findPreference<Preference>("pref_app_version")?.summary = BuildConfig.VERSION_NAME
 
             findPreference<Preference>("pref_app_issue_tracker")?.setOnPreferenceClickListener {

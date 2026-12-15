@@ -79,7 +79,8 @@ app storage.
 | `Summary` | progress bars per unit |
 | `Timeline` | list of all attempts; tap an attempt to move / delete its relapse, + adds a past relapse |
 | `DailyNotes`, `Savings`, `Milestones` | the "more" menu of a card |
-| `Settings` | preferences, export / import |
+| `Settings` | preferences, export / import, opens the tutorials |
+| `Tutorial` | modular tutorials (topic list + pages); content in `utils/TutorialContent.kt`, flags in `utils/TutorialPrefs.kt`; opened once by both `Main` on the first start |
 
 Detail screens receive only the **position** of the addiction in `Main.addictions` (`EXTRA_ADDICTION_POSITION`)
 and get the object with `loadAddictionFromIntent()`, which also reloads the data from disk if Android has
@@ -87,7 +88,7 @@ killed the process.
 
 ## Home screen widget
 
-`widget/StreakWidget.kt` (AppWidgetProvider) draws one entry per widget; which entry and which label
+`widget/StreakWidget.kt` (AppWidgetProvider) draws one entry per widget, in three sizes (`StreakWidget`, `StreakWidgetSmall`, `StreakWidgetWide`, each its own provider in the manifest; `StreakWidget.Variant` says what each layout shows); which entry and which label
 is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_…`).
 `widget/StreakWidgetConfigure.kt` is the set-up screen the launcher opens. `CacheHandler.write()`
 (`utils/Utils.kt`) calls `StreakWidget.updateAll()` after every save; Android also updates it every

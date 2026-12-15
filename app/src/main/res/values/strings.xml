@@ -208,6 +208,8 @@
     <string name="timeline_delete_relapse_title">Delete relapse?</string>
     <string name="timeline_delete_relapse_message">The relapse at %1$s will be deleted. Attempt %2$d and attempt %3$d become one attempt. Money and time spent that you entered with this relapse are deleted as well.</string>
     <string name="timeline_add_relapse">Add a past relapse</string>
+    <string name="settings_tutorials">Tutorials</string>
+    <string name="settings_tutorials_summary">Short guided tours through the app</string>
 
     <!-- ===== Sobriety Neo: home screen widget ===== -->
     <string name="widget_name">Streak</string>
@@ -388,6 +390,7 @@ There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, 
 <b>Show “All” tab:</b> the first tab with every entry. Turn it off if you only want your own tabs.<br>
 <b>Sort cards by:</b> order of the cards inside a tab: priority, longest or shortest streak, or name.<br><br>
 <b><u>General</u></b><br>
+<b>Tutorials:</b> short guided tours through the app, one topic at a time. They open once on the first start and can be opened here again at any time.<br>
 <b>Date format:</b> how dates are written everywhere in the app.<br>
 <b>Add note after relapse:</b> after logging a relapse (or stopping), the app offers to write a note for today.<br>
 <b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br><br>

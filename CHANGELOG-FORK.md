@@ -24,6 +24,11 @@ Newest entries first.
   (normal calendar counter), months, weeks, days or hours. With largest and smallest unit "days"
   the card shows "45 days"; "hours" shows "1083 hours". Days follow the calendar like the normal
   counter (`DisplaySettings.largestUnit`, `unitValuesUpTo()`; new optional key inside `display`).
+- **Tutorials (both):** short guided tours split into topics (getting started, history, savings,
+  milestones, looks, privacy), each with a few pages, an icon and a check mark once viewed. They open
+  once on the first start (skippable) and again from Settings → Tutorials
+  (`activities/Tutorial.kt`, `utils/TutorialContent.kt`, `utils/TutorialPrefs.kt`).
+- **More widget sizes:** "Streak (small)" 1×1 and "Streak (wide)" 4×1 besides the 2×2 widget.
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 
 ### Fixed

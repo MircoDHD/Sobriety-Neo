@@ -31,6 +31,7 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.RelapseCost
 import com.katiearose.sobriety.shared.primaryCurrency
+import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
@@ -165,6 +166,11 @@ class Main : AppCompatActivity() {
         setContentView(binding.root)
         // Pickers of the relapse sheet that survived a rotation have lost their callback.
         dismissOrphanedMomentPickers()
+        // First start: show the tutorials once (they can be skipped right away and are
+        // available again in the settings). Not again after a rotation.
+        if (savedInstanceState == null && shouldShowTutorialOnStart()) {
+            startActivity(Intent(this, Tutorial::class.java).putExtra(Tutorial.EXTRA_FIRST_START, true))
+        }
 
         binding.addCardButton.setOnClickListener { newCardDialog() }
         cacheHandler = CacheHandler(this)

@@ -20,6 +20,7 @@
         android:roundIcon="@mipmap/sobriety_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Sobriety">
+        <activity android:name=".activities.Tutorial" android:exported="false" />
         <!-- Sobriety Neo: statistics with charts (both UI variants) -->
         <activity
             android:name=".activities.Statistics"

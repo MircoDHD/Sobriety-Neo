@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  User-visible texts for the modular Tutorials screen (see activities/Tutorial.kt and
+  utils/TutorialContent.kt). Kept in a separate resource file so tutorial copy is easy to maintain
+  and translate without cluttering strings.xml.
+-->
+<resources>
+    <string name="tutorial_title">Tutorials</string>
+    <string name="tutorial_welcome_title">Welcome</string>
+    <string name="tutorial_welcome">Pick any short topic below for a quick tour, or skip right in. You can open these tutorials anytime in Settings.</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_done">Done</string>
+    <!-- Current page out of total pages in a topic, e.g. "2 / 4". -->
+    <string name="tutorial_page_indicator">%1$d / %2$d</string>
+    <string name="tutorial_topic_completed">Viewed</string>
+    <!-- Screen-reader announcement for a topic card that has already been completed. -->
+    <string name="tutorial_topic_a11y_done">%1$s. %2$s. Viewed.</string>
+    <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
+
+    <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
+    <string name="info_tutorial">These short tutorials explain each part of the app in a few quick cards.\n\n• Tap any topic to read it at your own pace. Swipe left and right or use Next and Back.\n• Topics you have finished get a check mark so you can see what you already read, and you can re-open any topic whenever you like.\n• Every screen in the app also has its own (i) button at the top with an explanation right where you need it.</string>
+
+    <!-- Topic a: Getting started -->
+    <string name="tutorial_topic_start_title">Getting started</string>
+    <string name="tutorial_topic_start_summary">Add an entry, read the counter and find help anywhere.</string>
+    <string name="tutorial_start_p1_title">Add your first entry</string>
+    <string name="tutorial_start_p1_body">Tap the + button on the main screen to add something you want to stay away from. Give it a name, pick when you stopped (or a future date to start later) and choose a priority.</string>
+    <string name="tutorial_start_p2_title">Calendar-correct counter</string>
+    <string name="tutorial_start_p2_body">The counter tracks how long you have stayed clean using the real calendar in your time zone for months and years. Nothing runs in the background: time is calculated from your saved timestamps, and tapping a card opens a detailed summary.</string>
+    <string name="tutorial_start_p3_title">Logging a relapse</string>
+    <string name="tutorial_start_p3_body">If a relapse happens, tap the Relapse button on the card to end the current attempt and start a new streak. Earlier attempts remain in your history, and the app can optionally offer to save a daily note.</string>
+    <string name="tutorial_start_p4_title">Help on every screen</string>
+    <string name="tutorial_start_p4_body">Every screen—and several dialogs—has an (i) button in the top bar. Tap it anytime for a short explanation of how that screen or option works.</string>
+
+    <!-- Topic b: Your history -->
+    <string name="tutorial_topic_history_title">Your history</string>
+    <string name="tutorial_topic_history_summary">View and edit attempts in the timeline and check statistics.</string>
+    <string name="tutorial_history_p1_title">Timeline of attempts</string>
+    <string name="tutorial_history_p1_body">The timeline lists every attempt with its start, end and duration. Tap an attempt to change the date and time of a relapse or to delete one logged by mistake.</string>
+    <string name="tutorial_history_p2_title">Past and forgotten relapses</string>
+    <string name="tutorial_history_p2_body">When logging a relapse from a card, the relapse sheet lets you choose another date and time if it happened earlier. Inside the timeline, tap the + button anytime to add a forgotten relapse.</string>
+    <string name="tutorial_history_p3_title">Statistics and charts</string>
+    <string name="tutorial_history_p3_body">Tap the bar chart icon on the main screen to open your statistics. Compare your current streak, longest streak, total clean time and monthly or per-attempt charts for one entry or all entries together.</string>
+
+    <!-- Topic c: Savings -->
+    <string name="tutorial_topic_savings_title">Savings</string>
+    <string name="tutorial_topic_savings_summary">Track money, time and custom savings while staying clean.</string>
+    <string name="tutorial_savings_p1_title">Money, time and more</string>
+    <string name="tutorial_savings_p1_body">Open Savings on an entry to record what you used to spend per day, per week or per month. Track money in your currency, hours of time, or anything else you can count, with totals for all attempts, this month and your current streak.</string>
+    <string name="tutorial_savings_p2_title">Relapse costs</string>
+    <string name="tutorial_savings_p2_body">When logging a relapse, you can optionally enter the money and time spent on it. Those amounts are subtracted from your overall and monthly savings so your totals stay honest.</string>
+
+    <!-- Topic d: Milestones -->
+    <string name="tutorial_topic_milestones_title">Milestones</string>
+    <string name="tutorial_topic_milestones_summary">Set goals like 7 days or 3 months and watch your progress.</string>
+    <string name="tutorial_milestones_p1_title">Goals and defaults</string>
+    <string name="tutorial_milestones_p1_body">Milestones are goals like 7 days or 3 months, calculated with the same calendar arithmetic as your counter. New entries get a default set of milestones automatically, which you can customize or add to existing entries in Settings.</string>
+    <string name="tutorial_milestones_p2_title">Seeing your progress</string>
+    <string name="tutorial_milestones_p2_body_neo">On each card, the progress ring fills up towards your next milestone with your full days inside. Open Milestones for per-goal progress bars and target dates, or tap the card for a summary with bars for every time unit.</string>
+    <string name="tutorial_milestones_p2_body_classic">Open Milestones to see a progress bar and the target date for every goal. Tapping a card on the main screen also opens a summary with progress bars for each unit of time.</string>
+
+    <!-- Topic e: Looks and tabs (Neo) / Display options (Classic) -->
+    <string name="tutorial_topic_looks_title_neo">Looks and tabs</string>
+    <string name="tutorial_topic_looks_summary_neo">Adjust display options, card buttons, tabs and sort order.</string>
+    <string name="tutorial_looks_p1_title_neo">Per-entry display options</string>
+    <string name="tutorial_looks_p1_body_neo">Tap the tune icon on a card (or hold the card) to open its display options. Choose between the running counter, a countdown to the next milestone, or both, and adjust how many time units are shown.</string>
+    <string name="tutorial_looks_p2_title_neo">Hideable card buttons</string>
+    <string name="tutorial_looks_p2_body_neo">In the same display options dialog, uncheck any card buttons you do not need to keep your cards clean. Display options and the Relapse button stay accessible so you can show hidden buttons again anytime.</string>
+    <string name="tutorial_looks_p3_title_neo">Tabs and card sorting</string>
+    <string name="tutorial_looks_p3_body_neo">Use Manage tabs to group entries into swipeable tabs filled automatically by priority or status, by hand, or both. In Settings, you can also change the card sort order inside tabs and switch themes, including true-black AMOLED.</string>
+
+    <string name="tutorial_topic_looks_title_classic">Display options</string>
+    <string name="tutorial_topic_looks_summary_classic">Choose counter or countdown and adjust precision per entry.</string>
+    <string name="tutorial_looks_p1_title_classic">Counter or countdown</string>
+    <string name="tutorial_looks_p1_body_classic">Open the more menu (…) on a card and tap Display options to choose how time is shown for that entry. Display the counter since your last relapse, a countdown to the next milestone, or both.</string>
+    <string name="tutorial_looks_p2_title_classic">Time precision</string>
+    <string name="tutorial_looks_p2_body_classic">Pick how many units appear at once and set the smallest visible unit, such as hiding seconds for a calmer screen. Time is still tracked to the second, and you can switch light, dark and Material You themes in Settings.</string>
+
+    <!-- Topic f: Privacy and backup -->
+    <string name="tutorial_topic_privacy_title">Privacy and backup</string>
+    <string name="tutorial_topic_privacy_summary">Offline by design, with local export and optional diagnostics.</string>
+    <string name="tutorial_privacy_p1_title">Stays on your phone</string>
+    <string name="tutorial_privacy_p1_body">Everything you enter stays locally on your device. There are no user accounts, no internet permissions, no ads and no analytics trackers.</string>
+    <string name="tutorial_privacy_p2_title">Export and import backups</string>
+    <string name="tutorial_privacy_p2_body">Go to Settings → Data to export all entries, notes, savings and milestones to a backup file. Export regularly before changing phones, and use Import anytime to add entries from a backup without overwriting existing ones.</string>
+    <string name="tutorial_privacy_p3_title">Optional diagnostics log</string>
+    <string name="tutorial_privacy_p3_body">The diagnostics log in Settings is off by default and completely anonymous. When turned on, it only records technical timings and crash locations locally—never names, notes, amounts or relapse dates—and only leaves the phone if you export it yourself.</string>
+</resources>

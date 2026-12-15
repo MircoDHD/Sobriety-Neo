@@ -212,6 +212,10 @@
     <!-- ===== Sobriety Neo: home screen widget ===== -->
     <string name="widget_name">Streak</string>
     <string name="widget_description">Shows the days of your current streak for one entry</string>
+    <string name="widget_small_name">Streak (small)</string>
+    <string name="widget_small_description">Only the number of days, for a single cell</string>
+    <string name="widget_wide_name">Streak (wide)</string>
+    <string name="widget_wide_description">Days, label and progress in one row</string>
     <string name="widget_preview_days">12</string>
     <string name="widget_preview_unit">days</string>
     <string name="widget_configure_title">Home screen widget</string>
@@ -231,7 +235,7 @@ It is updated whenever the app saves something (a relapse, an edit) and otherwis
 
 Privacy: the widget is visible to everyone who sees your home screen, also while the app is locked. By default it shows no name. You can show the name of the entry or an own label instead, for example an emoji only you understand.
 
-Add several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
+There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, \"Streak (small)\" (1×1) with only the number, and \"Streak (wide)\" (4×1) with everything in one row.\n\nAdd several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
     <string name="add_note_after_past_relapse">Would you like to write down what happened on %s?\nThis will be saved in the \"Daily notes\" section with that date.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Wide (4x1) variant of the streak widget (Sobriety Neo): days, label, bar and next milestone.
+  updatePeriodMillis: Android updates it at most every 30 minutes. The app also updates it every
+  time it saves data, so a relapse or an edit shows up right away. The days only change once a
+  day, so 30 minutes are more than enough and cost almost no battery.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.katiearose.sobriety.widget.StreakWidgetConfigure"
+    android:description="@string/widget_wide_description"
+    android:initialLayout="@layout/widget_streak_wide"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:previewLayout="@layout/widget_streak_wide"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

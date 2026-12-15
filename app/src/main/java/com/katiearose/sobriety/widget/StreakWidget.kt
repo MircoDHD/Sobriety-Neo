@@ -24,6 +24,11 @@ import com.katiearose.sobriety.utils.streakProgressPerMille
  * Home screen widget "Streak" (Sobriety Neo): the number of days of the current attempt of one
  * entry, a bar towards the next milestone and an optional label.
  *
+ * There are several variants (sizes), each its own provider class because Android lists every
+ * provider as a separate widget: [StreakWidget] (2x2), [StreakWidgetSmall] (1x1, number only) and
+ * [StreakWidgetWide] (4x1). All share this code and the set-up screen; [Variant] says which parts
+ * a layout has room for. Every layout has the same view ids.
+ *
  * Which entry a widget shows and which label it has is chosen in [StreakWidgetConfigure] and
  * stored in the app preferences per widget id (see [WidgetSettings]). Entries are identified by
  * their name, which is unique in the app.
@@ -35,7 +40,7 @@ import com.katiearose.sobriety.utils.streakProgressPerMille
  * Privacy: nothing is sent anywhere; the widget only reads the local data file. No names or
  * numbers go into the diagnostics log.
  */
-class StreakWidget : AppWidgetProvider() {
+open class StreakWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         appWidgetIds.forEach { update(context, manager, it) }
@@ -46,13 +51,36 @@ class StreakWidget : AppWidgetProvider() {
         appWidgetIds.forEach { WidgetSettings.delete(context, it) }
     }
 
+    /**
+     * What a layout has room for.
+     * @property layout the RemoteViews layout (same as initialLayout in its widget info xml)
+     */
+    enum class Variant(val layout: Int, val label: Boolean, val bar: Boolean, val next: Boolean) {
+        NORMAL(R.layout.widget_streak, label = true, bar = true, next = true),
+        SMALL(R.layout.widget_streak_small, label = false, bar = false, next = false),
+        WIDE(R.layout.widget_streak_wide, label = true, bar = true, next = true);
+
+        companion object {
+            /** The variant of a placed widget, from the layout Android has on record for it. */
+            fun of(manager: AppWidgetManager, widgetId: Int): Variant {
+                val layout = manager.getAppWidgetInfo(widgetId)?.initialLayout
+                return values().firstOrNull { it.layout == layout } ?: NORMAL
+            }
+        }
+    }
+
     companion object {
 
-        /** Redraws every streak widget, e.g. after the app saved its data. Never throws. */
+        /** All provider classes; a new variant must be added here and in the manifest. */
+        private val PROVIDERS = listOf(
+            StreakWidget::class.java, StreakWidgetSmall::class.java, StreakWidgetWide::class.java
+        )
+
+        /** Redraws every streak widget of every variant, e.g. after the app saved. Never throws. */
         fun updateAll(context: Context) {
             try {
                 val manager = AppWidgetManager.getInstance(context) ?: return
-                val ids = manager.getAppWidgetIds(ComponentName(context, StreakWidget::class.java))
+                val ids = PROVIDERS.flatMap { manager.getAppWidgetIds(ComponentName(context, it)).toList() }
                 ids.forEach { update(context, manager, it) }
             } catch (e: Exception) {
                 // A widget problem must never break saving the data.
@@ -65,7 +93,8 @@ class StreakWidget : AppWidgetProvider() {
             // The app process may have been started just for the widget: load the data first.
             Trackers.ensureLoaded(context)
             val settings = WidgetSettings.load(context, widgetId)
-            val views = RemoteViews(context.packageName, R.layout.widget_streak)
+            val variant = Variant.of(manager, widgetId)
+            val views = RemoteViews(context.packageName, variant.layout)
 
             // Tapping the widget opens the app (an immutable intent, as Android 12+ requires).
             val open = PendingIntent.getActivity(
@@ -93,7 +122,7 @@ class StreakWidget : AppWidgetProvider() {
                 settings.ownLabel.isNotBlank() -> settings.ownLabel
                 else -> null
             }
-            views.setViewVisibility(R.id.widget_label, if (label == null) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.widget_label, if (label == null || !variant.label) View.GONE else View.VISIBLE)
             views.setTextViewText(R.id.widget_label, label ?: "")
 
             val now = System.currentTimeMillis()
@@ -107,11 +136,11 @@ class StreakWidget : AppWidgetProvider() {
                     Addiction.Status.Future -> context.getString(R.string.widget_not_started)
                 }
             )
-            views.setViewVisibility(R.id.widget_progress, View.VISIBLE)
+            views.setViewVisibility(R.id.widget_progress, if (variant.bar) View.VISIBLE else View.GONE)
             views.setProgressBar(R.id.widget_progress, 1000, addiction.streakProgressPerMille(now), false)
 
             val next = if (addiction.status == Addiction.Status.Ongoing) addiction.nextMilestone(now) else null
-            views.setViewVisibility(R.id.widget_next, if (next == null) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.widget_next, if (next == null || !variant.next) View.GONE else View.VISIBLE)
             if (next != null) {
                 views.setTextViewText(R.id.widget_next, context.getString(R.string.widget_next, context.milestoneText(next.first)))
             }
@@ -119,6 +148,12 @@ class StreakWidget : AppWidgetProvider() {
         }
     }
 }
+
+/** 1x1 variant of [StreakWidget]: only the number of days. */
+class StreakWidgetSmall : StreakWidget()
+
+/** 4x1 variant of [StreakWidget]: days, label, bar and next milestone in one row. */
+class StreakWidgetWide : StreakWidget()
 
 /**
  * What one widget shows. Stored in the app preferences with the widget id in the key, because

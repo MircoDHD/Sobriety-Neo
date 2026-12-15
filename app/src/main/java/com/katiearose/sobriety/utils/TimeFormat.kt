@@ -9,6 +9,7 @@ import com.katiearose.sobriety.shared.ElapsedTime
 import com.katiearose.sobriety.shared.TimeUnitLevel
 import com.katiearose.sobriety.shared.compactDurationUnits
 import com.katiearose.sobriety.shared.nextMilestone
+import com.katiearose.sobriety.shared.unitValuesUpTo
 import com.katiearose.sobriety.shared.visibleUnits
 import kotlinx.datetime.DateTimeUnit
 import java.time.Instant
@@ -41,8 +42,9 @@ fun Context.unitText(level: TimeUnitLevel, value: Int): String =
  */
 fun Context.convertRangeToString(start: Long, end: Long, settings: DisplaySettings): String {
     if (settings.showsEverything) return convertRangeToString(start, end)
-    val units = ElapsedTime.between(start, end).visibleUnits(settings)
-    if (units.isEmpty()) return getString(R.string.less_than, unitText(settings.smallestUnit, 1))
+    // The largest unit decides how the time is split ("45 days" or "1 month 2 weeks 1 day").
+    val units = unitValuesUpTo(start, end, settings.largestUnit).visibleUnits(settings)
+    if (units.isEmpty()) return getString(R.string.less_than, unitText(settings.effectiveSmallestUnit, 1))
     return units.joinToString(" ") { unitText(it.first, it.second) }
 }
 

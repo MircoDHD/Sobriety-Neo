@@ -287,8 +287,10 @@ Add several widgets for several entries. To change a widget, remove it and add i
     <string name="display_max_units">Number of units shown</string>
     <string name="max_units_all">All</string>
     <string name="display_smallest_unit">Smallest unit shown</string>
+    <string name="display_largest_unit">Largest unit shown</string>
+    <string name="largest_unit_years">Years (normal calendar counter)</string>
     <string name="display_preview">Preview: %s</string>
-    <string name="info_display_options">These options only change how the time is shown. The time is always tracked to the second.\n\n• Shown on the card: the counter since your last relapse, a countdown to your next milestone, or both. Without milestones left the counter is shown.\n• Number of units: how many units are shown, starting with the largest one you have reached. \"1\" shows only \"2 years\", or \"5 hours\" on the first day.\n• Smallest unit: hides everything below, e.g. \"Minutes\" hides the seconds.\n\nExample: number of units 2 and smallest unit minutes shows \"5 hours 30 minutes\" on the first day and \"3 days 4 hours\" later.</string>
+    <string name="info_display_options">These options only change how the time is shown. The time is always tracked to the second.\n\n• Shown on the card: the counter since your last relapse, a countdown to your next milestone, or both. Without milestones left the counter is shown.\n• Number of units: how many units are shown, starting with the largest one you have reached. \"1\" shows only \"2 years\", or \"5 hours\" on the first day.\n• Largest unit: everything above it is counted in this unit. \"Days\" shows \"45 days\" instead of \"1 month 2 weeks 1 day\", \"Weeks\" shows \"6 weeks 3 days\", \"Hours\" shows \"1083 hours\". Days follow the calendar, like the normal counter.\n• Smallest unit: hides everything below, e.g. \"Minutes\" hides the seconds. Together with the largest unit \"Days\" and the smallest unit \"Days\" you get just \"45 days\".\n\nExample: number of units 2 and smallest unit minutes shows \"5 hours 30 minutes\" on the first day and \"3 days 4 hours\" later.</string>
     <string name="visible_buttons">Buttons on the card</string>
     <string name="tabs_for_tracker">Show in these tabs</string>
 

@@ -62,6 +62,8 @@ app storage.
 - `ElapsedTime.between(start, end)` is the **only** place that turns two timestamps into
   years / months / weeks / days / hours / minutes / seconds. Use it for everything the user sees as a
   running counter. It uses calendar arithmetic in the device time zone.
+- `unitValuesUpTo(start, end, largestUnit)` (`DisplaySettings.kt`) splits a time with a chosen largest
+  unit ("45 days", "1083 hours"); with YEARS it is exactly `ElapsedTime.unitValues()`.
 - `convertRangeToString` / `convertRangeToPercentList` (`app/.../utils/Utils.kt`) format its result as text
   and progress bars.
 - `convertSecondsToString` is only for *durations without a date* (averages) and uses approximate month

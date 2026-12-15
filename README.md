@@ -73,6 +73,8 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
   a relapse, or change when you started. The + button adds a past relapse.
 - **Home screen widget.** Your streak in days on the home screen, with a bar towards the next
   milestone. It shows no name unless you want it to, or a label of your own.
+- **Your streak, your way.** Show it as "45 days", "6 weeks 3 days" or "1083 hours" instead of
+  years, months and weeks (display options of each entry).
 
 **v11.0.0: the new look**
 - **New main screen.** Cards with a progress ring that fills up towards your next milestone, the
@@ -174,7 +176,7 @@ and the true black theme.
 |:-:|---|
 | ![1](https://img.shields.io/badge/1-2ea44f?style=flat-square) | ✅ Log a relapse at a chosen date and time, and edit or delete past entries (next version) |
 | ![2](https://img.shields.io/badge/2-55b33c?style=flat-square) | ✅ Home screen widget (next version) |
-| ![3](https://img.shields.io/badge/3-80c22a?style=flat-square) | Show the streak in different ways, for example as total days ("45 days") |
+| ![3](https://img.shields.io/badge/3-80c22a?style=flat-square) | ✅ Show the streak in different ways, for example as total days ("45 days") (next version) |
 | ![4](https://img.shields.io/badge/4-aacf1c?style=flat-square) | Tutorials on first start, split into short topics, skippable and available again in the settings |
 | ![5](https://img.shields.io/badge/5-d4d212?style=flat-square) | Notification when a milestone is reached |
 | ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | App lock with PIN or fingerprint |

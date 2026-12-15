@@ -89,6 +89,14 @@
         <item>@string/unit_minute</item>
         <item>@string/unit_second</item>
     </string-array>
+    <!-- Largest unit of the counter: the first five TimeUnitLevel values, same order. -->
+    <string-array name="largest_unit_levels">
+        <item>@string/largest_unit_years</item>
+        <item>@string/unit_month</item>
+        <item>@string/unit_week</item>
+        <item>@string/unit_day</item>
+        <item>@string/unit_hour</item>
+    </string-array>
     <string-array name="card_sort_entries">
         <item>@string/sort_priority</item>
         <item>@string/sort_streak_desc</item>

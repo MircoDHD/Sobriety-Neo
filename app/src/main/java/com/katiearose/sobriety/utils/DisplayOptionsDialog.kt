@@ -14,7 +14,7 @@ import com.katiearose.sobriety.shared.TimeUnitLevel
  * Shows the "Display options" bottom sheet of one tracker (both UI variants):
  *  - what the card shows: counter, countdown to the next milestone, or both,
  *  - how many units are shown at most,
- *  - the smallest unit shown.
+ *  - the largest unit (e.g. only days: "45 days") and the smallest unit shown.
  * A live preview shows the result. The time itself is always tracked exactly.
  *
  * @param addExtras lets the caller add more options to the sheet (the new UI adds the visible
@@ -39,6 +39,7 @@ fun Activity.showDisplayOptionsDialog(
     val modeNames = resources.getStringArray(R.array.counter_modes)
     val maxUnitNames = resources.getStringArray(R.array.max_units) // index 0 = all, 1..n = n units
     val levelNames = resources.getStringArray(R.array.time_unit_levels)
+    val largestNames = resources.getStringArray(R.array.largest_unit_levels) // YEARS..HOURS
 
     fun updatePreview() {
         val start = addiction.history.keys.last()
@@ -54,6 +55,10 @@ fun Activity.showDisplayOptionsDialog(
     sheet.modeInput.setText(modeNames[settings.mode.ordinal], false)
     sheet.maxUnitsInput.setText(maxUnitNames[settings.maxUnits.coerceIn(0, maxUnitNames.size - 1)], false)
     sheet.smallestUnitInput.setText(levelNames[settings.smallestUnit.ordinal], false)
+    sheet.largestUnitInput.setText(largestNames[settings.largestUnit.ordinal.coerceIn(0, largestNames.size - 1)], false)
+    sheet.largestUnitInput.setOnItemClickListener { _, _, position, _ ->
+        settings = settings.copy(largestUnit = levels[position]); updatePreview()
+    }
     sheet.modeInput.setOnItemClickListener { _, _, position, _ ->
         settings = settings.copy(mode = modes[position]); updatePreview()
     }

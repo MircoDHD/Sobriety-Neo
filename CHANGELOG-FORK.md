@@ -20,6 +20,10 @@ Newest entries first.
   towards the next milestone and the next milestone. Set-up screen to pick the entry and the label:
   no name by default (privacy), the entry name, or an own label. Updated whenever the app saves and
   otherwise every 30 minutes (`widget/StreakWidget.kt`, `widget/StreakWidgetConfigure.kt`).
+- **Show the streak in different ways (both):** new display option "Largest unit shown": years
+  (normal calendar counter), months, weeks, days or hours. With largest and smallest unit "days"
+  the card shows "45 days"; "hours" shows "1083 hours". Days follow the calendar like the normal
+  counter (`DisplaySettings.largestUnit`, `unitValuesUpTo()`; new optional key inside `display`).
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 
 ### Fixed

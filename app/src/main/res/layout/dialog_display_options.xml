@@ -73,6 +73,22 @@
                 app:simpleItems="@array/max_units" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Largest unit: "45 days" instead of "1 month 2 weeks 1 day" (Sobriety Neo). -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+            android:id="@+id/largest_unit_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="@string/display_largest_unit">
+            <AutoCompleteTextView
+                android:id="@+id/largest_unit_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                app:simpleItems="@array/largest_unit_levels" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.textfield.TextInputLayout
             style="?attr/textInputOutlinedExposedDropdownMenuStyle"
             android:id="@+id/smallest_unit_layout"

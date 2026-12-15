@@ -338,7 +338,10 @@ class Settings : AppCompatActivity() {
                 val input = TextInputEditText(layout.context).apply {
                     inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
                     filters = arrayOf(InputFilter.LengthFilter(AppLock.PIN_MAX))
-                    importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+                    // Autofill exists from Android 8 on; calling this on older phones would crash.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+                    }
                     // Password input switches to a monospace font; keep the normal one.
                     typeface = Typeface.DEFAULT
                 }

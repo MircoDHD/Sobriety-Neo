@@ -21,8 +21,8 @@ android {
         // Increase versionCode with every build that is installed over an older one, otherwise
         // Android refuses the update. Version names: releases on GitHub are "v11.0.0", "v11.0.1";
         // local test builds before a release are "v11.0.1-1", "v11.0.1-2", ... (never published).
-        versionCode = 27
-        versionName = "v11.1.0-1"
+        versionCode = 28
+        versionName = "v11.1.0"
         setProperty("archivesBaseName", "Sobriety-Neo-$versionName")
     }
 

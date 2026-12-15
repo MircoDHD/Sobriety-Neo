@@ -76,6 +76,14 @@ The owner wanted staged work: one step, then the owner tests the APK on the phon
 
 ---
 
+## Status update (v11.1.0)
+
+The statistics task below was done in v11.0.0. All six "Planned first" items of section 4 were
+built in v11.1.0 (relapse at a chosen moment and history editing, widgets incl. flip-phone cover
+screen, streak shown as days/weeks/hours, tutorials, milestone notifications, app lock). Next are
+the "Planned next" items (README roadmap, stage 5). Still open from section 6: the allowBackup
+decision, translations of the new strings, and the toolchain upgrade.
+
 ## 3. Next task: make the statistics screen clearer
 
 File: `app/src/main/java/com/katiearose/sobriety/activities/Statistics.kt` (+ layouts

@@ -4,7 +4,7 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
-## Unreleased (next version)
+## v11.1.0 - relapse at any time, widgets, tutorials, notifications, app lock
 
 ### Added
 - **Relapse at a chosen moment:** the relapse sheet has "When did it happen?" ("Now" or a picked
@@ -47,9 +47,19 @@ Newest entries first.
   without a name.
 - Unit tests for the history edits and many new edge-case tests for the shared module.
 
+### Changed
+- Android backups (allowBackup unchanged) no longer include the PIN hash of the app lock
+  (`xml/backup_rules.xml`, `xml/data_extraction_rules.xml`).
+- Display options, timeline, relapse and note dialogs are protected from screenshots while the app
+  lock is on.
+
 ### Fixed
 - `Addiction.relapse()` read the clock three times, so the end of the old attempt, the start of the
-  new one and the stored relapse cost could differ by a few milliseconds. It now uses one moment.
+  new one and the stored relapse cost could differ by a few milliseconds. It now uses one moment,
+  and never one before the running attempt (two relapses in the same millisecond, or a clock that
+  was set back, no longer overwrite an attempt).
+- Classic main screen: redraws the cards when coming back from another screen (e.g. after editing
+  the timeline) and unregisters its theme listener.
 
 ## v11.0.0 - new look, statistics, savings in the current streak
 

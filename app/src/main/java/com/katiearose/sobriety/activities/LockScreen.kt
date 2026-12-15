@@ -62,6 +62,9 @@ class LockScreen : AppCompatActivity() {
         }
 
         if (AppLock.isBiometricEnabled(this)) {
+            // Created in every onCreate (also after a rotation): the library then hands the result
+            // of a prompt that is still open to this new screen instead of the destroyed one.
+            biometricPrompt = createBiometricPrompt()
             binding.btnBiometric.visibility = View.VISIBLE
             binding.btnBiometric.setOnClickListener { showBiometricPrompt() }
             // Offer the fingerprint right away, but only once (not again after a rotation).
@@ -95,8 +98,9 @@ class LockScreen : AppCompatActivity() {
         }
     }
 
-    private fun showBiometricPrompt() {
-        val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
+    private var biometricPrompt: BiometricPrompt? = null
+
+    private fun createBiometricPrompt() = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     AppLock.markUnlocked()
@@ -105,6 +109,9 @@ class LockScreen : AppCompatActivity() {
                 }
                 // Errors and cancels: the PIN field stays available, nothing else to do.
             })
+
+    private fun showBiometricPrompt() {
+        val prompt = biometricPrompt ?: return
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
                 .setTitle(getString(R.string.lock_title))

@@ -124,7 +124,9 @@ open class StreakWidget : AppWidgetProvider() {
             // Label: the name, an own label, or nothing (the default, for privacy).
             val label = when {
                 settings == null -> null
-                settings.showName -> addiction.name
+                // The cover screen is also visible while the phone is locked: never the name
+                // there, only an own label (if one was chosen).
+                settings.showName && variant != Variant.COVER -> addiction.name
                 settings.ownLabel.isNotBlank() -> settings.ownLabel
                 else -> null
             }

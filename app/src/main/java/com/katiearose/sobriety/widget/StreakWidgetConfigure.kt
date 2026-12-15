@@ -32,7 +32,10 @@ class StreakWidgetConfigure : AppCompatActivity() {
         setResult(Activity.RESULT_CANCELED)
         widgetId = intent?.extras?.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
             ?: AppWidgetManager.INVALID_APPWIDGET_ID
-        if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+        // The screen is exported (the launcher must reach it): only accept ids of widgets that
+        // really belong to this app, so no other app can make it write settings for foreign ids.
+        val owner = AppWidgetManager.getInstance(this).getAppWidgetInfo(widgetId)?.provider?.packageName
+        if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID || owner != packageName) {
             finish()
             return
         }

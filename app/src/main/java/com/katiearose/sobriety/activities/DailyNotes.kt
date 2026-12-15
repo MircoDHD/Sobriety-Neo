@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.activities
 
+import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import android.os.Bundle
 import android.view.View
@@ -73,6 +74,8 @@ class DailyNotes : AppCompatActivity() {
         var pickedDate = date
         val dialogViewBinding = DialogAddNoteBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(this)
+        // Own window: hide it from screenshots too while the app lock is on.
+        AppLock.secureDialog(dialog)
         dialog.setContentView(dialogViewBinding.root)
         if (isEdit) {
             dialogViewBinding.dateStr.visibility = View.GONE

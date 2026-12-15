@@ -29,6 +29,8 @@ fun Activity.showDisplayOptionsDialog(
 ) {
     val sheet = DialogDisplayOptionsBinding.inflate(layoutInflater)
     val dialog = BottomSheetDialog(this)
+    // Own window: hide it from screenshots too while the app lock is on.
+    AppLock.secureDialog(dialog)
     dialog.setContentView(sheet.root)
     sheet.optionsTitle.text = getString(R.string.display_options_for, addiction.name)
     sheet.btnInfo.setInfoClick(R.string.display_options, R.string.info_display_options)

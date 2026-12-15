@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android backup rules up to Android 11 (android:fullBackupContent). Everything is backed up as
+  before, except the PIN hash of the app lock: a 4-8 digit PIN could be tried out offline from a
+  backup, and a restored lock without its owner's PIN would lock the user out on a new phone.
+  Whether the app data should be backed up at all is still the owner's decision (allowBackup).
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="app_lock.xml" />
+</full-backup-content>

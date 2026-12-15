@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.activities
 
+import com.katiearose.sobriety.utils.AppLock
 import android.os.Build
 import android.os.Bundle
 import android.view.Menu
@@ -110,6 +111,8 @@ class Savings : AppCompatActivity() {
     private fun showAddSavingDialog(existingSaving: Pair<String, Pair<Double, String>>?) {
         val sheet = DialogAddSavingBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(this)
+        // Own window: hide it from screenshots too while the app lock is on.
+        AppLock.secureDialog(dialog)
         dialog.setContentView(sheet.root)
         sheet.btnInfo.setInfoClick(R.string.add_new_saving, R.string.info_add_saving)
 

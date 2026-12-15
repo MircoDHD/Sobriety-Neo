@@ -1,6 +1,7 @@
 package com.katiearose.sobriety.utils
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -41,6 +42,8 @@ object AppLock {
     private const val KEY_ALGORITHM = "pin_algorithm"
     private const val KEY_FAILED = "failed_attempts"
     private const val KEY_BLOCKED_UNTIL = "blocked_until_wall"
+    private const val KEY_BLOCKED_UNTIL_ELAPSED = "blocked_until_elapsed"
+    private const val MAX_WAIT_SECONDS = 3600L
 
     /** Keys in the normal settings (root_preferences.xml). */
     const val PREF_ENABLED = "app_lock_enabled"
@@ -111,16 +114,18 @@ object AppLock {
         // Constant-time comparison, so the timing does not tell how much of the PIN was right.
         val ok = MessageDigest.isEqual(hash(pin, salt, algorithm), decode(stored))
         if (ok) {
-            p.edit { putInt(KEY_FAILED, 0); putLong(KEY_BLOCKED_UNTIL, 0) }
+            p.edit { putInt(KEY_FAILED, 0); putLong(KEY_BLOCKED_UNTIL, 0); putLong(KEY_BLOCKED_UNTIL_ELAPSED, 0) }
             markUnlocked()
         } else {
             val failed = p.getInt(KEY_FAILED, 0) + 1
             val extra = failed - MAX_FREE_ATTEMPTS
-            val waitSeconds = if (extra < 0) 0L else minOf(3600L, 30L shl minOf(extra, 7))
+            val waitSeconds = if (extra < 0) 0L else minOf(MAX_WAIT_SECONDS, 30L shl minOf(extra, 7))
             p.edit {
                 putInt(KEY_FAILED, failed)
-                // Wall-clock time, so the wait also survives a restart of the app.
+                // Wall-clock time, so the wait also survives a restart of the app, and the time
+                // since boot, so setting the phone's clock forward does not skip the wait.
                 putLong(KEY_BLOCKED_UNTIL, if (waitSeconds > 0) System.currentTimeMillis() + waitSeconds * 1000 else 0)
+                putLong(KEY_BLOCKED_UNTIL_ELAPSED, if (waitSeconds > 0) SystemClock.elapsedRealtime() + waitSeconds * 1000 else 0)
             }
         }
         return ok
@@ -128,7 +133,13 @@ object AppLock {
 
     /** Seconds the user still has to wait before the next PIN try (0 = may try now). */
     fun secondsBlocked(context: Context): Long {
-        val left = prefs(context).getLong(KEY_BLOCKED_UNTIL, 0) - System.currentTimeMillis()
+        val p = prefs(context)
+        val wallLeft = p.getLong(KEY_BLOCKED_UNTIL, 0) - System.currentTimeMillis()
+        // Time since boot can not be changed by the user. After a restart of the phone it starts
+        // at 0 again; a value further away than the longest wait then means "other boot", ignore it.
+        val elapsedLeft = (p.getLong(KEY_BLOCKED_UNTIL_ELAPSED, 0) - SystemClock.elapsedRealtime())
+            .takeIf { it <= MAX_WAIT_SECONDS * 1000 } ?: 0
+        val left = maxOf(wallLeft, elapsedLeft)
         // Rounded up: "1 s" is shown until the very last millisecond has passed.
         return if (left <= 0) 0 else (left + 999) / 1000
     }
@@ -165,21 +176,44 @@ object AppLock {
     }
 
     fun onActivityStopped(activity: Activity) {
-        // A rotation stops and starts the screen again; that is not "going to the background".
-        if (activity.isChangingConfigurations) return
+        // Always count down: the recreated screen of a rotation counts itself up again in
+        // onActivityStarted. (Skipping the count here made the counter grow with every rotation,
+        // so the app never looked "in the background" again and never locked.)
         startedScreens = (startedScreens - 1).coerceAtLeast(0)
-        if (startedScreens == 0) backgroundSince = SystemClock.elapsedRealtime()
-    }
-
-    /** Hides the screen in "recent apps" and blocks screenshots while the lock is on. */
-    fun onActivityCreated(activity: Activity) {
-        if (isEnabled(activity)) {
-            activity.window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        // A rotation stops and starts the screen again; that is not "going to the background".
+        if (startedScreens == 0 && !activity.isChangingConfigurations) {
+            backgroundSince = SystemClock.elapsedRealtime()
         }
     }
 
-    /** Shows the lock screen on top if the app is locked. */
+    /** Hides the screen in "recent apps" and blocks screenshots while the lock is on. */
+    fun onActivityCreated(activity: Activity) = applySecureFlag(activity)
+
+    private fun applySecureFlag(activity: Activity) {
+        if (isEnabled(activity)) {
+            activity.window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    /**
+     * Dialogs and bottom sheets have their own window, which does not inherit FLAG_SECURE from
+     * the screen. Call this for every dialog that shows entry data, right after creating it.
+     */
+    fun secureDialog(dialog: Dialog) {
+        if (isEnabled(dialog.context)) {
+            dialog.window?.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    /**
+     * Shows the lock screen on top if the app is locked. Also sets or clears FLAG_SECURE every
+     * time a screen comes to the front, so screens that were already open when the lock was
+     * turned on (or off) follow the setting, not only newly created ones.
+     */
     fun onActivityResumed(activity: Activity) {
+        applySecureFlag(activity)
         if (activity is LockScreen || !isEnabled(activity)) return
         val since = backgroundSince
         if (unlocked && since != null && SystemClock.elapsedRealtime() - since >= timeoutMillis(activity)) {

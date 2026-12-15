@@ -361,6 +361,7 @@ class Settings : AppCompatActivity() {
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.save, null)
                 .show()
+            AppLock.secureDialog(dialog)
             // Own click handler, so the dialog stays open while the input is wrong.
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val pin = first.text?.toString().orEmpty()

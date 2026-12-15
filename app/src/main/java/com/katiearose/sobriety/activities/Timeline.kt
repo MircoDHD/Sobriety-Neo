@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.activities
 
+import com.katiearose.sobriety.utils.AppLock
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.Menu
@@ -110,7 +111,7 @@ class Timeline : AppCompatActivity() {
                     .setPositiveButton(R.string.delete) { _, _ ->
                         applyEdit("delete_relapse", addiction.deleteRelapse(start))
                     }
-                    .show()
+                    .show().also { AppLock.secureDialog(it) }
             }
         }
 
@@ -125,7 +126,7 @@ class Timeline : AppCompatActivity() {
             .setTitle(getString(R.string.timeline_edit_title, index + 1))
             .setItems(labels.toTypedArray()) { _, which -> actions[which]() }
             .setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .show().also { AppLock.secureDialog(it) }
     }
 
     /** Adds a relapse that the user forgot to log, at a moment they pick. */
@@ -160,7 +161,7 @@ class Timeline : AppCompatActivity() {
         MaterialAlertDialogBuilder(this)
             .setMessage(text)
             .setPositiveButton(android.R.string.ok, null)
-            .show()
+            .show().also { AppLock.secureDialog(it) }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -218,7 +219,7 @@ class Timeline : AppCompatActivity() {
                                 .append(": ${convertSecondsToString(addiction.calculateAvgRelapseDuration(indices) / 1000)}")
                         }
                     }
-                    .show()
+                    .show().also { AppLock.secureDialog(it) }
             }
             return true
         }

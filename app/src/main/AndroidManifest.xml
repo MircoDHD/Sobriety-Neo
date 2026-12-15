@@ -21,7 +21,8 @@
     <application
         android:name=".SobrietyApp"
         android:allowBackup="true"
-        android:fullBackupContent="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/sobriety"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/sobriety_round"

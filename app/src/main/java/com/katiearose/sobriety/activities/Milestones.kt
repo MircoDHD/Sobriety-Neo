@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.activities
 
+import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -65,6 +66,8 @@ class Milestones : AppCompatActivity() {
         binding.addMilestoneFab.setOnClickListener {
             val dialogViewBinding = DialogAddMilestoneBinding.inflate(layoutInflater)
             val dialog = BottomSheetDialog(this)
+            // Own window: hide it from screenshots too while the app lock is on.
+            AppLock.secureDialog(dialog)
             dialog.setContentView(dialogViewBinding.root)
             val units = resources.getStringArray(R.array.time_units)
             dialogViewBinding.btnSaveMilestone.setOnClickListener {

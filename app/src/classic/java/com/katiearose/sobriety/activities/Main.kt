@@ -394,6 +394,12 @@ class Main : AppCompatActivity() {
         }
     }
 
+    /** Unregisters the theme listener, so a closed main screen can not be recreated any more. */
+    override fun onDestroy() {
+        PreferenceManager.getDefaultSharedPreferences(this).unregisterOnSharedPreferenceChangeListener(materialYouSettingListener)
+        super.onDestroy()
+    }
+
     /** The screen is no longer visible, so stop the timer (saves battery). */
     override fun onPause() {
         tickHandler.removeCallbacks(tick)

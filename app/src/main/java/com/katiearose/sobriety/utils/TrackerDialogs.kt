@@ -41,6 +41,8 @@ fun AppCompatActivity.showRelapseSheet(addiction: Addiction, onLogged: () -> Uni
     val sheet = DialogRelapseBinding.inflate(layoutInflater)
     val dialog = BottomSheetDialog(this)
     dialog.setContentView(sheet.root)
+    // Own window: hide it from screenshots too while the app lock is on.
+    AppLock.secureDialog(dialog)
     sheet.relapseQuestion.text = getString(R.string.relapse_confirm, addiction.name)
     sheet.btnInfo.setInfoClick(R.string.relapse, R.string.info_relapse)
 
@@ -155,6 +157,7 @@ fun AppCompatActivity.showNoteAfterRelapseIfEnabled(
         with(BottomSheetDialog(this)) {
             dialog = this
             setContentView(dialogViewBinding.root)
+            AppLock.secureDialog(this)
             setOnDismissListener {
                 if (dialogViewBinding.dontShowAgain.isChecked) {
                     pref.edit { putBoolean("add_note_after_relapse", false) }

@@ -183,6 +183,33 @@
     <string name="relapse_minutes_spent">Minutes spent</string>
     <string name="relapse_log_button">Log relapse</string>
 
+    <!-- ===== Sobriety Neo: relapse at a chosen moment, editing the history ===== -->
+    <string name="relapse_when">When did it happen?</string>
+    <string name="relapse_time_now">Now</string>
+    <string name="relapse_time_use_now">Use now</string>
+    <string name="pick_relapse_date">Date of the relapse</string>
+    <string name="pick_relapse_time">Time of the relapse</string>
+    <string name="pick_start_date">Date tracking started</string>
+    <string name="pick_start_time">Time tracking started</string>
+    <string name="relapse_added_to_history">The relapse was added to your history. Your current streak did not change.</string>
+    <string name="history_saved">Saved</string>
+    <string name="history_error_in_future">This moment is in the future.</string>
+    <string name="history_error_before_first_start">This moment is before you started tracking.</string>
+    <string name="history_error_in_stopped_time">Tracking was stopped at this moment.</string>
+    <string name="history_error_same_time">A relapse or start is already logged at exactly this moment.</string>
+    <string name="history_error_before_previous">This moment is before the previous relapse or the start. Pick a later moment.</string>
+    <string name="history_error_after_next">This moment is after the next relapse or the end of this attempt. Pick an earlier moment.</string>
+    <string name="history_error_not_running">This is not possible for an entry that has not started yet.</string>
+    <string name="history_error_not_a_relapse">Tracking was started again here after it was stopped. This is not a relapse, so it can not be changed here.</string>
+    <string name="timeline_edit_title">Attempt %d</string>
+    <string name="timeline_edit_relapse_time">Change the time of the relapse</string>
+    <string name="timeline_delete_relapse">Delete the relapse</string>
+    <string name="timeline_edit_start_time">Change when tracking started</string>
+    <string name="timeline_delete_relapse_title">Delete relapse?</string>
+    <string name="timeline_delete_relapse_message">The relapse at %1$s will be deleted. Attempt %2$d and attempt %3$d become one attempt. Money and time spent that you entered with this relapse are deleted as well.</string>
+    <string name="timeline_add_relapse">Add a past relapse</string>
+    <string name="add_note_after_past_relapse">Would you like to write down what happened on %s?\nThis will be saved in the \"Daily notes\" section with that date.</string>
+
     <!-- ===== Sobriety Neo: diagnostics ===== -->
     <string name="diagnostics">Diagnostics</string>
     <string name="diagnostics_enabled">Collect diagnostic logs</string>
@@ -197,10 +224,10 @@
 
     <!-- ===== Sobriety Neo: explanations behind the "i" buttons ===== -->
     <string name="info_main">Each card is one thing you want to stay away from.\n\n• The counter shows how long it has been since your last relapse. It is calculated from the saved time, so nothing runs in the background.\n• Tap the card for a detailed summary with progress bars.\n• Tap the priority to change it. Cards are sorted by priority.\n• ↺ logs a relapse (or starts tracking again).\n• ■ stops tracking. The time stays saved.\n• Timeline shows all attempts.\n• … opens daily notes, savings, display options and milestones.\n• 🗑 deletes the entry for good.\n\nDisplay options: choose whether the card shows the counter, a countdown to the next milestone, or both, and how exact the time is shown.\n\nThe chart button at the top opens your statistics.</string>
-    <string name="info_relapse">Logging a relapse ends the current attempt and starts a new one right now. Your history is kept in the timeline.\n\nMoney and time spent are optional. If you enter them, they are subtracted from your savings, so the totals stay honest. Leave the fields empty if you do not want to track this.</string>
+    <string name="info_relapse">Logging a relapse ends the current attempt and starts a new one. Your history is kept in the timeline.\n\n\"When did it happen?\" is \"Now\" unless you pick another day and time. If you pick a moment in your current attempt, the counter starts again from that moment. If you pick a moment in an older attempt (for example a relapse you forgot to log), that attempt is split in two and your current streak stays as it is. Moments in the future, before you started, or while tracking was stopped are not possible.\n\nMoney and time spent are optional. If you enter them, they are subtracted from your savings, so the totals stay honest. Leave the fields empty if you do not want to track this.</string>
     <string name="info_add_saving">Enter what you save by not doing it.\n\n• Money: the amount and its currency. All money savings are added up and shown on the main screen, for this month and in total.\n• Time: hours you used to spend on it (1.5 = one and a half hours).\n• Other: anything you can count, for example cigarettes or drinks.\n\n\"Per\" tells the app whether the amount is per day, per week or per month. The app converts it to a daily value and multiplies it by the time you stayed clean.\n\nThe name is optional for money and time. Without a name the category is used, e.g. \"Money\".</string>
     <string name="info_savings">Here you see what staying clean has given you so far.\n\nThe totals are calculated like this: amount per day × the time you stayed clean, in all attempts together. Money and time you entered when logging a relapse are subtracted.\n\n\"This streak\" counts only the time since your last relapse (relapse costs are not subtracted there, they belong to the time before). \"This month\" only counts the current calendar month. The cards on the main screen show the total and this streak.\n\nExample: if you used to spend 8 hours a week on it, add a time saving of 8 hours per week. You then see how much time you got back in total and in your current streak.\n\nEvery saving has a category: money, time or other. Tap + to add one, the pencil to change it.</string>
-    <string name="info_timeline">The timeline lists every attempt: when it started, when it ended and how long it lasted.\n\nThe hourglass button calculates the average length of the attempts you choose.</string>
+    <string name="info_timeline">The timeline lists every attempt: when it started, when it ended and how long it lasted.\n\nTap an attempt to correct it:\n• Change the time of the relapse that started it. The attempt before gets longer or shorter. The new time has to stay between the previous and the next relapse.\n• Delete the relapse. The attempt before and this one become one attempt. Money and time spent that you entered with this relapse are deleted too.\n• For the first attempt: change when tracking started.\n\nA start after \"Stop\" is not a relapse and can not be changed here.\n\nThe + button adds a relapse you forgot to log: the attempt it falls into is split in two.\n\nThe hourglass button calculates the average length of the attempts you choose.</string>
     <string name="info_milestones">Milestones are goals such as \"7 days\" or \"3 months\". The bar shows how close you are, and the date shows when you will reach it.\n\nMonths and years follow the calendar, exactly like the counter.</string>
     <string name="info_daily_notes">Write down how a day went, what helped or what was difficult. There is one note per day.\n\nIf enabled in the settings, the app offers to write a note after a relapse.</string>
     <string name="info_summary">The summary shows your current attempt with a progress bar for each unit of time.\n\nEach bar shows how far you are into the next unit, for example how much of the current day or month has passed.</string>

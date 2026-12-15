@@ -65,6 +65,13 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
 
 ## What's new
 
+**Next version (in development)**
+- **Log a relapse at the moment it happened.** "When did it happen?" is "Now" unless you pick
+  another day and time. A relapse you forgot to log is added to your history without touching your
+  current streak.
+- **Correct your history.** In the timeline, tap an attempt to change the time of a relapse, delete
+  a relapse, or change when you started. The + button adds a past relapse.
+
 **v11.0.0: the new look**
 - **New main screen.** Cards with a progress ring that fills up towards your next milestone, the
   number of days inside, and the money and time you saved.
@@ -163,7 +170,7 @@ and the true black theme.
 
 | | Feature |
 |:-:|---|
-| ![1](https://img.shields.io/badge/1-2ea44f?style=flat-square) | Log a relapse at a chosen date and time, and edit or delete past entries |
+| ![1](https://img.shields.io/badge/1-2ea44f?style=flat-square) | ✅ Log a relapse at a chosen date and time, and edit or delete past entries (next version) |
 | ![2](https://img.shields.io/badge/2-55b33c?style=flat-square) | Home screen widget |
 | ![3](https://img.shields.io/badge/3-80c22a?style=flat-square) | Show the streak in different ways, for example as total days ("45 days") |
 | ![4](https://img.shields.io/badge/4-aacf1c?style=flat-square) | Tutorials on first start, split into short topics, skippable and available again in the settings |

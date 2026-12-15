@@ -180,6 +180,9 @@ data class Addiction(
      *   [relapseCosts] (with the current time) and later subtracted from the savings.
      */
     fun relapse(cost: RelapseCost? = null) {
+        // Read the clock only once: the end of the old attempt, the start of the new one and the
+        // stored cost must be exactly the same moment. (Older versions read it three times, so
+        // these values could differ by a few milliseconds; HistoryEdit.kt tolerates that.)
         val now = Clock.System.now().toEpochMilliseconds()
         // Only a real relapse (of a running attempt) can cost something.
         if (status == Status.Ongoing && cost != null && (cost.money > 0.0 || cost.minutes > 0L)) {
@@ -187,14 +190,14 @@ data class Addiction(
         }
         when (status) {
             // End the current attempt
-            Status.Ongoing -> history.putLast(Clock.System.now().toEpochMilliseconds())
+            Status.Ongoing -> history.putLast(now)
 
             Status.Stopped -> {}
 
             // Remove the future attempt (user is starting early)
             Status.Future -> history.remove(history.keys.last())
         }
-        history[Clock.System.now().toEpochMilliseconds()] = 0
+        history[now] = 0
         status = Status.Ongoing
     }
 

@@ -14,6 +14,18 @@ import com.katiearose.sobriety.TimelineAdapter
 import com.katiearose.sobriety.TimelineAdapterAlt
 import com.katiearose.sobriety.databinding.ActivityTimelineBinding
 import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.HistoryEditResult
+import com.katiearose.sobriety.shared.deleteRelapse
+import com.katiearose.sobriety.shared.isEditableRelapse
+import com.katiearose.sobriety.shared.moveFirstStart
+import com.katiearose.sobriety.shared.moveRelapse
+import com.katiearose.sobriety.shared.relapseAt
+import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.formatMoment
+import com.katiearose.sobriety.utils.historyEditErrorText
+import com.katiearose.sobriety.utils.pickMoment
+import com.katiearose.sobriety.utils.write
 import com.katiearose.sobriety.utils.applyThemes
 import com.katiearose.sobriety.utils.loadAddictionFromIntent
 import com.katiearose.sobriety.utils.convertSecondsToString
@@ -47,9 +59,105 @@ class Timeline : AppCompatActivity() {
             setHasFixedSize(true)
             if (!useAltTimelinePref)
                 addItemDecoration(DividerItemDecoration(this@Timeline, DividerItemDecoration.VERTICAL))
-            adapter = if (useAltTimelinePref) TimelineAdapterAlt(this@Timeline, addiction)
-            else TimelineAdapter(addiction, this@Timeline)
         }
+        showHistory()
+    }
+
+    /**
+     * (Re)creates the list from the current history. After an edit the attempts can shift (one
+     * more, one less, other numbers), so a fresh adapter is simpler and safer than a diff.
+     */
+    private fun showHistory() {
+        binding.timelineList.adapter = if (getSharedPref().getAltTimelinePref())
+            TimelineAdapterAlt(this, addiction, ::showAttemptOptions)
+        else TimelineAdapter(addiction, this, ::showAttemptOptions)
+    }
+
+    /**
+     * Offers the edits that are possible for the attempt at [index] (Sobriety Neo):
+     * - first attempt: change when tracking started,
+     * - an attempt that began with a relapse: change the time of that relapse, or delete it,
+     * - an attempt that began after "Stop" / "start again", or a planned one: explain why not.
+     */
+    private fun showAttemptOptions(index: Int) {
+        val attempts = addiction.history.toList()
+        val start = attempts.getOrNull(index)?.first ?: return
+        val labels = mutableListOf<String>()
+        val actions = mutableListOf<() -> Unit>()
+
+        if (index == 0 && addiction.status != Addiction.Status.Future) {
+            labels += getString(R.string.timeline_edit_start_time)
+            actions += {
+                pickMoment(start, R.string.pick_start_date, R.string.pick_start_time) { picked ->
+                    applyEdit("move_start", addiction.moveFirstStart(picked, System.currentTimeMillis()))
+                }
+            }
+        } else if (addiction.isEditableRelapse(start)) {
+            labels += getString(R.string.timeline_edit_relapse_time)
+            actions += {
+                pickMoment(start, R.string.pick_relapse_date, R.string.pick_relapse_time) { picked ->
+                    applyEdit("move_relapse", addiction.moveRelapse(start, picked, System.currentTimeMillis()))
+                }
+            }
+            labels += getString(R.string.timeline_delete_relapse)
+            actions += {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.timeline_delete_relapse_title)
+                    .setMessage(getString(R.string.timeline_delete_relapse_message, formatMoment(start), index, index + 1))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.delete) { _, _ ->
+                        applyEdit("delete_relapse", addiction.deleteRelapse(start))
+                    }
+                    .show()
+            }
+        }
+
+        if (labels.isEmpty()) {
+            // Nothing can be edited here: a planned start, or a start after "Stop".
+            val reason = if (addiction.status == Addiction.Status.Future && index == attempts.lastIndex)
+                HistoryEditResult.NOT_RUNNING else HistoryEditResult.NOT_A_RELAPSE
+            showMessage(historyEditErrorText(reason))
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.timeline_edit_title, index + 1))
+            .setItems(labels.toTypedArray()) { _, which -> actions[which]() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    /** Adds a relapse that the user forgot to log, at a moment they pick. */
+    private fun addPastRelapse() {
+        pickMoment(System.currentTimeMillis(), R.string.pick_relapse_date, R.string.pick_relapse_time) { picked ->
+            val result = addiction.relapseAt(picked, System.currentTimeMillis())
+            applyEdit("add_relapse", result)
+            if (result == HistoryEditResult.OK && addiction.history.keys.last() != picked)
+                toast(R.string.relapse_added_to_history)
+        }
+    }
+
+    /**
+     * Saves and shows the history after a successful edit, or explains why it was refused (in
+     * that case nothing was changed). Only the kind of edit goes into the diagnostics log, never
+     * a date (privacy).
+     */
+    private fun applyEdit(action: String, result: HistoryEditResult) {
+        if (result != HistoryEditResult.OK) {
+            showMessage(historyEditErrorText(result))
+            return
+        }
+        CacheHandler(this).write()
+        DiagnosticsLog.event("history_edited", "action" to action)
+        // An average shown before the edit may no longer be right.
+        binding.avgDuration.text = ""
+        showHistory()
+    }
+
+    private fun showMessage(text: String) {
+        MaterialAlertDialogBuilder(this)
+            .setMessage(text)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -73,6 +181,10 @@ class Timeline : AppCompatActivity() {
 
         val id = item.itemId
         if (handleInfoMenuItem(id, R.string.timeline, R.string.info_timeline)) return true
+        if (id == R.id.add_past_relapse) {
+            addPastRelapse()
+            return true
+        }
         if (id == R.id.calc_avg_duration) {
             // At least two finished attempts are needed to calculate an average.
             if (addiction.history.size == 1 || (addiction.history.size == 2 && addiction.history.values.last() == 0L)) {

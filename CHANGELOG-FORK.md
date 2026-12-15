@@ -4,6 +4,24 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
+## Unreleased (next version)
+
+### Added
+- **Relapse at a chosen moment:** the relapse sheet has "When did it happen?" ("Now" or a picked
+  date and time). A moment in the running attempt restarts the counter from there; a moment in an
+  older attempt splits that attempt and keeps the current streak (`relapseAt` in
+  `shared/.../HistoryEdit.kt`). The note after a relapse is saved for the day of the relapse.
+- **Edit the history in the timeline:** tap an attempt to change the time of the relapse that
+  started it, delete that relapse (the two attempts become one; its money / time spent is deleted
+  too) or, for the first attempt, change when tracking started. The + button adds a forgotten past
+  relapse. Moments in the future, before the first start or in stopped time are refused with an
+  explanation; a restart after "Stop" is not a relapse and can not be edited.
+- Unit tests for the history edits and many new edge-case tests for the shared module.
+
+### Fixed
+- `Addiction.relapse()` read the clock three times, so the end of the old attempt, the start of the
+  new one and the stored relapse cost could differ by a few milliseconds. It now uses one moment.
+
 ## v11.0.0 - new look, statistics, savings in the current streak
 
 First regular release. Signed with a private release key (earlier previews used a public debug

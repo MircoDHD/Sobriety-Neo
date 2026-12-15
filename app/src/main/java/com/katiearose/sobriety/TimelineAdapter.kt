@@ -20,8 +20,15 @@ import java.time.format.DateTimeFormatter
 /**
  * Standard timeline: one row per attempt with "Attempt N", the start - end dates and the length.
  * The running attempt (end value 0) shows "ongoing" instead of an end date.
+ *
+ * @param onAttemptClick called with the attempt index (0 = first attempt) when a row is tapped;
+ *   the timeline screen then offers to edit the relapse that started this attempt
  */
-class TimelineAdapter(addiction: Addiction, private val context: Context):
+class TimelineAdapter(
+    addiction: Addiction,
+    private val context: Context,
+    private val onAttemptClick: (Int) -> Unit = {}
+):
     ListAdapter<Pair<Long, Long>, TimelineAdapter.TimelineViewHolder>(object : DiffUtil.ItemCallback<Pair<Long, Long>>() {
         override fun areItemsTheSame(
             oldItem: Pair<Long, Long>,
@@ -49,6 +56,11 @@ class TimelineAdapter(addiction: Addiction, private val context: Context):
     override fun onBindViewHolder(holder: TimelineViewHolder, position: Int) {
         // A pair is (start, end) in epoch milliseconds. An end of 0 means: still running.
         holder.attemptNo.text = context.getString(R.string.attempt, position + 1)
+        // Read the position at click time: it can differ from the bound one after a change.
+        holder.itemView.setOnClickListener {
+            val index = holder.adapterPosition
+            if (index != RecyclerView.NO_POSITION) onAttemptClick(index)
+        }
         val pair = currentList[position]
         if (pair.second == 0L) {
             holder.dateRange.text = context.getString(R.string.time_started, dateFormat.format(Instant.ofEpochMilli(pair.first).atZone(ZoneId.systemDefault())))

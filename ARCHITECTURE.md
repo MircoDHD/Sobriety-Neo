@@ -33,7 +33,8 @@ The app module has two flavors (see `app/build.gradle.kts`):
 
 Shared Sobriety Neo additions in the data model (shared module):
 `SavingsCalculator.kt` (savings categories and totals, relapse costs), `DisplaySettings.kt`
-(per-tracker precision, counter/countdown mode, hidden buttons), `Statistics.kt`.
+(per-tracker precision, counter/countdown mode, hidden buttons), `Statistics.kt`,
+`HistoryEdit.kt` (relapse at a chosen moment, moving / deleting past relapses, changing the first start).
 
 ## Data
 
@@ -44,6 +45,14 @@ app storage.
   priority, notes, savings, milestones.
 - `history` is a `LinkedHashMap<Long, Long>`: attempt start (epoch ms) -> attempt end (epoch ms, `0` while the
   attempt is running). The **last entry is the current attempt**; its key is the "last relapse".
+- A **relapse** is the boundary between two attempts that touch (end of attempt i = start of attempt i + 1).
+  A gap between two attempts means "stopped" and "started again later"; that restart is not a relapse.
+- **Editing the history** only goes through `HistoryEdit.kt` (`relapseAt`, `moveRelapse`, `deleteRelapse`,
+  `moveFirstStart`). These functions take `nowMillis` as a parameter, check everything first, return a
+  `HistoryEditResult` and change nothing unless it is `OK`. They rebuild the map in time order and move or
+  delete the `relapseCosts` that belong to a relapse (matched within 2 seconds, because older versions
+  stored the cost a few milliseconds off). The UI side is `utils/HistoryEditUi.kt` (date + time picker,
+  error texts), the relapse sheet in `utils/TrackerDialogs.kt` and `activities/Timeline.kt`.
 - `AddictionSerializer`: hand written JSON format. It also reads the keys of older app versions
   (`last_relapse`, `is_stopped`). **Do not change existing keys**, existing user files depend on them.
 - `CacheHandler` (`shared/androidMain`): load / save (atomic) and export / import through the file picker.
@@ -66,7 +75,7 @@ app storage.
 | `Main` | list of addictions; owns the static list `Main.addictions` and the one-second timer |
 | `Create` | new addiction (name, start, priority) |
 | `Summary` | progress bars per unit |
-| `Timeline` | list of all attempts |
+| `Timeline` | list of all attempts; tap an attempt to move / delete its relapse, + adds a past relapse |
 | `DailyNotes`, `Savings`, `Milestones` | the "more" menu of a card |
 | `Settings` | preferences, export / import |
 
@@ -84,7 +93,7 @@ runs in `onResume` and stops in `onPause`. `Main` also starts waiting (`Future`)
 
 - Unit tests: `./gradlew :shared:testDebugUnitTest`
 - Debug APK: `./gradlew :app:assembleDebug` (needs the Android SDK)
-- GitHub Actions (`.github/workflows/ci.yml`) does both on every push and publishes the APK as a pre-release.
+- GitHub Actions (`.github/workflows/ci.yml`) does both on every push; releases are published by hand.
 
 ## Where to start for common changes
 

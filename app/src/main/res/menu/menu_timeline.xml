@@ -9,6 +9,13 @@
         android:icon="@drawable/info_24px"
         app:showAsAction="ifRoom"/>
 
+    <!-- "+": log a relapse that was forgotten (Sobriety Neo) -->
+    <item
+        android:id="@+id/add_past_relapse"
+        android:title="@string/timeline_add_relapse"
+        android:icon="@drawable/add_24px"
+        app:showAsAction="ifRoom"/>
+
     <item
         android:id="@+id/calc_avg_duration"
         android:title="@string/calc_avg_durations"

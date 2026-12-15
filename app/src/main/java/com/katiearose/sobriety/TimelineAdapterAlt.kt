@@ -22,8 +22,16 @@ import java.time.format.DateTimeFormatter
  * into one list of moments: start of attempt 1, end of attempt 1, start of attempt 2, ... so
  * every even position is a start and every odd position is an end (0 = still running, shown
  * as "present").
+ *
+ * @param onAttemptClick called with an attempt index (0 = first attempt) when a moment is tapped:
+ *   a start belongs to its own attempt; an end that is directly followed by the next start is
+ *   the relapse that started the next attempt, any other end belongs to its own attempt
  */
-class TimelineAdapterAlt(context: Context, addiction: Addiction) : ListAdapter<Long, TimelineAdapterAlt.TimelineAltViewHolder>(
+class TimelineAdapterAlt(
+    context: Context,
+    addiction: Addiction,
+    private val onAttemptClick: (Int) -> Unit = {}
+) : ListAdapter<Long, TimelineAdapterAlt.TimelineAltViewHolder>(
     object : DiffUtil.ItemCallback<Long>() {
         override fun areItemsTheSame(oldItem: Long, newItem: Long): Boolean = oldItem == newItem
         override fun areContentsTheSame(oldItem: Long, newItem: Long): Boolean = oldItem == newItem
@@ -59,6 +67,15 @@ class TimelineAdapterAlt(context: Context, addiction: Addiction) : ListAdapter<L
 
     override fun onBindViewHolder(holder: TimelineAltViewHolder, position: Int) {
         val context = holder.binding.root.context
+        holder.itemView.setOnClickListener {
+            val pos = holder.adapterPosition
+            if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
+            val attempt = pos / 2
+            val isEnd = pos % 2 == 1
+            // An end that equals the next start is the relapse that began the next attempt.
+            val endIsRelapse = isEnd && pos + 1 < itemCount && getItem(pos) == getItem(pos + 1)
+            onAttemptClick(if (endIsRelapse) attempt + 1 else attempt)
+        }
         holder.binding.date.text = if (getItem(position) != 0L) dateFormat.format(Instant.ofEpochMilli(getItem(position)).atZone(
             ZoneId.systemDefault())) else context.getString(R.string.present)
         if (position % 2 == 0) {

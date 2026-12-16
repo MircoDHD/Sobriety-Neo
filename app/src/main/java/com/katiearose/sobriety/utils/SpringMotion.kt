@@ -47,6 +47,13 @@ private const val OVERSCROLL_RESISTANCE = 0.30f
 /** Hard cap on vertical elastic overscroll translation (~100 dp). */
 private const val OVERSCROLL_MAX_DP = 100f
 
+/**
+ * Maximum fraction of the RecyclerView height used by overscroll so short landscape viewports do
+ * not push items halfway off screen; on portrait phones (height ~600-800 dp) 25 % exceeds 100 dp
+ * so portrait phone behaviour stays unchanged.
+ */
+private const val OVERSCROLL_MAX_HEIGHT_FRACTION = 0.25f
+
 /** Critically damped return spring for elastic overscroll (smooth settle, no oscillation). */
 private const val OVERSCROLL_SPRING_DAMPING = 1.0f
 private const val OVERSCROLL_SPRING_STIFFNESS = 260f
@@ -320,6 +327,10 @@ fun RecyclerView.resetElasticOverscroll() {
  * of the next touch events, which RecyclerView does not expect; holding the finger still then
  * made the list jitter. The items do not take part in touch handling.
  *
+ * LayoutManager-agnostic: translates all attached child views directly (via childCount /
+ * getChildAt and attach/detach listeners) rather than assuming a single-column LinearLayoutManager,
+ * so multi-column GridLayoutManager rows move together cleanly.
+ *
  * One signed offset is shared by both ends (positive = items moved down after pulling at the
  * top), so a pull that turns around passes smoothly through 0; each [EdgeEffect] only reports
  * itself as active while the offset is on its side.
@@ -353,7 +364,11 @@ class ElasticEdgeEffectFactory(private val recyclerView: RecyclerView) : Recycle
     /** True while the items are moved (pulled, or the spring is bringing them back). */
     val isStretched: Boolean get() = offset != 0f || spring.isRunning
 
-    private fun maxPx(): Float = OVERSCROLL_MAX_DP * recyclerView.resources.displayMetrics.density
+    private fun maxPx(): Float {
+        val capPx = OVERSCROLL_MAX_DP * recyclerView.resources.displayMetrics.density
+        val heightCap = recyclerView.height * OVERSCROLL_MAX_HEIGHT_FRACTION
+        return if (heightCap > 0f) minOf(capPx, heightCap) else capPx
+    }
 
     /** Moves all visible items to [value]; only touches them while there is (or was) an offset. */
     private fun setOffset(value: Float) {
@@ -396,6 +411,9 @@ class ElasticEdgeEffectFactory(private val recyclerView: RecyclerView) : Recycle
                 return 0f
             }
             if (spring.isRunning) spring.cancel()
+            // Cancel any in-flight staggered enter animations so they do not overwrite translationY
+            // while the user is actively pulling the list.
+            if (offset == 0f) recyclerView.cancelStaggeredEnter()
             val resistanceHeight = recyclerView.height * OVERSCROLL_RESISTANCE
             val before = offset
             // Signed and continuous: turning around passes through 0 without a jump.

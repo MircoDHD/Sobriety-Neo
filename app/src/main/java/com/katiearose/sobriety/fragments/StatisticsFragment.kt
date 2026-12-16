@@ -71,6 +71,8 @@ class StatisticsFragment : Fragment(), SectionPage {
 
         /** Name of the selected tracker; missing or unknown means "All". */
         private const val PREF_SELECTED = "statistics_selected_tracker"
+        /** Saved toggle state so "Attempt lengths" stays selected across rotations. */
+        private const val STATE_CHART_ATTEMPTS = "state_chart_attempts"
     }
 
     /** The chart chosen with the toggle (survives rebuilding the content). */
@@ -86,7 +88,15 @@ class StatisticsFragment : Fragment(), SectionPage {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (savedInstanceState?.getBoolean(STATE_CHART_ATTEMPTS, false) == true) {
+            chartChoice = R.id.chart_attempts
+        }
         tileViews().forEach { it.applyPressFeedback(PRESS_SCALE_CARD) }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_CHART_ATTEMPTS, chartChoice == R.id.chart_attempts)
     }
 
     override fun onStart() {

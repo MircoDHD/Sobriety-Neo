@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Grid spacing for CountersFragment on wide screens (>= 600dp):
+  6dp RecyclerView horizontal padding + 6dp card horizontal margin gives an even 12dp outer
+  margin and 12dp gap between adjacent columns (matching the 12dp vertical gap between rows).
+-->
+<resources>
+    <dimen name="tracker_card_margin_horizontal">6dp</dimen>
+    <dimen name="tracker_list_padding_horizontal">6dp</dimen>
+</resources>

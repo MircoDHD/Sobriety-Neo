@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Craving log of one entry (Sobriety Neo), see fragments/CravingsFragment.kt. -->
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Craving log of one entry (Sobriety Neo), see fragments/CravingsFragment.kt.
+  Content is centered and capped at @dimen/max_content_width on wide screens (phones unchanged);
+  the entry selector aligns with the start of the content column and the FAB stays at bottom|end.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.Cravings">
+    tools:context=".activities.Cravings"
+    tools:ignore="UnusedAttribute">
 
     <!-- Entry selector, only in the section of the new main screen (see CravingsFragment.kt). -->
     <Button
@@ -12,39 +18,47 @@
         style="?attr/borderlessButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
         android:layout_marginStart="6dp"
         android:textAllCaps="false"
         android:textSize="16sp"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@id/craving_list"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/craving_list"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/entry_selector"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="88dp" />
+        android:paddingBottom="88dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/entry_selector"
+        app:layout_constraintWidth_max="@dimen/max_content_width" />
 
     <TextView
         android:id="@+id/craving_empty"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
         android:gravity="center"
         android:padding="24dp"
         android:text="@string/craving_empty"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/craving_list"
+        app:layout_constraintStart_toStartOf="@id/craving_list"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/add_craving_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
         android:layout_margin="@dimen/fab_margin"
-        android:src="@drawable/add_24px"
         android:contentDescription="@string/craving_log_this"
-        android:tooltipText="@string/craving_log_this" />
+        android:src="@drawable/add_24px"
+        android:tooltipText="@string/craving_log_this"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

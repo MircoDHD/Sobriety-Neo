@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Responsive dimensions for the neo main screen:
+  - tracker_card_margin_horizontal + tracker_list_padding_horizontal keep a uniform 12dp outer
+    margin on phones (1 column) and a uniform 12dp gutter everywhere in the grid on wide screens
+    (values-w600dp: 6dp list padding + 6dp card margin = 12dp outer and 12dp between columns).
+  - bottom_nav_max_width keeps the floating pill centered and compact on wide screens while
+    leaving portrait phones unchanged.
+-->
+<resources>
+    <dimen name="tracker_card_margin_horizontal">12dp</dimen>
+    <dimen name="tracker_list_padding_horizontal">0dp</dimen>
+    <dimen name="bottom_nav_max_width">520dp</dimen>
+</resources>

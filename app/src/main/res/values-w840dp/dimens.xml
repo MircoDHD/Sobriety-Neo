@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Caps single-column content width on wide screens (>= 840dp) so cards stay readable. -->
+<resources>
+    <dimen name="max_content_width">720dp</dimen>
+</resources>

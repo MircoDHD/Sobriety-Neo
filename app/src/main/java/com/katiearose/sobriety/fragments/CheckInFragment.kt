@@ -78,7 +78,8 @@ class CheckInFragment : Fragment(), SectionPage {
         binding.checkInList.adapter = adapter
         binding.checkInList.applyElasticOverscroll()
         detachListener = binding.checkInList.resetAnimationsOnChildDetach()
-        animateFirstResume = true
+        // Only stagger on fresh creation, not when recreating after a rotation or resize.
+        animateFirstResume = savedInstanceState == null
     }
 
     @SuppressLint("NotifyDataSetChanged")

@@ -1,6 +1,7 @@
 package com.katiearose.sobriety.fragments
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,6 +12,7 @@ import android.view.ViewGroup
 import androidx.core.content.edit
 import androidx.core.view.OneShotPreDrawListener
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
@@ -88,6 +90,8 @@ class CountersFragment : Fragment(), SectionPage {
     private var pendingEnter: OneShotPreDrawListener? = null
     private var scrollListener: RecyclerView.OnScrollListener? = null
     private var detachListener: RecyclerView.OnChildAttachStateChangeListener? = null
+    /** Current column count applied to [binding.list] (1 on phones, 2-3 on wide screens). */
+    private var currentColumns = 0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = FragmentCountersBinding.inflate(inflater, container, false)
@@ -97,17 +101,50 @@ class CountersFragment : Fragment(), SectionPage {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         adapter = TrackerCardAdapter(requireContext(), main)
-        binding.list.layoutManager = LinearLayoutManager(requireContext())
+        applyLayoutManager()
         binding.list.adapter = adapter
         // No flashing when a counter changes every second.
         (binding.list.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
         binding.list.applyElasticOverscroll()
         scrollListener = binding.list.bindShrinkOnScroll(binding.addCardButton)
         detachListener = binding.list.resetAnimationsOnChildDetach()
-        animateFirstResume = true
+        // Only stagger on fresh creation, not when recreating after a rotation or resize.
+        animateFirstResume = savedInstanceState == null
         binding.addCardButton.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.addCardButton.setOnClickListener { main.addTracker() }
         binding.filterButton.setOnClickListener { chooseFilter() }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (!::binding.isInitialized || view == null) return
+        // Re-evaluate column count and grid padding if a configuration change occurs without
+        // recreating the activity (for example in multi-window resize flows).
+        applyLayoutManager()
+    }
+
+    /**
+     * Picks a single-column [LinearLayoutManager] on phones (identical behaviour to before) or a
+     * multi-column [GridLayoutManager] when the window width resolves `counter_columns > 1`
+     * (values-w600dp = 2, values-w1240dp = 3), keeping outer and inter-column gutters even.
+     */
+    private fun applyLayoutManager() {
+        val columns = resources.getInteger(R.integer.counter_columns).coerceAtLeast(1)
+        val horizontalPadding = resources.getDimensionPixelSize(R.dimen.tracker_list_padding_horizontal)
+        binding.list.setPaddingRelative(
+            horizontalPadding,
+            binding.list.paddingTop,
+            horizontalPadding,
+            binding.list.paddingBottom
+        )
+        if (columns == currentColumns && binding.list.layoutManager != null) return
+        binding.list.resetElasticOverscroll()
+        currentColumns = columns
+        binding.list.layoutManager = if (columns > 1) {
+            GridLayoutManager(requireContext(), columns)
+        } else {
+            LinearLayoutManager(requireContext())
+        }
     }
 
     override fun onStart() {
@@ -153,6 +190,7 @@ class CountersFragment : Fragment(), SectionPage {
         scrollListener = null
         detachListener?.let { binding.list.removeOnChildAttachStateChangeListener(it) }
         detachListener = null
+        currentColumns = 0
         super.onDestroyView()
     }
 

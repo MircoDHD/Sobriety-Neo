@@ -1,4 +1,5 @@
 <resources>
-    <dimen name="fab_margin">48dp</dimen>
+    <!-- Keep standard 16dp FAB margin on landscape phones so short viewports stay usable. -->
+    <dimen name="fab_margin">16dp</dimen>
     <dimen name="text_margin">48dp</dimen>
 </resources>

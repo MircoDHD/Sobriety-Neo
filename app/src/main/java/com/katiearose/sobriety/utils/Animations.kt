@@ -51,8 +51,8 @@ private val LINEAR: TimeInterpolator = LinearInterpolator()
 /** Cap on stagger steps so long lists or wide grids finish entering promptly. */
 const val MAX_STAGGER_STEPS = 8
 
-private const val SECTION_MIN_SCALE = 0.94f
-private const val SECTION_PARALLAX = 0.08f
+private const val SECTION_MIN_SCALE = 0.965f
+private const val SECTION_PARALLAX = 0.06f
 private const val POP_UP_DURATION_MS = 110L
 private const val POP_SETTLE_DURATION_MS = 180L
 private const val CROSSFADE_OUT_MS = 90L
@@ -73,8 +73,9 @@ fun Context.animationsEnabled(): Boolean =
     }
 
 /**
- * Subtle section transition for the main [ViewPager2]: the incoming page fades in and scales from
- * 0.94 to 1.0 with a slight opposing parallax. Resets immediately when animations are disabled.
+ * Subtle section transition for the main [ViewPager2]: the incoming page softens in along a
+ * gentle quadratic curve from 0.965 to 1.0 with slight opposing parallax. Resets immediately
+ * when animations are disabled.
  */
 fun sectionPageTransformer(): ViewPager2.PageTransformer = ViewPager2.PageTransformer { page, position ->
     if (!page.context.animationsEnabled()) {
@@ -91,10 +92,12 @@ fun sectionPageTransformer(): ViewPager2.PageTransformer = ViewPager2.PageTransf
         page.translationX = 0f
     } else {
         val absPos = abs(position)
-        val scale = SECTION_MIN_SCALE + (1f - SECTION_MIN_SCALE) * (1f - absPos)
+        // Ease-out curve keeps the page bright and calm near center and softens fade at the edges.
+        val smooth = (1f - absPos * absPos).coerceIn(0f, 1f)
+        val scale = SECTION_MIN_SCALE + (1f - SECTION_MIN_SCALE) * smooth
         page.scaleX = scale
         page.scaleY = scale
-        page.alpha = (1f - absPos).coerceIn(0f, 1f)
+        page.alpha = smooth
         // Slight opposing horizontal drift creates gentle depth without harsh overlap.
         val direction = if (page.layoutDirection == View.LAYOUT_DIRECTION_RTL) -1f else 1f
         page.translationX = -position * page.width * SECTION_PARALLAX * direction
@@ -106,6 +109,7 @@ fun sectionPageTransformer(): ViewPager2.PageTransformer = ViewPager2.PageTransf
  * Skipped immediately when animations are disabled.
  */
 fun View.pop(peakScale: Float = 1.15f, startDelay: Long = 0L) {
+    cancelPressFeedback(resetScale = false)
     animate().withEndAction(null).cancel()
     scaleX = 1f
     scaleY = 1f
@@ -136,28 +140,29 @@ fun View.pop(peakScale: Float = 1.15f, startDelay: Long = 0L) {
 
 /** Cancels a running [pop] and restores neutral scale without touching alpha. */
 fun View.cancelPop() {
+    cancelPressFeedback(resetScale = false)
     animate().withEndAction(null).cancel()
     scaleX = 1f
     scaleY = 1f
 }
 
 /**
- * Pops the icon of the bottom navigation item at [index] by walking the menu view's children.
+ * Spring-pops the icon of the bottom navigation item at [index] by walking the menu view's children.
  */
 fun BottomNavigationView.popItemIcon(index: Int) {
     val menuView = getChildAt(0) as? ViewGroup ?: return
     val itemView = menuView.getChildAt(index) ?: return
     val icon = itemView.findViewById<View>(com.google.android.material.R.id.navigation_bar_item_icon_view) ?: itemView
-    icon.pop(peakScale = 1.15f)
+    icon.springPop(dampingRatio = NAV_POP_DAMPING, stiffness = NAV_POP_STIFFNESS)
 }
 
-/** Cancels any running pop animation on the bottom navigation item icons. */
+/** Cancels any running spring pop animation on the bottom navigation item icons. */
 fun BottomNavigationView.cancelItemAnimations() {
     val menuView = getChildAt(0) as? ViewGroup ?: return
     for (i in 0 until menuView.childCount) {
         val itemView = menuView.getChildAt(i) ?: continue
         val icon = itemView.findViewById<View>(com.google.android.material.R.id.navigation_bar_item_icon_view) ?: itemView
-        icon.cancelPop()
+        icon.cancelSpringPop()
     }
 }
 
@@ -201,6 +206,8 @@ fun staggerEnterViews(
 
 /** Cancels a running enter animation on this view and restores its resting alpha, offset and scale. */
 fun View.cancelEnter() {
+    cancelPressFeedback(resetScale = false)
+    cancelSpringPop()
     animate().withEndAction(null).cancel()
     alpha = 1f
     translationY = 0f

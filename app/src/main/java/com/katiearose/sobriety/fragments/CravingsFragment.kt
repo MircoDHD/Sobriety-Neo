@@ -24,12 +24,18 @@ import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.Craving
 import com.katiearose.sobriety.shared.cravingSummary
 import com.katiearose.sobriety.shared.deleteCraving
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.applyElasticOverscroll
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.bindEntrySelector
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.cancelStaggeredEnter
 import com.katiearose.sobriety.utils.formatMoment
 import com.katiearose.sobriety.utils.highlightBriefly
 import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
+import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
 import com.katiearose.sobriety.utils.selectedEntry
 import com.katiearose.sobriety.utils.showConfirmDialog
@@ -81,8 +87,10 @@ class CravingsFragment : Fragment(), SectionPage {
         if (Trackers.ensureLoaded(requireContext())) CacheHandler(requireContext()).write()
         binding.cravingList.layoutManager = LinearLayoutManager(requireContext())
         binding.cravingList.adapter = adapter
+        binding.cravingList.applyElasticOverscroll()
         detachListener = binding.cravingList.resetAnimationsOnChildDetach()
         animateFirstShow = true
+        binding.addCravingFab.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.addCravingFab.setOnClickListener {
             addiction?.let {
                 (requireActivity() as AppCompatActivity).showLogCravingSheet(it) { update(highlightTop = true) }
@@ -138,6 +146,11 @@ class CravingsFragment : Fragment(), SectionPage {
         pendingHighlight = null
         binding.cravingList.cancelStaggeredEnter(pendingEnter)
         pendingEnter = null
+        binding.cravingList.resetElasticOverscroll()
+        binding.addCravingFab.cancelPressFeedback()
+        for (i in 0 until binding.cravingList.childCount) {
+            binding.cravingList.getChildAt(i)?.cancelPressFeedback()
+        }
     }
 
     /** Shows the entry selector (section only) for the current entry; choosing another updates the list. */
@@ -205,8 +218,12 @@ class CravingsFragment : Fragment(), SectionPage {
         override fun getItemCount() = if (hasHeader()) items.size + 1 else 0
         override fun getItemViewType(position: Int) = if (position == 0) 0 else 1
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-            Holder(ListItemCravingBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+            val holder = Holder(ListItemCravingBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            // Only clickable craving rows get press feedback; viewType 0 is the non-clickable summary card.
+            if (viewType == 1) holder.b.root.applyPressFeedback(PRESS_SCALE_CARD)
+            return holder
+        }
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val b = holder.b

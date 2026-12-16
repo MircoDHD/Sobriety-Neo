@@ -23,13 +23,18 @@ import com.katiearose.sobriety.databinding.FragmentCountersBinding
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.TabStore
 import com.katiearose.sobriety.utils.TrackerTab
+import com.katiearose.sobriety.utils.applyElasticOverscroll
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.bindShrinkOnScroll
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.cancelStaggeredEnter
 import com.katiearose.sobriety.utils.extendIfNeeded
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
+import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
 
 /**
@@ -93,9 +98,11 @@ class CountersFragment : Fragment(), SectionPage {
         binding.list.adapter = adapter
         // No flashing when a counter changes every second.
         (binding.list.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
+        binding.list.applyElasticOverscroll()
         scrollListener = binding.list.bindShrinkOnScroll(binding.addCardButton)
         detachListener = binding.list.resetAnimationsOnChildDetach()
         animateFirstResume = true
+        binding.addCardButton.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.addCardButton.setOnClickListener { main.addTracker() }
         binding.filterButton.setOnClickListener { chooseFilter() }
     }
@@ -121,6 +128,9 @@ class CountersFragment : Fragment(), SectionPage {
         tickHandler.removeCallbacks(tick)
         binding.list.cancelStaggeredEnter(pendingEnter)
         pendingEnter = null
+        binding.list.resetElasticOverscroll()
+        adapter.cancelRunningAnimations(binding.list)
+        binding.addCardButton.cancelPressFeedback()
         if (tickCount > 0) {
             DiagnosticsLog.event("ticks", "count" to tickCount, "slow" to slowTickCount, "max_ms" to maxTickMs)
             tickCount = 0; slowTickCount = 0; maxTickMs = 0L
@@ -129,6 +139,9 @@ class CountersFragment : Fragment(), SectionPage {
     }
 
     override fun onDestroyView() {
+        adapter.cancelRunningAnimations(binding.list)
+        binding.list.resetElasticOverscroll()
+        binding.addCardButton.cancelPressFeedback()
         // The list must not keep the old views alive (adapter observers).
         binding.list.adapter = null
         binding.list.cancelStaggeredEnter(pendingEnter)

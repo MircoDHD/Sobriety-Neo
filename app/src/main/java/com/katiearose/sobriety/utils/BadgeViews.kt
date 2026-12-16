@@ -81,6 +81,7 @@ fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, col
         }
         val b = ListItemBadgeBinding.inflate(inflater, row, false)
         bindBadge(b, state, dateFormatter)
+        b.root.applyPressFeedback(PRESS_SCALE_CARD)
         // Equal width per column; the margins of the card layout are kept.
         val params = (b.root.layoutParams as LinearLayout.LayoutParams).apply { width = 0; weight = 1f }
         row!!.addView(b.root, params)
@@ -121,6 +122,7 @@ fun cancelBadgeGridAnimations(container: LinearLayout) {
 private fun cancelBadgeRowAnimations(row: LinearLayout) {
     for (i in 0 until row.childCount) {
         val card = row.getChildAt(i) ?: continue
+        card.cancelPressFeedback()
         card.cancelEnter()
         card.findViewById<View>(R.id.badge_symbol)?.cancelPop()
     }

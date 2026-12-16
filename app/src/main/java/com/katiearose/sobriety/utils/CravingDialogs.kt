@@ -140,6 +140,7 @@ fun AppCompatActivity.showLogCravingSheet(addiction: Addiction, onSaved: () -> U
         // Only that a craving was logged, never its content or time (privacy).
         DiagnosticsLog.event("craving_logged", "picked_time" to (pickedMillis != null))
         CacheHandler(this).write()
+        sheet.btnCravingSave.hapticConfirm()
         toast(R.string.craving_saved)
         dialog.dismiss()
         onSaved()

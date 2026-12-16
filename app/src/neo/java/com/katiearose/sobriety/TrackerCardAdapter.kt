@@ -1,22 +1,34 @@
 package com.katiearose.sobriety
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.katiearose.sobriety.databinding.CardTrackerBinding
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CardButtons
 import com.katiearose.sobriety.shared.calculateSavings
-import com.katiearose.sobriety.utils.streakProgressPerMille
-import com.katiearose.sobriety.utils.currentAttemptElapsed
-import com.katiearose.sobriety.utils.cardTimeText
-import com.katiearose.sobriety.utils.savingsCardText
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
+import com.katiearose.sobriety.utils.animationsEnabled
+import com.katiearose.sobriety.utils.applyPressFeedback
+import com.katiearose.sobriety.utils.cancelPressFeedback
+import com.katiearose.sobriety.utils.cancelSpringPop
+import com.katiearose.sobriety.utils.cardTimeText
+import com.katiearose.sobriety.utils.currentAttemptElapsed
 import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.savingsCardText
+import com.katiearose.sobriety.utils.springPop
+import com.katiearose.sobriety.utils.streakProgressPerMille
 
 /**
  * Cards of the new UI (one page / tab of the main screen).
@@ -48,6 +60,8 @@ class TrackerCardAdapter(
 
     companion object {
         const val PAYLOAD_TICK = "tick"
+        private const val DAY_COUNT_UP_DURATION_MS = 600L
+        private val DAY_COUNT_UP_INTERPOLATOR = DecelerateInterpolator()
 
         /** The feature group a card button belongs to (null = core, always available). */
         fun featureOf(button: String): Feature? = when (button) {
@@ -60,6 +74,9 @@ class TrackerCardAdapter(
 
     private var items: List<Addiction> = emptyList()
 
+    /** Trackers that have already played their first-show ring and day count-up animation. */
+    private val animatedTrackers = HashSet<String>()
+
     @SuppressLint("NotifyDataSetChanged")
     fun submit(list: List<Addiction>) {
         items = list
@@ -69,6 +86,14 @@ class TrackerCardAdapter(
     /** Refreshes the counters of all cards (called once per second). */
     fun tick() {
         if (items.isNotEmpty()) notifyItemRangeChanged(0, items.size, PAYLOAD_TICK)
+    }
+
+    /** Cancels active ring count-ups, spring pops and press feedback on all attached cards. */
+    fun cancelRunningAnimations(recyclerView: RecyclerView) {
+        for (i in 0 until recyclerView.childCount) {
+            val child = recyclerView.getChildAt(i) ?: continue
+            (recyclerView.getChildViewHolder(child) as? CardViewHolder)?.cancelAnimations(snapToFinal = true)
+        }
     }
 
     override fun getItemCount() = items.size
@@ -83,7 +108,23 @@ class TrackerCardAdapter(
         else holder.bind(items[position])
     }
 
+    override fun onViewRecycled(holder: CardViewHolder) {
+        holder.cancelAnimations(snapToFinal = false)
+        super.onViewRecycled(holder)
+    }
+
+    override fun onViewDetachedFromWindow(holder: CardViewHolder) {
+        holder.cancelAnimations(snapToFinal = false)
+        super.onViewDetachedFromWindow(holder)
+    }
+
     inner class CardViewHolder(private val b: CardTrackerBinding) : RecyclerView.ViewHolder(b.root) {
+
+        private var boundName: String? = null
+        private var lastDays: Int = -1
+        private var countUpAnimator: ValueAnimator? = null
+        private var revealEndElapsedMs: Long = 0L
+        private var revealTargetProgress: Int = 0
 
         private fun current(): Addiction? =
             adapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let { items.getOrNull(it) }
@@ -93,9 +134,11 @@ class TrackerCardAdapter(
                 view.setOnClickListener { current()?.let(action) }
             click(b.card) { actions.open(it) }
             b.card.setOnLongClickListener { current()?.let { actions.options(it) }; true }
+            b.card.applyPressFeedback(PRESS_SCALE_CARD)
             click(b.btnOptions) { actions.options(it) }
             click(b.priority) { actions.priority(it) }
             click(b.btnRelapse) { actions.relapse(it) }
+            b.btnRelapse.applyPressFeedback(PRESS_SCALE_BUTTON)
             click(b.btnStop) { actions.stop(it) }
             click(b.btnDelete) { actions.delete(it) }
             click(b.btnTimeline) { actions.timeline(it) }
@@ -106,6 +149,10 @@ class TrackerCardAdapter(
 
         /** Full bind: everything that does not change every second, then [refresh]. */
         fun bind(addiction: Addiction) {
+            cancelAnimations(snapToFinal = false)
+            boundName = null
+            lastDays = -1
+
             b.name.text = addiction.name
             val (label, color) = when (addiction.priority) {
                 Addiction.Priority.HIGH -> R.string.high to R.color.red
@@ -132,11 +179,12 @@ class TrackerCardAdapter(
             b.btnRelapse.setText(
                 if (addiction.status == Addiction.Status.Ongoing) R.string.relapse else R.string.track_now
             )
-            refresh(addiction)
+            val firstShow = animatedTrackers.add(addiction.name)
+            refresh(addiction, isFirstReveal = firstShow)
         }
 
         /** Updates the parts that change over time: ring, counter, savings. */
-        fun refresh(addiction: Addiction) {
+        fun refresh(addiction: Addiction, isFirstReveal: Boolean = false) {
             val now = System.currentTimeMillis()
             b.time.text = context.cardTimeText(addiction, now)
 
@@ -148,9 +196,73 @@ class TrackerCardAdapter(
             // Ring: number of whole days; it fills up towards the next milestone, or (without
             // milestones) through the current month. Same helpers as the home screen widget.
             val days = addiction.currentAttemptElapsed(now).totalDays.toInt()
-            b.ringNumber.text = days.toString()
+            val progress = addiction.streakProgressPerMille(now)
+            val dayChangedOnTick = !isFirstReveal && boundName == addiction.name && lastDays >= 0 && days != lastDays
+
+            boundName = addiction.name
+            lastDays = days
             b.ringLabel.text = context.resources.getQuantityString(R.plurals.days_label, days)
-            b.ring.progress = addiction.streakProgressPerMille(now)
+
+            when {
+                dayChangedOnTick -> {
+                    countUpAnimator?.cancel()
+                    countUpAnimator = null
+                    revealEndElapsedMs = 0L
+                    b.ringNumber.text = days.toString()
+                    b.ring.setProgressCompat(progress, false)
+                    // Midnight rollover during a live tick: short spring pop on the new day count.
+                    b.ringNumber.springPop()
+                }
+                isFirstReveal && context.animationsEnabled() && (days > 0 || progress > 0) -> {
+                    revealTargetProgress = progress
+                    revealEndElapsedMs = SystemClock.elapsedRealtime() + DAY_COUNT_UP_DURATION_MS
+                    b.ring.setProgressCompat(0, false)
+                    b.ring.setProgressCompat(progress, true)
+                    if (days > 0) {
+                        b.ringNumber.text = "0"
+                        countUpAnimator = ValueAnimator.ofInt(0, days).apply {
+                            duration = DAY_COUNT_UP_DURATION_MS
+                            interpolator = DAY_COUNT_UP_INTERPOLATOR
+                            addUpdateListener { b.ringNumber.text = (it.animatedValue as Int).toString() }
+                            addListener(object : AnimatorListenerAdapter() {
+                                override fun onAnimationEnd(animation: Animator) {
+                                    if (countUpAnimator === animation) countUpAnimator = null
+                                }
+                            })
+                            start()
+                        }
+                    } else {
+                        b.ringNumber.text = "0"
+                    }
+                }
+                else -> {
+                    // Preserve an in-flight first-show count-up / ring fill if a 1-second tick arrives early.
+                    if (countUpAnimator?.isRunning != true) {
+                        b.ringNumber.text = days.toString()
+                    }
+                    if (SystemClock.elapsedRealtime() < revealEndElapsedMs && context.animationsEnabled()) {
+                        if (progress != revealTargetProgress) {
+                            revealTargetProgress = progress
+                            b.ring.setProgressCompat(progress, true)
+                        }
+                    } else {
+                        b.ring.setProgressCompat(progress, false)
+                    }
+                }
+            }
+        }
+
+        /** Cancels active animations on this card and optionally snaps the day count to its final value. */
+        fun cancelAnimations(snapToFinal: Boolean) {
+            countUpAnimator?.cancel()
+            countUpAnimator = null
+            revealEndElapsedMs = 0L
+            if (snapToFinal && lastDays >= 0) {
+                b.ringNumber.text = lastDays.toString()
+            }
+            b.ringNumber.cancelSpringPop()
+            b.card.cancelPressFeedback()
+            b.btnRelapse.cancelPressFeedback()
         }
     }
 }

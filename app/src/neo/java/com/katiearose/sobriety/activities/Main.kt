@@ -44,6 +44,7 @@ import com.katiearose.sobriety.utils.animationsEnabled
 import com.katiearose.sobriety.utils.applyThemes
 import com.katiearose.sobriety.utils.cancelItemAnimations
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
+import com.katiearose.sobriety.utils.hapticTick
 import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.popItemIcon
 import com.katiearose.sobriety.utils.sectionPageTransformer
@@ -198,7 +199,10 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
             val index = sections.indexOfFirst { it.ordinal == item.itemId }
             if (index >= 0) {
                 if (binding.pager.currentItem != index) binding.pager.setCurrentItem(index, animationsEnabled())
-                if (!buildingBottomNav && binding.bottomNav.isLaidOut) binding.bottomNav.popItemIcon(index)
+                if (!buildingBottomNav && binding.bottomNav.isLaidOut) {
+                    binding.bottomNav.hapticTick()
+                    binding.bottomNav.popItemIcon(index)
+                }
             }
             index >= 0
         }

@@ -22,17 +22,24 @@ import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.Mood
 import com.katiearose.sobriety.shared.checkInSummary
 import com.katiearose.sobriety.shared.setMood
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.addMoodButtons
+import com.katiearose.sobriety.utils.applyElasticOverscroll
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.cancelFade
 import com.katiearose.sobriety.utils.cancelPop
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.cancelStaggeredEnter
 import com.katiearose.sobriety.utils.crossFadeText
 import com.katiearose.sobriety.utils.fadeIn
 import com.katiearose.sobriety.utils.fadeOutToGone
+import com.katiearose.sobriety.utils.hapticTick
 import com.katiearose.sobriety.utils.moodName
 import com.katiearose.sobriety.utils.pop
 import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
+import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
 import com.katiearose.sobriety.utils.write
 import kotlinx.datetime.Clock
@@ -69,6 +76,7 @@ class CheckInFragment : Fragment(), SectionPage {
         super.onViewCreated(view, savedInstanceState)
         binding.checkInList.layoutManager = LinearLayoutManager(requireContext())
         binding.checkInList.adapter = adapter
+        binding.checkInList.applyElasticOverscroll()
         detachListener = binding.checkInList.resetAnimationsOnChildDetach()
         animateFirstResume = true
     }
@@ -107,18 +115,19 @@ class CheckInFragment : Fragment(), SectionPage {
     }
 
     override fun onDestroyView() {
+        cancelRunningAnimations()
         // The list must not keep the old views alive (adapter observers).
         binding.checkInList.adapter = null
-        cancelRunningAnimations()
         detachListener?.let { binding.checkInList.removeOnChildAttachStateChangeListener(it) }
         detachListener = null
         super.onDestroyView()
     }
 
-    /** Stops staggered enters, mood button pops and text cross-fades while off-screen. */
+    /** Stops staggered enters, overscroll, press springs, mood pops and cross-fades off-screen. */
     private fun cancelRunningAnimations() {
         binding.checkInList.cancelStaggeredEnter(pendingEnter)
         pendingEnter = null
+        binding.checkInList.resetElasticOverscroll()
         for (i in 0 until binding.checkInList.childCount) {
             val child = binding.checkInList.getChildAt(i) ?: continue
             (binding.checkInList.getChildViewHolder(child) as? EntryAdapter.Holder)?.cancelAnimations()
@@ -159,6 +168,7 @@ class CheckInFragment : Fragment(), SectionPage {
                 val mood = buttons.entries.firstOrNull { it.value.id == checkedId }?.key ?: return@OnButtonCheckedListener
                 if (isChecked) {
                     e.setMood(today, mood)
+                    buttons[mood]?.hapticTick()
                     buttons[mood]?.pop()
                 } else if (b.checkInMoods.checkedButtonId == View.NO_ID) {
                     // The chosen face was tapped again: no mood for today any more.
@@ -175,6 +185,8 @@ class CheckInFragment : Fragment(), SectionPage {
                 // Allow the brief pop scale of a chosen face button to extend past its own bounds.
                 b.checkInMoods.clipChildren = false
                 b.checkInMoods.clipToPadding = false
+                b.root.applyPressFeedback(PRESS_SCALE_CARD)
+                buttons.values.forEach { it.applyPressFeedback(PRESS_SCALE_BUTTON) }
                 b.checkInMoods.addOnButtonCheckedListener(listener)
                 b.btnCheckInNote.setOnClickListener { entry?.let { openNotes(it, writeToday = true) } }
                 b.btnCheckInHistory.setOnClickListener { entry?.let { openNotes(it, writeToday = false) } }
@@ -183,6 +195,7 @@ class CheckInFragment : Fragment(), SectionPage {
             fun bind(addiction: Addiction) {
                 entry = addiction
                 b.checkInName.text = addiction.name
+                b.root.cancelPressFeedback()
                 buttons.values.forEach { it.cancelPop() }
                 b.checkInQuestion.cancelFade()
                 b.checkInStats.cancelFade()
@@ -195,6 +208,7 @@ class CheckInFragment : Fragment(), SectionPage {
 
             /** Cancels button and text animations and settles the card into its final state. */
             fun cancelAnimations() {
+                b.root.cancelPressFeedback()
                 buttons.values.forEach { it.cancelPop() }
                 b.checkInQuestion.cancelFade()
                 b.checkInStats.cancelFade()

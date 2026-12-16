@@ -21,13 +21,19 @@ import com.katiearose.sobriety.shared.Mood
 import com.katiearose.sobriety.shared.checkInSummary
 import com.katiearose.sobriety.shared.deleteCheckIn
 import com.katiearose.sobriety.shared.setMood
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.applyElasticOverscroll
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.loadAddictionFromIntent
 import com.katiearose.sobriety.utils.getDateFormatPattern
 import com.katiearose.sobriety.utils.getSharedPref
+import com.katiearose.sobriety.utils.hapticTick
 import com.katiearose.sobriety.utils.moodEmoji
 import com.katiearose.sobriety.utils.addMoodButtons
 import com.katiearose.sobriety.utils.moodName
+import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.write
 import kotlinx.datetime.*
@@ -88,7 +94,9 @@ class DailyNotes : AppCompatActivity() {
         }
         binding.notesList.layoutManager = LinearLayoutManager(this)
         binding.notesList.adapter = adapter
+        binding.notesList.applyElasticOverscroll()
 
+        binding.addNoteFab.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.addNoteFab.setOnClickListener { showCheckInSheet(false, today()) }
         binding.btnCheckIn.setOnClickListener { showCheckInSheet(today() in addiction.moods || today() in addiction.dailyNotes, today()) }
         showSummary()
@@ -103,6 +111,22 @@ class DailyNotes : AppCompatActivity() {
         super.onResume()
         // The day may have changed while the screen was in the background.
         if (::addiction.isInitialized) showSummary()
+    }
+
+    override fun onPause() {
+        if (::binding.isInitialized) {
+            binding.notesList.resetElasticOverscroll()
+            binding.addNoteFab.cancelPressFeedback()
+        }
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        if (::binding.isInitialized) {
+            binding.notesList.resetElasticOverscroll()
+            binding.addNoteFab.cancelPressFeedback()
+        }
+        super.onDestroy()
     }
 
     /** Fills the check-in card at the top. */
@@ -142,22 +166,35 @@ class DailyNotes : AppCompatActivity() {
 
         // Mood buttons 1..5; the checked one is the mood (none checked = no mood).
         val moodButtons = addMoodButtons(sheet.moodGroup)
+        moodButtons.values.forEach { it.applyPressFeedback(PRESS_SCALE_BUTTON) }
+        var updatingMood = false
         fun chosenMood(): Int? = moodButtons.entries.firstOrNull { it.value.id == sheet.moodGroup.checkedButtonId }?.key
         fun showMoodLabel() {
             sheet.moodLabel.text = chosenMood()?.let { moodName(it) }.orEmpty()
         }
-        sheet.moodGroup.addOnButtonCheckedListener { _, _, _ ->
+        sheet.moodGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!updatingMood && isChecked) {
+                moodButtons.values.firstOrNull { it.id == checkedId }?.hapticTick()
+            }
             showMoodLabel()
             sheet.noteInputLayout.error = null
         }
         /** Shows the mood and note already saved for [day] (or empty fields). */
         fun fillIn(day: LocalDate) {
-            val saved = addiction.moods[day]
-            if (saved != null) moodButtons[saved]?.let { sheet.moodGroup.check(it.id) } else sheet.moodGroup.clearChecked()
+            updatingMood = true
+            try {
+                val saved = addiction.moods[day]
+                if (saved != null) moodButtons[saved]?.let { sheet.moodGroup.check(it.id) } else sheet.moodGroup.clearChecked()
+            } finally {
+                updatingMood = false
+            }
             sheet.noteInput.setText(addiction.dailyNotes[day].orEmpty())
             showMoodLabel()
         }
         fillIn(date)
+        dialog.setOnDismissListener {
+            moodButtons.values.forEach { it.cancelPressFeedback() }
+        }
 
         if (isEdit) {
             sheet.dateStr.visibility = View.GONE

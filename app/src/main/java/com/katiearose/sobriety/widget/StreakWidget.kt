@@ -17,6 +17,8 @@ import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.currentAttemptElapsed
 import com.katiearose.sobriety.utils.getSharedPref
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.milestoneText
 import com.katiearose.sobriety.utils.streakProgressPerMille
 
@@ -147,7 +149,9 @@ open class StreakWidget : AppWidgetProvider() {
             views.setViewVisibility(R.id.widget_progress, if (variant.bar) View.VISIBLE else View.GONE)
             views.setProgressBar(R.id.widget_progress, 1000, addiction.streakProgressPerMille(now), false)
 
-            val next = if (addiction.status == Addiction.Status.Ongoing) addiction.nextMilestone(now) else null
+            // No "next milestone" when milestones are turned off (Settings → Features).
+            val next = if (addiction.status == Addiction.Status.Ongoing && context.isFeatureOn(Feature.MILESTONES))
+                addiction.nextMilestone(now) else null
             views.setViewVisibility(R.id.widget_next, if (next == null || !variant.next) View.GONE else View.VISIBLE)
             if (next != null) {
                 views.setTextViewText(R.id.widget_next, context.getString(R.string.widget_next, context.milestoneText(next.first)))

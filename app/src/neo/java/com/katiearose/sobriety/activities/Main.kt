@@ -28,6 +28,7 @@ import com.katiearose.sobriety.fragments.CheckInFragment
 import com.katiearose.sobriety.fragments.CountersFragment
 import com.katiearose.sobriety.fragments.CravingsFragment
 import com.katiearose.sobriety.fragments.HelpNowFragment
+import com.katiearose.sobriety.fragments.SectionPage
 import com.katiearose.sobriety.fragments.StatisticsFragment
 import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.shared.Addiction
@@ -39,9 +40,13 @@ import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.TabStore
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.animationsEnabled
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.cancelItemAnimations
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.popItemIcon
+import com.katiearose.sobriety.utils.sectionPageTransformer
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.showDisplayOptionsDialog
@@ -111,6 +116,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
     /** The sections shown at the moment (features may be turned off). */
     private var sections: List<Section> = listOf(Section.COUNTERS)
 
+    /** True while [buildBottomNav] sets the initial selection, so the icon does not pop on launch. */
+    private var buildingBottomNav = false
+
     // Diagnostics (see DiagnosticsLog)
     private var createdAt = 0L
     private var startLogged = false
@@ -178,6 +186,7 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         binding.pager.adapter = sectionsAdapter
         // Keep the neighbouring sections ready, so swiping to them never shows an empty page.
         binding.pager.offscreenPageLimit = 1
+        binding.pager.setPageTransformer(sectionPageTransformer())
         binding.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 val section = sections.getOrNull(position) ?: return
@@ -187,7 +196,10 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         })
         binding.bottomNav.setOnItemSelectedListener { item ->
             val index = sections.indexOfFirst { it.ordinal == item.itemId }
-            if (index >= 0 && binding.pager.currentItem != index) binding.pager.currentItem = index
+            if (index >= 0) {
+                if (binding.pager.currentItem != index) binding.pager.setCurrentItem(index, animationsEnabled())
+                if (!buildingBottomNav && binding.bottomNav.isLaidOut) binding.bottomNav.popItemIcon(index)
+            }
             index >= 0
         }
         buildBottomNav()
@@ -223,13 +235,19 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     /** Fills the bottom bar with the shown sections; hidden when only the counters are left. */
     private fun buildBottomNav() {
-        val menu = binding.bottomNav.menu
-        menu.clear()
-        sections.forEach { menu.add(Menu.NONE, it.ordinal, Menu.NONE, it.title).setIcon(it.icon) }
-        binding.bottomNav.visibility = if (sections.size > 1) android.view.View.VISIBLE else android.view.View.GONE
-        sections.getOrNull(binding.pager.currentItem)?.let {
-            binding.bottomNav.selectedItemId = it.ordinal
-            showSectionTitle(it)
+        binding.bottomNav.cancelItemAnimations()
+        buildingBottomNav = true
+        try {
+            val menu = binding.bottomNav.menu
+            menu.clear()
+            sections.forEach { menu.add(Menu.NONE, it.ordinal, Menu.NONE, it.title).setIcon(it.icon) }
+            binding.bottomNav.visibility = if (sections.size > 1) android.view.View.VISIBLE else android.view.View.GONE
+            sections.getOrNull(binding.pager.currentItem)?.let {
+                binding.bottomNav.selectedItemId = it.ordinal
+                showSectionTitle(it)
+            }
+        } finally {
+            buildingBottomNav = false
         }
     }
 
@@ -270,9 +288,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         override fun containsItem(itemId: Long) = sections.any { it.ordinal.toLong() == itemId }
     }
 
-    /** Redraws the cards of the counters section (data, filters or sort order changed). */
+    /** Redraws every section that exists (data, filters or sort order changed). */
     private fun refreshAll() {
-        supportFragmentManager.fragments.filterIsInstance<CountersFragment>().forEach { it.refresh() }
+        supportFragmentManager.fragments.filterIsInstance<SectionPage>().forEach { it.refreshContent() }
     }
 
     /** Starts waiting trackers whose start time has passed and saves. @return true if one changed */
@@ -445,10 +463,26 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
     // Lifecycle and menu
     // ---------------------------------------------------------------------------------------
 
+    override fun onPause() {
+        binding.bottomNav.cancelItemAnimations()
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
         // Feature switches may have been changed in the settings.
         updateSections()
+        // After a rotation the pager restores its page without calling onPageSelected: bring the
+        // bottom bar and the title in line with the page that is shown.
+        sections.getOrNull(binding.pager.currentItem)?.let { section ->
+            buildingBottomNav = true
+            try {
+                if (binding.bottomNav.selectedItemId != section.ordinal) binding.bottomNav.selectedItemId = section.ordinal
+            } finally {
+                buildingBottomNav = false
+            }
+            showSectionTitle(section)
+        }
         invalidateOptionsMenu()
         if (!startLogged) {
             startLogged = true

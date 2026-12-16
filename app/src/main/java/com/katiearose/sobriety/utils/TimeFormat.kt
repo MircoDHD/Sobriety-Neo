@@ -94,6 +94,8 @@ fun Context.milestoneText(milestone: Pair<Int, DateTimeUnit>): String {
  */
 fun Context.milestoneCountdownText(addiction: Addiction, now: Long = System.currentTimeMillis()): String? {
     if (addiction.status == Addiction.Status.Stopped) return null
+    // No milestones when the user turned them off (Settings → Features).
+    if (!isFeatureOn(Feature.MILESTONES)) return null
     val (milestone, goal) = addiction.nextMilestone(now) ?: return null
     return getString(
         R.string.next_milestone_countdown,

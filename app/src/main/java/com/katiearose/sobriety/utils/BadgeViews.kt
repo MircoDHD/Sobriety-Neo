@@ -46,18 +46,37 @@ private object BadgeLooks {
 /** How transparent the symbol of a badge that is not earned yet looks. */
 private const val NOT_EARNED_ALPHA = 0.3f
 
+private const val BADGE_START_SCALE = 0.92f
+private const val BADGE_ENTER_MS = 240L
+private const val BADGE_STAGGER_MS = 30L
+private const val BADGE_SYMBOL_POP_OFFSET_MS = 140L
+
 /**
  * Fills [container] (a vertical LinearLayout) with one card per badge, [columns] per row. Earned
  * badges come first and show their date; the others show their progress, with a dimmed symbol.
+ * Cards appear staggered with a fade and small scale; earned badge symbols do one short pop.
  */
 fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, columns: Int) {
+    cancelBadgeGridAnimations(container)
     container.removeAllViews()
     val dateFormatter = DateTimeFormatter.ofPattern(getSharedPref().getDateFormatPattern())
     val inflater = LayoutInflater.from(this)
     var row: LinearLayout? = null
+    val cards = mutableListOf<View>()
+    val earnedSymbols = mutableListOf<Pair<Int, View>>()
     states.sortedByDescending { it.earned }.forEachIndexed { index, state ->
         if (index % columns == 0) {
-            row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                // Cancel running card/symbol animators if the screen closes mid-animation.
+                addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                    override fun onViewAttachedToWindow(v: View) = Unit
+                    override fun onViewDetachedFromWindow(v: View) {
+                        v.removeOnAttachStateChangeListener(this)
+                        cancelBadgeRowAnimations(v as LinearLayout)
+                    }
+                })
+            }
             container.addView(row)
         }
         val b = ListItemBadgeBinding.inflate(inflater, row, false)
@@ -65,11 +84,45 @@ fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, col
         // Equal width per column; the margins of the card layout are kept.
         val params = (b.root.layoutParams as LinearLayout.LayoutParams).apply { width = 0; weight = 1f }
         row!!.addView(b.root, params)
+        cards.add(b.root)
+        if (state.earned) earnedSymbols.add(index to b.badgeSymbol)
     }
     // Fill up the last row so its cards keep the same width as the others.
     val last = row
     if (last != null) repeat(columns - last.childCount) {
         last.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f))
+    }
+    if (animationsEnabled() && cards.isNotEmpty()) {
+        staggerEnterViews(
+            cards,
+            slideOffsetDp = 0f,
+            startScale = BADGE_START_SCALE,
+            durationMs = BADGE_ENTER_MS,
+            staggerMs = BADGE_STAGGER_MS
+        )
+        for ((index, symbol) in earnedSymbols) {
+            val cardDelay = minOf(index, MAX_STAGGER_STEPS) * BADGE_STAGGER_MS
+            symbol.pop(peakScale = 1.18f, startDelay = cardDelay + BADGE_SYMBOL_POP_OFFSET_MS)
+        }
+    }
+}
+
+/**
+ * Cancels any running badge card and symbol animations inside [container] and restores their
+ * resting state without altering the dimmed alpha of unearned badge symbols.
+ */
+fun cancelBadgeGridAnimations(container: LinearLayout) {
+    for (i in 0 until container.childCount) {
+        val row = container.getChildAt(i) as? LinearLayout ?: continue
+        cancelBadgeRowAnimations(row)
+    }
+}
+
+private fun cancelBadgeRowAnimations(row: LinearLayout) {
+    for (i in 0 until row.childCount) {
+        val card = row.getChildAt(i) ?: continue
+        card.cancelEnter()
+        card.findViewById<View>(R.id.badge_symbol)?.cancelPop()
     }
 }
 

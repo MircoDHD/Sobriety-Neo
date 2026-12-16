@@ -193,6 +193,10 @@ Everything listed under [v11.1.0](#whats-new):
 - ✅ Daily check-in with mood and a short note
 - ✅ Craving log: when, how strong, what triggered it
 
+**Also done**
+- ✅ Turn off the parts of the app you do not need (Settings → Features)
+- ✅ New main screen with sections at the bottom: counters, check-in, help, cravings, progress
+
 **Ideas for later**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold
   shower) once, for all entries. For each entry you rate how well a habit helps against cravings,

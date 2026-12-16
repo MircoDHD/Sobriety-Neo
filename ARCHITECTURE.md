@@ -90,6 +90,7 @@ app storage.
 | `Timeline` | list of all attempts; tap an attempt to move / delete its relapse, + adds a past relapse |
 | `DailyNotes`, `Savings`, `Milestones` | the "more" menu of a card |
 | `Settings` | preferences, export / import, opens the tutorials |
+| `Main` (neo) | sections in a ViewPager2 with a BottomNavigationView (`Main.Section`): `CountersFragment` (neo, cards + filter selector + one-second timer), `CheckInFragment`, `HelpNowFragment`, `CravingsFragment`, `StatisticsFragment` (with badges); sections of turned-off features (`utils/Features.kt`) are left out |
 | `HelpNow` | "Help now" for a strong craving: 15 minute timer, breathing, reasons, ideas, log a craving; for one entry or all |
 | `Cravings` | craving log of one entry with summary; sheet and reasons dialog in `utils/CravingDialogs.kt` |
 | `Badges` | badges of one entry; opened from the summary menu (`menu_summary.xml`) together with the craving log and reasons |
@@ -98,6 +99,17 @@ app storage.
 Detail screens receive only the **position** of the addiction in `Main.addictions` (`EXTRA_ADDICTION_POSITION`)
 and get the object with `loadAddictionFromIntent()`, which also reloads the data from disk if Android has
 killed the process.
+
+## Feature switches and fragments
+
+- `utils/Features.kt`: `Feature` groups (savings, milestones, check-in, help now, cravings, statistics,
+  badges) with `Context.isFeatureOn()`. Default on; turning one off only hides UI and stops its
+  notifications (`MilestoneNotifier.isEnabled`, `CheckInReminder.isEnabled` check it). Card buttons map to
+  features in `TrackerCardAdapter.featureOf`; badges in `visibleBadges()`.
+- `fragments/` (src/main): `HelpNowFragment`, `CravingsFragment` (with an entry selector when used as a
+  section, see `utils/EntrySelection.kt`), `StatisticsFragment` (`showBadges` for the progress section),
+  `CheckInFragment`. The activities `HelpNow`, `Cravings`, `Statistics` only host them.
+- `views/NestedScrollableHost.kt` lets horizontal rows (statistics chips) scroll inside the section pager.
 
 ## Home screen widget
 

@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.fragments
 
+import android.animation.Animator
 import android.content.Intent
 import android.graphics.Typeface
 import android.text.SpannableStringBuilder
@@ -13,6 +14,7 @@ import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.katiearose.sobriety.activities.Cravings
@@ -20,13 +22,19 @@ import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
 import com.katiearose.sobriety.shared.Addiction
-import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.utils.FAST_OUT_SLOW_IN
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.animateGentlePulse
+import com.katiearose.sobriety.utils.animateScaleTo
+import com.katiearose.sobriety.utils.cancelFade
+import com.katiearose.sobriety.utils.crossFadeText
+import com.katiearose.sobriety.utils.fadeIn
 import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.showEditReasonsDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
 import com.katiearose.sobriety.utils.withChosenTracker
-import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.utils.write
 import kotlin.random.Random
 
@@ -45,7 +53,7 @@ import kotlin.random.Random
  * Nothing on this screen is sent anywhere. The timer and the breathing only run while the screen
  * is visible; the timer's end moment survives a screen rotation.
  */
-class HelpNowFragment : Fragment() {
+class HelpNowFragment : Fragment(), SectionPage {
 
     companion object {
         /** Int argument: position of the entry in [Main.addictions]; missing or -1 = all entries. */
@@ -62,13 +70,24 @@ class HelpNowFragment : Fragment() {
         private const val STATE_BREATHING = "breathing"
         private const val STATE_IDEA = "idea"
 
-        /** Breathing pattern: (text, duration in ms, circle scale at the end of the phase). */
-        private val BREATH_PHASES = listOf(
-            Triple(R.string.help_breathe_in, 4000L, 1.0f),
-            Triple(R.string.help_breathe_hold, 4000L, 1.0f),
-            Triple(R.string.help_breathe_out, 6000L, 0.5f)
+        /** One phase of the breathing cycle (hold pulses gently instead of scaling to a new size). */
+        private data class BreathPhase(
+            @StringRes val text: Int,
+            val durationMs: Long,
+            val targetScale: Float,
+            val hold: Boolean = false
         )
+
         private const val CIRCLE_MIN_SCALE = 0.5f
+        private const val HOLD_PULSE_AMPLITUDE = 0.02f
+        private const val STOP_BREATH_DURATION_MS = 300L
+
+        /** Breathing pattern: in 4 s, hold 4 s (gentle ±2 % pulse), out 6 s. */
+        private val BREATH_PHASES = listOf(
+            BreathPhase(R.string.help_breathe_in, 4000L, 1.0f),
+            BreathPhase(R.string.help_breathe_hold, 4000L, 1.0f, hold = true),
+            BreathPhase(R.string.help_breathe_out, 6000L, CIRCLE_MIN_SCALE)
+        )
     }
 
     private lateinit var binding: ActivityHelpNowBinding
@@ -85,14 +104,20 @@ class HelpNowFragment : Fragment() {
     // --- Breathing -----------------------------------------------------------------------------
     private var breathing = false
     private var phaseIndex = 0
+    private var breathAnimator: Animator? = null
     private val breathHandler = Handler(Looper.getMainLooper())
     private val nextPhase = object : Runnable {
         override fun run() {
-            val (text, duration, scale) = BREATH_PHASES[phaseIndex]
-            binding.breathPhase.setText(text)
-            binding.breathCircle.animate().scaleX(scale).scaleY(scale).setDuration(duration).start()
+            val phase = BREATH_PHASES[phaseIndex]
+            binding.breathPhase.crossFadeText(getString(phase.text))
+            breathAnimator?.cancel()
+            breathAnimator = if (phase.hold) {
+                binding.breathCircle.animateGentlePulse(phase.targetScale, HOLD_PULSE_AMPLITUDE, phase.durationMs)
+            } else {
+                binding.breathCircle.animateScaleTo(phase.targetScale, phase.durationMs)
+            }
             phaseIndex = (phaseIndex + 1) % BREATH_PHASES.size
-            breathHandler.postDelayed(this, duration)
+            breathHandler.postDelayed(this, phase.durationMs)
         }
     }
 
@@ -131,10 +156,10 @@ class HelpNowFragment : Fragment() {
             else {
                 waitEndElapsed = SystemClock.elapsedRealtime() + WAIT_MILLIS
                 waitDone = false
-                startWaitTicker()
+                startWaitTicker(animateAppear = true)
             }
         }
-        showWaitState()
+        showWaitState(animateAppear = false)
 
         breathing = savedInstanceState?.getBoolean(STATE_BREATHING) ?: false
         binding.btnBreathe.setOnClickListener {
@@ -159,22 +184,51 @@ class HelpNowFragment : Fragment() {
         showReasons()
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Filled when started, so the section is ready while the user swipes towards it.
+        refreshContent()
+    }
+
     override fun onResume() {
-        // The craving log can be turned off (Settings → Features).
-        binding.cravingCard.visibility = if (requireContext().isFeatureOn(Feature.CRAVINGS)) View.VISIBLE else View.GONE
         super.onResume()
         if (waitEndElapsed > 0L) startWaitTicker()
         if (breathing) startBreathing()
-        // Reasons may have been changed on another screen.
+    }
+
+    /** Reasons or feature switches may have been changed on another screen. */
+    override fun refreshContent() {
+        if (view == null) return
+        // The craving log can be turned off (Settings → Features).
+        binding.cravingCard.visibility = if (requireContext().isFeatureOn(Feature.CRAVINGS)) View.VISIBLE else View.GONE
         showReasons()
     }
 
     override fun onPause() {
+        cancelRunningAnimations()
+        super.onPause()
+    }
+
+    override fun onDestroyView() {
+        cancelRunningAnimations()
+        super.onDestroyView()
+    }
+
+    /** Stops the timer, breathing loop and all active view animators while off-screen. */
+    private fun cancelRunningAnimations() {
         countDown?.cancel()
         countDown = null
         breathHandler.removeCallbacks(nextPhase)
-        binding.breathCircle.animate().cancel()
-        super.onPause()
+        breathAnimator?.cancel()
+        breathAnimator = null
+        binding.breathPhase.cancelFade()
+        if (!breathing) {
+            // A "stop" animation may have been cut off: never leave the circle enlarged.
+            binding.breathCircle.scaleX = CIRCLE_MIN_SCALE
+            binding.breathCircle.scaleY = CIRCLE_MIN_SCALE
+            binding.breathPhase.setText(R.string.help_breathe_ready)
+        }
+        binding.waitStatus.cancelFade()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -187,15 +241,15 @@ class HelpNowFragment : Fragment() {
 
     // --- Timer ---------------------------------------------------------------------------------
 
-    private fun startWaitTicker() {
+    private fun startWaitTicker(animateAppear: Boolean = false) {
         countDown?.cancel()
         val left = waitEndElapsed - SystemClock.elapsedRealtime()
         if (left <= 0L) return stopWait(done = true)
         countDown = object : CountDownTimer(left, 1000L) {
-            override fun onTick(millisUntilFinished: Long) = showWaitState()
+            override fun onTick(millisUntilFinished: Long) = showWaitState(animateAppear = false)
             override fun onFinish() = stopWait(done = true)
         }.start()
-        showWaitState()
+        showWaitState(animateAppear = animateAppear)
     }
 
     private fun stopWait(done: Boolean) {
@@ -222,16 +276,28 @@ class HelpNowFragment : Fragment() {
         else if (left <= 0L) stopWait(done = true)
     }
 
-    private fun showWaitState() {
+    private fun showWaitState(animateAppear: Boolean = false) {
         val running = waitEndElapsed > 0L
+        val show = running || waitDone
+        val appearing = show && binding.waitStatus.visibility != View.VISIBLE
         binding.btnWait.setText(if (running) R.string.help_wait_stop else R.string.help_wait_start)
-        binding.waitStatus.visibility = if (running || waitDone) View.VISIBLE else View.GONE
         if (running) {
             // Round up, so the display never shows 0:00 while time is left.
             val seconds = ((waitEndElapsed - SystemClock.elapsedRealtime()).coerceAtLeast(0L) + 999L) / 1000L
             binding.waitStatus.text = getString(R.string.help_wait_left, "%d:%02d".format(seconds / 60, seconds % 60))
         } else if (waitDone) {
             binding.waitStatus.setText(R.string.help_wait_done)
+        }
+        if (show) {
+            if (appearing && animateAppear) {
+                binding.waitStatus.fadeIn()
+            } else {
+                binding.waitStatus.cancelFade()
+                binding.waitStatus.visibility = View.VISIBLE
+            }
+        } else {
+            binding.waitStatus.cancelFade()
+            binding.waitStatus.visibility = View.GONE
         }
     }
 
@@ -242,7 +308,8 @@ class HelpNowFragment : Fragment() {
         binding.btnBreathe.setText(R.string.help_breathe_stop)
         // Always start with "breathe in" from the small circle.
         phaseIndex = 0
-        binding.breathCircle.animate().cancel()
+        breathAnimator?.cancel()
+        breathAnimator = null
         binding.breathCircle.scaleX = CIRCLE_MIN_SCALE
         binding.breathCircle.scaleY = CIRCLE_MIN_SCALE
         breathHandler.post(nextPhase)
@@ -250,8 +317,13 @@ class HelpNowFragment : Fragment() {
 
     private fun stopBreathing() {
         breathHandler.removeCallbacks(nextPhase)
-        binding.breathCircle.animate().scaleX(CIRCLE_MIN_SCALE).scaleY(CIRCLE_MIN_SCALE).setDuration(600L).start()
-        binding.breathPhase.setText(R.string.help_breathe_ready)
+        breathAnimator?.cancel()
+        breathAnimator = binding.breathCircle.animateScaleTo(
+            CIRCLE_MIN_SCALE,
+            STOP_BREATH_DURATION_MS,
+            FAST_OUT_SLOW_IN
+        )
+        binding.breathPhase.crossFadeText(getString(R.string.help_breathe_ready))
         binding.btnBreathe.setText(R.string.help_breathe_start)
     }
 

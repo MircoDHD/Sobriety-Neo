@@ -6,7 +6,24 @@ Newest entries first.
 
 ## Next version (not released yet)
 
+### Changed
+- **New main screen (new UI):** sections instead of one long page: counters, daily check-in,
+  help now, craving log and progress (statistics with the badges of the chosen entry). Switch by
+  swiping left / right or with the symbols at the bottom; sections of turned-off features are
+  left out. The former swipeable tabs became a filter selector above the cards ("Manage tabs" is
+  now "Manage filters"). The check-in section sets today's mood of every entry with one tap
+  (`activities/Main.kt` and `fragments/CountersFragment.kt` in `src/neo`, `fragments/` in
+  `src/main`).
+- "Help now", the craving log and the statistics are fragments now, shown by their own screens
+  (classic UI, summary menu) and as sections of the new main screen.
+- Smooth animations: section transitions, cards appearing, mood choice, breathing circle,
+  badges; all skipped when animations are turned off in Android (`utils/Animations.kt`).
+
 ### Added
+- **Feature switches (both variants):** Settings → Features turns off savings, milestones,
+  daily check-in, help now, craving log, statistics or badges. A turned-off group disappears
+  from cards, menus, sections and the relapse sheet, its notifications stop, and its badges are
+  hidden; no data is deleted (`utils/Features.kt`).
 - **"Help now" screen (both variants):** for a moment of strong craving. A 15 minute timer to put
   off the decision, a slow breathing exercise (in 4 s, hold 4 s, out 6 s) with a growing and
   shrinking circle, the user's own reasons for quitting, ideas to do something else and a quick way

@@ -83,6 +83,12 @@ All four "Planned next" items of stage 5 are built on `master` (local, not pushe
 and an optional reminder (see `CHANGELOG-FORK.md`, section "Next version"). The owner decided that
 a check-in belongs to each entry (stored inside `Addiction`, compatible with the export).
 
+After that (owner's request): feature switches (Settings → Features, both variants) and a new main
+screen for the new UI with five sections and a bottom bar (counters, check-in, help, cravings,
+progress); the former tabs became a filter selector. Owner's decisions: swiping switches sections,
+tabs became filters, five sections, navigation only in Neo, switches in both variants. Animations
+were delegated to Antigravity.
+
 ## Status update (v11.1.0)
 
 The statistics task below was done in v11.0.0. All six "Planned first" items of section 4 were

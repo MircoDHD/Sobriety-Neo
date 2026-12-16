@@ -12,6 +12,7 @@ import android.view.View
 import android.text.InputFilter
 import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import android.Manifest
@@ -442,8 +443,13 @@ class Settings : AppCompatActivity() {
                     (pref as SwitchPreferenceCompat).isChecked = newValue as Boolean
                     // The value is stored now, so the notifiers see the new state.
                     val ctx = requireContext()
-                    MilestoneNotifier.reschedule(ctx)
+                    // Milestones turned on again: count from now, so milestones reached while they
+                    // were off are not announced late.
+                    if (feature == Feature.MILESTONES && newValue && MilestoneNotifier.isEnabled(ctx)) MilestoneNotifier.onEnabled(ctx)
+                    else MilestoneNotifier.reschedule(ctx)
                     CheckInReminder.reschedule(ctx)
+                    // Widgets show the next milestone and must follow the switch.
+                    StreakWidget.updateAll(ctx)
                     DiagnosticsLog.event("feature", "name" to feature.name, "on" to newValue)
                     false
                 }

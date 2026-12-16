@@ -389,6 +389,8 @@ class Main : AppCompatActivity() {
     override fun onResume() {
         updatePromptVisibility()
         super.onResume()
+        // Feature switches (Settings → Features) may hide "Help now" or the statistics.
+        invalidateOptionsMenu()
         // The data may have been changed on another screen (e.g. relapses edited in the
         // timeline): redraw the whole cards once, the timer below only updates the counters.
         adapterAddictions.notifyDataSetChanged()

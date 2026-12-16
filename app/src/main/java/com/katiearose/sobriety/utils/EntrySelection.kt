@@ -28,8 +28,16 @@ fun Context.rememberSelectedEntry(key: String, addiction: Addiction) =
  * tap lets the user pick another entry, which is remembered for [key] and passed to [onChosen].
  */
 fun Button.bindEntrySelector(key: String, current: Addiction?, onChosen: (Addiction) -> Unit) {
-    text = current?.let { context.getString(R.string.entry_selector, it.name) }.orEmpty()
+    // With only one entry there is nothing to choose: plain name, no ▾, not clickable.
+    val canChoose = Main.addictions.size > 1
+    text = current?.let { if (canChoose) context.getString(R.string.entry_selector, it.name) else it.name }.orEmpty()
     contentDescription = current?.let { context.getString(R.string.entry_selector_a11y, it.name) }
+    isClickable = canChoose
+    if (!canChoose) {
+        setOnClickListener(null)
+        isClickable = false
+        return
+    }
     setOnClickListener {
         context.withChosenTracker(null) { chosen ->
             context.rememberSelectedEntry(key, chosen)

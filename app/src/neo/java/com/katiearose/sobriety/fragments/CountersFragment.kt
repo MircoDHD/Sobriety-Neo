@@ -9,8 +9,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.edit
+import androidx.core.view.OneShotPreDrawListener
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.katiearose.sobriety.R
@@ -23,7 +25,12 @@ import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.TabStore
 import com.katiearose.sobriety.utils.TrackerTab
+import com.katiearose.sobriety.utils.bindShrinkOnScroll
+import com.katiearose.sobriety.utils.cancelStaggeredEnter
+import com.katiearose.sobriety.utils.extendIfNeeded
 import com.katiearose.sobriety.utils.getSharedPref
+import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
+import com.katiearose.sobriety.utils.runStaggeredEnter
 
 /**
  * "Counters" section of the new main screen (flavor "neo"): the tracker cards.
@@ -36,7 +43,7 @@ import com.katiearose.sobriety.utils.getSharedPref
  * The card buttons are handled by [Main] (it implements [TrackerCardAdapter.Actions]). This
  * section runs the one-second timer that refreshes the counters, only while it is visible.
  */
-class CountersFragment : Fragment() {
+class CountersFragment : Fragment(), SectionPage {
 
     private companion object {
         /** Id of the selected filter; missing = "All". */
@@ -68,6 +75,12 @@ class CountersFragment : Fragment() {
     private var slowTickCount = 0
     private var maxTickMs = 0L
 
+    /** Staggers the cards only on the first resume after view creation (and on filter changes). */
+    private var animateFirstResume = false
+    private var pendingEnter: OneShotPreDrawListener? = null
+    private var scrollListener: RecyclerView.OnScrollListener? = null
+    private var detachListener: RecyclerView.OnChildAttachStateChangeListener? = null
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = FragmentCountersBinding.inflate(inflater, container, false)
         return binding.root
@@ -80,25 +93,51 @@ class CountersFragment : Fragment() {
         binding.list.adapter = adapter
         // No flashing when a counter changes every second.
         (binding.list.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
+        scrollListener = binding.list.bindShrinkOnScroll(binding.addCardButton)
+        detachListener = binding.list.resetAnimationsOnChildDetach()
+        animateFirstResume = true
         binding.addCardButton.setOnClickListener { main.addTracker() }
         binding.filterButton.setOnClickListener { chooseFilter() }
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Filled when started, so the section is ready while the user swipes towards it.
+        // Filters, sort order, feature switches or data may have changed on another screen.
+        val animate = animateFirstResume
+        animateFirstResume = false
+        refresh(animate = animate)
+    }
+
     override fun onResume() {
         super.onResume()
-        // Filters, sort order, feature switches or data may have changed on another screen.
-        refresh()
         tickHandler.removeCallbacks(tick)
         tickHandler.post(tick)
     }
 
+    override fun refreshContent() = refresh()
+
     override fun onPause() {
         tickHandler.removeCallbacks(tick)
+        binding.list.cancelStaggeredEnter(pendingEnter)
+        pendingEnter = null
         if (tickCount > 0) {
             DiagnosticsLog.event("ticks", "count" to tickCount, "slow" to slowTickCount, "max_ms" to maxTickMs)
             tickCount = 0; slowTickCount = 0; maxTickMs = 0L
         }
         super.onPause()
+    }
+
+    override fun onDestroyView() {
+        // The list must not keep the old views alive (adapter observers).
+        binding.list.adapter = null
+        binding.list.cancelStaggeredEnter(pendingEnter)
+        pendingEnter = null
+        scrollListener?.let { binding.list.removeOnScrollListener(it) }
+        scrollListener = null
+        detachListener?.let { binding.list.removeOnChildAttachStateChangeListener(it) }
+        detachListener = null
+        super.onDestroyView()
     }
 
     /** The filters to choose from: null stands for "All". */
@@ -115,37 +154,44 @@ class CountersFragment : Fragment() {
         return choices.firstOrNull { it?.id == id } ?: choices.firstOrNull()
     }
 
-    /** Lets the user pick a filter; the last entry opens the screen to manage the filters. */
+    /** Lets the user pick a filter; a button opens the screen to manage the filters. */
     private fun chooseFilter() {
         val choices = filters()
-        val names = choices.map { it?.name ?: getString(R.string.tab_all) } + getString(R.string.manage_tabs)
+        val names = choices.map { it?.name ?: getString(R.string.tab_all) }
         val current = choices.indexOf(selectedFilter())
         val dialog = MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.filter_title)
             .setSingleChoiceItems(names.toTypedArray(), current) { d, which ->
                 d.dismiss()
-                if (which == choices.size) {
-                    startActivity(Intent(requireContext(), Tabs::class.java))
-                } else {
-                    requireContext().getSharedPref().edit {
-                        val chosen = choices[which]
-                        if (chosen == null) remove(PREF_FILTER) else putLong(PREF_FILTER, chosen.id)
-                    }
-                    refresh()
+                val changed = which != current
+                requireContext().getSharedPref().edit {
+                    val chosen = choices[which]
+                    if (chosen == null) remove(PREF_FILTER) else putLong(PREF_FILTER, chosen.id)
                 }
+                if (changed) binding.addCardButton.extendIfNeeded()
+                refresh(animate = changed)
             }
+            // A button, not a list item: screen readers must not read it as a filter to choose.
+            .setNeutralButton(R.string.manage_tabs) { _, _ -> startActivity(Intent(requireContext(), Tabs::class.java)) }
             .setNegativeButton(android.R.string.cancel, null)
             .create()
         AppLock.secureDialog(dialog)
         dialog.show()
     }
 
-    /** Redraws the filter selector and all cards (filtered and sorted). */
-    fun refresh() {
+    /**
+     * Redraws the filter selector and all cards (filtered and sorted).
+     * When [animate] is true (first show or filter switch, never the 1-second tick), cards slide
+     * up and fade in staggered.
+     */
+    fun refresh(animate: Boolean = false) {
         if (!::binding.isInitialized || view == null) return
+        pendingEnter?.removeListener()
+        pendingEnter = null
         val filter = selectedFilter()
         // The selector is only useful when there is something to choose.
-        binding.filterButton.visibility = if (filters().size > 1) View.VISIBLE else View.GONE
+        // Also shown when a filter other than "All" is active, so it is clear why cards are missing.
+        binding.filterButton.visibility = if (filters().size > 1 || filter != null) View.VISIBLE else View.GONE
         binding.filterButton.text = getString(R.string.entry_selector, filter?.name ?: getString(R.string.tab_all))
         binding.filterButton.contentDescription = getString(R.string.filter_a11y, filter?.name ?: getString(R.string.tab_all))
 
@@ -154,5 +200,10 @@ class CountersFragment : Fragment() {
         adapter.submit(TabStore.sort(requireContext(), filtered, System.currentTimeMillis()))
         binding.prompt.visibility = if (all.isEmpty()) View.VISIBLE else View.GONE
         binding.empty.visibility = if (filtered.isEmpty() && all.isNotEmpty()) View.VISIBLE else View.GONE
+        if (animate && filtered.isNotEmpty()) {
+            pendingEnter = binding.list.runStaggeredEnter()
+        } else if (filtered.isEmpty()) {
+            binding.addCardButton.extendIfNeeded()
+        }
     }
 }

@@ -14,18 +14,21 @@ import com.katiearose.sobriety.databinding.ItemStatisticsTileBinding
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.AddictionStatistics
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.badges
 import com.katiearose.sobriety.shared.relapsesPerMonth
 import com.katiearose.sobriety.shared.statistics
-import com.katiearose.sobriety.utils.Trackers
-import com.katiearose.sobriety.utils.compactDurationText
-import com.katiearose.sobriety.utils.getSharedPref
-import com.katiearose.sobriety.utils.write
-import com.katiearose.sobriety.shared.badges
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.badgeColumns
+import com.katiearose.sobriety.utils.cancelBadgeGridAnimations
+import com.katiearose.sobriety.utils.cancelEnter
+import com.katiearose.sobriety.utils.compactDurationText
 import com.katiearose.sobriety.utils.fillBadgeGrid
-import com.katiearose.sobriety.utils.visibleBadges
+import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.staggerEnterViews
+import com.katiearose.sobriety.utils.visibleBadges
+import com.katiearose.sobriety.utils.write
 import kotlinx.datetime.TimeZone
 import java.text.DateFormatSymbols
 
@@ -47,7 +50,7 @@ import java.text.DateFormatSymbols
  * opened and when the selection changes; it does not tick, so it costs nothing while it is not
  * on screen.
  */
-class StatisticsFragment : Fragment() {
+class StatisticsFragment : Fragment(), SectionPage {
 
     private lateinit var binding: ActivityStatisticsBinding
 
@@ -67,6 +70,9 @@ class StatisticsFragment : Fragment() {
         private const val PREF_SELECTED = "statistics_selected_tracker"
     }
 
+    /** The chart chosen with the toggle (survives rebuilding the content). */
+    private var chartChoice = R.id.chart_per_month
+
     /** The tracker shown at the moment (null = "All"); used by the chart toggle. */
     private var current: Addiction? = null
 
@@ -75,9 +81,17 @@ class StatisticsFragment : Fragment() {
         return binding.root
     }
 
-    override fun onResume() {
-        super.onResume()
-        // Built every time the section or screen comes back: entries or data may have changed.
+    override fun onStart() {
+        super.onStart()
+        refreshContent()
+    }
+
+    /**
+     * Built every time the section or screen comes back (onStart, so a neighbouring section is
+     * ready while the user swipes): entries or data may have changed.
+     */
+    override fun refreshContent() {
+        if (view == null) return
         if (Trackers.ensureLoaded(requireContext())) CacheHandler(requireContext()).write()
         binding.trackerChips.setOnCheckedStateChangeListener(null)
         binding.trackerChips.removeAllViews()
@@ -89,6 +103,24 @@ class StatisticsFragment : Fragment() {
         binding.trackerChips.visibility = View.VISIBLE
         binding.tiles.visibility = View.VISIBLE
         buildSelector(addictions)
+    }
+
+    override fun onPause() {
+        cancelRunningAnimations()
+        super.onPause()
+    }
+
+    override fun onDestroyView() {
+        cancelRunningAnimations()
+        super.onDestroyView()
+    }
+
+    private fun tileViews(): List<View> =
+        listOf(binding.tile1.root, binding.tile2.root, binding.tile3.root, binding.tile4.root)
+
+    private fun cancelRunningAnimations() {
+        tileViews().forEach { it.cancelEnter() }
+        cancelBadgeGridAnimations(binding.badgesGrid)
     }
 
     /** Without any tracker there is nothing to select: only a hint, no tiles and no chart. */
@@ -126,13 +158,17 @@ class StatisticsFragment : Fragment() {
 
         val selectedIndex = choices.indexOfFirst { it?.name == remembered }.coerceAtLeast(0)
         binding.trackerChips.check(chipIds[selectedIndex])
-        binding.chartToggle.check(R.id.chart_per_month)
+        // Keep the chart the user chose (per month / attempts) when the content is rebuilt.
         binding.chartToggle.clearOnButtonCheckedListeners()
+        binding.chartToggle.check(chartChoice)
         binding.chartToggle.addOnButtonCheckedListener { _, _, isChecked ->
             // Called for the button that is unchecked as well; react only once, to the new one.
-            if (isChecked) showChart(current, System.currentTimeMillis())
+            if (isChecked) {
+                chartChoice = binding.chartToggle.checkedButtonId
+                showChart(current, System.currentTimeMillis())
+            }
         }
-        show(choices[selectedIndex])
+        show(choices[selectedIndex], animateTiles = false)
         // Scroll the selected chip into view once the chips have been laid out.
         binding.trackerChips.post {
             binding.trackerChips.findViewById<View>(chipIds[selectedIndex])?.let { chip ->
@@ -144,16 +180,18 @@ class StatisticsFragment : Fragment() {
             val index = chipIds.indexOf(checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener)
             if (index < 0) return@setOnCheckedStateChangeListener
             val selected = choices[index]
+            if (selected === current) return@setOnCheckedStateChangeListener
             requireContext().getSharedPref().edit {
                 if (selected == null) remove(PREF_SELECTED) else putString(PREF_SELECTED, selected.name)
             }
-            show(selected)
+            show(selected, animateTiles = true)
         }
     }
 
     /** Fills the tiles and the chart for "All" ([addiction] == null) or one tracker. */
-    private fun show(addiction: Addiction?) {
+    private fun show(addiction: Addiction?, animateTiles: Boolean = false) {
         current = addiction
+        tileViews().forEach { it.cancelEnter() }
         val now = System.currentTimeMillis()
         if (addiction == null) showAllTiles(now) else showTrackerTiles(addiction, now)
         showChart(addiction, now)
@@ -162,6 +200,8 @@ class StatisticsFragment : Fragment() {
             binding.tiles.visibility = View.GONE
             binding.chartCard.visibility = View.GONE
             binding.noData.visibility = View.GONE
+        } else if (animateTiles) {
+            staggerEnterViews(tileViews(), slideOffsetDp = 16f)
         }
         showBadges(addiction, now)
     }
@@ -173,9 +213,13 @@ class StatisticsFragment : Fragment() {
     private fun showBadges(addiction: Addiction?, now: Long) {
         val show = arguments?.getBoolean(ARG_SHOW_BADGES) == true && requireContext().isFeatureOn(Feature.BADGES)
         binding.badgesSection.visibility = if (show) View.VISIBLE else View.GONE
-        if (!show) return
+        if (!show) {
+            cancelBadgeGridAnimations(binding.badgesGrid)
+            return
+        }
         if (addiction == null) {
             binding.badgesTitle.setText(R.string.badges_choose_entry)
+            cancelBadgeGridAnimations(binding.badgesGrid)
             binding.badgesGrid.removeAllViews()
             return
         }

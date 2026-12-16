@@ -19,7 +19,7 @@
 
     <!-- Entry selector of the sections of the new main screen -->
     <string name="entry_selector">%s ▾</string>
-    <string name="entry_selector_a11y">Entry: %s. Double tap to choose another entry.</string>
+    <string name="entry_selector_a11y">Entry: %s</string>
 
     <!-- Sections of the new main screen (bottom bar) -->
     <string name="section_counters">Counters</string>
@@ -28,6 +28,6 @@
     <string name="section_cravings">Cravings</string>
     <string name="section_progress">Progress</string>
     <string name="filter_title">Show entries</string>
-    <string name="filter_a11y">Filter: %s. Double tap to choose another filter.</string>
+    <string name="filter_a11y">Filter: %s</string>
     <string name="info_section_progress">Your progress: statistics and badges.\n\nChoose \"All\" or one entry at the top. Four tiles show the key numbers, the chart shows your relapses per month or, for one entry, the length of each attempt.\n\nBelow you find the badges of the chosen entry: earned ones with their date, the others with how far you are.\n\nStatistics and badges can be turned off in Settings → Features.</string>
 </resources>

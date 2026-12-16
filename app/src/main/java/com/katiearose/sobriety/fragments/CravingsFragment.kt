@@ -1,18 +1,22 @@
 package com.katiearose.sobriety.fragments
 
+import android.animation.Animator
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
-import com.katiearose.sobriety.activities.Main
+import androidx.core.view.OneShotPreDrawListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.doOnPreDraw
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.card.MaterialCardView
 import com.katiearose.sobriety.R
+import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.databinding.ActivityCravingsBinding
 import com.katiearose.sobriety.databinding.ListItemCravingBinding
 import com.katiearose.sobriety.shared.Addiction
@@ -20,13 +24,17 @@ import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.Craving
 import com.katiearose.sobriety.shared.cravingSummary
 import com.katiearose.sobriety.shared.deleteCraving
+import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.bindEntrySelector
+import com.katiearose.sobriety.utils.cancelStaggeredEnter
 import com.katiearose.sobriety.utils.formatMoment
+import com.katiearose.sobriety.utils.highlightBriefly
+import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
+import com.katiearose.sobriety.utils.runStaggeredEnter
+import com.katiearose.sobriety.utils.selectedEntry
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
 import com.katiearose.sobriety.utils.write
-import com.katiearose.sobriety.utils.Trackers
-import com.katiearose.sobriety.utils.bindEntrySelector
-import com.katiearose.sobriety.utils.selectedEntry
 import java.text.NumberFormat
 
 /**
@@ -38,7 +46,7 @@ import java.text.NumberFormat
  * [ARG_POSITION]) and as a section of the new main screen, where an entry selector at the top
  * chooses the entry (remembered, see EntrySelection.kt).
  */
-class CravingsFragment : Fragment() {
+class CravingsFragment : Fragment(), SectionPage {
 
     companion object {
         /** Int argument: position in [Main.addictions]; missing or -1 = with entry selector. */
@@ -56,6 +64,13 @@ class CravingsFragment : Fragment() {
     private val adapter = CravingAdapter()
     private val withSelector get() = (arguments?.getInt(ARG_POSITION, -1) ?: -1) < 0
 
+    /** Staggers the list rows only on the first resume after the view was created. */
+    private var animateFirstShow = false
+    private var pendingEnter: OneShotPreDrawListener? = null
+    private var pendingHighlight: OneShotPreDrawListener? = null
+    private var highlightAnimator: Animator? = null
+    private var detachListener: RecyclerView.OnChildAttachStateChangeListener? = null
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = ActivityCravingsBinding.inflate(inflater, container, false)
         return binding.root
@@ -66,18 +81,63 @@ class CravingsFragment : Fragment() {
         if (Trackers.ensureLoaded(requireContext())) CacheHandler(requireContext()).write()
         binding.cravingList.layoutManager = LinearLayoutManager(requireContext())
         binding.cravingList.adapter = adapter
+        detachListener = binding.cravingList.resetAnimationsOnChildDetach()
+        animateFirstShow = true
         binding.addCravingFab.setOnClickListener {
-            addiction?.let { (requireActivity() as AppCompatActivity).showLogCravingSheet(it) { update() } }
+            addiction?.let {
+                (requireActivity() as AppCompatActivity).showLogCravingSheet(it) { update(highlightTop = true) }
+            }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Filled when started, so the section is ready while the user swipes towards it.
+        loadContent()
     }
 
     override fun onResume() {
         super.onResume()
-        // Data or entries may have changed elsewhere; also the place to pick the entry.
+        // The rows slide in only the first time the section is really shown.
+        if (animateFirstShow) {
+            animateFirstShow = false
+            update(animateList = true)
+        }
+    }
+
+    override fun refreshContent() {
+        if (view != null) loadContent()
+    }
+
+    /** Data or entries may have changed elsewhere; also picks the entry. */
+    private fun loadContent() {
         addiction = if (withSelector) requireContext().selectedEntry(PREF_SELECTED)
             else Main.addictions.getOrNull(arguments?.getInt(ARG_POSITION, -1) ?: -1)
         bindSelector()
         update()
+    }
+
+    override fun onPause() {
+        cancelRunningAnimations()
+        super.onPause()
+    }
+
+    override fun onDestroyView() {
+        cancelRunningAnimations()
+        // The list must not keep the old views alive (adapter observers).
+        binding.cravingList.adapter = null
+        detachListener?.let { binding.cravingList.removeOnChildAttachStateChangeListener(it) }
+        detachListener = null
+        super.onDestroyView()
+    }
+
+    private fun cancelRunningAnimations() {
+        highlightAnimator?.cancel()
+        highlightAnimator = null
+        pendingHighlight?.removeListener()
+        pendingHighlight = null
+        binding.cravingList.cancelStaggeredEnter(pendingEnter)
+        pendingEnter = null
     }
 
     /** Shows the entry selector (section only) for the current entry; choosing another updates the list. */
@@ -93,12 +153,24 @@ class CravingsFragment : Fragment() {
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    private fun update() {
+    private fun update(animateList: Boolean = false, highlightTop: Boolean = false) {
+        cancelRunningAnimations()
         val entry = addiction
         adapter.items = entry?.cravings?.asReversed()?.toList().orEmpty()
         adapter.notifyDataSetChanged()
         binding.cravingEmpty.setText(if (entry == null) R.string.help_no_entries else R.string.craving_empty)
         binding.cravingEmpty.visibility = if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
+        if (animateList && adapter.items.isNotEmpty()) {
+            pendingEnter = binding.cravingList.runStaggeredEnter()
+        } else if (highlightTop && adapter.items.isNotEmpty()) {
+            // Position 0 is the summary card; position 1 is the newest (top) craving row.
+            binding.cravingList.scrollToPosition(0)
+            pendingHighlight = binding.cravingList.doOnPreDraw {
+                pendingHighlight = null
+                val card = binding.cravingList.findViewHolderForAdapterPosition(1)?.itemView as? MaterialCardView
+                highlightAnimator = card?.highlightBriefly()
+            }
+        }
     }
 
     private fun confirmDelete(craving: Craving) {

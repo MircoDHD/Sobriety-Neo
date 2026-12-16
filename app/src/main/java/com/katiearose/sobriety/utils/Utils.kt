@@ -4,9 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
-import androidx.core.view.WindowInsetsControllerCompat
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import com.google.android.material.color.DynamicColors
-import com.google.android.material.color.MaterialColors
 import com.katiearose.sobriety.BuildConfig
 import android.os.SystemClock
 import android.view.View
@@ -185,8 +186,8 @@ fun Activity.applyThemes() {
     } else if (materialYou) {
         setTheme(R.style.Theme_Sobriety_Material3)
     } else setTheme(R.style.Theme_Sobriety)
-    // The parts that depend on light / dark (AMOLED, colours of the system bars) follow in
-    // applyNightStyling(), called by SobrietyApp after super.onCreate: only then has AppCompat
+    // The parts that depend on light / dark (AMOLED, edge-to-edge system bar icons) follow in
+    // applyNightStyling(), called by SobrietyApp inside super.onCreate: only then has AppCompat
     // applied the chosen night mode to this screen.
 }
 
@@ -198,8 +199,8 @@ fun Activity.applyThemes() {
  * switched between light and dark.
  *
  * - True black (AMOLED) backgrounds in dark mode, if chosen.
- * - Status and navigation bar in the surface colour (also the wallpaper colour with Material
- *   You) with dark icons in light mode.
+ * - Edge-to-edge on all Android versions neo runs on (API 31+), with transparent system bars
+ *   (the surface / AMOLED window background shows through) and dark icons in light mode.
  */
 fun Activity.applyNightStyling() {
     if (!BuildConfig.NEW_UI) return
@@ -207,14 +208,12 @@ fun Activity.applyNightStyling() {
     val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     if (night && preferences.getBoolean("amoled_black", false)) {
         theme.applyStyle(R.style.ThemeOverlay_Sobriety_Amoled, true)
-        return
     }
-    val surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, Color.WHITE)
-    val controller = WindowInsetsControllerCompat(window, window.decorView)
-    window.statusBarColor = surface
-    controller.isAppearanceLightStatusBars = !night
-    window.navigationBarColor = surface
-    controller.isAppearanceLightNavigationBars = !night
+    val barStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { night }
+    (this as? ComponentActivity)?.enableEdgeToEdge(
+        statusBarStyle = barStyle,
+        navigationBarStyle = barStyle
+    )
 }
 
 /**

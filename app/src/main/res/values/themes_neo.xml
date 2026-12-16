@@ -8,7 +8,7 @@
   wallpaper colours (DynamicColors). The tracker cards use the tertiary (pink) container colours,
   which continue the pink cards of earlier versions.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Sobriety.Neo" parent="Theme.Material3.DayNight">
         <item name="colorPrimary">@color/neo_primary</item>
         <item name="colorOnPrimary">@color/neo_on_primary</item>
@@ -35,10 +35,8 @@
         <item name="colorIconOnCard">@color/neo_tertiary</item>
         <item name="android:textColor">@color/neo_on_surface</item>
 
-        <!-- Flat top bar in the surface colour. The system bars get the surface colour in code
-             (applyNightStyling in Utils.kt), with dark icons in light mode. -->
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
+        <!-- Flat top bar in the surface colour. System bars are transparent edge-to-edge
+             (enableEdgeToEdge in applyNightStyling, Utils.kt), with dark icons in light mode. -->
         <item name="actionBarStyle">@style/Widget.Sobriety.Neo.ActionBar</item>
 
         <!-- Rounded shapes everywhere. -->
@@ -82,9 +80,14 @@
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <!-- Bottom sheets with large rounded top corners. -->
+    <!-- Bottom sheets with large rounded top corners and edge-to-edge navigation bar.
+         Widget.Material3.BottomSheet.Modal already sets paddingBottomSystemWindowInsets="true",
+         so BottomSheetBehavior keeps the sheet's buttons above the navigation bar and keyboard. -->
     <style name="ThemeOverlay.Sobriety.Neo.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Sobriety.Neo.BottomSheet</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Only used by neo (minSdk 31); ignore the API 27 warning when compiling classic. -->
+        <item name="android:windowLightNavigationBar" tools:ignore="NewApi,UnusedAttribute">?attr/isLightTheme</item>
     </style>
 
     <style name="Widget.Sobriety.Neo.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">

@@ -14,7 +14,7 @@ kotlin {
 
     android {
         namespace = "com.katiearose.sobriety.shared"
-        compileSdk = 33
+        compileSdk = 37
         minSdk = 26
 
         androidResources {

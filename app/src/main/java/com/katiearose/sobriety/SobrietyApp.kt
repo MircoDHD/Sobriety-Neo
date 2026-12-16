@@ -5,6 +5,9 @@ import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.AppLock
@@ -54,6 +57,31 @@ class SobrietyApp : Application() {
                 // Theme parts that need the final light / dark mode (see Utils.kt).
                 activity.applyNightStyling()
                 AppLock.onActivityCreated(activity)
+            }
+
+            /**
+             * Applies edge-to-edge window insets centrally for every neo screen (API 29+ callback,
+             * fine for neo minSdk 31; classic targets 34 and does not run edge-to-edge).
+             *
+             * With AppCompat 1.7+ and decorFitsSystemWindows=false, ActionBarOverlayLayout places
+             * the window action bar below the status bar and dispatches inner insets to
+             * android.R.id.content whose top already includes the visible action bar height (or
+             * only the status bar height when the action bar is hidden, e.g. LockScreen).
+             * Bottom takes max(navigation bars / cutout, IME) so text fields stay above the
+             * keyboard. Returning CONSUMED avoids double padding on children such as
+             * BottomNavigationView.
+             */
+            override fun onActivityPostCreated(activity: Activity, savedInstanceState: Bundle?) {
+                if (!BuildConfig.NEW_UI) return
+                val content = activity.findViewById<View>(android.R.id.content) ?: return
+                ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
+                    val bars = insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                    )
+                    val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+                    view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+                    WindowInsetsCompat.CONSUMED
+                }
             }
 
             override fun onActivityResumed(activity: Activity) {

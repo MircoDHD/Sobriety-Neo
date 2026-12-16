@@ -9,7 +9,8 @@
   The library androidx.biometric (optional fingerprint unlock of the app lock) adds
   USE_BIOMETRIC / USE_FINGERPRINT by itself; they only allow showing Android's fingerprint dialog.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -24,12 +25,14 @@
         android:name=".SobrietyApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/sobriety"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/sobriety_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Sobriety">
+        android:theme="@style/Theme.Sobriety"
+        tools:targetApi="tiramisu">
         <activity android:name=".activities.Tutorial" android:exported="false" />
         <!-- Sobriety Neo: "Help now" screen and craving log -->
         <activity

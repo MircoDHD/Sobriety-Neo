@@ -8,8 +8,7 @@ plugins {
 }
 
 android {
-    // AGP 9.5.3's bundled androidx.databinding:viewbinding requires compileSdk >= 34; 35 is installed.
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         // FORK: the original app uses "com.katiearose.sobriety". A different applicationId lets the
@@ -17,7 +16,6 @@ android {
         // the first install: Android treats another id as another app, and its data does not move.
         // The code package / namespace (below) deliberately stays "com.katiearose.sobriety".
         applicationId = "io.github.mircodhd.sobrietyneo"
-        targetSdk = 33
         // Increase versionCode with every build that is installed over an older one, otherwise
         // Android refuses the update. Version names: releases on GitHub are "v11.0.0", "v11.0.1";
         // local test builds before a release are "v11.0.1-1", "v11.0.1-2", ... (never published).
@@ -39,11 +37,13 @@ android {
         create("neo") {
             dimension = "ui"
             minSdk = 31
+            targetSdk = 37
             buildConfigField("boolean", "NEW_UI", "true")
         }
         create("classic") {
             dimension = "ui"
             minSdk = 26
+            targetSdk = 34
             applicationIdSuffix = ".classic"
             versionNameSuffix = "-classic"
             buildConfigField("boolean", "NEW_UI", "false")
@@ -129,7 +129,7 @@ dependencies {
     implementation(project(":shared"))
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
     implementation("androidx.core:core-ktx:1.9.0")
-    implementation("androidx.appcompat:appcompat:1.5.1")
+    implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("com.google.android.material:material:1.7.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     // Swipeable tabs of the new UI.
@@ -141,7 +141,7 @@ dependencies {
     implementation("com.github.vipulasri:timelineview:1.1.5")
     // Sobriety Neo app lock: Android's own fingerprint / face dialog (works on all supported
     // Android versions, nothing leaves the phone).
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
     // Spring (physics) animations for the press feedback and the elastic lists (Sobriety Neo).
     implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
     testImplementation("junit:junit:4.13.2")

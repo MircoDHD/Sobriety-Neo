@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -43,6 +44,12 @@ class Create : AppCompatActivity() {
         binding.clPickTime.setOnClickListener { pickTime() }
         binding.clPickPriority.setOnClickListener { pickPriority() }
         binding.btnCreate.setOnClickListener { create() }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                setResult(Activity.RESULT_CANCELED, Intent())
+                finish()
+            }
+        })
 
         @Suppress("DEPRECATION")
         savedInstanceState?.run {
@@ -83,11 +90,6 @@ class Create : AppCompatActivity() {
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
-    }
-
-    override fun onBackPressed() {
-        setResult(Activity.RESULT_CANCELED, Intent())
-        finish()
     }
 
     private fun pickDate() {

@@ -10,7 +10,8 @@ Newest entries first.
 - **Backups only encrypted:** Android's cloud backup includes the app's data only when it is
   encrypted on the phone (end-to-end, with the screen lock); otherwise the app is left out of
   the cloud backup. Moving to a new phone directly still works, and the PIN of the app lock is
-  never backed up.
+  never backed up. On Android 8.0 and 8.1 (Classic), which can not encrypt backups this way, the
+  app is no longer part of Android's backup; the export in the settings still works.
 - **Widgets in Material You colours** on Android 12 and newer, with the launcher's corner radius
   and sample texts in the widget picker. The cover screen widget keeps its look.
 - **Milestone notifications** vibrate with their own gentle double pulse (new notification

@@ -41,13 +41,22 @@ object ScreenShareProtection {
      * Marks (or unmarks) the screen's window content. Called every time a screen comes to the
      * front, so a change in the settings also reaches screens that were already open.
      */
-    fun apply(activity: Activity) = applyTo(activity.window?.decorView, activity)
+    fun apply(activity: Activity) {
+        // Version check first: on older systems the window is not touched at all.
+        if (!isSupported) return
+        applyTo(activity.window?.decorView, activity)
+    }
 
     /**
      * Dialogs and bottom sheets have their own window and need their own mark. [AppLock.secureDialog]
      * calls this for every dialog that shows entry data.
      */
-    fun apply(dialog: Dialog) = applyTo(dialog.window?.decorView, dialog.context)
+    fun apply(dialog: Dialog) {
+        if (!isSupported) return
+        // decorView creates the dialog's window frame if it does not exist yet (dialogs get here
+        // before show()); that is the same early access enableEdgeToEdge() does for screens.
+        applyTo(dialog.window?.decorView, dialog.context)
+    }
 
     private fun applyTo(root: View?, context: Context) {
         if (root == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return

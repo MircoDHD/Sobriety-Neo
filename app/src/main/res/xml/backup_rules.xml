@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Android backup rules up to Android 11 (android:fullBackupContent; only the classic variant runs
-  there). Everything is backed up as before, except the PIN hash of the app lock: a 4-8 digit PIN
-  could be tried out offline from a backup, and a restored lock without its owner's PIN would lock
-  the user out on a new phone. Whether the app data should be backed up at all is still the
-  owner's decision (allowBackup).
+  Android backup rules for Android 8.0 and 8.1 (android:fullBackupContent; only the classic
+  variant runs there). Android 9 to 11 use xml-v28/backup_rules.xml, Android 12 and newer
+  data_extraction_rules.xml.
 
-  Sobriety Neo: the includes carry requireFlags="clientSideEncryption" (Android 9 and newer), so
-  the data only goes into a backup that is encrypted on the phone before it leaves it. Without
-  encryption (for example no screen lock), nothing of the app is backed up. Note: as soon as there
-  is an <include>, only included data is backed up, so every place where the app keeps data is
-  listed. Android 8.x ignores requireFlags and backs up as before. Excludes always win over
-  includes, so the PIN hash stays out.
+  Android 8.x can not tell whether a backup is encrypted on the phone (the flags for that came
+  with Android 9), and it does not understand the requireFlags attribute either: an <include>
+  with a third attribute makes the whole rule file invalid. So nothing of the app goes into an
+  Android backup here, on purpose and explicitly: the data in this app is very personal and should
+  never end up in a backup that the provider could read. The manual export in the settings is
+  always available for moving to a new phone.
 -->
 <full-backup-content>
-    <include domain="file" path="." requireFlags="clientSideEncryption" />
-    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
-    <include domain="database" path="." requireFlags="clientSideEncryption" />
-    <exclude domain="sharedpref" path="app_lock.xml" />
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
 </full-backup-content>

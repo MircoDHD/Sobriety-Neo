@@ -30,6 +30,7 @@ import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.WaitTimerStore
 import com.katiearose.sobriety.utils.animateGentlePulse
 import com.katiearose.sobriety.utils.animateScaleTo
 import com.katiearose.sobriety.utils.applyPressFeedback
@@ -74,8 +75,6 @@ class HelpNowFragment : Fragment(), SectionPage {
             arguments = Bundle().apply { putInt(ARG_POSITION, position) }
         }
 
-        private const val WAIT_MILLIS = 15 * 60 * 1000L
-        private const val STATE_WAIT_END = "wait_end_elapsed"
         private const val STATE_WAIT_DONE = "wait_done"
         private const val STATE_BREATHING = "breathing"
         private const val STATE_IDEA = "idea"
@@ -107,7 +106,10 @@ class HelpNowFragment : Fragment(), SectionPage {
     private var addiction: Addiction? = null
 
     // --- 15 minute timer -----------------------------------------------------------------------
-    /** End of the timer in [SystemClock.elapsedRealtime] (not changed by the user's clock), 0 = off. */
+    /**
+     * End of the timer in [SystemClock.elapsedRealtime] (not changed by the user's clock), 0 = off.
+     * A copy of [WaitTimerStore], which every Help now screen shares; read again in [onResume].
+     */
     private var waitEndElapsed = 0L
     private var waitDone = false
     private var countDown: CountDownTimer? = null
@@ -166,13 +168,15 @@ class HelpNowFragment : Fragment(), SectionPage {
             showIdea()
         }
 
-        waitEndElapsed = savedInstanceState?.getLong(STATE_WAIT_END) ?: 0L
+        // The timer itself lives in WaitTimerStore (shared with the other Help now screen and
+        // kept across rotations and process restarts); only "done" is part of this screen's state.
+        waitEndElapsed = WaitTimerStore.endElapsed(requireContext())
         waitDone = savedInstanceState?.getBoolean(STATE_WAIT_DONE) ?: false
         checkRestoredWait()
         binding.btnWait.setOnClickListener {
             if (waitEndElapsed > 0L) stopWait(done = false)
             else {
-                waitEndElapsed = SystemClock.elapsedRealtime() + WAIT_MILLIS
+                waitEndElapsed = WaitTimerStore.start(requireContext())
                 waitDone = false
                 startWaitTicker(animateAppear = true)
             }
@@ -212,6 +216,7 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     override fun onResume() {
         super.onResume()
+        syncWaitWithStore()
         if (waitEndElapsed > 0L) startWaitTicker()
         if (breathing) startBreathing()
     }
@@ -273,7 +278,6 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putLong(STATE_WAIT_END, waitEndElapsed)
         outState.putBoolean(STATE_WAIT_DONE, waitDone)
         outState.putBoolean(STATE_BREATHING, breathing)
         outState.putInt(STATE_IDEA, ideaIndex)
@@ -299,6 +303,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         countDown = null
         waitEndElapsed = 0L
         waitDone = done
+        WaitTimerStore.clear(requireContext())
         WaitTimerNotification.cancel(requireContext())
         showWaitState()
         // The countdown text is not a live region (it would be read every second); say only
@@ -310,17 +315,37 @@ class HelpNowFragment : Fragment(), SectionPage {
     }
 
     /**
-     * Checks a timer restored after a rotation or a process restart: one that ended meanwhile is
-     * shown as done; an impossible one (more than 15 minutes left, e.g. after a reboot, which
-     * resets the elapsed-time clock) is reset; a still-running timer refreshes its ongoing
-     * notification with the right end time.
+     * Checks a timer taken over from [WaitTimerStore] (after a rotation, a process restart or from
+     * the other Help now screen): one that ended meanwhile is shown as done; a still-running timer
+     * refreshes its ongoing notification with the right end time. Timers from before a reboot are
+     * already dropped by the store.
      */
     private fun checkRestoredWait() {
         if (waitEndElapsed <= 0L) return
         val left = waitEndElapsed - SystemClock.elapsedRealtime()
-        if (left > WAIT_MILLIS) stopWait(done = false)
-        else if (left <= 0L) stopWait(done = true)
+        if (left <= 0L) stopWait(done = true)
         else WaitTimerNotification.show(requireContext(), System.currentTimeMillis() + left)
+    }
+
+    /**
+     * Takes over changes made on the other Help now screen while this one was in the background:
+     * a timer started there now runs here too; one stopped there (or ended) is shown as stopped
+     * (or done) here.
+     */
+    private fun syncWaitWithStore() {
+        val stored = WaitTimerStore.endElapsed(requireContext())
+        if (stored == waitEndElapsed) return
+        if (stored > 0L) {
+            waitEndElapsed = stored
+            waitDone = false
+            checkRestoredWait()
+        } else {
+            // Stopped elsewhere: "done" only if its time was really over.
+            val ended = waitEndElapsed <= SystemClock.elapsedRealtime()
+            waitEndElapsed = 0L
+            waitDone = ended
+        }
+        showWaitState()
     }
 
     private fun showWaitState(animateAppear: Boolean = false) {

@@ -141,6 +141,8 @@ private fun buildEnvelopeBreathEffect(
 
     // Stay shorter than the phase so there is a brief quiet rest before the next phase begins.
     val targetMs = minOf((durationMs * 4L) / 5L, MAX_BREATH_HAPTIC_MS, maxTotal)
+    // Too short for a curve (also keeps the divisions below away from 0).
+    if (targetMs < minPt * 2L) return null
     val cappedMaxPt = maxPt.coerceAtMost(targetMs)
     val pointCapacityMs = if (maxPoints.toLong() >= targetMs / cappedMaxPt + 1L) {
         targetMs

@@ -230,6 +230,20 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         }
     }
 
+    /**
+     * ViewPager2 restores its own page by position after onCreate. If sections were turned on or
+     * off while this screen was gone (Settings → Features, then Android ended the app in the
+     * background), that position belongs to another section; the saved section name wins.
+     */
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        if (!::binding.isInitialized) return
+        savedInstanceState.getString(STATE_CURRENT_SECTION)
+            ?.let { savedName -> sections.indexOfFirst { it.name == savedName } }
+            ?.takeIf { it >= 0 && it != binding.pager.currentItem }
+            ?.let { binding.pager.setCurrentItem(it, false) }
+    }
+
     override fun onDestroy() {
         PreferenceManager.getDefaultSharedPreferences(this).unregisterOnSharedPreferenceChangeListener(themeSettingListener)
         super.onDestroy()

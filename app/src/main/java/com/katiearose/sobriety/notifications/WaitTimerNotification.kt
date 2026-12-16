@@ -19,8 +19,9 @@ import com.katiearose.sobriety.utils.isFeatureOn
  * screen (Sobriety Neo, on by default, Settings → Notifications).
  *
  * On Android 16 (API 36) and newer this requests promotion to a Live Update chip in the status
- * bar and on the lock screen via [Notification.Builder.setRequestPromotedOngoing] and
- * [Notification.Builder.setShortCriticalText]. The platform [Notification.Builder] is used
+ * bar and on the lock screen via [Notification.Builder.setRequestPromotedOngoing]. No short
+ * critical text is set on purpose: it would replace the ticking countdown in the status bar chip
+ * with a fixed word. The platform [Notification.Builder] is used
  * directly because the bundled androidx.core version predates the promoted ongoing APIs.
  *
  * Promotion requirements satisfied here: ongoing, non-empty content title, standard style (no
@@ -73,7 +74,12 @@ object WaitTimerNotification {
             context,
             REQUEST_OPEN,
             Intent(context, HelpNow::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                // CLEAR_TOP + SINGLE_TOP: an open Help now screen comes back to the front instead
+                // of a second one. Either way it shows the same timer (WaitTimerStore).
+                .addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                ),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -99,7 +105,6 @@ object WaitTimerNotification {
             .setVisibility(Notification.VISIBILITY_PUBLIC)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
-            builder.setShortCriticalText(context.getString(R.string.wait_timer_short_text))
             // setRequestPromotedOngoing(boolean) was added in Android 16 QPR / API 36.1
             // (BAKLAVA_1); on base Android 16 (API 36.0) the same request is passed via
             // EXTRA_REQUEST_PROMOTED_ONGOING.

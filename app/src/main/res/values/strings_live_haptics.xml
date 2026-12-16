@@ -10,7 +10,6 @@
     <string name="wait_timer_channel_description">Silent ongoing timer while waiting out a craving</string>
     <string name="wait_timer_notification_title">Wait timer</string>
     <string name="wait_timer_notification_text">The craving will pass. Hang on.</string>
-    <string name="wait_timer_short_text">Wait</string>
 
     <!-- Settings -->
     <string name="wait_timer_notification">Show the wait timer in notifications</string>

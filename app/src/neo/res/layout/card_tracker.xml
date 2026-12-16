@@ -59,10 +59,11 @@
                     android:orientation="vertical">
 
                     <!--
-                      Fixed boxes with auto-size: with a large system font (up to 200 %) the texts
-                      grow until they fill the inside of the ring, but never spill over the ring (the minimum
-                      sizes are in dp, because sp minimums would grow with the font, too).
-                      The full duration next to the ring scales freely.
+                      The ring has a fixed size, so the texts inside use fixed boxes and dp sizes:
+                      with a large system font they would otherwise spill over the ring (and an sp
+                      maximum below the dp minimum makes Android throw with a very small font).
+                      Auto-size only shrinks long numbers (1000 days and more). The full duration
+                      next to the ring scales with the system font.
                     -->
                     <TextView
                         android:id="@+id/ring_number"
@@ -72,7 +73,7 @@
                         android:maxLines="1"
                         android:textColor="?attr/colorTextOnCard"
                         android:textStyle="bold"
-                        app:autoSizeMaxTextSize="22sp"
+                        app:autoSizeMaxTextSize="22dp"
                         app:autoSizeMinTextSize="10dp"
                         app:autoSizeTextType="uniform"
                         tools:text="45" />
@@ -84,7 +85,7 @@
                         android:gravity="center"
                         android:maxLines="1"
                         android:textColor="?attr/colorTextOnCard"
-                        app:autoSizeMaxTextSize="11sp"
+                        app:autoSizeMaxTextSize="11dp"
                         app:autoSizeMinTextSize="7dp"
                         app:autoSizeTextType="uniform"
                         tools:text="days" />

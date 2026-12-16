@@ -129,7 +129,9 @@ killed the process.
 - Privacy helpers: `utils/ScreenShareProtection.kt` marks every screen (and, via `AppLock.secureDialog`,
   every dialog with entry data) as sensitive content on API 35+ (preference `hide_on_screen_share`).
   Backups: `res/xml/data_extraction_rules.xml` (cloud backup only with client-side encryption) and
-  `backup_rules.xml` (Android ≤ 11, `requireFlags="clientSideEncryption"`); the app lock PIN is excluded.
+  `xml-v28/backup_rules.xml` (Android 9-11, includes with `requireFlags` `clientSideEncryption` or
+  `deviceToDeviceTransfer`); `xml/backup_rules.xml` excludes everything on Android 8.x, which knows no
+  such flags (a third attribute there would invalidate the file). The app lock PIN is always excluded.
 
 ## Home screen widget
 
@@ -145,8 +147,10 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 `notifications/WaitTimerNotification.kt`: while the 15 minute timer of `HelpNowFragment` runs, an ongoing
 notification (channel `wait_timer`, silent) with a count-down chronometer and neutral text. It uses the
 platform `Notification.Builder` (the bundled androidx.core is too old) and asks for promotion to a Live
-Update on API 36+ (`setRequestPromotedOngoing`, `setShortCriticalText`, permission
-`POST_PROMOTED_NOTIFICATIONS`). `setTimeoutAfter` removes it at the end; the fragment cancels it when the
+Update on API 36+ (`setRequestPromotedOngoing`, permission `POST_PROMOTED_NOTIFICATIONS`; no short
+critical text, so the status bar chip shows the countdown). The timer itself is shared through
+`utils/WaitTimerStore.kt`, so the help section and the own "Help now" screen (which the notification opens)
+show and stop the same timer. `setTimeoutAfter` removes it at the end; the fragment cancels it when the
 timer is stopped or found finished. Preference `wait_timer_notification`; never asks for the
 notification permission itself.
 

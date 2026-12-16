@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android backup rules for Android 9 to 11 (android:fullBackupContent; only the classic variant
+  runs there). Android 8.x uses xml/backup_rules.xml, Android 12 and newer
+  data_extraction_rules.xml.
+
+  The app's data is only backed up when
+  - the cloud backup is encrypted on the phone before it leaves it (end-to-end, with the screen
+    lock as key: requireFlags="clientSideEncryption"), or
+  - it moves directly to a new phone, by cable or phone-to-phone
+    (requireFlags="deviceToDeviceTransfer").
+  Each place is listed twice because a "|" between the two flags would require both at once.
+  Without encryption (for example no screen lock), nothing of the app goes into the cloud backup.
+
+  As soon as there is an <include>, only included data is backed up, so every place where the
+  app keeps data is listed. Excludes always win over includes, so the PIN hash of the app lock
+  stays out: a 4-8 digit PIN could be tried out offline from a backup, and a restored lock
+  without its owner's PIN would lock the user out on a new phone.
+-->
+<full-backup-content>
+    <include domain="file" path="." requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
+    <include domain="database" path="." requireFlags="clientSideEncryption" />
+    <include domain="file" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="database" path="." requireFlags="deviceToDeviceTransfer" />
+    <exclude domain="sharedpref" path="app_lock.xml" />
+</full-backup-content>

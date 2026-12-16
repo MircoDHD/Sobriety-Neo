@@ -464,7 +464,7 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b><u>Data</u></b><br>
 <b>Export:</b> saves all entries, notes, savings and milestones to a file. Do this regularly as a backup.<br>
 <b>Import:</b> adds the entries of an export file, for example from the original Sobriety app. Nothing is overwritten.<br>
-<b>Android backup:</b> Android\'s automatic cloud backup only includes this app\'s data if it is encrypted on your phone first (this needs a screen lock), so nobody else can read it. Without that, the app is left out of the cloud backup; moving to a new phone directly from the old one still works. The PIN of the app lock is never backed up.<br><br>
+<b>Android backup:</b> Android\'s automatic cloud backup only includes this app\'s data if it is encrypted on your phone first (this needs a screen lock), so nobody else can read it. Without that, the app is left out of the cloud backup; moving to a new phone directly from the old one still works. Android 8.0 and 8.1 can not encrypt backups this way, so there the app is never part of Android\'s backup; use the export instead. The PIN of the app lock is never backed up.<br><br>
 <b><u>About</u></b><br>
 <b>Version</b>, <b>Report an issue</b> (opens the issue page on GitHub) and <b>License</b>.
 ]]></string>

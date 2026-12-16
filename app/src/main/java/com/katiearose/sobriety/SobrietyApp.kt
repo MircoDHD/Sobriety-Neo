@@ -101,7 +101,12 @@ class SobrietyApp : Application() {
                 created.remove(activity)
             }
 
-            override fun onActivityStarted(activity: Activity) = AppLock.onActivityStarted()
+            override fun onActivityStarted(activity: Activity) {
+                AppLock.onActivityStarted()
+                // Mark the screen as soon as it becomes visible, not only when it gets the
+                // focus (Android 15+; again in onActivityResumed for changed settings).
+                ScreenShareProtection.apply(activity)
+            }
             override fun onActivityPaused(activity: Activity) {}
             override fun onActivityStopped(activity: Activity) = AppLock.onActivityStopped(activity)
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}

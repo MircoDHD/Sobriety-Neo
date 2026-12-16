@@ -25,11 +25,11 @@
     <!-- Topic a: Getting started -->
     <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
     <string name="tutorial_topic_help_title">Hard moments</string>
-    <string name="tutorial_topic_help_summary">Help now, craving log, your reasons and badges.</string>
+    <string name="tutorial_topic_help_summary">Help now, craving log, daily check-in, your reasons and badges.</string>
     <string name="tutorial_help_p1_title">Help now</string>
     <string name="tutorial_help_p1_body">When a craving gets strong, tap the heart at the top of the main screen. You find a 15 minute timer, a slow breathing exercise, your own reasons and ideas to do something else. The relapse sheet links there too.</string>
     <string name="tutorial_help_p2_title">Craving log and reasons</string>
-    <string name="tutorial_help_p2_body">Write down when an urge came, how strong it was and what triggered it. Over time you see your most common triggers. In the summary of an entry (tap its card), the menu at the top opens the craving log and lets you write down your reasons.</string>
+    <string name="tutorial_help_p2_body">Write down when an urge came, how strong it was and what triggered it. Over time you see your most common triggers. In the summary of an entry (tap its card), the menu at the top opens the craving log and lets you write down your reasons. The notes button of an entry opens the daily check-in: your mood and a short note, with an optional daily reminder.</string>
     <string name="tutorial_help_p3_title">Badges</string>
     <string name="tutorial_help_p3_body">Badges reward steps on your way: your longest runs, a comeback after a relapse, and using the tools that help. A relapse never takes a badge away. Open them from the menu in the summary of an entry.</string>
 

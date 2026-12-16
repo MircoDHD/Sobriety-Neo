@@ -45,12 +45,15 @@ fun Context.openHelpNow(addiction: Addiction? = null) {
 }
 
 /**
- * Runs [action] with one entry: directly if [preset] is given or only one entry exists, otherwise
- * after the user picked one from a list. Shows a short message if there are no entries at all.
+ * Runs [action] with one entry: directly if [preset] is given or only one of [trackers] (default:
+ * all entries) exists, otherwise after the user picked one from a list. Shows a short message if there are no entries at all.
  */
-fun Context.withChosenTracker(preset: Addiction?, action: (Addiction) -> Unit) {
+fun Context.withChosenTracker(
+    preset: Addiction?,
+    trackers: List<Addiction> = Main.addictions.toList(),
+    action: (Addiction) -> Unit
+) {
     if (preset != null) return action(preset)
-    val trackers = Main.addictions.toList()
     when (trackers.size) {
         0 -> toast(R.string.help_no_entries)
         1 -> action(trackers[0])

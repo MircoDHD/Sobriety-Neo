@@ -34,7 +34,7 @@
     <string name="badge_reasons">Know your why</string>
     <string name="badge_reasons_text">Write down your reasons for quitting.</string>
     <string name="badge_seven_notes">Journal</string>
-    <string name="badge_seven_notes_text">Write 7 daily notes.</string>
+    <string name="badge_seven_notes_text">Check in on 7 days (mood or note).</string>
 
-    <string name="info_badges">Badges reward steps on your way. They are worked out from your data each time you open this screen, nothing extra is stored.\n\nTime badges count your longest run so far, also from earlier attempts, so a relapse never takes a badge away. \"Personal best\" and \"Comeback\" are for the attempts after the first one. Other badges are for using the tools that help: logging cravings, writing down your reasons and daily notes.\n\nIf you change the history, the badges follow the changed data.</string>
+    <string name="info_badges">Badges reward steps on your way. They are worked out from your data each time you open this screen, nothing extra is stored.\n\nTime badges count your longest run so far, also from earlier attempts, so a relapse never takes a badge away. \"Personal best\" and \"Comeback\" are for the attempts after the first one. Other badges are for using the tools that help: logging cravings, writing down your reasons and the daily check-in.\n\nIf you change the history, the badges follow the changed data.</string>
 </resources>

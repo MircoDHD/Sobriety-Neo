@@ -207,7 +207,7 @@ class MilestoneAlarmReceiver : BroadcastReceiver() {
 }
 
 /**
- * Sets the milestone alarm again after events that delete or shift it: phone restart, app
+ * Sets the milestone alarm (and the daily check-in reminder) again after events that delete or shift it: phone restart, app
  * update, time or time zone change. Only system broadcasts reach it (not exported).
  */
 class SystemEventsReceiver : BroadcastReceiver() {
@@ -221,6 +221,8 @@ class SystemEventsReceiver : BroadcastReceiver() {
                 // it and sets the next alarm; with the setting off, reschedule() only cancels.
                 if (MilestoneNotifier.isEnabled(context)) MilestoneNotifier.check(context)
                 else MilestoneNotifier.reschedule(context)
+                // The daily check-in reminder is lost or shifted by the same events.
+                CheckInReminder.reschedule(context)
             }
         }
     }

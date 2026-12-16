@@ -24,6 +24,17 @@ Newest entries first.
   badges for the longest run so far (1 day up to 5 years; a relapse never takes one away), personal
   best, comeback after a relapse, first and ten logged cravings, written reasons and seven daily
   notes. Opened from the summary menu (`activities/Badges.kt`, `shared/.../Badges.kt` with tests).
+- **Daily check-in per entry:** the "Daily notes" screen becomes the daily check-in: how you feel
+  (five moods from very bad to very good) and the note of the day; a mood or a note alone is
+  enough. A card at the top shows today's check-in, the average mood of the last 7 days and the
+  check-ins in a row. Days with only a mood are listed too. New JSON key `moods` (appended; the
+  notes stay in `daily_notes`, so older versions still show them) (`shared/.../CheckIns.kt` with
+  tests, `activities/DailyNotes.kt`, `NoteAdapter.kt`).
+- **Daily check-in reminder (optional, off by default):** one notification a day at a chosen time
+  (8 pm by default) if a running entry has no check-in yet. No names or contents in the
+  notification; tapping it opens the check-in of the entry (the user picks it if several are
+  open). Settings → Notifications (`notifications/CheckInReminder.kt`).
+- The badge "Journal" now counts check-in days (mood or note).
 - Tutorial topic "Hard moments" and explanations behind the (i) of the new screens.
 
 ## v11.1.0 - relapse at any time, widgets, tutorials, notifications, app lock

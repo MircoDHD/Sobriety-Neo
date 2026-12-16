@@ -27,7 +27,7 @@ import kotlinx.serialization.encoding.*
  * JSON keys (in the order of their element index):
  * `name, status, history, priority, daily_notes, time_saving, savings, milestones`, the
  * legacy keys `last_relapse, is_stopped`, and the keys added by Sobriety Neo:
- * `savings_meta, relapse_costs, display, reasons, cravings`.
+ * `savings_meta, relapse_costs, display, reasons, cravings, moods`.
  *
  * Compatibility: the original Sobriety app ignores the Sobriety Neo keys when it imports a file
  * exported from Sobriety Neo, so that data is simply not shown there.
@@ -41,6 +41,7 @@ object AddictionSerializer : KSerializer<Addiction> {
     private val relapseCostsSerializer = ListSerializer(RelapseCost.serializer())
     private val reasonsSerializer = ListSerializer(String.serializer())
     private val cravingsSerializer = ListSerializer(Craving.serializer())
+    private val moodsSerializer = MapSerializer(LocalDateIso8601Serializer, Int.serializer())
 
     @OptIn(ExperimentalSerializationApi::class)
     override fun deserialize(decoder: Decoder): Addiction =
@@ -59,6 +60,7 @@ object AddictionSerializer : KSerializer<Addiction> {
             var display = DisplaySettings()
             var reasons = mutableListOf<String>()
             var cravings = mutableListOf<Craving>()
+            var moods = LinkedHashMap<LocalDate, Int>()
             // Only set when the file was written by a very old version (see key 8 below).
             var legacyLastRelapse: Instant? = null
             while (true) {
@@ -98,6 +100,9 @@ object AddictionSerializer : KSerializer<Addiction> {
                     14 -> cravings = decodeSerializableElement(descriptor, i, cravingsSerializer)
                         .map { it.copy(intensity = it.intensity.coerceIn(Craving.MIN_INTENSITY, Craving.MAX_INTENSITY)) }
                         .sortedBy { it.timeMillis }.toMutableList()
+                    // A mood outside the scale (hand-edited file) is clamped instead of shown wrongly.
+                    15 -> moods = LinkedHashMap(decodeSerializableElement(descriptor, i, moodsSerializer)
+                        .mapValues { it.value.coerceIn(Mood.MIN, Mood.MAX) })
 
                     CompositeDecoder.DECODE_DONE -> break
                 }
@@ -113,7 +118,7 @@ object AddictionSerializer : KSerializer<Addiction> {
             }
 
             Addiction(name, status, history, priority, dailyNotes, timeSaving, savings, milestones,
-                savingsMeta, relapseCosts, display, reasons, cravings)
+                savingsMeta, relapseCosts, display, reasons, cravings, moods)
         }
 
     override val descriptor: SerialDescriptor =
@@ -138,6 +143,7 @@ object AddictionSerializer : KSerializer<Addiction> {
             element("display", DisplaySettings.serializer().descriptor)
             element("reasons", reasonsSerializer.descriptor)
             element("cravings", cravingsSerializer.descriptor)
+            element("moods", moodsSerializer.descriptor)
         }
 
     override fun serialize(encoder: Encoder, value: Addiction) {
@@ -156,6 +162,7 @@ object AddictionSerializer : KSerializer<Addiction> {
             encodeSerializableElement(descriptor, 12, DisplaySettings.serializer(), value.display)
             encodeSerializableElement(descriptor, 13, reasonsSerializer, value.reasons)
             encodeSerializableElement(descriptor, 14, cravingsSerializer, value.cravings)
+            encodeSerializableElement(descriptor, 15, moodsSerializer, value.moods)
         }
     }
 }

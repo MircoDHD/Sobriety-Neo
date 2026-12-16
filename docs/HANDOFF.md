@@ -78,11 +78,10 @@ The owner wanted staged work: one step, then the owner tests the APK on the phon
 
 ## Status update (after v11.1.0, not released yet)
 
-Three of the four "Planned next" items of stage 5 are built on `master` (local, not pushed): the
-"Help now" screen with personal reasons, the craving log, and badges (see `CHANGELOG-FORK.md`,
-section "Next version"). Still open: the daily check-in with mood; it needs a decision first
-whether a check-in belongs to the person (one per day, stored outside the entry list, which changes
-the export format) or to each entry (stored inside `Addiction`, compatible with the export).
+All four "Planned next" items of stage 5 are built on `master` (local, not pushed): the
+"Help now" screen with personal reasons, the craving log, badges and the daily check-in with mood
+and an optional reminder (see `CHANGELOG-FORK.md`, section "Next version"). The owner decided that
+a check-in belongs to each entry (stored inside `Addiction`, compatible with the export).
 
 ## Status update (v11.1.0)
 

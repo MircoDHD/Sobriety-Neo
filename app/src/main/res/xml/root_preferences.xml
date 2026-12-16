@@ -223,6 +223,20 @@
             app:key="milestone_notifications"
             app:summary="@string/milestone_notifications_summary"
             app:title="@string/milestone_notifications" />
+
+        <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt), off by default. -->
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:key="check_in_reminder"
+            app:summary="@string/check_in_reminder_summary"
+            app:title="@string/check_in_reminder" />
+
+        <Preference
+            app:dependency="check_in_reminder"
+            app:iconSpaceReserved="false"
+            app:key="check_in_reminder_time_pref"
+            app:title="@string/check_in_reminder_time" />
     </PreferenceCategory>
 
     <!-- Sobriety Neo: optional, anonymous diagnostics log (see utils/DiagnosticsLog.kt). -->

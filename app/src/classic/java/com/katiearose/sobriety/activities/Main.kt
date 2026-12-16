@@ -34,6 +34,7 @@ import com.katiearose.sobriety.shared.primaryCurrency
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.openHelpNow
+import com.katiearose.sobriety.utils.handleCheckInIntent
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
@@ -337,6 +338,9 @@ class Main : AppCompatActivity() {
         })
         binding.recyclerAddictions.layoutManager = LinearLayoutManager(this)
         binding.recyclerAddictions.adapter = adapterAddictions
+        // Opened from the daily check-in reminder: ask for the entry and open its check-in.
+        // After the data is loaded; not again after a rotation or a restart from the recents.
+        if (savedInstanceState == null) handleCheckInIntent(intent)
     }
 
     /**

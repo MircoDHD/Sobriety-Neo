@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the daily check-in (Sobriety Neo), see activities/DailyNotes.kt and shared/CheckIns.kt. -->
+<resources>
+    <string name="check_in_title">Daily check-in</string>
+    <string name="check_in_now">Check in now</string>
+    <string name="check_in_today_done">Today: %s</string>
+    <string name="check_in_today_open">How are you today? A mood and a short note are enough.</string>
+    <string name="check_in_mood_question">How do you feel?</string>
+    <string name="check_in_empty">Choose a mood or write a note.</string>
+    <string name="check_in_average">Average mood, last 7 days: %1$s of %2$d</string>
+    <string name="check_in_streak">Check-ins in a row: %d</string>
+    <string name="check_in_delete_confirm">Delete the check-in of %s (mood and note)?</string>
+    <string name="check_in_mood_line">Mood: %s</string>
+
+    <!-- Reminder (Settings → Notifications) -->
+    <string name="check_in_reminder">Daily check-in reminder</string>
+    <string name="check_in_reminder_summary">A reminder once a day if you have not checked in yet</string>
+    <string name="check_in_reminder_time">Reminder time</string>
+    <string name="check_in_reminder_text">How was your day? Take a moment to check in.</string>
+
+    <!-- Moods 1 to 5 -->
+    <string name="mood_1">Very bad</string>
+    <string name="mood_2">Bad</string>
+    <string name="mood_3">Okay</string>
+    <string name="mood_4">Good</string>
+    <string name="mood_5">Very good</string>
+</resources>

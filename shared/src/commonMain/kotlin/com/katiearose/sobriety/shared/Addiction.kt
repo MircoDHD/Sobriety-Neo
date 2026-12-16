@@ -25,6 +25,7 @@ import kotlinx.serialization.Serializable
  * @property reasons (Sobriety Neo) the user's personal reasons for quitting, shown on the "Help now"
  *   screen; in the order the user entered them
  * @property cravings (Sobriety Neo) the craving log, sorted by time (oldest first), see Cravings.kt
+ * @property moods (Sobriety Neo) the mood of the daily check-in per calendar day (1-5), see CheckIns.kt
  */
 @Serializable(with = AddictionSerializer::class)
 @SerialName("addiction")
@@ -49,6 +50,7 @@ data class Addiction(
     var display: DisplaySettings = DisplaySettings(),
     val reasons: MutableList<String> = mutableListOf(),
     val cravings: MutableList<Craving> = mutableListOf(),
+    val moods: LinkedHashMap<LocalDate, Int> = LinkedHashMap(),
 ) {
 
     /** How important this addiction is to the user. The order of the entries is the sort order. */

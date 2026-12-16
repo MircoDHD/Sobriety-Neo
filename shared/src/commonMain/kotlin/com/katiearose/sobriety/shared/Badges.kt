@@ -60,7 +60,7 @@ enum class BadgeId {
     /** Entered at least one non-blank personal reason for quitting. */
     REASONS,
 
-    /** Wrote at least 7 non-blank daily notes. */
+    /** Checked in on at least 7 days (a mood or a non-blank daily note, see CheckIns.kt). */
     SEVEN_NOTES,
 }
 
@@ -132,7 +132,7 @@ fun Addiction.badges(now: Long, timeZone: TimeZone): List<BadgeState> {
             BadgeId.FIRST_CRAVING -> cravingBadge(id, sortedCravings, goal = 1)
             BadgeId.TEN_CRAVINGS -> cravingBadge(id, sortedCravings, goal = TEN_CRAVINGS_GOAL)
             BadgeId.REASONS -> reasonsBadge(reasons)
-            BadgeId.SEVEN_NOTES -> sevenNotesBadge(dailyNotes)
+            BadgeId.SEVEN_NOTES -> sevenNotesBadge(checkInDays().size)
         }
     }
 }
@@ -280,8 +280,7 @@ private fun reasonsBadge(reasons: List<String>): BadgeState {
     )
 }
 
-private fun sevenNotesBadge(dailyNotes: Map<*, String>): BadgeState {
-    val count = dailyNotes.values.count { it.isNotBlank() }
+private fun sevenNotesBadge(count: Int): BadgeState {
     val earned = count >= SEVEN_NOTES_GOAL
     return BadgeState(
         id = BadgeId.SEVEN_NOTES,

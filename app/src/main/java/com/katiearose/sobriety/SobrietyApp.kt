@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.os.SystemClock
+import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.DiagnosticsLog
@@ -29,6 +30,8 @@ class SobrietyApp : Application() {
         // Milestone notifications: Android deletes the alarm when the app is force-stopped, so
         // check and set it again whenever the app process starts (only reads one setting if off).
         if (MilestoneNotifier.isEnabled(this)) MilestoneNotifier.check(this)
+        // Same for the daily check-in reminder (also after a restore of a backup).
+        if (CheckInReminder.isEnabled(this)) CheckInReminder.reschedule(this)
 
         // Record crashes, then let Android handle them as usual.
         val previous = Thread.getDefaultUncaughtExceptionHandler()

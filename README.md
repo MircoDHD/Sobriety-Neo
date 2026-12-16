@@ -190,7 +190,7 @@ Everything listed under [v11.1.0](#whats-new):
 **Planned next**
 - ✅ Achievement badges
 - ✅ A "help now" screen for difficult moments: your personal reasons, breathing exercise, distraction ideas
-- Daily check-in with mood and a short note
+- ✅ Daily check-in with mood and a short note
 - ✅ Craving log: when, how strong, what triggered it
 
 **Ideas for later**

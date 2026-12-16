@@ -173,6 +173,10 @@
         <receiver
             android:name=".notifications.MilestoneAlarmReceiver"
             android:exported="false" />
+        <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt). -->
+        <receiver
+            android:name=".notifications.CheckInReminderReceiver"
+            android:exported="false" />
         <receiver
             android:name=".notifications.SystemEventsReceiver"
             android:exported="false">

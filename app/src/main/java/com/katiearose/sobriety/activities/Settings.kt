@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import android.view.WindowManager
 import android.view.View
 import android.text.InputFilter
+import com.katiearose.sobriety.notifications.CheckInReminder
+import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import android.Manifest
 import android.app.Activity
@@ -156,6 +158,7 @@ class Settings : AppCompatActivity() {
 
             setUpAppLock()
             setUpNotifications()
+            setUpCheckInReminder()
             setUpDiagnostics()
             setUpDefaultMilestones()
             setUpNewUiPreferences()
@@ -419,6 +422,75 @@ class Settings : AppCompatActivity() {
                         false
                     }
                 }
+            }
+        }
+
+        /**
+         * Sobriety Neo: the daily check-in reminder switch and its time. Like the milestone
+         * notifications, Android 13+ asks for the notification permission first. See
+         * [CheckInReminder].
+         */
+        private val TAG_REMINDER_TIME = "check_in_reminder_time"
+
+        private fun setUpCheckInReminder() {
+            val switch = findPreference<SwitchPreferenceCompat>(CheckInReminder.PREF_ENABLED) ?: return
+            val timePref = findPreference<Preference>("check_in_reminder_time_pref") ?: return
+            fun showTime() {
+                val ctx = context ?: return
+                val minutes = CheckInReminder.minutes(ctx)
+                // Shown in the phone's 12 / 24 hour format. A fixed day in January, so a daylight
+                // saving change today can not shift the shown hour.
+                timePref.summary = android.text.format.DateFormat.getTimeFormat(ctx).format(
+                    java.util.GregorianCalendar(2000, java.util.Calendar.JANUARY, 15, minutes / 60, minutes % 60).time
+                )
+            }
+            showTime()
+            // A time picker brought back after a rotation lost its "OK" callback: close it.
+            (parentFragmentManager.findFragmentByTag(TAG_REMINDER_TIME) as? androidx.fragment.app.DialogFragment)
+                ?.dismissAllowingStateLoss()
+            val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                if (granted) {
+                    switch.isChecked = true
+                    CheckInReminder.reschedule(requireContext())
+                } else {
+                    Toast.makeText(requireContext(), R.string.milestone_notifications_denied, Toast.LENGTH_LONG).show()
+                }
+            }
+            if (switch.isChecked && !MilestoneNotifier.hasPermission(requireContext())) switch.isChecked = false
+            switch.setOnPreferenceChangeListener { _, newValue ->
+                val on = newValue as Boolean
+                when {
+                    !on || MilestoneNotifier.hasPermission(requireContext()) -> {
+                        // The value is stored first, then the alarm is set or cancelled.
+                        switch.isChecked = on
+                        CheckInReminder.reschedule(requireContext())
+                        DiagnosticsLog.event("check_in_reminder", "on" to on)
+                    }
+                    else -> askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+                false
+            }
+            timePref.setOnPreferenceClickListener {
+                if (parentFragmentManager.isStateSaved) return@setOnPreferenceClickListener true
+                val minutes = CheckInReminder.minutes(requireContext())
+                val picker = com.google.android.material.timepicker.MaterialTimePicker.Builder()
+                    .setTitleText(R.string.check_in_reminder_time)
+                    .setTimeFormat(
+                        if (android.text.format.DateFormat.is24HourFormat(requireContext()))
+                            com.google.android.material.timepicker.TimeFormat.CLOCK_24H
+                        else com.google.android.material.timepicker.TimeFormat.CLOCK_12H
+                    )
+                    .setHour(minutes / 60)
+                    .setMinute(minutes % 60)
+                    .build()
+                picker.addOnPositiveButtonClickListener {
+                    val ctx = context ?: return@addOnPositiveButtonClickListener
+                    ctx.getSharedPref().edit().putInt(CheckInReminder.PREF_TIME, picker.hour * 60 + picker.minute).apply()
+                    showTime()
+                    CheckInReminder.reschedule(ctx)
+                }
+                picker.show(parentFragmentManager, TAG_REMINDER_TIME)
+                true
             }
         }
 

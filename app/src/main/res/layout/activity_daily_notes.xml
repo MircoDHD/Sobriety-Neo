@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Daily notes / daily check-in of one entry. Sobriety Neo: a card at the top shows today's
+  check-in, the average mood of the last 7 days and the check-in streak (see DailyNotes.kt).
+-->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -6,10 +10,65 @@
     tools:context=".activities.DailyNotes"
     tools:ignore="UnusedAttribute">
 
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/check_in_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_margin="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/check_in_title"
+                android:textSize="@dimen/text_size_medium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/check_in_today"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                tools:text="Today: 😊 Good" />
+
+            <TextView
+                android:id="@+id/check_in_average"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                tools:text="Average mood, last 7 days: 3.8 of 5" />
+
+            <TextView
+                android:id="@+id/check_in_streak"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                tools:text="Check-ins in a row: 4" />
+
+            <Button
+                android:id="@+id/btn_check_in"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/check_in_now"
+                android:textAllCaps="false" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/notes_list"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:layout_below="@id/check_in_card"
+        android:clipToPadding="false"
+        android:paddingBottom="88dp" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/add_note_fab"
@@ -19,7 +78,7 @@
         android:layout_alignParentBottom="true"
         android:layout_margin="@dimen/fab_margin"
         android:src="@drawable/add_24px"
-        android:contentDescription="@string/add_note"
-        android:tooltipText="@string/add_note" />
+        android:contentDescription="@string/check_in_now"
+        android:tooltipText="@string/check_in_now" />
 
 </RelativeLayout>

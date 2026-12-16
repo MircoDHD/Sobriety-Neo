@@ -37,6 +37,7 @@ import com.katiearose.sobriety.shared.DisplaySettings
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.openHelpNow
+import com.katiearose.sobriety.utils.handleCheckInIntent
 import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.TabStore
@@ -179,6 +180,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
             )
         }
         refreshAll()
+        // Opened from the daily check-in reminder: ask for the entry and open its check-in.
+        // After the data is loaded; not again after a rotation or a restart from the recents.
+        if (savedInstanceState == null) handleCheckInIntent(intent)
     }
 
     override fun onDestroy() {

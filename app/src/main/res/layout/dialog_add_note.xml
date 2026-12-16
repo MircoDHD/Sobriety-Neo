@@ -11,6 +11,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- Sobriety Neo: daily check-in. The sheet is "Daily check-in": a mood and/or a note. -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:gravity="center"
+            android:text="@string/check_in_title"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/date_str"
             android:layout_width="match_parent"
@@ -31,6 +41,32 @@
             android:textStyle="bold"
             android:textSize="18sp"
             android:foreground="?attr/selectableItemBackground" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/check_in_mood_question" />
+
+        <!-- One button per mood (1 = very bad ... 5 = very good); tapping the chosen one again
+             clears it. Filled in by DailyNotes.kt. -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/mood_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="6dp"
+            app:singleSelection="true" />
+
+        <TextView
+            android:id="@+id/mood_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textStyle="bold"
+            tools:text="Good" />
 
         <TextView
             android:layout_width="match_parent"

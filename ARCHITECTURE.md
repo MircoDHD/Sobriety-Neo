@@ -56,6 +56,10 @@ app storage.
 - **Reasons and cravings** (Sobriety Neo): `Addiction.reasons` (list of strings) and `Addiction.cravings`
   (`Craving(timeMillis, intensity 1-10, trigger, note)`, kept sorted by time; helpers `logCraving`,
   `deleteCraving`, `cravingSummary` in `Cravings.kt`). Cravings do not touch the history.
+- **Daily check-in** (`CheckIns.kt`): `Addiction.moods` (`LocalDate` -> mood 1-5) together with the existing
+  `dailyNotes`; `checkInSummary(today)` gives the 7-day average and the streak. The optional reminder is
+  `app/.../notifications/CheckInReminder.kt` (one alarm with a 15 minute window, rescheduled by
+  `SystemEventsReceiver`).
 - **Badges** (`Badges.kt`): `Addiction.badges(now, timeZone)` works out all `BadgeId`s from the history,
   cravings, reasons and notes each time; nothing is stored. Time badges use the same calendar arithmetic
   as the counter and count the longest attempt so far.

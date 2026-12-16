@@ -22,6 +22,9 @@ import kotlinx.serialization.Serializable
  * @property savingsMeta (Sobriety Neo) category and entered rate of each saving, see SavingsCalculator.kt
  * @property relapseCosts (Sobriety Neo) money and time spent during relapses, see SavingsCalculator.kt
  * @property display (Sobriety Neo) how the time is shown on the card, see DisplaySettings.kt
+ * @property reasons (Sobriety Neo) the user's personal reasons for quitting, shown on the "Help now"
+ *   screen; in the order the user entered them
+ * @property cravings (Sobriety Neo) the craving log, sorted by time (oldest first), see Cravings.kt
  */
 @Serializable(with = AddictionSerializer::class)
 @SerialName("addiction")
@@ -44,6 +47,8 @@ data class Addiction(
     val savingsMeta: LinkedHashMap<String, SavingMeta> = LinkedHashMap(),
     val relapseCosts: MutableList<RelapseCost> = mutableListOf(),
     var display: DisplaySettings = DisplaySettings(),
+    val reasons: MutableList<String> = mutableListOf(),
+    val cravings: MutableList<Craving> = mutableListOf(),
 ) {
 
     /** How important this addiction is to the user. The order of the entries is the sort order. */

@@ -96,11 +96,7 @@ object MilestoneNotifier {
                 .minOrNull() ?: return
             // Inexact on purpose (no exact-alarm permission needed); "AllowWhileIdle" so it still
             // goes off while the phone is in doze, only a little later.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pending)
-            } else {
-                alarms.set(AlarmManager.RTC_WAKEUP, next, pending)
-            }
+            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pending)
         } catch (e: Exception) {
             DiagnosticsLog.event("milestone_schedule_failed", "type" to e.javaClass.simpleName)
         }
@@ -184,7 +180,6 @@ object MilestoneNotifier {
 
     /** The "Milestones" channel; users can change its sound or turn it off in Android's settings. */
     private fun createChannel(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         manager.createNotificationChannel(

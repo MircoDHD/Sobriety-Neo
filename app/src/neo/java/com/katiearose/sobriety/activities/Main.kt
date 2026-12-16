@@ -2,7 +2,6 @@ package com.katiearose.sobriety.activities
 
 import android.content.Intent
 import android.content.SharedPreferences
-import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.Menu
@@ -14,7 +13,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -161,10 +159,6 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
     override fun onCreate(savedInstanceState: Bundle?) {
         PreferenceManager.setDefaultValues(this, R.xml.root_preferences, false)
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
-        // Android 9 and older have no system dark mode, so "system" is replaced by "light".
-        if (preferences.getString("theme", "system") == "system" && Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-            preferences.edit { putString("theme", "light") }
-        }
         preferences.registerOnSharedPreferenceChangeListener(themeSettingListener)
         applyThemes()
         super.onCreate(savedInstanceState)

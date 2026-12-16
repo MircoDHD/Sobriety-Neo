@@ -1,7 +1,6 @@
 package com.katiearose.sobriety.activities
 
 import com.katiearose.sobriety.utils.AppLock
-import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -74,8 +73,7 @@ class Savings : AppCompatActivity() {
             binding.btnExpandCollapseOther.apply {
                 setImageResource(if (visible) R.drawable.expand_less_24px else R.drawable.expand_more_24px)
                 contentDescription = getString(if (visible) R.string.collapse else R.string.expand)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    tooltipText = getString(if (visible) R.string.collapse else R.string.expand)
+                tooltipText = getString(if (visible) R.string.collapse else R.string.expand)
             }
         }
 

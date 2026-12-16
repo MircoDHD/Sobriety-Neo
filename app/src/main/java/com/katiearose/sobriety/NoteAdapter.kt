@@ -1,7 +1,6 @@
 package com.katiearose.sobriety
 
 import android.content.Context
-import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -105,9 +104,8 @@ class NoteAdapter(
                 binding.btnExpandCollapse.setImageResource(if (binding.noteCard.visibility == View.VISIBLE) R.drawable.expand_less_24px else R.drawable.expand_more_24px)
                 binding.btnExpandCollapse.contentDescription =
                     if (binding.noteCard.visibility == View.VISIBLE) it.context.getString(R.string.collapse) else it.context.getString(R.string.expand)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    binding.btnExpandCollapse.tooltipText =
-                        if (binding.noteCard.visibility == View.VISIBLE) it.context.getString(R.string.collapse) else it.context.getString(R.string.expand)
+                binding.btnExpandCollapse.tooltipText =
+                    if (binding.noteCard.visibility == View.VISIBLE) it.context.getString(R.string.collapse) else it.context.getString(R.string.expand)
             }
         }
     }

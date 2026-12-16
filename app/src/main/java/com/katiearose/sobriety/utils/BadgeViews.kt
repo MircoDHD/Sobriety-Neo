@@ -23,8 +23,7 @@ import kotlin.math.roundToInt
 private data class BadgeLook(@StringRes val name: Int, @StringRes val text: Int, val symbol: String)
 
 private object BadgeLooks {
-    // Only emoji from Unicode 6.0 or older, which every supported Android version (5.0+)
-    // can draw without an extra font; newer ones (medals) show as empty boxes on Android 5-6.
+    // Only widely supported Unicode 6.0 emoji, which every Android version can draw without an extra font.
     val LOOKS = mapOf(
         BadgeId.FIRST_DAY to BadgeLook(R.string.badge_first_day, R.string.badge_first_day_text, "🌱"),
         BadgeId.ONE_WEEK to BadgeLook(R.string.badge_one_week, R.string.badge_one_week_text, "⭐"),

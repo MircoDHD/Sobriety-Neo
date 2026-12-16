@@ -21,8 +21,8 @@ import com.katiearose.sobriety.shared.Mood
  */
 
 /**
- * Face symbols for the moods 1 to 5. Only emoji from Unicode 6.0, which every supported Android
- * version (5.0+) can draw without an extra font.
+ * Face symbols for the moods 1 to 5. Only widely supported Unicode 6.0 emoji, drawn without an
+ * extra font.
  */
 private val MOOD_EMOJI = listOf("😢", "😞", "😶", "😊", "😄")
 

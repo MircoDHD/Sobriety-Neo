@@ -6,8 +6,6 @@ import android.animation.AnimatorSet
 import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
 import android.content.Context
-import android.os.Build
-import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
@@ -65,12 +63,7 @@ private const val HIGHLIGHT_TINT_RATIO = 0.25f
  * Whether animations should play: false when the user turned animations off in Android
  * (animator duration scale 0, e.g. Accessibility -> Remove animations).
  */
-fun Context.animationsEnabled(): Boolean =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        ValueAnimator.areAnimatorsEnabled()
-    } else {
-        Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
-    }
+fun Context.animationsEnabled(): Boolean = ValueAnimator.areAnimatorsEnabled()
 
 /**
  * Subtle section transition for the main [ViewPager2]: the incoming page softens in along a

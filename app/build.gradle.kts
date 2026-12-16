@@ -17,7 +17,6 @@ android {
         // the first install: Android treats another id as another app, and its data does not move.
         // The code package / namespace (below) deliberately stays "com.katiearose.sobriety".
         applicationId = "io.github.mircodhd.sobrietyneo"
-        minSdk = 21
         targetSdk = 33
         // Increase versionCode with every build that is installed over an older one, otherwise
         // Android refuses the update. Version names: releases on GitHub are "v11.0.0", "v11.0.1";
@@ -28,10 +27,10 @@ android {
     }
 
     // Sobriety Neo comes in two variants ("flavors") that share all data logic and most screens:
-    //  - neo:     the new user interface (tabs, new cards, more options). This is the main app and
-    //             keeps the app id, so an installed Sobriety Neo is updated to it.
-    //  - classic: the user interface of the original app, as an extra app ("Sobriety Neo Classic")
-    //             with its own app id, so both can be installed side by side.
+    //  - neo:     the new user interface (tabs, new cards, more options), Android 12+ (API 31).
+    //             This is the main app and keeps the app id, so an installed Sobriety Neo is updated to it.
+    //  - classic: the user interface of the original app, Android 8.0+ (API 26), as an extra app
+    //             ("Sobriety Neo Classic") with its own app id, so both can be installed side by side.
     // Code and resources only used by one variant live in src/neo and src/classic; everything else
     // is in src/main. Each variant has its own activities/Main.kt. BuildConfig.NEW_UI tells shared
     // code which variant is running.
@@ -39,10 +38,12 @@ android {
     productFlavors {
         create("neo") {
             dimension = "ui"
+            minSdk = 31
             buildConfigField("boolean", "NEW_UI", "true")
         }
         create("classic") {
             dimension = "ui"
+            minSdk = 26
             applicationIdSuffix = ".classic"
             versionNameSuffix = "-classic"
             buildConfigField("boolean", "NEW_UI", "false")
@@ -98,8 +99,7 @@ android {
         }
     }
     compileOptions {
-        // Core library desugaring lets java.time (used all over the app) work on Android 5 to 7.
-        isCoreLibraryDesugaringEnabled = true
+        // java.time is built in from Android 8.0 (API 26); core library desugaring is not needed.
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -138,8 +138,6 @@ dependencies {
     //required for AndroidX Preference library
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
-    // Core library desugaring (java.time on Android 5 to 7); 2.1.x requires AGP 8.1+.
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation("com.github.vipulasri:timelineview:1.1.5")
     // Sobriety Neo app lock: Android's own fingerprint / face dialog (works on all supported
     // Android versions, nothing leaves the phone).

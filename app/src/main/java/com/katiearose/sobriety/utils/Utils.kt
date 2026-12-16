@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
-import android.os.Build
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
@@ -200,9 +199,7 @@ fun Activity.applyThemes() {
  *
  * - True black (AMOLED) backgrounds in dark mode, if chosen.
  * - Status and navigation bar in the surface colour (also the wallpaper colour with Material
- *   You) with dark icons in light mode. Android can only draw dark status bar icons from 6.0 and
- *   dark navigation bar buttons from 8.0; below that the bars stay black so the white icons
- *   remain readable.
+ *   You) with dark icons in light mode.
  */
 fun Activity.applyNightStyling() {
     if (!BuildConfig.NEW_UI) return
@@ -214,14 +211,10 @@ fun Activity.applyNightStyling() {
     }
     val surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, Color.WHITE)
     val controller = WindowInsetsControllerCompat(window, window.decorView)
-    if (night || Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        window.statusBarColor = surface
-        controller.isAppearanceLightStatusBars = !night
-    } else window.statusBarColor = Color.BLACK
-    if (night || Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        window.navigationBarColor = surface
-        controller.isAppearanceLightNavigationBars = !night
-    } else window.navigationBarColor = Color.BLACK
+    window.statusBarColor = surface
+    controller.isAppearanceLightStatusBars = !night
+    window.navigationBarColor = surface
+    controller.isAppearanceLightNavigationBars = !night
 }
 
 /**

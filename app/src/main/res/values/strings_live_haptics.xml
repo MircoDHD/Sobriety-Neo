@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts for the ongoing wait timer notification (Live Update on Android 16+) and breathing
+  haptics (Sobriety Neo, feature: live_haptics). Kept in its own file to avoid merge conflicts
+  with parallel work in strings.xml.
+-->
+<resources>
+    <!-- Ongoing 15-minute wait timer notification (never contains entry names) -->
+    <string name="wait_timer_channel_name">Wait timer</string>
+    <string name="wait_timer_channel_description">Silent ongoing timer while waiting out a craving</string>
+    <string name="wait_timer_notification_title">Wait timer</string>
+    <string name="wait_timer_notification_text">The craving will pass. Hang on.</string>
+    <string name="wait_timer_short_text">Wait</string>
+
+    <!-- Settings -->
+    <string name="wait_timer_notification">Show the wait timer in notifications</string>
+    <string name="wait_timer_notification_summary">Keep the 15-minute timer visible while you leave the app</string>
+    <string name="breath_vibration">Vibrate during breathing</string>
+    <string name="breath_vibration_summary">Gentle vibration that swells as you breathe in and fades as you breathe out</string>
+
+    <!--
+      Explanations to append to existing help texts (kept separate so strings.xml and
+      strings_help.xml stay untouched; see AGY-REPORT.md for where each belongs).
+    -->
+    <string name="info_settings_wait_timer"><![CDATA[<b>Show the wait timer in notifications:</b> shows a silent ongoing countdown notification (and Live Update on Android 16 and newer) while the 15-minute timer on the Help now screen is running, so you can leave the app and still see how much time is left. It uses neutral text only and never shows entry names. On by default; requires notification permission on Android 13 and newer.<br>]]></string>
+    <string name="info_settings_breath_vibration"><![CDATA[<b>Vibrate during breathing:</b> adds a soft vibration during the breathing exercise on the Help now screen that swells as you breathe in and fades as you breathe out, with stillness during the hold phase. Only runs on devices that support gentle amplitude or envelope haptics, and respects your phone\'s touch feedback setting. On by default.<br>]]></string>
+    <string name="info_help_now_live_haptics">While the 15 minute timer is running, a silent notification with neutral text can keep the countdown visible when you leave the app (as a Live Update on Android 16 and newer). The breathing exercise can also guide you with a soft vibration as you breathe in and out. Both can be turned off in the settings.</string>
+</resources>

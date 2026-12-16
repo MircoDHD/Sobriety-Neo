@@ -232,6 +232,19 @@
                 app:iconSpaceReserved="false" />
 
         </PreferenceCategory>
+
+        <!-- Sobriety Neo: Help now breathing haptics (utils/Haptics.kt), on by default. -->
+        <PreferenceCategory app:title="@string/help_now"
+            app:iconSpaceReserved="false">
+
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="breath_vibration"
+                app:summary="@string/breath_vibration_summary"
+                app:title="@string/breath_vibration" />
+
+        </PreferenceCategory>
     </PreferenceScreen>
 
     <PreferenceScreen
@@ -263,6 +276,14 @@
                 app:iconSpaceReserved="false"
                 app:key="check_in_reminder_time_pref"
                 app:title="@string/check_in_reminder_time" />
+
+            <!-- Sobriety Neo: ongoing 15-minute wait timer notification (notifications/WaitTimerNotification.kt), on by default. -->
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="wait_timer_notification"
+                app:summary="@string/wait_timer_notification_summary"
+                app:title="@string/wait_timer_notification" />
         </PreferenceCategory>
     </PreferenceScreen>
 

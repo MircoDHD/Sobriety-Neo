@@ -22,6 +22,7 @@ import com.katiearose.sobriety.activities.Cravings
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
+import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.utils.FAST_OUT_SLOW_IN
@@ -32,12 +33,13 @@ import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.animateGentlePulse
 import com.katiearose.sobriety.utils.animateScaleTo
 import com.katiearose.sobriety.utils.applyPressFeedback
+import com.katiearose.sobriety.utils.breathVibration
+import com.katiearose.sobriety.utils.cancelBreathVibration
 import com.katiearose.sobriety.utils.cancelFade
 import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.crossFadeText
 import com.katiearose.sobriety.utils.fadeIn
 import com.katiearose.sobriety.utils.hapticConfirm
-import com.katiearose.sobriety.utils.hapticTick
 import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.showEditReasonsDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
@@ -57,8 +59,9 @@ import kotlin.random.Random
  * for all entries (no argument: the main screen). With all entries the
  * reasons of every entry are shown, and logging asks which entry the craving belongs to.
  *
- * Nothing on this screen is sent anywhere. The timer and the breathing only run while the screen
- * is visible; the timer's end moment survives a screen rotation.
+ * Nothing on this screen is sent anywhere. Breathing only runs while the screen is visible; the
+ * 15-minute timer survives screen rotations and can stay visible as a neutral ongoing notification
+ * (Live Update on Android 16+) while the user leaves the app (see [WaitTimerNotification]).
  */
 class HelpNowFragment : Fragment(), SectionPage {
 
@@ -82,7 +85,8 @@ class HelpNowFragment : Fragment(), SectionPage {
             @StringRes val text: Int,
             val durationMs: Long,
             val targetScale: Float,
-            val hold: Boolean = false
+            val hold: Boolean = false,
+            val inhale: Boolean = false
         )
 
         private const val CIRCLE_MIN_SCALE = 0.5f
@@ -91,9 +95,9 @@ class HelpNowFragment : Fragment(), SectionPage {
 
         /** Breathing pattern: in 4 s, hold 4 s (gentle ±2 % pulse), out 6 s. */
         private val BREATH_PHASES = listOf(
-            BreathPhase(R.string.help_breathe_in, 4000L, 1.0f),
+            BreathPhase(R.string.help_breathe_in, 4000L, 1.0f, inhale = true),
             BreathPhase(R.string.help_breathe_hold, 4000L, 1.0f, hold = true),
-            BreathPhase(R.string.help_breathe_out, 6000L, CIRCLE_MIN_SCALE)
+            BreathPhase(R.string.help_breathe_out, 6000L, CIRCLE_MIN_SCALE, inhale = false)
         )
     }
 
@@ -117,7 +121,13 @@ class HelpNowFragment : Fragment(), SectionPage {
         override fun run() {
             val phase = BREATH_PHASES[phaseIndex]
             binding.breathPhase.crossFadeText(getString(phase.text))
-            binding.breathCircle.hapticTick()
+            if (phase.hold) {
+                // Hold stays completely still (no vibration or tick) so the pause between
+                // inhale and exhale feels calm and turning breathing vibration off stays silent.
+                requireContext().cancelBreathVibration()
+            } else {
+                requireContext().breathVibration(inhale = phase.inhale, durationMs = phase.durationMs)
+            }
             breathAnimator?.cancel()
             breathAnimator = if (phase.hold) {
                 binding.breathCircle.animateGentlePulse(phase.targetScale, HOLD_PULSE_AMPLITUDE, phase.durationMs)
@@ -224,11 +234,16 @@ class HelpNowFragment : Fragment(), SectionPage {
         super.onDestroyView()
     }
 
-    /** Stops the timer, breathing loop and all active view animators while off-screen. */
+    /**
+     * Stops the UI countdown ticker, breathing loop, breathing vibration and active view
+     * animators while off-screen. Deliberately keeps [WaitTimerNotification] alive if the wait
+     * timer is running so the user can leave the app and still follow the countdown.
+     */
     private fun cancelRunningAnimations() {
         countDown?.cancel()
         countDown = null
         breathHandler.removeCallbacks(nextPhase)
+        context?.cancelBreathVibration()
         breathAnimator?.cancel()
         breathAnimator = null
         binding.breathPhase.cancelFade()
@@ -272,6 +287,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         countDown?.cancel()
         val left = waitEndElapsed - SystemClock.elapsedRealtime()
         if (left <= 0L) return stopWait(done = true)
+        WaitTimerNotification.show(requireContext(), System.currentTimeMillis() + left)
         countDown = object : CountDownTimer(left, 1000L) {
             override fun onTick(millisUntilFinished: Long) = showWaitState(animateAppear = false)
             override fun onFinish() = stopWait(done = true)
@@ -285,6 +301,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         countDown = null
         waitEndElapsed = 0L
         waitDone = done
+        WaitTimerNotification.cancel(requireContext())
         showWaitState()
         // The countdown text is not a live region (it would be read every second); say only
         // once that the time is over.
@@ -297,13 +314,15 @@ class HelpNowFragment : Fragment(), SectionPage {
     /**
      * Checks a timer restored after a rotation or a process restart: one that ended meanwhile is
      * shown as done; an impossible one (more than 15 minutes left, e.g. after a reboot, which
-     * resets the elapsed-time clock) is reset.
+     * resets the elapsed-time clock) is reset; a still-running timer refreshes its ongoing
+     * notification with the right end time.
      */
     private fun checkRestoredWait() {
         if (waitEndElapsed <= 0L) return
         val left = waitEndElapsed - SystemClock.elapsedRealtime()
         if (left > WAIT_MILLIS) stopWait(done = false)
         else if (left <= 0L) stopWait(done = true)
+        else WaitTimerNotification.show(requireContext(), System.currentTimeMillis() + left)
     }
 
     private fun showWaitState(animateAppear: Boolean = false) {
@@ -347,6 +366,7 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     private fun stopBreathing() {
         breathHandler.removeCallbacks(nextPhase)
+        context?.cancelBreathVibration()
         breathAnimator?.cancel()
         breathAnimator = binding.breathCircle.animateScaleTo(
             CIRCLE_MIN_SCALE,

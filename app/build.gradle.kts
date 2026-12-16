@@ -142,6 +142,8 @@ dependencies {
     // Sobriety Neo app lock: Android's own fingerprint / face dialog (works on all supported
     // Android versions, nothing leaves the phone).
     implementation("androidx.biometric:biometric:1.1.0")
+    // Spring (physics) animations for the press feedback and the elastic lists (Sobriety Neo).
+    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.4")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.0")

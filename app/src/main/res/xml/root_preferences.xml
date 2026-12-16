@@ -1,5 +1,60 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- Sobriety Neo: feature groups that can be turned off (utils/Features.kt). Only hides them;
+         no data is deleted. Keys must match Feature.prefKey. -->
+    <PreferenceCategory app:title="@string/features"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_savings"
+            app:summary="@string/feature_savings_summary"
+            app:title="@string/feature_savings" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_milestones"
+            app:summary="@string/feature_milestones_summary"
+            app:title="@string/feature_milestones" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_check_in"
+            app:summary="@string/feature_check_in_summary"
+            app:title="@string/feature_check_in" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_help_now"
+            app:summary="@string/feature_help_now_summary"
+            app:title="@string/feature_help_now" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_cravings"
+            app:summary="@string/feature_cravings_summary"
+            app:title="@string/feature_cravings" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_statistics"
+            app:summary="@string/feature_statistics_summary"
+            app:title="@string/feature_statistics" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="feature_badges"
+            app:summary="@string/feature_badges_summary"
+            app:title="@string/feature_badges" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/appearance"
         app:iconSpaceReserved="false">
 
@@ -219,6 +274,7 @@
 
         <SwitchPreferenceCompat
             app:defaultValue="false"
+            app:dependency="feature_milestones"
             app:iconSpaceReserved="false"
             app:key="milestone_notifications"
             app:summary="@string/milestone_notifications_summary"
@@ -227,6 +283,7 @@
         <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt), off by default. -->
         <SwitchPreferenceCompat
             app:defaultValue="false"
+            app:dependency="feature_check_in"
             app:iconSpaceReserved="false"
             app:key="check_in_reminder"
             app:summary="@string/check_in_reminder_summary"

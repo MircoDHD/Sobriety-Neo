@@ -45,6 +45,10 @@ fun AppCompatActivity.showRelapseSheet(addiction: Addiction, onLogged: () -> Uni
     AppLock.secureDialog(dialog)
     sheet.relapseQuestion.text = getString(R.string.relapse_confirm, addiction.name)
     sheet.btnInfo.setInfoClick(R.string.relapse, R.string.info_relapse)
+    // Feature switches: costs belong to the savings, the link to "Help now".
+    if (!isFeatureOn(Feature.SAVINGS)) listOf(sheet.relapseCostsHeader, sheet.moneyInputLayout, sheet.relapseTimeSpentRow)
+        .forEach { it.visibility = View.GONE }
+    if (!isFeatureOn(Feature.HELP_NOW)) sheet.btnOnlyCraving.visibility = View.GONE
     // Not a relapse yet, only a strong urge: offer the "Help now" screen instead.
     sheet.btnOnlyCraving.setOnClickListener {
         dialog.dismiss()
@@ -136,7 +140,8 @@ fun AppCompatActivity.showNoteAfterRelapseIfEnabled(
     date: LocalDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
 ) {
     val pref = getSharedPref()
-    if (pref.getAddNoteAfterRelapsePref()) {
+    // The note belongs to the daily check-in; nothing to offer when that feature is off.
+    if (pref.getAddNoteAfterRelapsePref() && isFeatureOn(Feature.CHECK_IN)) {
         var dialog: Dialog? = null
         val dialogViewBinding = DialogAddNoteAfterRelapseBinding.inflate(layoutInflater)
         val today = date

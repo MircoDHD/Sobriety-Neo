@@ -11,6 +11,7 @@ import android.view.WindowManager
 import android.view.View
 import android.text.InputFilter
 import com.katiearose.sobriety.notifications.CheckInReminder
+import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import android.Manifest
@@ -159,6 +160,7 @@ class Settings : AppCompatActivity() {
             setUpAppLock()
             setUpNotifications()
             setUpCheckInReminder()
+            setUpFeatures()
             setUpDiagnostics()
             setUpDefaultMilestones()
             setUpNewUiPreferences()
@@ -430,6 +432,24 @@ class Settings : AppCompatActivity() {
          * notifications, Android 13+ asks for the notification permission first. See
          * [CheckInReminder].
          */
+        /**
+         * Sobriety Neo: the feature switches (see [Feature]). They only hide things; the
+         * notifications of a group that is turned off stop, and start again when it is turned on.
+         */
+        private fun setUpFeatures() {
+            for (feature in Feature.values()) {
+                findPreference<SwitchPreferenceCompat>(feature.prefKey)?.setOnPreferenceChangeListener { pref, newValue ->
+                    (pref as SwitchPreferenceCompat).isChecked = newValue as Boolean
+                    // The value is stored now, so the notifiers see the new state.
+                    val ctx = requireContext()
+                    MilestoneNotifier.reschedule(ctx)
+                    CheckInReminder.reschedule(ctx)
+                    DiagnosticsLog.event("feature", "name" to feature.name, "on" to newValue)
+                    false
+                }
+            }
+        }
+
         private val TAG_REMINDER_TIME = "check_in_reminder_time"
 
         private fun setUpCheckInReminder() {

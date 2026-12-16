@@ -14,6 +14,8 @@ import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.getSharedPref
 import java.time.LocalDate
@@ -53,7 +55,9 @@ object CheckInReminder {
     private const val NOTIFICATION_ID = 4204
     private const val WINDOW_MILLIS = 15L * 60 * 1000
 
-    fun isEnabled(context: Context): Boolean = context.getSharedPref().getBoolean(PREF_ENABLED, false)
+    /** On if the user turned the reminder on and did not turn the check-in feature off. */
+    fun isEnabled(context: Context): Boolean =
+        context.getSharedPref().getBoolean(PREF_ENABLED, false) && context.isFeatureOn(Feature.CHECK_IN)
 
     /** The reminder time in minutes after midnight (local time). */
     fun minutes(context: Context): Int =

@@ -77,6 +77,11 @@ class Summary : AppCompatActivity() {
     // the badges, the craving log and the personal reasons of this entry.
     override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
         menuInflater.inflate(R.menu.menu_summary, menu)
+        // Entries of feature groups that are turned off are hidden.
+        menu.findItem(R.id.help_now)?.isVisible = isFeatureOn(Feature.HELP_NOW)
+        menu.findItem(R.id.reasons)?.isVisible = isFeatureOn(Feature.HELP_NOW)
+        menu.findItem(R.id.cravings)?.isVisible = isFeatureOn(Feature.CRAVINGS)
+        menu.findItem(R.id.badges)?.isVisible = isFeatureOn(Feature.BADGES)
         return true
     }
 

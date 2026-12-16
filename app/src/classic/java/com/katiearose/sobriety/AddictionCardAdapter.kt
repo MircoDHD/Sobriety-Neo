@@ -17,6 +17,8 @@ import com.katiearose.sobriety.utils.getDateFormatPattern
 import com.katiearose.sobriety.utils.getAverageAttemptsWindow
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.savingsCardText
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.cardTimeText
 import java.time.Instant
 import java.time.ZoneId
@@ -167,7 +169,9 @@ class AddictionCardAdapter(
          * tick; the calculation only adds up a few numbers, so this is cheap.
          */
         private fun displaySavings() {
-            val text = binding.root.context.savingsCardText(addiction.calculateSavings())
+            val context = binding.root.context
+            val text = if (!context.isFeatureOn(Feature.SAVINGS)) null
+                else context.savingsCardText(addiction.calculateSavings())
             binding.textViewSavings.visibility = if (text == null) View.GONE else View.VISIBLE
             binding.textViewSavings.text = text
         }

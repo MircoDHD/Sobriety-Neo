@@ -15,6 +15,8 @@ import com.katiearose.sobriety.utils.streakProgressPerMille
 import com.katiearose.sobriety.utils.currentAttemptElapsed
 import com.katiearose.sobriety.utils.cardTimeText
 import com.katiearose.sobriety.utils.savingsCardText
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 
 /**
  * Cards of the new UI (one page / tab of the main screen).
@@ -46,6 +48,14 @@ class TrackerCardAdapter(
 
     companion object {
         const val PAYLOAD_TICK = "tick"
+
+        /** The feature group a card button belongs to (null = core, always available). */
+        fun featureOf(button: String): Feature? = when (button) {
+            CardButtons.NOTES -> Feature.CHECK_IN
+            CardButtons.SAVINGS -> Feature.SAVINGS
+            CardButtons.MILESTONES -> Feature.MILESTONES
+            else -> null
+        }
     }
 
     private var items: List<Addiction> = emptyList()
@@ -114,7 +124,10 @@ class TrackerCardAdapter(
                 CardButtons.MILESTONES to b.btnMilestones,
                 CardButtons.STOP to b.btnStop,
                 CardButtons.DELETE to b.btnDelete
-            ).forEach { (key, view) -> view.visibility = if (key in hidden) View.GONE else View.VISIBLE }
+            ).forEach { (key, view) ->
+                val featureOff = featureOf(key)?.let { !context.isFeatureOn(it) } ?: false
+                view.visibility = if (key in hidden || featureOff) View.GONE else View.VISIBLE
+            }
             // A stopped or waiting tracker is started again with the same button.
             b.btnRelapse.setText(
                 if (addiction.status == Addiction.Status.Ongoing) R.string.relapse else R.string.track_now
@@ -127,7 +140,8 @@ class TrackerCardAdapter(
             val now = System.currentTimeMillis()
             b.time.text = context.cardTimeText(addiction, now)
 
-            val savings = context.savingsCardText(addiction.calculateSavings(now))
+            val savings = if (!context.isFeatureOn(Feature.SAVINGS)) null
+                else context.savingsCardText(addiction.calculateSavings(now))
             b.savings.visibility = if (savings == null) View.GONE else View.VISIBLE
             b.savings.text = savings
 

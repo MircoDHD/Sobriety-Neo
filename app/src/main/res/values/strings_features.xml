@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the feature switches (Sobriety Neo, Settings → Features), see utils/Features.kt. -->
+<resources>
+    <string name="features">Features</string>
+    <string name="feature_savings">Savings</string>
+    <string name="feature_savings_summary">Money and time saved, costs of a relapse</string>
+    <string name="feature_milestones">Milestones</string>
+    <string name="feature_milestones_summary">Goals like \"1 week\" and their notifications</string>
+    <string name="feature_check_in">Daily check-in</string>
+    <string name="feature_check_in_summary">Mood and daily notes, note after a relapse, reminder</string>
+    <string name="feature_help_now">Help now</string>
+    <string name="feature_help_now_summary">Timer, breathing, ideas and your reasons for strong cravings</string>
+    <string name="feature_cravings">Craving log</string>
+    <string name="feature_cravings_summary">Write down cravings and see your triggers</string>
+    <string name="feature_statistics">Statistics</string>
+    <string name="feature_statistics_summary">Charts and numbers about your attempts</string>
+    <string name="feature_badges">Badges</string>
+    <string name="feature_badges_summary">Rewards for steps on your way</string>
+</resources>

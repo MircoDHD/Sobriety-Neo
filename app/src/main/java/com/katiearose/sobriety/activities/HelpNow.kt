@@ -19,6 +19,8 @@ import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import com.katiearose.sobriety.utils.showEditReasonsDialog
@@ -150,6 +152,8 @@ class HelpNow : AppCompatActivity() {
     }
 
     override fun onResume() {
+        // The craving log can be turned off (Settings → Features).
+        binding.cravingCard.visibility = if (isFeatureOn(Feature.CRAVINGS)) View.VISIBLE else View.GONE
         super.onResume()
         if (waitEndElapsed > 0L) startWaitTicker()
         if (breathing) startBreathing()

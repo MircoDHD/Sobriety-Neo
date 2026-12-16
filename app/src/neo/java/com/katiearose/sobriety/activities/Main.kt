@@ -50,6 +50,8 @@ import com.katiearose.sobriety.utils.showInfo
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.write
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 
 /**
  * Main screen of the NEW user interface (flavor "neo"). The classic main screen is in
@@ -354,7 +356,10 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
                 CardButtons.STOP to R.string.stop,
                 CardButtons.DELETE to R.string.delete
             )
-            val buttonBoxes = CardButtons.ALL.associateWith { key ->
+            // Buttons of turned-off feature groups are not offered (they stay hidden anyway).
+            val buttonBoxes = CardButtons.ALL.filter { key ->
+                TrackerCardAdapter.featureOf(key)?.let { isFeatureOn(it) } ?: true
+            }.associateWith { key ->
                 CheckBox(this).apply {
                     setText(buttonLabels.getValue(key))
                     isChecked = key !in current.hiddenButtons
@@ -385,7 +390,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
                     }
                     TabStore.save(this, tabs)
                 }
-                settings.copy(hiddenButtons = buttonBoxes.filterValues { !it.isChecked }.keys)
+                // Keep the hidden state of buttons that were not offered.
+                settings.copy(hiddenButtons = current.hiddenButtons.filter { it !in buttonBoxes.keys }.toSet() +
+                    buttonBoxes.filterValues { !it.isChecked }.keys)
             }
             applyChanges
         }) {
@@ -402,8 +409,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     override fun onResume() {
         super.onResume()
-        // Tabs, sort order or data may have been changed on another screen.
+        // Tabs, sort order, feature switches or data may have been changed on another screen.
         refreshAll()
+        invalidateOptionsMenu()
         tickHandler.removeCallbacks(tick)
         tickHandler.post(tick)
         if (!startLogged) {
@@ -424,6 +432,13 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         return true
+    }
+
+    /** Hides the entries of feature groups that are turned off (checked every time it opens). */
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.help_now)?.isVisible = isFeatureOn(Feature.HELP_NOW)
+        menu.findItem(R.id.statistics)?.isVisible = isFeatureOn(Feature.STATISTICS)
+        return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

@@ -34,6 +34,8 @@ import com.katiearose.sobriety.shared.primaryCurrency
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
 import com.katiearose.sobriety.utils.openHelpNow
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.handleCheckInIntent
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
@@ -316,6 +318,10 @@ class Main : AppCompatActivity() {
                 )
                 dialog.dismiss()
             }
+            // Feature switches (Settings → Features): hide the screens of turned-off groups.
+            if (!isFeatureOn(Feature.CHECK_IN)) dialogViewBinding.dailyNotes.visibility = View.GONE
+            if (!isFeatureOn(Feature.SAVINGS)) dialogViewBinding.savings.visibility = View.GONE
+            if (!isFeatureOn(Feature.MILESTONES)) dialogViewBinding.milestones.visibility = View.GONE
             dialog.setContentView(dialogViewBinding.root)
             dialog.show()
         }, cardButtonAction = {
@@ -418,6 +424,13 @@ class Main : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         return true
+    }
+
+    /** Hides the entries of feature groups that are turned off (checked every time it opens). */
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        menu?.findItem(R.id.help_now)?.isVisible = isFeatureOn(Feature.HELP_NOW)
+        menu?.findItem(R.id.statistics)?.isVisible = isFeatureOn(Feature.STATISTICS)
+        return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

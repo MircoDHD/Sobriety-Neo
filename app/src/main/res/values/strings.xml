@@ -416,7 +416,8 @@ There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, 
     <string name="info_tabs">Tabs group your entries on the main screen. Swipe left and right to switch between them.\n\n• Fill automatically: the tab shows every entry that matches, for example all entries with high priority. New entries appear by themselves.\n• Add by hand: tick the entries that should always be in this tab. You can also do this from the display options of a card.\n\nBoth can be combined. Use the arrows to change the order. The \"All\" tab can be hidden in the settings.</string>
 
     <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->
-    <string name="info_settings_html"><![CDATA[
+    <string name="info_settings_html"><![CDATA[<b><u>Features</u></b><br>
+Turn off the parts of the app you do not need: savings, milestones, daily check-in, help now, craving log, statistics and badges. A turned-off part disappears from the cards, menus and sections, and its notifications stop. <b>Nothing is deleted:</b> turn it on again and everything is back.<br><br>
 <b><u>Appearance</u></b><br>
 <b>Theme:</b> light, dark, or follow the system setting.<br>
 <b>Material You:</b> uses the colors of your wallpaper (Android 12 and newer).<br>

@@ -101,7 +101,9 @@
             android:textColor="?attr/colorError"
             android:visibility="gone" />
 
+        <!-- Costs: hidden when the savings feature is turned off (utils/Features.kt). -->
         <TextView
+            android:id="@+id/relapse_costs_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -122,6 +124,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
+            android:id="@+id/relapse_time_spent_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"

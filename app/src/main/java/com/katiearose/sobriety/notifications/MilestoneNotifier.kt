@@ -20,6 +20,8 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.milestonesReachedBetween
 import com.katiearose.sobriety.shared.nextMilestone
 import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.milestoneText
@@ -56,7 +58,9 @@ object MilestoneNotifier {
     /** Milestones reached longer ago than this are not announced any more (7 days). */
     private const val MAX_AGE_MILLIS = 7L * 24 * 60 * 60 * 1000
 
-    fun isEnabled(context: Context): Boolean = context.getSharedPref().getBoolean(PREF_ENABLED, false)
+    /** On if the user turned the notifications on and did not turn the milestones feature off. */
+    fun isEnabled(context: Context): Boolean =
+        context.getSharedPref().getBoolean(PREF_ENABLED, false) && context.isFeatureOn(Feature.MILESTONES)
 
     /** True if the app may post notifications (always below Android 13). */
     fun hasPermission(context: Context): Boolean =

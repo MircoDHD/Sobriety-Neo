@@ -1,11 +1,11 @@
 package com.katiearose.sobriety.shared
 
 import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.plus
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 /*
  * Per-tracker display options of Sobriety Neo (stored in Addiction.display).

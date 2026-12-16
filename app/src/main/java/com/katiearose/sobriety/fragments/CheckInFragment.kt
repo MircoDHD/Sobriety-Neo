@@ -42,11 +42,11 @@ import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
 import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
 import com.katiearose.sobriety.utils.write
-import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.text.NumberFormat
+import kotlin.time.Clock
 
 /**
  * "Check-in" section of the new main screen (Sobriety Neo): one card per entry (except entries

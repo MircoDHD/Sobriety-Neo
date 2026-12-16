@@ -1,11 +1,18 @@
 package com.katiearose.sobriety.shared
 
-import kotlinx.datetime.Clock
 import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.Instant
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /** Whole seconds that have passed between this moment and now (negative if it lies in the future). */
 fun Instant.secondsFromNow(): Long = Clock.System.now().epochSeconds - this.epochSeconds
+
+/**
+ * Compatibility bridge for the deprecated `kotlinx.datetime.Clock` typealias: Kotlin does not
+ * resolve nested objects (`Clock.System`) through a typealias, only companion members/extensions.
+ */
+internal val Clock.Companion.System: Clock
+    get() = Clock.System
 
 /**
  * Rough length of a time unit in milliseconds.

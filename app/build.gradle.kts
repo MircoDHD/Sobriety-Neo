@@ -127,7 +127,7 @@ dependencies {
 
     // Platform independent code: data model, time calculation, saving/loading (see shared/).
     implementation(project(":shared"))
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
     implementation("androidx.core:core-ktx:1.9.0")
     implementation("androidx.appcompat:appcompat:1.5.1")
     implementation("com.google.android.material:material:1.7.0")

@@ -1,8 +1,9 @@
 package com.katiearose.sobriety.shared
 
-import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 /*
  * Statistics of Sobriety Neo (shown on the Statistics screen).
@@ -79,7 +80,7 @@ fun relapsesPerMonth(
     timeZone: TimeZone
 ): List<Pair<YearMonth, Int>> {
     val now = Instant.fromEpochMilliseconds(nowMillis).toLocalDateTime(timeZone)
-    var key = YearMonth(now.year, now.monthNumber)
+    var key = YearMonth(now.year, now.month.number)
     val keys = ArrayList<YearMonth>()
     repeat(months) {
         keys.add(0, key)
@@ -89,7 +90,7 @@ fun relapsesPerMonth(
     for (addiction in addictions) {
         for (time in addiction.statistics(nowMillis).relapseTimes) {
             val date = Instant.fromEpochMilliseconds(time).toLocalDateTime(timeZone)
-            val k = YearMonth(date.year, date.monthNumber)
+            val k = YearMonth(date.year, date.month.number)
             if (k in counts) counts[k] = counts.getValue(k) + 1
         }
     }

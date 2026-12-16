@@ -52,9 +52,6 @@ import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.isInputEmpty
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.write
-import kotlinx.datetime.Clock
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 
 /**
  * Main screen: the list of all addictions with their running counters, and the entry point to

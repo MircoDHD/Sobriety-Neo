@@ -1,17 +1,28 @@
 package com.katiearose.sobriety.shared
 
-import kotlinx.datetime.*
-import kotlinx.datetime.serializers.DateTimeUnitSerializer
-import kotlinx.datetime.serializers.InstantComponentSerializer
-import kotlinx.datetime.serializers.LocalDateIso8601Serializer
-import kotlinx.datetime.serializers.LocalTimeIso8601Serializer
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.*
+import kotlinx.serialization.MissingFieldException
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.InstantComponentSerializer
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.PairSerializer
+import kotlinx.serialization.builtins.SetSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.descriptors.element
-import kotlinx.serialization.encoding.*
+import kotlinx.serialization.encoding.CompositeDecoder
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.encoding.decodeStructure
+import kotlinx.serialization.encoding.encodeStructure
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /**
  * Converts an [Addiction] to and from JSON.
@@ -34,14 +45,17 @@ import kotlinx.serialization.encoding.*
  */
 object AddictionSerializer : KSerializer<Addiction> {
     private val historySerializer = MapSerializer(Long.serializer(), Long.serializer())
-    private val dailyNotesSerializer = MapSerializer(LocalDateIso8601Serializer, String.serializer())
+    // Default serializers use toString()/parse() ("2026-03-01", "00:00"), keeping exact
+    // byte-for-byte compatibility with kotlinx-datetime 0.4.0 (LocalTimeIso8601Serializer
+    // in 0.7+ always outputs seconds like "00:00:00").
+    private val dailyNotesSerializer = MapSerializer(LocalDate.serializer(), String.serializer())
     private val savingsSerializer = MapSerializer(String.serializer(), PairSerializer(Double.serializer(), String.serializer()))
-    private val milestonesSerializer = SetSerializer(PairSerializer(Int.serializer(), DateTimeUnitSerializer))
+    private val milestonesSerializer = SetSerializer(PairSerializer(Int.serializer(), CompatDateTimeUnitSerializer))
     private val savingsMetaSerializer = MapSerializer(String.serializer(), SavingMeta.serializer())
     private val relapseCostsSerializer = ListSerializer(RelapseCost.serializer())
     private val reasonsSerializer = ListSerializer(String.serializer())
     private val cravingsSerializer = ListSerializer(Craving.serializer())
-    private val moodsSerializer = MapSerializer(LocalDateIso8601Serializer, Int.serializer())
+    private val moodsSerializer = MapSerializer(LocalDate.serializer(), Int.serializer())
 
     @OptIn(ExperimentalSerializationApi::class)
     override fun deserialize(decoder: Decoder): Addiction =
@@ -73,7 +87,7 @@ object AddictionSerializer : KSerializer<Addiction> {
                     3 -> priority = Addiction.Priority.values()
                         .getOrElse(decodeIntElement(descriptor, i)) { Addiction.Priority.MEDIUM }
                     4 -> dailyNotes = LinkedHashMap(decodeSerializableElement(descriptor, i, dailyNotesSerializer))
-                    5 -> timeSaving = decodeSerializableElement(descriptor, i, LocalTimeIso8601Serializer)
+                    5 -> timeSaving = decodeSerializableElement(descriptor, i, LocalTime.serializer())
                     6 -> savings = LinkedHashMap(decodeSerializableElement(descriptor, i, savingsSerializer))
                     7 -> milestones = LinkedHashSet(decodeSerializableElement(descriptor, i, milestonesSerializer))
 
@@ -130,11 +144,11 @@ object AddictionSerializer : KSerializer<Addiction> {
             element<LinkedHashMap<LocalDate, String>>("daily_notes")
             element<LocalTime>("time_saving")
             element<LinkedHashMap<String, Pair<Double, String>>>("savings")
-            element<LinkedHashSet<Pair<Int, DateTimeUnit>>>("milestones")
+            element("milestones", milestonesSerializer.descriptor)
 
             // Legacy keys
             // They are only read, never written (see serialize below).
-            element<Instant>("last_relapse")
+            element("last_relapse", InstantComponentSerializer.descriptor)
             element<Boolean>("is_stopped")
 
             // Sobriety Neo keys (always written, read if present)
@@ -153,7 +167,7 @@ object AddictionSerializer : KSerializer<Addiction> {
             encodeSerializableElement(descriptor, 2, historySerializer, value.history)
             encodeIntElement(descriptor, 3, value.priority.ordinal)
             encodeSerializableElement(descriptor, 4, dailyNotesSerializer, value.dailyNotes)
-            encodeSerializableElement(descriptor, 5, LocalTimeIso8601Serializer, value.timeSaving)
+            encodeSerializableElement(descriptor, 5, LocalTime.serializer(), value.timeSaving)
             encodeSerializableElement(descriptor, 6, savingsSerializer, value.savings)
             encodeSerializableElement(descriptor, 7, milestonesSerializer, value.milestones)
             // 8 and 9 are the legacy keys, which are never written.
@@ -165,4 +179,71 @@ object AddictionSerializer : KSerializer<Addiction> {
             encodeSerializableElement(descriptor, 15, moodsSerializer, value.moods)
         }
     }
+}
+
+/**
+ * Backward-compatible serializer for [DateTimeUnit].
+ *
+ * Since kotlinx-datetime 0.6.0, [kotlinx.datetime.serializers.DateTimeUnitSerializer] writes
+ * fully-qualified type discriminators (`"kotlinx.datetime.DayBased"` etc.) and rejects the
+ * short names (`"DayBased"`, `"MonthBased"`, `"TimeBased"`) that 0.4.0 wrote. Every existing
+ * user file (and the original Sobriety app) uses the short names, so this serializer keeps
+ * writing the short names while accepting both forms when reading.
+ */
+private object CompatDateTimeUnitSerializer : KSerializer<DateTimeUnit> {
+    override val descriptor: SerialDescriptor =
+        buildClassSerialDescriptor("kotlinx.datetime.DateTimeUnit") {
+            element<String>("type")
+            element<Int>("days", isOptional = true)
+            element<Int>("months", isOptional = true)
+            element<Long>("nanoseconds", isOptional = true)
+        }
+
+    override fun serialize(encoder: Encoder, value: DateTimeUnit) {
+        encoder.encodeStructure(descriptor) {
+            when (value) {
+                is DateTimeUnit.DayBased -> {
+                    encodeStringElement(descriptor, 0, "DayBased")
+                    encodeIntElement(descriptor, 1, value.days)
+                }
+                is DateTimeUnit.MonthBased -> {
+                    encodeStringElement(descriptor, 0, "MonthBased")
+                    encodeIntElement(descriptor, 2, value.months)
+                }
+                is DateTimeUnit.TimeBased -> {
+                    encodeStringElement(descriptor, 0, "TimeBased")
+                    encodeLongElement(descriptor, 3, value.nanoseconds)
+                }
+            }
+        }
+    }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    override fun deserialize(decoder: Decoder): DateTimeUnit =
+        decoder.decodeStructure(descriptor) {
+            var type: String? = null
+            var days: Int? = null
+            var months: Int? = null
+            var nanoseconds: Long? = null
+            while (true) {
+                when (val i = decodeElementIndex(descriptor)) {
+                    0 -> type = decodeStringElement(descriptor, i)
+                    1 -> days = decodeIntElement(descriptor, i)
+                    2 -> months = decodeIntElement(descriptor, i)
+                    3 -> nanoseconds = decodeLongElement(descriptor, i)
+                    CompositeDecoder.DECODE_DONE -> break
+                    else -> throw SerializationException("Unexpected index: $i")
+                }
+            }
+            when (type) {
+                "DayBased", "kotlinx.datetime.DayBased" ->
+                    DateTimeUnit.DayBased(days ?: throw MissingFieldException("days", descriptor.serialName))
+                "MonthBased", "kotlinx.datetime.MonthBased" ->
+                    DateTimeUnit.MonthBased(months ?: throw MissingFieldException("months", descriptor.serialName))
+                "TimeBased", "kotlinx.datetime.TimeBased" ->
+                    DateTimeUnit.TimeBased(nanoseconds ?: throw MissingFieldException("nanoseconds", descriptor.serialName))
+                null -> throw MissingFieldException("type", descriptor.serialName)
+                else -> throw SerializationException("Unknown DateTimeUnit type: $type")
+            }
+        }
 }

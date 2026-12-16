@@ -36,9 +36,14 @@ import com.katiearose.sobriety.utils.moodName
 import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.write
-import kotlinx.datetime.*
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toJavaLocalDate
+import kotlinx.datetime.toLocalDateTime
 import java.text.NumberFormat
 import java.time.format.DateTimeFormatter
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /**
  * "Daily notes" screen of one addiction: the daily check-in (Sobriety Neo) with a mood (1-5) and

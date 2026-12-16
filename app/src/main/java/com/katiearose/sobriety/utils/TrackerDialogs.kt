@@ -14,11 +14,12 @@ import com.katiearose.sobriety.shared.HistoryEditResult
 import com.katiearose.sobriety.shared.RelapseCost
 import com.katiearose.sobriety.shared.primaryCurrency
 import com.katiearose.sobriety.shared.relapseAt
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /*
  * Dialogs used by both main screens (new UI and classic UI) when a relapse is logged.
@@ -149,7 +150,7 @@ fun AppCompatActivity.showNoteAfterRelapseIfEnabled(
             // The default text speaks of "today"; for an earlier day name that day instead.
             val realToday = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
             if (date != realToday) {
-                val dayText = java.time.LocalDate.of(date.year, date.monthNumber, date.dayOfMonth)
+                val dayText = java.time.LocalDate.of(date.year, date.month.number, date.day)
                     .format(java.time.format.DateTimeFormatter.ofPattern(pref.getDateFormatPattern()))
                 noteQuestion.text = getString(R.string.add_note_after_past_relapse, dayText)
             }

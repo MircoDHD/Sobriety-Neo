@@ -1,12 +1,12 @@
 package com.katiearose.sobriety.shared
 
 import kotlinx.datetime.DatePeriod
-import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.periodUntil
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 private const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
 

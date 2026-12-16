@@ -168,8 +168,9 @@ Also: automatic local backups, personal challenges, translations (German).
 - `app/src/classic/.../AddictionCardAdapter.kt` has an unused `getFormattedDate()`.
 - Toolchain upgraded (2026-12-16) to Gradle 9.6.1 / AGP 9.5.3 / Kotlin 2.5.0 / JDK 17,
   kotlinx-datetime 0.8.0 (JSON format unchanged). minSdk raised the same day (neo 31, classic 26,
-  shared 26; desugaring removed). Still open: targetSdk (neo 37 via 35/36, classic 34) incl.
-  edge-to-edge, predictive back, lock screen widget opt-out (needs compileSdk 36+).
+  shared 26; desugaring removed). targetSdk raised too: neo 37
+  (edge-to-edge via enableEdgeToEdge + central insets in SobrietyApp, predictive back, widgets
+  not_keyguard), classic 34; compileSdk 37. Tested on an Android 17 emulator (AVD "android17").
 - Upstream issues and feature requests (https://github.com/seaglade/Sobriety/issues) were never
   read (the cloud session could not reach them). Worth a look for bug reports.
 

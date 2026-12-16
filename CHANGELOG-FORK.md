@@ -7,6 +7,11 @@ Newest entries first.
 ## Next version (not released yet)
 
 ### Changed
+- **Built for Android 17:** Sobriety Neo targets Android 17 (API 37), Classic Android 14 (API 34).
+  The new look now runs edge-to-edge (the background reaches behind the status and navigation
+  bar), the back gesture shows a preview of where it goes (predictive back), and the three home
+  screen widgets are not offered on the lock screen, so a name can not show up there. Classic
+  keeps its original look.
 - **Minimum Android version raised:** Sobriety Neo needs Android 12 (API 31) or newer, Sobriety
   Neo Classic Android 8.0 (API 26) or newer (before: Android 5.0 for both). This makes the app
   smaller (no java.time desugaring) and lets the new look rely on Material You. Phones with

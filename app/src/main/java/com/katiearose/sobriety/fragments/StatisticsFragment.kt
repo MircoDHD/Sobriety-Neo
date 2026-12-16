@@ -18,10 +18,13 @@ import com.katiearose.sobriety.shared.badges
 import com.katiearose.sobriety.shared.relapsesPerMonth
 import com.katiearose.sobriety.shared.statistics
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.badgeColumns
 import com.katiearose.sobriety.utils.cancelBadgeGridAnimations
 import com.katiearose.sobriety.utils.cancelEnter
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.compactDurationText
 import com.katiearose.sobriety.utils.fillBadgeGrid
 import com.katiearose.sobriety.utils.getSharedPref
@@ -81,6 +84,11 @@ class StatisticsFragment : Fragment(), SectionPage {
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        tileViews().forEach { it.applyPressFeedback(PRESS_SCALE_CARD) }
+    }
+
     override fun onStart() {
         super.onStart()
         refreshContent()
@@ -119,7 +127,10 @@ class StatisticsFragment : Fragment(), SectionPage {
         listOf(binding.tile1.root, binding.tile2.root, binding.tile3.root, binding.tile4.root)
 
     private fun cancelRunningAnimations() {
-        tileViews().forEach { it.cancelEnter() }
+        tileViews().forEach {
+            it.cancelPressFeedback()
+            it.cancelEnter()
+        }
         cancelBadgeGridAnimations(binding.badgesGrid)
     }
 

@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.google.android.material.card.MaterialCardView
 import com.katiearose.sobriety.activities.Cravings
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
@@ -25,12 +26,18 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.utils.FAST_OUT_SLOW_IN
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.animateGentlePulse
 import com.katiearose.sobriety.utils.animateScaleTo
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.cancelFade
+import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.crossFadeText
 import com.katiearose.sobriety.utils.fadeIn
+import com.katiearose.sobriety.utils.hapticConfirm
+import com.katiearose.sobriety.utils.hapticTick
 import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.showEditReasonsDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
@@ -110,6 +117,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         override fun run() {
             val phase = BREATH_PHASES[phaseIndex]
             binding.breathPhase.crossFadeText(getString(phase.text))
+            binding.breathCircle.hapticTick()
             breathAnimator?.cancel()
             breathAnimator = if (phase.hold) {
                 binding.breathCircle.animateGentlePulse(phase.targetScale, HOLD_PULSE_AMPLITUDE, phase.durationMs)
@@ -181,6 +189,8 @@ class HelpNowFragment : Fragment(), SectionPage {
                 )
             }
         }
+        helpCards().forEach { it.applyPressFeedback(PRESS_SCALE_CARD) }
+        helpButtons().forEach { it.applyPressFeedback(PRESS_SCALE_BUTTON) }
         showReasons()
     }
 
@@ -229,7 +239,24 @@ class HelpNowFragment : Fragment(), SectionPage {
             binding.breathPhase.setText(R.string.help_breathe_ready)
         }
         binding.waitStatus.cancelFade()
+        helpCards().forEach { it.cancelPressFeedback() }
+        helpButtons().forEach { it.cancelPressFeedback() }
     }
+
+    /** Every card inside the Help screen's vertical container. */
+    private fun helpCards(): List<MaterialCardView> {
+        val container = binding.root.getChildAt(0) as? ViewGroup ?: return emptyList()
+        return (0 until container.childCount).mapNotNull { container.getChildAt(it) as? MaterialCardView }
+    }
+
+    private fun helpButtons(): List<View> = listOf(
+        binding.btnWait,
+        binding.btnBreathe,
+        binding.btnEditReasons,
+        binding.btnAnotherIdea,
+        binding.btnLogCraving,
+        binding.btnOpenCravings
+    )
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -261,7 +288,10 @@ class HelpNowFragment : Fragment(), SectionPage {
         showWaitState()
         // The countdown text is not a live region (it would be read every second); say only
         // once that the time is over.
-        if (done && wasRunning) binding.waitStatus.announceForAccessibility(getString(R.string.help_wait_done))
+        if (done && wasRunning) {
+            binding.waitStatus.hapticConfirm()
+            binding.waitStatus.announceForAccessibility(getString(R.string.help_wait_done))
+        }
     }
 
     /**

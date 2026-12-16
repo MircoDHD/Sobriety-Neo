@@ -7,6 +7,9 @@ Newest entries first.
 ## Next version (not released yet)
 
 ### Changed
+- **Build tools updated** (no visible change for users): Gradle 9.6.1, Android Gradle Plugin
+  9.5.3, Kotlin 2.5.0, JDK 17, kotlinx-datetime 0.8.0, kotlinx-serialization 1.13.0. The data
+  format is unchanged; files of earlier versions are read and written exactly as before.
 - **New main screen (new UI):** sections instead of one long page: counters, daily check-in,
   help now, craving log and progress (statistics with the badges of the chosen entry). Switch by
   swiping left / right or with the symbols at the bottom; sections of turned-off features are

@@ -27,7 +27,7 @@ Everything that was ever built is on GitHub. Nothing exists only in the cloud se
 git clone https://github.com/MircoDHD/Sobriety-Neo.git
 cd Sobriety-Neo
 git checkout handoff/claude-code   # review, then merge into master (see below)
-./gradlew :shared:testDebugUnitTest
+./gradlew :shared:testAndroidHostTest
 ./gradlew :app:assembleDebug
 ```
 
@@ -166,8 +166,9 @@ Also: automatic local backups, personal challenges, translations (German).
   changed (GitHub → repo page → gear icon next to "About"). It can not be changed from code.
 - The neo info text mentions a "⚙" button; the icon on the card is a "tune" (sliders) icon.
 - `app/src/classic/.../AddictionCardAdapter.kt` has an unused `getFormattedDate()`.
-- Toolchain is old (AGP 7.3 / Gradle 7.5 / Kotlin 1.8 / SDK 33). Upgrading (AGP 8, Kotlin 2,
-  SDK 35, Google Play target requirements) should be its own step with full testing.
+- Toolchain upgraded (2026-12-16) to Gradle 9.6.1 / AGP 9.5.3 / Kotlin 2.5.0 / JDK 17,
+  kotlinx-datetime 0.8.0 (JSON format unchanged). Still open: raising minSdk (neo 31, classic 26)
+  and targetSdk (neo 37, classic 34), each its own tested step.
 - Upstream issues and feature requests (https://github.com/seaglade/Sobriety/issues) were never
   read (the cloud session could not reach them). Worth a look for bug reports.
 

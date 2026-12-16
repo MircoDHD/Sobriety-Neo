@@ -200,8 +200,11 @@ object AppLock {
     /**
      * Dialogs and bottom sheets have their own window, which does not inherit FLAG_SECURE from
      * the screen. Call this for every dialog that shows entry data, right after creating it.
+     * It also applies [ScreenShareProtection] to the dialog, whether the lock is on or not.
      */
     fun secureDialog(dialog: Dialog) {
+        // Screen sharing protection (Android 15+) works independently of the lock.
+        ScreenShareProtection.apply(dialog)
         if (isEnabled(dialog.context)) {
             dialog.window?.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         }

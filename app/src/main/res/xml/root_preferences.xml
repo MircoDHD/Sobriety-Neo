@@ -307,6 +307,21 @@
                 app:title="@string/app_lock_change_pin" />
         </PreferenceCategory>
 
+        <!--
+          Sobriety Neo: hide the app's content while the screen is shared or recorded (Android 15+,
+          utils/ScreenShareProtection.kt). On by default; Settings hides it on older Android.
+        -->
+        <PreferenceCategory app:title="@string/screen_share"
+            app:iconSpaceReserved="false">
+
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="hide_on_screen_share"
+                app:summary="@string/hide_on_screen_share_summary"
+                app:title="@string/hide_on_screen_share" />
+        </PreferenceCategory>
+
         <!-- Sobriety Neo: optional, anonymous diagnostics log (see utils/DiagnosticsLog.kt). -->
         <PreferenceCategory app:title="@string/diagnostics"
             app:iconSpaceReserved="false">

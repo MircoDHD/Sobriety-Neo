@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.AppLock
+import com.katiearose.sobriety.utils.ScreenShareProtection
 import com.katiearose.sobriety.utils.applyNightStyling
 import com.katiearose.sobriety.utils.DiagnosticsLog
 
@@ -87,6 +88,8 @@ class SobrietyApp : Application() {
             override fun onActivityResumed(activity: Activity) {
                 // App lock: shows the lock screen on top when needed (see AppLock).
                 AppLock.onActivityResumed(activity)
+                // Hide the content while the screen is shared or recorded (Android 15+).
+                ScreenShareProtection.apply(activity)
                 val start = created.remove(activity) ?: return
                 DiagnosticsLog.event(
                     "screen_" + activity.javaClass.simpleName.lowercase(),

@@ -2,9 +2,16 @@
 <!--
   Android backup rules from Android 12 on (android:dataExtractionRules), same content as
   backup_rules.xml: everything as before, except the PIN hash of the app lock.
+
+  Sobriety Neo: disableIfNoEncryptionCapabilities="true" makes Android skip the cloud backup
+  completely when it can not encrypt it on the phone (end-to-end, with the screen lock as key;
+  for example when no screen lock is set). The data in this app is very personal, so it should
+  never end up in a cloud backup that the provider could read. Moving data to a new phone with a
+  cable or directly phone-to-phone (device-transfer) still works, and the manual export in the
+  settings is always available.
 -->
 <data-extraction-rules>
-    <cloud-backup>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
         <exclude domain="sharedpref" path="app_lock.xml" />
     </cloud-backup>
     <device-transfer>

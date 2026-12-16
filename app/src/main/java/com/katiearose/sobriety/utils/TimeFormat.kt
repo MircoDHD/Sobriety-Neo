@@ -75,6 +75,19 @@ fun Context.compactDurationText(millis: Long, now: Long = System.currentTimeMill
     return units.joinToString(" ") { getString(shortFormatFor(it.first), it.second) }
 }
 
+/**
+ * The same duration as [compactDurationText], but in full words for screen readers ("3 months
+ * 2 weeks" instead of "3 mo 2 w", "less than 1 minute" instead of "< 1 min"). TalkBack reads
+ * abbreviations letter by letter or not at all, so every place that shows the short format sets
+ * this as content description (Sobriety Neo, accessibility).
+ */
+fun Context.spokenDurationText(millis: Long, now: Long = System.currentTimeMillis()): String {
+    if (millis <= 0) return unitText(TimeUnitLevel.MINUTES, 0)
+    val units = compactDurationUnits(millis, now)
+    if (units.isEmpty()) return getString(R.string.less_than, unitText(TimeUnitLevel.MINUTES, 1))
+    return units.joinToString(" ") { unitText(it.first, it.second) }
+}
+
 /** A milestone as text, e.g. "3 months". */
 fun Context.milestoneText(milestone: Pair<Int, DateTimeUnit>): String {
     val level = when (milestone.second) {

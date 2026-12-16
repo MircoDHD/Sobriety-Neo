@@ -26,6 +26,7 @@ import com.katiearose.sobriety.utils.cancelBadgeGridAnimations
 import com.katiearose.sobriety.utils.cancelEnter
 import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.compactDurationText
+import com.katiearose.sobriety.utils.spokenDurationText
 import com.katiearose.sobriety.utils.fillBadgeGrid
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.isFeatureOn
@@ -242,17 +243,20 @@ class StatisticsFragment : Fragment(), SectionPage {
     private fun showAllTiles(now: Long) {
         val all = Trackers.addictions.map { it.statistics(now) }
         setTile(binding.tile1, Trackers.addictions.size.toString(), R.string.statistics_entries)
-        setTile(binding.tile2, requireContext().compactDurationText(all.sumOf { it.totalSober }, now), R.string.statistics_clean_total)
+        setDurationTile(binding.tile2, all.sumOf { it.totalSober }, now, R.string.statistics_clean_total)
         setTile(binding.tile3, all.sumOf { it.relapseCount }.toString(), R.string.statistics_relapses_total)
         setTile(binding.tile4, all.sumOf { it.relapsesLast30Days }.toString(), R.string.statistics_relapses_30_days)
     }
 
     private fun showTrackerTiles(addiction: Addiction, now: Long) {
         val st = addiction.statistics(now)
-        setTile(binding.tile1, currentStreakText(addiction, st, now), R.string.statistics_current_streak)
-        setTile(binding.tile2, requireContext().compactDurationText(st.longestStreak, now), R.string.statistics_longest_streak)
+        setTile(
+            binding.tile1, currentStreakText(addiction, st, now), R.string.statistics_current_streak,
+            spoken = currentStreakText(addiction, st, now, spoken = true)
+        )
+        setDurationTile(binding.tile2, st.longestStreak, now, R.string.statistics_longest_streak)
         setTile(binding.tile3, st.relapsesLast30Days.toString(), R.string.statistics_relapses_30_days)
-        setTile(binding.tile4, requireContext().compactDurationText(st.totalSober, now), R.string.statistics_clean_total)
+        setDurationTile(binding.tile4, st.totalSober, now, R.string.statistics_clean_total)
     }
 
     /**
@@ -281,30 +285,50 @@ class StatisticsFragment : Fragment(), SectionPage {
                 shown.mapIndexed { i, ms -> "#${firstNumber + i}" to (ms / DAY_MILLIS).toFloat() }
             ) { days -> if (days < 10f) "%.1f".format(days) else "%.0f".format(days) }
             var caption = getString(R.string.statistics_caption_attempts, MAX_ATTEMPT_BARS)
+            var spokenCaption = caption
             if (st.averageFinished > 0) {
                 caption += "\n" + getString(R.string.statistics_average_attempt, requireContext().compactDurationText(st.averageFinished, now))
+                // Screen readers get the average in full words (see spokenDurationText).
+                spokenCaption += "\n" + getString(R.string.statistics_average_attempt, requireContext().spokenDurationText(st.averageFinished, now))
             }
             binding.chartCaption.text = caption
+            binding.chartCaption.contentDescription = spokenCaption
         } else {
             val monthNames = DateFormatSymbols.getInstance().shortMonths
             val perMonth = relapsesPerMonth(addictions, now, MONTHS, TimeZone.currentSystemDefault())
             binding.chart.setData(perMonth.map { (month, count) -> monthNames[month.month - 1] to count.toFloat() })
             binding.chartCaption.setText(R.string.statistics_caption_months)
+            binding.chartCaption.contentDescription = null
         }
     }
 
-    /** The current streak, or why there is none (stopped, or the start lies in the future). */
-    private fun currentStreakText(addiction: Addiction, st: AddictionStatistics, now: Long): String =
+    /**
+     * The current streak, or why there is none (stopped, or the start lies in the future).
+     * @param spoken full words for screen readers instead of the short format
+     */
+    private fun currentStreakText(addiction: Addiction, st: AddictionStatistics, now: Long, spoken: Boolean = false): String =
         when (addiction.status) {
-            Addiction.Status.Ongoing -> requireContext().compactDurationText(st.currentStreak, now)
+            Addiction.Status.Ongoing ->
+                if (spoken) requireContext().spokenDurationText(st.currentStreak, now)
+                else requireContext().compactDurationText(st.currentStreak, now)
             Addiction.Status.Stopped -> getString(R.string.statistics_stopped)
             Addiction.Status.Future -> getString(R.string.statistics_not_started)
         }
 
-    private fun setTile(tile: ItemStatisticsTileBinding, value: String, label: Int) {
+    /**
+     * @param spoken what screen readers say for [value]; defaults to the value itself. Durations
+     *   pass the full words (see [setDurationTile]).
+     */
+    private fun setTile(tile: ItemStatisticsTileBinding, value: String, label: Int, spoken: String = value) {
         tile.tileValue.text = value
         tile.tileLabel.setText(label)
-        // Read as one item by screen readers: "Current streak: 3 mo 2 w".
-        tile.root.contentDescription = "${getString(label)}: $value"
+        // Read as one item by screen readers: "Current streak: 3 months 2 weeks".
+        tile.root.contentDescription = "${getString(label)}: $spoken"
+    }
+
+    /** A tile with a duration: short text on screen ("3 mo 2 w"), full words for screen readers. */
+    private fun setDurationTile(tile: ItemStatisticsTileBinding, millis: Long, now: Long, label: Int) {
+        val context = requireContext()
+        setTile(tile, context.compactDurationText(millis, now), label, context.spokenDurationText(millis, now))
     }
 }

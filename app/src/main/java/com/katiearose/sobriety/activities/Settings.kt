@@ -2,6 +2,7 @@ package com.katiearose.sobriety.activities
 
 import android.graphics.Typeface
 import com.katiearose.sobriety.utils.AppLock
+import com.katiearose.sobriety.utils.ScreenShareProtection
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textfield.TextInputEditText
 import androidx.appcompat.app.AlertDialog
@@ -188,6 +189,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             }
 
             setUpAppLock()
+            setUpScreenShareProtection()
             setUpNotifications()
             setUpCheckInReminder()
             setUpFeatures()
@@ -382,6 +384,25 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             }
             findPreference<Preference>("app_lock_change_pin")?.setOnPreferenceClickListener {
                 askForNewPin { }
+                true
+            }
+        }
+
+        /**
+         * Sobriety Neo: "Hide while sharing the screen" (see [ScreenShareProtection]). Only
+         * Android 15 and newer support it, so the switch is hidden on older versions. A change is
+         * applied to this screen right away; other screens follow when they come to the front.
+         */
+        private fun setUpScreenShareProtection() {
+            val switch = findPreference<SwitchPreferenceCompat>(ScreenShareProtection.PREF_KEY) ?: return
+            if (!ScreenShareProtection.isSupported) {
+                switch.parent?.isVisible = false
+                return
+            }
+            switch.setOnPreferenceChangeListener { _, newValue ->
+                // The preference is saved after this listener returns; post so apply() reads the new value.
+                view?.post { activity?.let { ScreenShareProtection.apply(it) } }
+                DiagnosticsLog.event("screen_share_protection", "on" to (newValue as Boolean))
                 true
             }
         }

@@ -108,6 +108,13 @@ android {
         viewBinding = true
         buildConfig = true
     }
+    androidResources {
+        // Per-app language (Android 13+): AGP lists every language the app has translations for
+        // (values-xx folders) in a generated locale config, so the user can pick the app's
+        // language in Android's settings (Settings > Apps > Sobriety Neo > Language). The default
+        // language of the unqualified "values" folder is set in res/resources.properties.
+        generateLocaleConfig = true
+    }
     lint {
         // New texts are only written in English; translations are added by contributors.
         disable += listOf("MissingTranslation")

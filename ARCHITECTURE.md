@@ -155,7 +155,7 @@ runs in `onResume` and stops in `onPause`. `Main` also starts waiting (`Future`)
 
 ## Tests and builds
 
-- Unit tests: `./gradlew :shared:testDebugUnitTest`
+- Unit tests: `./gradlew :shared:testAndroidHostTest`
 - Debug APK: `./gradlew :app:assembleDebug` (needs the Android SDK)
 - GitHub Actions (`.github/workflows/ci.yml`) does both on every push; releases are published by hand.
 

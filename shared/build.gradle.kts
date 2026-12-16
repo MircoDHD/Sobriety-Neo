@@ -5,14 +5,24 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform")
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     kotlin("plugin.serialization")
 }
 
 kotlin {
     jvmToolchain(17)
 
-    androidTarget {
+    android {
+        namespace = "com.katiearose.sobriety.shared"
+        compileSdk = 33
+        minSdk = 21
+
+        androidResources {
+            enable = true
+        }
+
+        withHostTest {}
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -31,24 +41,11 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.0")
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
         }
-        // Unit tests in src/commonTest run on the JVM during "./gradlew build" (also in CI).
+        // Unit tests in src/commonTest run on the JVM via the Android host test task (also in CI).
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
-    }
-}
-
-android {
-    namespace = "com.katiearose.sobriety.shared"
-    compileSdk = 33
-    defaultConfig {
-        minSdk = 21
-        targetSdk = 33
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
     }
 }

@@ -5,11 +5,11 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    kotlin("android")
 }
 
 android {
-    compileSdk = 33
+    // AGP 9.5.3's bundled androidx.databinding:viewbinding requires compileSdk >= 34; 35 is installed.
+    compileSdk = 35
 
     defaultConfig {
         // FORK: the original app uses "com.katiearose.sobriety". A different applicationId lets the
@@ -24,7 +24,7 @@ android {
         // local test builds before a release are "v11.0.1-1", "v11.0.1-2", ... (never published).
         versionCode = 28
         versionName = "v11.1.0"
-        setProperty("archivesBaseName", "Sobriety-Neo-$versionName")
+        base.archivesName.set("Sobriety-Neo-$versionName")
     }
 
     // Sobriety Neo comes in two variants ("flavors") that share all data logic and most screens:
@@ -82,7 +82,7 @@ android {
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles += getDefaultProguardFile("proguard-android.txt")
+            proguardFiles += getDefaultProguardFile("proguard-android-optimize.txt")
             proguardFiles += file("proguard-rules.pro")
         }
 
@@ -90,11 +90,10 @@ android {
             isDebuggable = true
             isMinifyEnabled = false
             isShrinkResources = false
-            proguardFiles += getDefaultProguardFile("proguard-android.txt")
+            proguardFiles += getDefaultProguardFile("proguard-android-optimize.txt")
             proguardFiles += file("proguard-rules.pro")
             versionNameSuffix = "-debug"
             isJniDebuggable = false
-            isRenderscriptDebuggable = false
             //signingConfig = signingConfigs.debug
         }
     }

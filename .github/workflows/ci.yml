@@ -37,7 +37,7 @@ jobs:
     steps:
     - uses: actions/checkout@v5
 
-    # The Android Gradle Plugin used by this project (8.13.x) needs JDK 17.
+    # The Android Gradle Plugin used by this project (9.5.x) needs JDK 17.
     - name: set up JDK 17
       uses: actions/setup-java@v5
       with:
@@ -54,7 +54,7 @@ jobs:
     - name: Run unit tests
       run: |
         set -o pipefail
-        ./gradlew :shared:testDebugUnitTest --stacktrace 2>&1 | tee gradle-test.log
+        ./gradlew :shared:testAndroidHostTest --stacktrace 2>&1 | tee gradle-test.log
 
     # Counts the executed tests and shows the result as a note on the run page. Fails if no test ran
     # at all, so a misconfigured test setup can not go unnoticed.
@@ -64,7 +64,7 @@ jobs:
         python3 - <<'PY'
         import glob, sys, xml.etree.ElementTree as ET
         tests = failures = skipped = 0
-        for f in glob.glob("shared/build/test-results/testDebugUnitTest/*.xml"):
+        for f in glob.glob("shared/build/test-results/testAndroidHostTest/*.xml"):
             r = ET.parse(f).getroot()
             tests += int(r.get("tests", 0))
             failures += int(r.get("failures", 0)) + int(r.get("errors", 0))

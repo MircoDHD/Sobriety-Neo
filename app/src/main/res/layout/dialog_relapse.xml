@@ -5,6 +5,7 @@
   savings (see SavingsCalculator.kt in the shared module).
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -14,7 +15,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="10dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:paddingBottom="10dp">
 
         <LinearLayout
@@ -48,6 +50,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             tools:text="Log relapse of &quot;Smoking&quot;?" />
+
+        <!-- Sobriety Neo: a way out when it is "only" a craving, see HelpNow.kt. -->
+        <Button
+            android:id="@+id/btn_only_craving"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/favorite_24px"
+            android:text="@string/help_only_craving"
+            android:textAllCaps="false" />
 
         <!-- When the relapse happened: "Now" by default, or a moment picked by the user. -->
         <TextView

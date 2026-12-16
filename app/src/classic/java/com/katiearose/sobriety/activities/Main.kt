@@ -33,6 +33,7 @@ import com.katiearose.sobriety.shared.RelapseCost
 import com.katiearose.sobriety.shared.primaryCurrency
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
+import com.katiearose.sobriety.utils.openHelpNow
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
@@ -418,6 +419,10 @@ class Main : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val id = item.itemId
         if (handleInfoMenuItem(id, R.string.app_name, R.string.info_main)) return true
+        if (id == R.id.help_now) {
+            openHelpNow()
+            return true
+        }
         if (id == R.id.statistics) {
             startActivity(Intent(this, Statistics::class.java))
             return true

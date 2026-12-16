@@ -111,4 +111,13 @@ class CravingsTest {
         assertEquals("", a.cravings[1].trigger)
         assertEquals(listOf("a"), a.reasons)
     }
+
+    @Test
+    fun intensityOutsideTheRangeIsClampedWhenRead() {
+        val file = """{"name":"X","status":"Ongoing","history":{"1700000000000":0},"priority":1,
+            |"daily_notes":{},"time_saving":"00:00","savings":{},"milestones":[],
+            |"cravings":[{"timeMillis":1,"intensity":99},{"timeMillis":2,"intensity":-5}]}""".trimMargin()
+        val a = json.decodeFromString(AddictionSerializer, file)
+        assertEquals(listOf(Craving.MAX_INTENSITY, Craving.MIN_INTENSITY), a.cravings.map { it.intensity })
+    }
 }

@@ -36,7 +36,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
-        android:paddingHorizontal="30dp"
+        android:paddingStart="30dp"
+        android:paddingEnd="30dp"
         android:text="@string/prompt_neo"
         android:textSize="18sp"
         android:visibility="gone" />

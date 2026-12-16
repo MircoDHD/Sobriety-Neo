@@ -94,8 +94,9 @@ object AddictionSerializer : KSerializer<Addiction> {
                     11 -> relapseCosts = decodeSerializableElement(descriptor, i, relapseCostsSerializer).toMutableList()
                     12 -> display = decodeSerializableElement(descriptor, i, DisplaySettings.serializer())
                     13 -> reasons = decodeSerializableElement(descriptor, i, reasonsSerializer).toMutableList()
-                    // Kept sorted by time, also if a file was edited by hand.
+                    // Kept sorted by time and with a valid strength, also if a file was edited by hand.
                     14 -> cravings = decodeSerializableElement(descriptor, i, cravingsSerializer)
+                        .map { it.copy(intensity = it.intensity.coerceIn(Craving.MIN_INTENSITY, Craving.MAX_INTENSITY)) }
                         .sortedBy { it.timeMillis }.toMutableList()
 
                     CompositeDecoder.DECODE_DONE -> break

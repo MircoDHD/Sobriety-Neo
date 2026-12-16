@@ -58,12 +58,38 @@ object TutorialContent {
      */
     fun topics(isNewUi: Boolean = BuildConfig.NEW_UI): List<TutorialTopic> = listOf(
         gettingStarted(),
+        hardMoments(),
         yourHistory(),
         savings(),
         milestones(isNewUi),
         looksAndTabs(isNewUi),
         widget(),
         privacyAndBackup()
+    )
+
+    /** Topic (Sobriety Neo, stage 5): "Help now", craving log, reasons and badges. */
+    private fun hardMoments() = TutorialTopic(
+        id = "hard_moments",
+        iconRes = R.drawable.favorite_24px,
+        titleRes = R.string.tutorial_topic_help_title,
+        summaryRes = R.string.tutorial_topic_help_summary,
+        pages = listOf(
+            TutorialPage(
+                iconRes = R.drawable.favorite_24px,
+                titleRes = R.string.tutorial_help_p1_title,
+                bodyRes = R.string.tutorial_help_p1_body
+            ),
+            TutorialPage(
+                iconRes = R.drawable.edit_note_24px,
+                titleRes = R.string.tutorial_help_p2_title,
+                bodyRes = R.string.tutorial_help_p2_body
+            ),
+            TutorialPage(
+                iconRes = R.drawable.emoji_flags,
+                titleRes = R.string.tutorial_help_p3_title,
+                bodyRes = R.string.tutorial_help_p3_body
+            )
+        )
     )
 
     /** Topic a: adding entries, calendar-correct counter, relapses and per-screen (i) help. */

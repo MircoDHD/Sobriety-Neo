@@ -45,6 +45,11 @@ fun AppCompatActivity.showRelapseSheet(addiction: Addiction, onLogged: () -> Uni
     AppLock.secureDialog(dialog)
     sheet.relapseQuestion.text = getString(R.string.relapse_confirm, addiction.name)
     sheet.btnInfo.setInfoClick(R.string.relapse, R.string.info_relapse)
+    // Not a relapse yet, only a strong urge: offer the "Help now" screen instead.
+    sheet.btnOnlyCraving.setOnClickListener {
+        dialog.dismiss()
+        openHelpNow(addiction)
+    }
 
     // null = "Now" (the moment the button is pressed), otherwise the picked moment.
     var pickedMillis: Long? = null

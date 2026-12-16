@@ -36,6 +36,7 @@ import com.katiearose.sobriety.shared.CardButtons
 import com.katiearose.sobriety.shared.DisplaySettings
 import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
+import com.katiearose.sobriety.utils.openHelpNow
 import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.TabStore
@@ -423,6 +424,7 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.id.help_now -> openHelpNow()
             R.id.info -> showInfo(R.string.app_name, R.string.info_main_neo)
             R.id.statistics -> startActivity(Intent(this, Statistics::class.java))
             R.id.manage_tabs -> startActivity(Intent(this, Tabs::class.java))

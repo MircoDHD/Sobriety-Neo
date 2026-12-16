@@ -188,10 +188,10 @@ Everything listed under [v11.1.0](#whats-new):
 ### Stage 5: More features
 
 **Planned next**
-- Achievement badges
-- A "help now" screen for difficult moments: your personal reasons, breathing exercise, distraction ideas
+- ✅ Achievement badges
+- ✅ A "help now" screen for difficult moments: your personal reasons, breathing exercise, distraction ideas
 - Daily check-in with mood and a short note
-- Craving log: when, how strong, what triggered it
+- ✅ Craving log: when, how strong, what triggered it
 
 **Ideas for later**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold

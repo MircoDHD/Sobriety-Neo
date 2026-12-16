@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the "Help now" screen, the craving log and the personal reasons (Sobriety Neo).
+  Kept in their own file so translators can find them together.
+-->
+<resources>
+    <!-- Help now screen -->
+    <string name="help_now">Help now</string>
+    <string name="help_now_intro_title">This will pass</string>
+    <string name="help_now_intro">A craving rises, peaks and fades again, often within minutes. You do not have to act on it. Try one of the things below.</string>
+    <string name="help_wait_title">Wait 15 minutes</string>
+    <string name="help_wait_text">Put off the decision for 15 minutes. Most cravings get weaker in that time.</string>
+    <string name="help_wait_start">Start 15 minutes</string>
+    <string name="help_wait_stop">Stop timer</string>
+    <string name="help_wait_left">%s left</string>
+    <string name="help_wait_done">15 minutes done. How strong is the craving now? You can start again if you need to.</string>
+    <string name="help_breathe_title">Breathe slowly</string>
+    <string name="help_breathe_text">Breathe in for 4 seconds, hold for 4, breathe out for 6. Follow the circle for a few minutes.</string>
+    <string name="help_breathe_start">Start breathing</string>
+    <string name="help_breathe_stop">Stop</string>
+    <string name="help_breathe_in">Breathe in</string>
+    <string name="help_breathe_hold">Hold</string>
+    <string name="help_breathe_out">Breathe out</string>
+    <string name="help_breathe_ready">Ready when you are</string>
+    <string name="help_reasons_title">Your reasons</string>
+    <string name="help_reasons_empty">You have not written down any reasons yet. Write down why you want to quit: reading your own reasons in a hard moment can help.</string>
+    <string name="help_reasons_edit">Edit reasons</string>
+    <string name="help_reasons_dialog_title">Reasons for \"%s\"</string>
+    <string name="help_reasons_shortened">Saved. Only up to %1$d reasons with up to %2$d characters each are kept.</string>
+    <string name="help_reasons_label">One reason per line</string>
+    <string name="help_reasons_hint">For example: \"I want to breathe freely when I climb stairs\"</string>
+    <string name="help_ideas_title">Do something else</string>
+    <string name="help_ideas_another">Another idea</string>
+    <string name="help_craving_title">Write it down</string>
+    <string name="help_craving_text">Logging a craving helps you see what triggers it, and it gives the urge a few minutes to pass.</string>
+    <string name="help_emergency">If you are in danger or think about hurting yourself, call your local emergency number now.</string>
+    <string name="help_choose_entry">Choose an entry</string>
+    <string name="help_no_entries">Add an entry first.</string>
+    <string name="help_only_craving">Only a craving? Get help now</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Go for a walk, even if it is only around the block.</item>
+        <item>Drink a large glass of cold water, slowly.</item>
+        <item>Call or text someone you like. You do not have to talk about the craving.</item>
+        <item>Take a shower, or wash your face with cold water.</item>
+        <item>Do 20 squats or push-ups, or stretch for five minutes.</item>
+        <item>Eat something small and healthy, for example fruit or nuts.</item>
+        <item>Listen to one song you love, with your full attention.</item>
+        <item>Tidy up one small place: a drawer, your desk, your bag.</item>
+        <item>Change the room or go outside. A new place can break the urge.</item>
+        <item>Write down how you feel right now, in three sentences.</item>
+        <item>Name five things you can see, four you can hear and three you can touch.</item>
+        <item>Brush your teeth or chew gum.</item>
+        <item>Play a short game or solve a puzzle on paper.</item>
+        <item>Read your reasons again, slowly.</item>
+        <item>Plan something nice for tomorrow and write it down.</item>
+    </string-array>
+
+    <!-- Craving log -->
+    <string name="cravings">Craving log</string>
+    <string name="craving_log_this">Log a craving</string>
+    <string name="craving_dialog_title">Craving for \"%s\"</string>
+    <string name="craving_when">When?</string>
+    <string name="craving_time_now">Now</string>
+    <string name="craving_pick_date">When was the craving?</string>
+    <string name="craving_pick_time">At what time?</string>
+    <string name="craving_in_future">This moment is in the future.</string>
+    <string name="craving_intensity">How strong? %1$d of %2$d</string>
+    <string name="craving_trigger">What triggered it? (optional)</string>
+    <string name="craving_trigger_hint">For example stress</string>
+    <string name="craving_note">Note (optional)</string>
+    <string name="craving_saved">Craving logged. Well done for pausing.</string>
+    <string name="craving_delete_confirm">Delete this craving?</string>
+    <string name="craving_empty">No cravings logged yet. Tap + when you feel an urge.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Total: %1$d · last 7 days: %2$d</string>
+    <string name="craving_summary_average">Average strength: %1$s of %2$d</string>
+    <string name="craving_summary_triggers">Most common triggers: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Stress</item>
+        <item>Boredom</item>
+        <item>Loneliness</item>
+        <item>Tiredness</item>
+        <item>Anger</item>
+        <item>Sadness</item>
+        <item>Celebration</item>
+        <item>Certain people</item>
+        <item>Certain place</item>
+        <item>Habit, time of day</item>
+    </string-array>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="info_help_now">Open this screen when a craving gets strong.\n\nIt offers a 15 minute timer to put off the decision, a slow breathing exercise, your own reasons for quitting, ideas to do something else, and a quick way to log the craving.\n\nYou can open it from the heart in the top bar of the main screen, from the summary of an entry, and from the relapse sheet.\n\nThis screen does not replace professional help. If you are in danger, call your local emergency number.</string>
+    <string name="info_cravings">The craving log lists the urges you wrote down for this entry: when, how strong (1 to 10), what triggered it and a note.\n\nAt the top you see how many cravings you logged in total and in the last 7 days, the average strength and your most common triggers. Knowing your triggers helps you to avoid them or to plan for them.\n\nA craving is not a relapse; logging one does not change your counter. Tap a craving to delete it. Cravings are part of the export.</string>
+</resources>

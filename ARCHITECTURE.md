@@ -53,6 +53,12 @@ app storage.
   delete the `relapseCosts` that belong to a relapse (matched within 2 seconds, because older versions
   stored the cost a few milliseconds off). The UI side is `utils/HistoryEditUi.kt` (date + time picker,
   error texts), the relapse sheet in `utils/TrackerDialogs.kt` and `activities/Timeline.kt`.
+- **Reasons and cravings** (Sobriety Neo): `Addiction.reasons` (list of strings) and `Addiction.cravings`
+  (`Craving(timeMillis, intensity 1-10, trigger, note)`, kept sorted by time; helpers `logCraving`,
+  `deleteCraving`, `cravingSummary` in `Cravings.kt`). Cravings do not touch the history.
+- **Badges** (`Badges.kt`): `Addiction.badges(now, timeZone)` works out all `BadgeId`s from the history,
+  cravings, reasons and notes each time; nothing is stored. Time badges use the same calendar arithmetic
+  as the counter and count the longest attempt so far.
 - `AddictionSerializer`: hand written JSON format. It also reads the keys of older app versions
   (`last_relapse`, `is_stopped`). **Do not change existing keys**, existing user files depend on them.
 - `CacheHandler` (`shared/androidMain`): load / save (atomic) and export / import through the file picker.
@@ -80,6 +86,9 @@ app storage.
 | `Timeline` | list of all attempts; tap an attempt to move / delete its relapse, + adds a past relapse |
 | `DailyNotes`, `Savings`, `Milestones` | the "more" menu of a card |
 | `Settings` | preferences, export / import, opens the tutorials |
+| `HelpNow` | "Help now" for a strong craving: 15 minute timer, breathing, reasons, ideas, log a craving; for one entry or all |
+| `Cravings` | craving log of one entry with summary; sheet and reasons dialog in `utils/CravingDialogs.kt` |
+| `Badges` | badges of one entry; opened from the summary menu (`menu_summary.xml`) together with the craving log and reasons |
 | `Tutorial` | modular tutorials (topic list + pages); content in `utils/TutorialContent.kt`, flags in `utils/TutorialPrefs.kt`; opened once by both `Main` on the first start |
 
 Detail screens receive only the **position** of the addiction in `Main.addictions` (`EXTRA_ADDICTION_POSITION`)

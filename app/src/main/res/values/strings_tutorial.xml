@@ -23,6 +23,16 @@
     <string name="info_tutorial">These short tutorials explain each part of the app in a few quick cards.\n\n• Tap any topic to read it at your own pace. Swipe left and right or use Next and Back.\n• Topics you have finished get a check mark so you can see what you already read, and you can re-open any topic whenever you like.\n• Every screen in the app also has its own (i) button at the top with an explanation right where you need it.</string>
 
     <!-- Topic a: Getting started -->
+    <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
+    <string name="tutorial_topic_help_title">Hard moments</string>
+    <string name="tutorial_topic_help_summary">Help now, craving log, your reasons and badges.</string>
+    <string name="tutorial_help_p1_title">Help now</string>
+    <string name="tutorial_help_p1_body">When a craving gets strong, tap the heart at the top of the main screen. You find a 15 minute timer, a slow breathing exercise, your own reasons and ideas to do something else. The relapse sheet links there too.</string>
+    <string name="tutorial_help_p2_title">Craving log and reasons</string>
+    <string name="tutorial_help_p2_body">Write down when an urge came, how strong it was and what triggered it. Over time you see your most common triggers. In the summary of an entry (tap its card), the menu at the top opens the craving log and lets you write down your reasons.</string>
+    <string name="tutorial_help_p3_title">Badges</string>
+    <string name="tutorial_help_p3_body">Badges reward steps on your way: your longest runs, a comeback after a relapse, and using the tools that help. A relapse never takes a badge away. Open them from the menu in the summary of an entry.</string>
+
     <string name="tutorial_topic_start_title">Getting started</string>
     <string name="tutorial_topic_start_summary">Add an entry, read the counter and find help anywhere.</string>
     <string name="tutorial_start_p1_title">Add your first entry</string>

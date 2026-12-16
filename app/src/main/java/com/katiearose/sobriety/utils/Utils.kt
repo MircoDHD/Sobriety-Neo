@@ -150,12 +150,15 @@ fun convertRangeToPercentList(start: Long, end: Long = System.currentTimeMillis(
 
 /** Shows a dialog with OK and Cancel. [action] is only run when the user presses OK. */
 fun Context.showConfirmDialog(title: String, message: String, action: () -> Unit) {
-    MaterialAlertDialogBuilder(this)
+    val dialog = MaterialAlertDialogBuilder(this)
         .setTitle(title)
         .setMessage(message)
         .setPositiveButton(android.R.string.ok) { _, _ -> action() }
         .setNegativeButton(android.R.string.cancel, null)
-        .show()
+        .create()
+    // The message often names an entry; hide it from screenshots while the app lock is on.
+    AppLock.secureDialog(dialog)
+    dialog.show()
 }
 
 /**
@@ -222,6 +225,9 @@ fun View.toggleVisibility() {
 }
 
 fun Context.toast(@StringRes textRes: Int) = Toast.makeText(this, textRes, Toast.LENGTH_SHORT).show()
+
+/** Shows an already formatted text as a long toast. */
+fun Context.toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
 
 /** Lets code write `textView.textResource = R.string.x`. Setting works, reading is not supported. */
 inline var TextView.textResource: Int

@@ -68,12 +68,27 @@ class Summary : AppCompatActivity() {
         super.onPause()
     }
 
-    // "i" button in the top bar (Sobriety Neo), see utils/InfoUtils.kt.
+    /** Opens another screen for the same entry (same position in the list). */
+    private fun openForThisEntry(cls: Class<*>) = startActivity(
+        android.content.Intent(this, cls).putExtra(Main.EXTRA_ADDICTION_POSITION, checkValidIntentData())
+    )
+
+    // Top bar (Sobriety Neo): "Help now", "i" (see utils/InfoUtils.kt), and in the overflow menu
+    // the badges, the craving log and the personal reasons of this entry.
     override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
-        menuInflater.inflate(R.menu.menu_info, menu)
+        menuInflater.inflate(R.menu.menu_summary, menu)
         return true
     }
 
-    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean =
-        handleInfoMenuItem(item.itemId, R.string.summary, R.string.info_summary) || super.onOptionsItemSelected(item)
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.help_now -> openHelpNow(addiction)
+            R.id.cravings -> openForThisEntry(Cravings::class.java)
+            R.id.badges -> openForThisEntry(Badges::class.java)
+            R.id.reasons -> showEditReasonsDialog(addiction) {}
+            else -> return handleInfoMenuItem(item.itemId, R.string.summary, R.string.info_summary) ||
+                super.onOptionsItemSelected(item)
+        }
+        return true
+    }
 }

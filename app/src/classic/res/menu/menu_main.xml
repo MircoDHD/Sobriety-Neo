@@ -4,6 +4,13 @@
     tools:context="com.katiearose.sobriety.activities.Main">
 
     <!-- "i": explains this screen (Sobriety Neo) -->
+    <!-- Sobriety Neo: "Help now" screen for a moment of strong craving -->
+    <item
+        android:id="@+id/help_now"
+        android:title="@string/help_now"
+        android:icon="@drawable/favorite_24px"
+        app:showAsAction="ifRoom"/>
+
     <item
         android:id="@+id/info"
         android:title="@string/info"

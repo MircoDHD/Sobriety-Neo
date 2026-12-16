@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the badges screen (Sobriety Neo), see activities/Badges.kt and shared/Badges.kt. -->
+<resources>
+    <string name="badges">Badges</string>
+    <string name="badges_count">%1$d of %2$d badges earned</string>
+    <string name="badge_earned_on">Earned on %s</string>
+    <string name="badge_earned">Earned</string>
+    <string name="badge_progress">%d%% done</string>
+
+    <string name="badge_first_day">First day</string>
+    <string name="badge_first_day_text">Reach 1 day in a row.</string>
+    <string name="badge_one_week">One week</string>
+    <string name="badge_one_week_text">Reach 1 week in a row.</string>
+    <string name="badge_one_month">One month</string>
+    <string name="badge_one_month_text">Reach 1 month in a row.</string>
+    <string name="badge_three_months">Three months</string>
+    <string name="badge_three_months_text">Reach 3 months in a row.</string>
+    <string name="badge_six_months">Half a year</string>
+    <string name="badge_six_months_text">Reach 6 months in a row.</string>
+    <string name="badge_one_year">One year</string>
+    <string name="badge_one_year_text">Reach 1 year in a row.</string>
+    <string name="badge_two_years">Two years</string>
+    <string name="badge_two_years_text">Reach 2 years in a row.</string>
+    <string name="badge_five_years">Five years</string>
+    <string name="badge_five_years_text">Reach 5 years in a row.</string>
+    <string name="badge_personal_best">Personal best</string>
+    <string name="badge_personal_best_text">Beat your longest earlier attempt (and at least 1 day).</string>
+    <string name="badge_comeback">Comeback</string>
+    <string name="badge_comeback_text">Reach 1 week again after a relapse or a restart.</string>
+    <string name="badge_first_craving">Paying attention</string>
+    <string name="badge_first_craving_text">Log your first craving.</string>
+    <string name="badge_ten_cravings">Pattern finder</string>
+    <string name="badge_ten_cravings_text">Log 10 cravings.</string>
+    <string name="badge_reasons">Know your why</string>
+    <string name="badge_reasons_text">Write down your reasons for quitting.</string>
+    <string name="badge_seven_notes">Journal</string>
+    <string name="badge_seven_notes_text">Write 7 daily notes.</string>
+
+    <string name="info_badges">Badges reward steps on your way. They are worked out from your data each time you open this screen, nothing extra is stored.\n\nTime badges count your longest run so far, also from earlier attempts, so a relapse never takes a badge away. \"Personal best\" and \"Comeback\" are for the attempts after the first one. Other badges are for using the tools that help: logging cravings, writing down your reasons and daily notes.\n\nIf you change the history, the badges follow the changed data.</string>
+</resources>

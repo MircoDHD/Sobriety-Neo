@@ -4,6 +4,28 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
+## Next version (not released yet)
+
+### Added
+- **"Help now" screen (both variants):** for a moment of strong craving. A 15 minute timer to put
+  off the decision, a slow breathing exercise (in 4 s, hold 4 s, out 6 s) with a growing and
+  shrinking circle, the user's own reasons for quitting, ideas to do something else and a quick way
+  to log the craving. Opened from the heart in the top bar of the main screen (all entries), from
+  the summary of an entry and from the relapse sheet ("Only a craving? Get help now")
+  (`activities/HelpNow.kt`).
+- **Personal reasons per entry:** one reason per line, edited on the "Help now" screen or from the
+  summary menu. New JSON key `reasons` (appended; older files read as an empty list).
+- **Craving log per entry:** when (now or a picked moment), how strong (1 to 10), an optional
+  trigger with suggestion chips, and a note. The log screen shows the totals, the last 7 days, the
+  average strength and the most common triggers; tap a craving to delete it. Logging a craving never
+  changes the counter. New JSON key `cravings` (appended) (`activities/Cravings.kt`,
+  `utils/CravingDialogs.kt`, `shared/.../Cravings.kt`).
+- **Badges per entry:** 14 badges, worked out from the data each time (nothing extra stored): time
+  badges for the longest run so far (1 day up to 5 years; a relapse never takes one away), personal
+  best, comeback after a relapse, first and ten logged cravings, written reasons and seven daily
+  notes. Opened from the summary menu (`activities/Badges.kt`, `shared/.../Badges.kt` with tests).
+- Tutorial topic "Hard moments" and explanations behind the (i) of the new screens.
+
 ## v11.1.0 - relapse at any time, widgets, tutorials, notifications, app lock
 
 ### Added

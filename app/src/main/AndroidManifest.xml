@@ -31,6 +31,19 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Sobriety">
         <activity android:name=".activities.Tutorial" android:exported="false" />
+        <!-- Sobriety Neo: "Help now" screen and craving log -->
+        <activity
+            android:name=".activities.HelpNow"
+            android:exported="false"
+            android:label="@string/help_now" />
+        <activity
+            android:name=".activities.Cravings"
+            android:exported="false"
+            android:label="@string/cravings" />
+        <activity
+            android:name=".activities.Badges"
+            android:exported="false"
+            android:label="@string/badges" />
         <!-- Sobriety Neo: statistics with charts (both UI variants) -->
         <activity
             android:name=".activities.Statistics"

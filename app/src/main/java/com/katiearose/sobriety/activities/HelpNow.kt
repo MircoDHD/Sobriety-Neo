@@ -1,0 +1,282 @@
+package com.katiearose.sobriety.activities
+
+import android.content.Intent
+import android.graphics.Typeface
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.StyleSpan
+import android.os.Bundle
+import android.os.CountDownTimer
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import com.katiearose.sobriety.R
+import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
+import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
+import com.katiearose.sobriety.utils.handleInfoMenuItem
+import com.katiearose.sobriety.utils.showEditReasonsDialog
+import com.katiearose.sobriety.utils.showLogCravingSheet
+import com.katiearose.sobriety.utils.withChosenTracker
+import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.utils.write
+import kotlin.random.Random
+
+/**
+ * "Help now" screen (Sobriety Neo): support for a moment of strong craving.
+ *
+ * Parts, top to bottom: a 15 minute "wait it out" timer, a slow breathing exercise (in 4 s,
+ * hold 4 s, out 6 s), the user's own reasons for quitting, ideas to do something else, and a
+ * quick way to log the craving.
+ *
+ * Opened for one entry (extra [Main.EXTRA_ADDICTION_POSITION], from the summary screen or the
+ * relapse sheet) or for all entries (no extra, from the main screen). With all entries the
+ * reasons of every entry are shown, and logging asks which entry the craving belongs to.
+ *
+ * Nothing on this screen is sent anywhere. The timer and the breathing only run while the screen
+ * is visible; the timer's end moment survives a screen rotation.
+ */
+class HelpNow : AppCompatActivity() {
+
+    private companion object {
+        const val WAIT_MILLIS = 15 * 60 * 1000L
+        const val STATE_WAIT_END = "wait_end_elapsed"
+        const val STATE_WAIT_DONE = "wait_done"
+        const val STATE_BREATHING = "breathing"
+        const val STATE_IDEA = "idea"
+
+        /** Breathing pattern: (text, duration in ms, circle scale at the end of the phase). */
+        val BREATH_PHASES = listOf(
+            Triple(R.string.help_breathe_in, 4000L, 1.0f),
+            Triple(R.string.help_breathe_hold, 4000L, 1.0f),
+            Triple(R.string.help_breathe_out, 6000L, 0.5f)
+        )
+        const val CIRCLE_MIN_SCALE = 0.5f
+    }
+
+    private lateinit var binding: ActivityHelpNowBinding
+
+    /** The entry this screen was opened for, or null for "all entries". */
+    private var addiction: Addiction? = null
+
+    // --- 15 minute timer -----------------------------------------------------------------------
+    /** End of the timer in [SystemClock.elapsedRealtime] (not changed by the user's clock), 0 = off. */
+    private var waitEndElapsed = 0L
+    private var waitDone = false
+    private var countDown: CountDownTimer? = null
+
+    // --- Breathing -----------------------------------------------------------------------------
+    private var breathing = false
+    private var phaseIndex = 0
+    private val breathHandler = Handler(Looper.getMainLooper())
+    private val nextPhase = object : Runnable {
+        override fun run() {
+            val (text, duration, scale) = BREATH_PHASES[phaseIndex]
+            binding.breathPhase.setText(text)
+            binding.breathCircle.animate().scaleX(scale).scaleY(scale).setDuration(duration).start()
+            phaseIndex = (phaseIndex + 1) % BREATH_PHASES.size
+            breathHandler.postDelayed(this, duration)
+        }
+    }
+
+    // --- Distraction ideas ---------------------------------------------------------------------
+    private lateinit var ideas: Array<String>
+    private var ideaIndex = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        applyThemes()
+        super.onCreate(savedInstanceState)
+        binding = ActivityHelpNowBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        // Date / time pickers of the craving sheet that survived a rotation lost their callback.
+        dismissOrphanedMomentPickers()
+        title = getString(R.string.help_now)
+
+        // The list may be empty if Android restarted only this screen; load it from disk then.
+        if (Trackers.ensureLoaded(this)) CacheHandler(this).write()
+        val position = intent.getIntExtra(Main.EXTRA_ADDICTION_POSITION, -1)
+        addiction = Main.addictions.getOrNull(position)
+
+        ideas = resources.getStringArray(R.array.help_distraction_ideas)
+        ideaIndex = savedInstanceState?.getInt(STATE_IDEA, -1)?.takeIf { it in ideas.indices }
+            ?: Random.nextInt(ideas.size)
+        showIdea()
+        binding.btnAnotherIdea.setOnClickListener {
+            // Always a different idea than the one shown.
+            ideaIndex = (ideaIndex + 1 + Random.nextInt(ideas.size - 1)) % ideas.size
+            showIdea()
+        }
+
+        waitEndElapsed = savedInstanceState?.getLong(STATE_WAIT_END) ?: 0L
+        waitDone = savedInstanceState?.getBoolean(STATE_WAIT_DONE) ?: false
+        checkRestoredWait()
+        binding.btnWait.setOnClickListener {
+            if (waitEndElapsed > 0L) stopWait(done = false)
+            else {
+                waitEndElapsed = SystemClock.elapsedRealtime() + WAIT_MILLIS
+                waitDone = false
+                startWaitTicker()
+            }
+        }
+        showWaitState()
+
+        breathing = savedInstanceState?.getBoolean(STATE_BREATHING) ?: false
+        binding.btnBreathe.setOnClickListener {
+            breathing = !breathing
+            if (breathing) startBreathing() else stopBreathing()
+        }
+
+        binding.btnEditReasons.setOnClickListener {
+            withChosenTracker(addiction) { showEditReasonsDialog(it) { showReasons() } }
+        }
+        binding.btnLogCraving.setOnClickListener {
+            withChosenTracker(addiction) { showLogCravingSheet(it) }
+        }
+        binding.btnOpenCravings.setOnClickListener {
+            withChosenTracker(addiction) { chosen ->
+                val index = Main.addictions.indexOfFirst { it === chosen }
+                if (index >= 0) startActivity(
+                    Intent(this, Cravings::class.java).putExtra(Main.EXTRA_ADDICTION_POSITION, index)
+                )
+            }
+        }
+        showReasons()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (waitEndElapsed > 0L) startWaitTicker()
+        if (breathing) startBreathing()
+        // Reasons may have been changed on another screen.
+        showReasons()
+    }
+
+    override fun onPause() {
+        countDown?.cancel()
+        countDown = null
+        breathHandler.removeCallbacks(nextPhase)
+        binding.breathCircle.animate().cancel()
+        super.onPause()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putLong(STATE_WAIT_END, waitEndElapsed)
+        outState.putBoolean(STATE_WAIT_DONE, waitDone)
+        outState.putBoolean(STATE_BREATHING, breathing)
+        outState.putInt(STATE_IDEA, ideaIndex)
+    }
+
+    // --- Timer ---------------------------------------------------------------------------------
+
+    private fun startWaitTicker() {
+        countDown?.cancel()
+        val left = waitEndElapsed - SystemClock.elapsedRealtime()
+        if (left <= 0L) return stopWait(done = true)
+        countDown = object : CountDownTimer(left, 1000L) {
+            override fun onTick(millisUntilFinished: Long) = showWaitState()
+            override fun onFinish() = stopWait(done = true)
+        }.start()
+        showWaitState()
+    }
+
+    private fun stopWait(done: Boolean) {
+        val wasRunning = waitEndElapsed > 0L
+        countDown?.cancel()
+        countDown = null
+        waitEndElapsed = 0L
+        waitDone = done
+        showWaitState()
+        // The countdown text is not a live region (it would be read every second); say only
+        // once that the time is over.
+        if (done && wasRunning) binding.waitStatus.announceForAccessibility(getString(R.string.help_wait_done))
+    }
+
+    /**
+     * Checks a timer restored after a rotation or a process restart: one that ended meanwhile is
+     * shown as done; an impossible one (more than 15 minutes left, e.g. after a reboot, which
+     * resets the elapsed-time clock) is reset.
+     */
+    private fun checkRestoredWait() {
+        if (waitEndElapsed <= 0L) return
+        val left = waitEndElapsed - SystemClock.elapsedRealtime()
+        if (left > WAIT_MILLIS) stopWait(done = false)
+        else if (left <= 0L) stopWait(done = true)
+    }
+
+    private fun showWaitState() {
+        val running = waitEndElapsed > 0L
+        binding.btnWait.setText(if (running) R.string.help_wait_stop else R.string.help_wait_start)
+        binding.waitStatus.visibility = if (running || waitDone) View.VISIBLE else View.GONE
+        if (running) {
+            // Round up, so the display never shows 0:00 while time is left.
+            val seconds = ((waitEndElapsed - SystemClock.elapsedRealtime()).coerceAtLeast(0L) + 999L) / 1000L
+            binding.waitStatus.text = getString(R.string.help_wait_left, "%d:%02d".format(seconds / 60, seconds % 60))
+        } else if (waitDone) {
+            binding.waitStatus.setText(R.string.help_wait_done)
+        }
+    }
+
+    // --- Breathing -----------------------------------------------------------------------------
+
+    private fun startBreathing() {
+        breathHandler.removeCallbacks(nextPhase)
+        binding.btnBreathe.setText(R.string.help_breathe_stop)
+        // Always start with "breathe in" from the small circle.
+        phaseIndex = 0
+        binding.breathCircle.animate().cancel()
+        binding.breathCircle.scaleX = CIRCLE_MIN_SCALE
+        binding.breathCircle.scaleY = CIRCLE_MIN_SCALE
+        breathHandler.post(nextPhase)
+    }
+
+    private fun stopBreathing() {
+        breathHandler.removeCallbacks(nextPhase)
+        binding.breathCircle.animate().scaleX(CIRCLE_MIN_SCALE).scaleY(CIRCLE_MIN_SCALE).setDuration(600L).start()
+        binding.breathPhase.setText(R.string.help_breathe_ready)
+        binding.btnBreathe.setText(R.string.help_breathe_start)
+    }
+
+    // --- Reasons and ideas ---------------------------------------------------------------------
+
+    /**
+     * Shows the reasons as a bulleted list. For all entries, each entry with reasons gets its own
+     * heading; entries without reasons are left out.
+     */
+    private fun showReasons() {
+        val single = addiction
+        val text = SpannableStringBuilder()
+        fun bullets(reasons: List<String>) = reasons.filter { it.isNotBlank() }.joinToString("\n") { "• $it" }
+        if (single != null) {
+            text.append(bullets(single.reasons))
+        } else {
+            for (entry in Main.addictions.filter { e -> e.reasons.any { it.isNotBlank() } }) {
+                if (text.isNotEmpty()) text.append("\n\n")
+                // The entry's name as a bold heading above its reasons.
+                text.append(entry.name, StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                text.append("\n").append(bullets(entry.reasons))
+            }
+        }
+        binding.reasonsText.text = if (text.isEmpty()) getString(R.string.help_reasons_empty) else text
+    }
+
+    private fun showIdea() {
+        binding.ideaText.text = ideas[ideaIndex]
+    }
+
+    // --- Menu ----------------------------------------------------------------------------------
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_info, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        handleInfoMenuItem(item.itemId, R.string.help_now, R.string.info_help_now) || super.onOptionsItemSelected(item)
+}

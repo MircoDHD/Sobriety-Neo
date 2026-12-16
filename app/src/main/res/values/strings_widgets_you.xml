@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample preview texts for the Material You home screen widgets (Sobriety Neo). -->
+<resources>
+    <string name="widget_preview_label">Your entry</string>
+    <string name="widget_preview_next">Next: 1 month</string>
+</resources>

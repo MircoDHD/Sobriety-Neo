@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dynamic Material You colours for the home screen widgets on Android 12+ (API 31+), light mode.
+  Classic on API 26–30 keeps values/colors.xml unchanged.
+  Contrast ratios (WCAG AA requires >= 4.5:1 for normal text, >= 3:1 for large text):
+  - widget_text (system_accent1_600, tone 40) on widget_background (system_accent2_50, tone 95): ~5.7:1
+  - widget_text_secondary (system_neutral2_700, tone 30) on widget_background (tone 95): ~8.2:1
+-->
+<resources>
+    <color name="widget_background">@android:color/system_accent2_50</color>
+    <color name="widget_text">@android:color/system_accent1_600</color>
+    <color name="widget_text_secondary">@android:color/system_neutral2_700</color>
+</resources>

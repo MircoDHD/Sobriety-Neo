@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Base root style for home screen widgets on API 26–30 (classic). Intentionally empty so
+  API 26–30 keeps its existing behaviour; values-v31/styles_widgets.xml enables clipToOutline.
+-->
+<resources>
+    <style name="Widget.Sobriety.WidgetRoot" parent="" />
+</resources>

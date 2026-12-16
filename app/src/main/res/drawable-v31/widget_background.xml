@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rounded background of the home screen widget on Android 12+ (API 31+): dynamic Material You
+  colour and the launcher's standard widget corner radius. Classic on API 26–30 keeps
+  drawable/widget_background.xml with a fixed 20dp radius.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_background" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

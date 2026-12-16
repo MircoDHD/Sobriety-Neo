@@ -101,12 +101,16 @@ open class StreakWidget : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, variant.layout)
 
             // Tapping the widget opens the app (an immutable intent, as Android 12+ requires).
+            // The three home widgets use @android:id/background on their root so Android 12+
+            // launchers recognize and clip the rounded background; the cover widget keeps
+            // widget_root untouched.
             val open = PendingIntent.getActivity(
                 context, 0,
                 Intent(context, Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            views.setOnClickPendingIntent(R.id.widget_root, open)
+            val rootId = if (variant == Variant.COVER) R.id.widget_root else android.R.id.background
+            views.setOnClickPendingIntent(rootId, open)
 
             // Without settings (a cover screen or launcher that skips the set-up screen) the first
             // entry is shown, without a name. With settings, the chosen entry.

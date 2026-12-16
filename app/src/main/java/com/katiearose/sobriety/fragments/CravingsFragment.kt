@@ -1,0 +1,173 @@
+package com.katiearose.sobriety.fragments
+
+import android.annotation.SuppressLint
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import com.katiearose.sobriety.activities.Main
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.katiearose.sobriety.R
+import com.katiearose.sobriety.databinding.ActivityCravingsBinding
+import com.katiearose.sobriety.databinding.ListItemCravingBinding
+import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.Craving
+import com.katiearose.sobriety.shared.cravingSummary
+import com.katiearose.sobriety.shared.deleteCraving
+import com.katiearose.sobriety.utils.formatMoment
+import com.katiearose.sobriety.utils.showConfirmDialog
+import com.katiearose.sobriety.utils.showLogCravingSheet
+import com.katiearose.sobriety.utils.write
+import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.bindEntrySelector
+import com.katiearose.sobriety.utils.selectedEntry
+import java.text.NumberFormat
+
+/**
+ * Craving log (Sobriety Neo): a summary card (counts, average strength, most common triggers) and
+ * the logged cravings, newest first. "+" logs a new one, tapping one deletes it (after a
+ * confirmation).
+ *
+ * Shown by the [com.katiearose.sobriety.activities.Cravings] screen for one entry (argument
+ * [ARG_POSITION]) and as a section of the new main screen, where an entry selector at the top
+ * chooses the entry (remembered, see EntrySelection.kt).
+ */
+class CravingsFragment : Fragment() {
+
+    companion object {
+        /** Int argument: position in [Main.addictions]; missing or -1 = with entry selector. */
+        const val ARG_POSITION = "position"
+        private const val PREF_SELECTED = "cravings_selected_entry"
+
+        fun newInstance(position: Int = -1) = CravingsFragment().apply {
+            arguments = Bundle().apply { putInt(ARG_POSITION, position) }
+        }
+    }
+
+    private lateinit var binding: ActivityCravingsBinding
+    /** The entry shown, or null if there are no entries at all. */
+    private var addiction: Addiction? = null
+    private val adapter = CravingAdapter()
+    private val withSelector get() = (arguments?.getInt(ARG_POSITION, -1) ?: -1) < 0
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        binding = ActivityCravingsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (Trackers.ensureLoaded(requireContext())) CacheHandler(requireContext()).write()
+        binding.cravingList.layoutManager = LinearLayoutManager(requireContext())
+        binding.cravingList.adapter = adapter
+        binding.addCravingFab.setOnClickListener {
+            addiction?.let { (requireActivity() as AppCompatActivity).showLogCravingSheet(it) { update() } }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Data or entries may have changed elsewhere; also the place to pick the entry.
+        addiction = if (withSelector) requireContext().selectedEntry(PREF_SELECTED)
+            else Main.addictions.getOrNull(arguments?.getInt(ARG_POSITION, -1) ?: -1)
+        bindSelector()
+        update()
+    }
+
+    /** Shows the entry selector (section only) for the current entry; choosing another updates the list. */
+    private fun bindSelector() {
+        binding.entrySelector.visibility = if (withSelector && addiction != null) View.VISIBLE else View.GONE
+        binding.addCravingFab.visibility = if (addiction == null) View.GONE else View.VISIBLE
+        if (!withSelector) return
+        binding.entrySelector.bindEntrySelector(PREF_SELECTED, addiction) { chosen ->
+            addiction = chosen
+            bindSelector()
+            update()
+        }
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun update() {
+        val entry = addiction
+        adapter.items = entry?.cravings?.asReversed()?.toList().orEmpty()
+        adapter.notifyDataSetChanged()
+        binding.cravingEmpty.setText(if (entry == null) R.string.help_no_entries else R.string.craving_empty)
+        binding.cravingEmpty.visibility = if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun confirmDelete(craving: Craving) {
+        requireContext().showConfirmDialog(getString(R.string.delete), getString(R.string.craving_delete_confirm)) {
+            addiction?.deleteCraving(craving)
+            CacheHandler(requireContext()).write()
+            update()
+        }
+    }
+
+    /** Text lines of the summary card at the top of the list. */
+    private fun summaryLines(): Triple<String, String, String?> {
+        val s = addiction?.cravingSummary(System.currentTimeMillis()) ?: return Triple("", "", null)
+        val counts = getString(R.string.craving_summary_counts, s.total, s.lastSevenDays)
+        val format = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }
+        val average = s.averageIntensity?.let {
+            getString(R.string.craving_summary_average, format.format(it), Craving.MAX_INTENSITY)
+        }.orEmpty()
+        val triggers = s.topTriggers.takeIf { it.isNotEmpty() }?.let { list ->
+            getString(R.string.craving_summary_triggers,
+                list.joinToString(", ") { (name, count) -> getString(R.string.craving_trigger_count, name, count) })
+        }
+        return Triple(counts, average, triggers)
+    }
+
+    /** Position 0 is the summary card (if there are cravings), then one row per craving. */
+    private inner class CravingAdapter : RecyclerView.Adapter<CravingAdapter.Holder>() {
+        var items: List<Craving> = emptyList()
+
+        private fun hasHeader() = items.isNotEmpty()
+
+        override fun getItemCount() = if (hasHeader()) items.size + 1 else 0
+        override fun getItemViewType(position: Int) = if (position == 0) 0 else 1
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+            Holder(ListItemCravingBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+        override fun onBindViewHolder(holder: Holder, position: Int) {
+            val b = holder.b
+            if (position == 0) {
+                // Summary card: no bar, no click.
+                val (counts, average, triggers) = summaryLines()
+                b.cravingLine1.text = counts
+                b.cravingStrength.text = ""
+                b.cravingBar.visibility = View.GONE
+                b.cravingLine2.text = average
+                b.cravingLine2.visibility = if (average.isEmpty()) View.GONE else View.VISIBLE
+                b.cravingLine3.text = triggers
+                b.cravingLine3.visibility = if (triggers == null) View.GONE else View.VISIBLE
+                b.root.setOnClickListener(null)
+                b.root.isClickable = false
+                return
+            }
+            val craving = items[position - 1]
+            b.cravingLine1.text = requireContext().formatMoment(craving.timeMillis)
+            b.cravingStrength.text = getString(R.string.craving_intensity_short, craving.intensity, Craving.MAX_INTENSITY)
+            b.cravingBar.visibility = View.VISIBLE
+            b.cravingBar.max = Craving.MAX_INTENSITY
+            b.cravingBar.progress = craving.intensity
+            b.cravingLine2.text = craving.trigger
+            b.cravingLine2.visibility = if (craving.trigger.isEmpty()) View.GONE else View.VISIBLE
+            b.cravingLine3.text = craving.note
+            b.cravingLine3.visibility = if (craving.note.isEmpty()) View.GONE else View.VISIBLE
+            b.root.setOnClickListener { confirmDelete(craving) }
+            // Screen readers say "double tap to delete" instead of only "double tap to activate".
+            ViewCompat.replaceAccessibilityAction(b.root, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.delete), null)
+        }
+
+        inner class Holder(val b: ListItemCravingBinding) : RecyclerView.ViewHolder(b.root)
+    }
+}

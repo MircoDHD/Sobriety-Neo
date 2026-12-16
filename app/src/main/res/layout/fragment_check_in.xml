@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One page (tab) of the main screen: a list of tracker cards. -->
+<!-- "Check-in" section of the new main screen (Sobriety Neo), see fragments/CheckInFragment.kt. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list"
+        android:id="@+id/check_in_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:paddingTop="4dp"
-        android:paddingBottom="88dp" />
+        android:paddingBottom="16dp" />
 
     <TextView
-        android:id="@+id/empty"
+        android:id="@+id/check_in_empty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
-        android:paddingStart="30dp"
-        android:paddingEnd="30dp"
-        android:text="@string/tab_empty"
+        android:padding="30dp"
+        android:text="@string/help_no_entries"
         android:visibility="gone" />
 </FrameLayout>

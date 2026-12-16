@@ -1,25 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Badges of one entry (Sobriety Neo), see activities/Badges.kt. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Badges of one entry (Sobriety Neo), see activities/Badges.kt and utils/BadgeViews.kt. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     tools:context=".activities.Badges">
 
-    <TextView
-        android:id="@+id/badges_count"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="12dp"
-        android:textSize="@dimen/text_size_medium"
-        android:textStyle="bold"
-        tools:text="5 of 14 badges earned" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/badge_list"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:orientation="vertical"
         android:paddingStart="6dp"
-        android:paddingEnd="6dp" />
-</LinearLayout>
+        android:paddingEnd="6dp">
+
+        <TextView
+            android:id="@+id/badges_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold"
+            tools:text="5 of 14 badges earned" />
+
+        <LinearLayout
+            android:id="@+id/badge_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

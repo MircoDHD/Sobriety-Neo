@@ -12,6 +12,14 @@
     <string name="check_in_delete_confirm">Delete the check-in of %s (mood and note)?</string>
     <string name="check_in_mood_line">Mood: %s</string>
 
+    <string name="check_in_write_note">Write a note</string>
+    <string name="check_in_history">All days</string>
+    <string name="check_in_stats_line">Check-ins in a row: %1$d · average %2$s of %3$d</string>
+    <string name="check_in_question_with_mood">How do you feel today? %s</string>
+    <string name="check_in_question_open">How do you feel today?</string>
+    <string name="check_in_saved">Saved for today.</string>
+    <string name="info_section_check_in">Your daily check-in for every entry: tap a face to save today\'s mood right away, tap it again to remove it.\n\n\"Write a note\" adds a note for today, \"All days\" shows every check-in of the entry with its notes.\n\nBelow the faces you see how many days in a row you checked in and your average mood of the last 7 days. An optional daily reminder can be turned on in the settings.</string>
+
     <!-- Reminder (Settings → Notifications) -->
     <string name="check_in_reminder">Daily check-in reminder</string>
     <string name="check_in_reminder_summary">A reminder once a day if you have not checked in yet</string>

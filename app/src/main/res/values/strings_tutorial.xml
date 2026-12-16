@@ -27,7 +27,7 @@
     <string name="tutorial_topic_help_title">Hard moments</string>
     <string name="tutorial_topic_help_summary">Help now, craving log, daily check-in, your reasons and badges.</string>
     <string name="tutorial_help_p1_title">Help now</string>
-    <string name="tutorial_help_p1_body">When a craving gets strong, tap the heart at the top of the main screen. You find a 15 minute timer, a slow breathing exercise, your own reasons and ideas to do something else. The relapse sheet links there too.</string>
+    <string name="tutorial_help_p1_body">When a craving gets strong, open Help now: the heart at the bottom of the main screen (in the classic look: at the top). You find a 15 minute timer, a slow breathing exercise, your own reasons and ideas to do something else. The relapse sheet links there too.</string>
     <string name="tutorial_help_p2_title">Craving log and reasons</string>
     <string name="tutorial_help_p2_body">Write down when an urge came, how strong it was and what triggered it. Over time you see your most common triggers. In the summary of an entry (tap its card), the menu at the top opens the craving log and lets you write down your reasons. The notes button of an entry opens the daily check-in: your mood and a short note, with an optional daily reminder.</string>
     <string name="tutorial_help_p3_title">Badges</string>
@@ -52,7 +52,7 @@
     <string name="tutorial_history_p2_title">Past and forgotten relapses</string>
     <string name="tutorial_history_p2_body">When logging a relapse from a card, the relapse sheet lets you choose another date and time if it happened earlier. Inside the timeline, tap the + button anytime to add a forgotten relapse.</string>
     <string name="tutorial_history_p3_title">Statistics and charts</string>
-    <string name="tutorial_history_p3_body">Tap the bar chart icon on the main screen to open your statistics. Compare your current streak, longest streak, total clean time and monthly or per-attempt charts for one entry or all entries together.</string>
+    <string name="tutorial_history_p3_body">Open your statistics with Progress at the bottom of the main screen (in the classic look: the bar chart icon at the top). Compare your current streak, longest streak, total clean time and monthly or per-attempt charts for one entry or all entries together.</string>
 
     <!-- Topic c: Savings -->
     <string name="tutorial_topic_savings_title">Savings</string>
@@ -71,15 +71,15 @@
     <string name="tutorial_milestones_p2_body_neo">On each card, the progress ring fills up towards your next milestone with your full days inside. Open Milestones for per-goal progress bars and target dates, or tap the card for a summary with bars for every time unit.</string>
     <string name="tutorial_milestones_p2_body_classic">Open Milestones to see a progress bar and the target date for every goal. Tapping a card on the main screen also opens a summary with progress bars for each unit of time.</string>
 
-    <!-- Topic e: Looks and tabs (Neo) / Display options (Classic) -->
-    <string name="tutorial_topic_looks_title_neo">Looks and tabs</string>
-    <string name="tutorial_topic_looks_summary_neo">Adjust display options, card buttons, tabs and sort order.</string>
+    <!-- Topic e: Looks and filters (Neo) / Display options (Classic) -->
+    <string name="tutorial_topic_looks_title_neo">Looks and filters</string>
+    <string name="tutorial_topic_looks_summary_neo">Adjust display options, card buttons, sections, filters and sort order.</string>
     <string name="tutorial_looks_p1_title_neo">Per-entry display options</string>
     <string name="tutorial_looks_p1_body_neo">Tap the tune icon on a card (or hold the card) to open its display options. Choose between the running counter, a countdown to the next milestone, or both, and adjust how many time units are shown.</string>
     <string name="tutorial_looks_p2_title_neo">Hideable card buttons</string>
     <string name="tutorial_looks_p2_body_neo">In the same display options dialog, uncheck any card buttons you do not need to keep your cards clean. Display options and the Relapse button stay accessible so you can show hidden buttons again anytime.</string>
-    <string name="tutorial_looks_p3_title_neo">Tabs and card sorting</string>
-    <string name="tutorial_looks_p3_body_neo">Use Manage tabs to group entries into swipeable tabs filled automatically by priority or status, by hand, or both. In Settings, you can also change the card sort order inside tabs and switch themes, including true-black AMOLED.</string>
+    <string name="tutorial_looks_p3_title_neo">Sections, filters and sorting</string>
+    <string name="tutorial_looks_p3_body_neo">Swipe left and right or tap the symbols at the bottom to switch sections; turn off the ones you do not need in Settings → Features. Above the cards, choose a filter; Manage filters groups entries automatically by priority or status, by hand, or both. In Settings you can also change the card sort order and switch themes, including true-black AMOLED.</string>
 
     <string name="tutorial_topic_looks_title_classic">Display options</string>
     <string name="tutorial_topic_looks_summary_classic">Choose counter or countdown and adjust precision per entry.</string>

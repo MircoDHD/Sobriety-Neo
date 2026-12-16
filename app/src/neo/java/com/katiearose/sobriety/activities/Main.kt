@@ -1,69 +1,67 @@
 package com.katiearose.sobriety.activities
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
+import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.SimpleItemAnimator
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.tabs.TabLayoutMediator
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.TrackerCardAdapter
 import com.katiearose.sobriety.databinding.ActivityMainBinding
-import com.katiearose.sobriety.databinding.PageTrackerListBinding
+import com.katiearose.sobriety.fragments.CheckInFragment
+import com.katiearose.sobriety.fragments.CountersFragment
+import com.katiearose.sobriety.fragments.CravingsFragment
+import com.katiearose.sobriety.fragments.HelpNowFragment
+import com.katiearose.sobriety.fragments.StatisticsFragment
+import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.CardButtons
 import com.katiearose.sobriety.shared.DisplaySettings
-import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
-import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
-import com.katiearose.sobriety.utils.openHelpNow
-import com.katiearose.sobriety.utils.handleCheckInIntent
 import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.TabStore
 import com.katiearose.sobriety.utils.Trackers
-import com.katiearose.sobriety.utils.TrackerTab
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.dismissOrphanedMomentPickers
+import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.shouldShowTutorialOnStart
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.showDisplayOptionsDialog
 import com.katiearose.sobriety.utils.showInfo
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.write
-import com.katiearose.sobriety.utils.Feature
-import com.katiearose.sobriety.utils.isFeatureOn
 
 /**
  * Main screen of the NEW user interface (flavor "neo"). The classic main screen is in
  * src/classic/.../activities/Main.kt; both share everything in src/main.
  *
- * Layout: swipeable tabs. The first tab "All" shows every tracker (can be hidden in the
- * settings); the other tabs are defined by the user (see [TabStore] and the Tabs screen) and are
- * filled automatically by a rule (e.g. "high priority"), by hand, or both. The cards inside a tab
- * are sorted as chosen in the settings.
+ * Layout: sections that are switched by swiping left / right or with the symbols at the bottom
+ * (see [Section]): the tracker cards ([CountersFragment]), the daily check-in, "Help now", the
+ * craving log and the progress (statistics and badges). Sections of features the user turned off
+ * (Settings → Features) are left out; the counters are always there.
  *
- * Like the classic screen it runs one timer that refreshes the visible counters once per second,
- * only while the screen is visible. Nothing runs in the background.
+ * This activity owns the actions of the tracker cards ([TrackerCardAdapter.Actions]) and the top
+ * bar. The counters section runs the one-second timer, only while it is visible. Nothing runs in
+ * the background.
  */
 class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
@@ -74,41 +72,46 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
         /** All trackers. The list lives in [Trackers] and is shared with every screen. */
         val addictions: ArrayList<Addiction> get() = Trackers.addictions
-
-        private const val SLOW_TICK_MS = 16L
     }
 
-    /** One page of the pager: "All" (tab == null) or a user tab. */
-    private data class Page(val title: String, val tab: TrackerTab?)
+    /**
+     * The sections of the main screen, in their order.
+     *
+     * @property title name in the bottom bar and the top bar
+     * @property icon symbol in the bottom bar
+     * @property info explanation behind the (i) in the top bar while the section is shown
+     * @property feature the feature group that must be on for the section to be shown (null = always)
+     */
+    enum class Section(
+        @StringRes val title: Int,
+        @DrawableRes val icon: Int,
+        @StringRes val info: Int,
+        val feature: Feature?
+    ) {
+        COUNTERS(R.string.section_counters, R.drawable.hourglass_bottom, R.string.info_main_neo, null),
+        CHECK_IN(R.string.section_check_in, R.drawable.mood_24px, R.string.info_section_check_in, Feature.CHECK_IN),
+        HELP(R.string.section_help, R.drawable.favorite_24px, R.string.info_help_now, Feature.HELP_NOW),
+        CRAVINGS(R.string.section_cravings, R.drawable.waves_24px, R.string.info_cravings, Feature.CRAVINGS),
+        PROGRESS(R.string.section_progress, R.drawable.bar_chart_24px, R.string.info_section_progress, Feature.STATISTICS);
 
-    private lateinit var binding: ActivityMainBinding
-    private lateinit var cacheHandler: CacheHandler
-    private val pagesAdapter = PagesAdapter()
-    private var pages: List<Page> = emptyList()
-
-    // One timer for the visible counters (see class comment).
-    private val tickHandler = Handler(Looper.getMainLooper())
-    private val tick = object : Runnable {
-        override fun run() {
-            val started = SystemClock.elapsedRealtime()
-            if (activateDueAddictions()) {
-                cacheHandler.write()
-                refreshAll()
-            } else {
-                currentPageAdapter()?.tick()
-            }
-            tickHandler.postDelayed(this, 1000)
-            val took = SystemClock.elapsedRealtime() - started
-            tickCount++
-            if (took > SLOW_TICK_MS) slowTickCount++
-            if (took > maxTickMs) maxTickMs = took
+        /** A new fragment for this section. */
+        fun createFragment(): Fragment = when (this) {
+            COUNTERS -> CountersFragment()
+            CHECK_IN -> CheckInFragment()
+            HELP -> HelpNowFragment.newInstance()
+            CRAVINGS -> CravingsFragment.newInstance()
+            PROGRESS -> StatisticsFragment.newInstance(showBadges = true)
         }
     }
 
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var cacheHandler: CacheHandler
+    private val sectionsAdapter by lazy { SectionsAdapter() }
+
+    /** The sections shown at the moment (features may be turned off). */
+    private var sections: List<Section> = listOf(Section.COUNTERS)
+
     // Diagnostics (see DiagnosticsLog)
-    private var tickCount = 0
-    private var slowTickCount = 0
-    private var maxTickMs = 0L
     private var createdAt = 0L
     private var startLogged = false
 
@@ -169,22 +172,32 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
         createdAt = SystemClock.elapsedRealtime()
         if (Trackers.ensureLoaded(this)) cacheHandler.write()
-        if (activateDueAddictions()) cacheHandler.write()
+        activateDueAndSave()
 
-        binding.pager.adapter = pagesAdapter
-        TabLayoutMediator(binding.tabs, binding.pager) { tab, position ->
-            tab.text = pages.getOrNull(position)?.title
-        }.attach()
-        binding.addCardButton.setOnClickListener {
-            addNewAddiction.launch(
-                Intent(this, Create::class.java)
-                    .putStringArrayListExtra(EXTRA_NAMES, addictions.mapTo(arrayListOf()) { it.name })
-            )
+        sections = enabledSections()
+        binding.pager.adapter = sectionsAdapter
+        // Keep the neighbouring sections ready, so swiping to them never shows an empty page.
+        binding.pager.offscreenPageLimit = 1
+        binding.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                val section = sections.getOrNull(position) ?: return
+                if (binding.bottomNav.selectedItemId != section.ordinal) binding.bottomNav.selectedItemId = section.ordinal
+                showSectionTitle(section)
+            }
+        })
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            val index = sections.indexOfFirst { it.ordinal == item.itemId }
+            if (index >= 0 && binding.pager.currentItem != index) binding.pager.currentItem = index
+            index >= 0
         }
-        refreshAll()
-        // Opened from the daily check-in reminder: ask for the entry and open its check-in.
-        // After the data is loaded; not again after a rotation or a restart from the recents.
-        if (savedInstanceState == null) handleCheckInIntent(intent)
+        buildBottomNav()
+
+        // Opened from the daily check-in reminder: show the check-in section. Not again after a
+        // rotation or a restart from the recent apps (Android repeats the old intent then).
+        if (savedInstanceState == null && intent.getBooleanExtra(CheckInReminder.EXTRA_CHECK_IN, false) &&
+            intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+            showSection(Section.CHECK_IN)
+        }
     }
 
     override fun onDestroy() {
@@ -192,74 +205,99 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         super.onDestroy()
     }
 
-    /** Rebuilds the list of pages (tabs may have changed) and redraws every card. */
-    @SuppressLint("NotifyDataSetChanged")
+    // ---------------------------------------------------------------------------------------
+    // Sections
+    // ---------------------------------------------------------------------------------------
+
+    /**
+     * The sections whose feature is on, in their order. "Progress" stays while statistics OR
+     * badges are on (it shows whichever of the two is on).
+     */
+    private fun enabledSections(): List<Section> = Section.values().filter {
+        when {
+            it == Section.PROGRESS -> isFeatureOn(Feature.STATISTICS) || isFeatureOn(Feature.BADGES)
+            it.feature == null -> true
+            else -> isFeatureOn(it.feature)
+        }
+    }
+
+    /** Fills the bottom bar with the shown sections; hidden when only the counters are left. */
+    private fun buildBottomNav() {
+        val menu = binding.bottomNav.menu
+        menu.clear()
+        sections.forEach { menu.add(Menu.NONE, it.ordinal, Menu.NONE, it.title).setIcon(it.icon) }
+        binding.bottomNav.visibility = if (sections.size > 1) android.view.View.VISIBLE else android.view.View.GONE
+        sections.getOrNull(binding.pager.currentItem)?.let {
+            binding.bottomNav.selectedItemId = it.ordinal
+            showSectionTitle(it)
+        }
+    }
+
+    /** Switches to [section] if it is shown. */
+    private fun showSection(section: Section) {
+        val index = sections.indexOf(section)
+        if (index >= 0) binding.pager.setCurrentItem(index, false)
+    }
+
+    private fun showSectionTitle(section: Section) {
+        title = if (section == Section.COUNTERS) getString(R.string.app_name) else getString(section.title)
+        invalidateOptionsMenu()
+    }
+
+    /**
+     * Rebuilds the sections when feature switches changed (keeps the current section if it is
+     * still there) and redraws the counters.
+     */
+    private fun updateSections() {
+        val newSections = enabledSections()
+        if (newSections == sections) return
+        val current = sections.getOrNull(binding.pager.currentItem)
+        sections = newSections
+        sectionsAdapter.notifyDataSetChanged()
+        val index = sections.indexOf(current).coerceAtLeast(0)
+        binding.pager.setCurrentItem(index, false)
+        buildBottomNav()
+    }
+
+    /**
+     * The pages of the pager. Each section keeps its id ([Section.ordinal]) when others are
+     * added or removed, so the pager keeps the right fragment for it.
+     */
+    private inner class SectionsAdapter : FragmentStateAdapter(this) {
+        override fun getItemCount() = sections.size
+        override fun createFragment(position: Int) = sections[position].createFragment()
+        override fun getItemId(position: Int) = sections[position].ordinal.toLong()
+        override fun containsItem(itemId: Long) = sections.any { it.ordinal.toLong() == itemId }
+    }
+
+    /** Redraws the cards of the counters section (data, filters or sort order changed). */
     private fun refreshAll() {
-        val tabs = TabStore.load(this)
-        val newPages = ArrayList<Page>()
-        if (TabStore.showAllTab(this) || tabs.isEmpty()) newPages += Page(getString(R.string.tab_all), null)
-        tabs.forEach { newPages += Page(it.name, it) }
-        pages = newPages
-        pagesAdapter.notifyDataSetChanged()
-        binding.tabs.visibility = if (pages.size > 1) View.VISIBLE else View.GONE
-        binding.prompt.visibility = if (addictions.isEmpty()) View.VISIBLE else View.GONE
+        supportFragmentManager.fragments.filterIsInstance<CountersFragment>().forEach { it.refresh() }
     }
 
-    /** The trackers of one page, filtered and sorted. */
-    private fun itemsOf(page: Page): List<Addiction> {
-        val filtered = if (page.tab == null) addictions.toList() else addictions.filter { page.tab.contains(it) }
-        return TabStore.sort(this, filtered, System.currentTimeMillis())
-    }
-
-    /** The card adapter of the page that is visible right now (only that one needs ticking). */
-    private fun currentPageAdapter(): TrackerCardAdapter? {
-        val recycler = binding.pager.getChildAt(0) as? RecyclerView ?: return null
-        val holder = recycler.findViewHolderForAdapterPosition(binding.pager.currentItem) as? PageHolder
-        return holder?.adapter
-    }
-
-    /** Starts waiting trackers whose start time has passed. @return true if one changed */
-    private fun activateDueAddictions(): Boolean {
+    /** Starts waiting trackers whose start time has passed and saves. @return true if one changed */
+    fun activateDueAndSave(): Boolean {
         val now = System.currentTimeMillis()
         var changed = false
         for (addiction in addictions) if (addiction.activateIfDue(now)) changed = true
+        if (changed) cacheHandler.write()
         return changed
     }
 
-    // ---------------------------------------------------------------------------------------
-    // Pages (one RecyclerView of cards per tab)
-    // ---------------------------------------------------------------------------------------
-
-    private inner class PageHolder(val page: PageTrackerListBinding) : RecyclerView.ViewHolder(page.root) {
-        val adapter = TrackerCardAdapter(this@Main, this@Main)
-
-        init {
-            page.list.layoutManager = LinearLayoutManager(this@Main)
-            page.list.adapter = adapter
-            // No flashing when a counter changes every second.
-            (page.list.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
-        }
-    }
-
-    private inner class PagesAdapter : RecyclerView.Adapter<PageHolder>() {
-        override fun getItemCount() = pages.size
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-            PageHolder(PageTrackerListBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-
-        override fun onBindViewHolder(holder: PageHolder, position: Int) {
-            val items = itemsOf(pages[position])
-            holder.adapter.submit(items)
-            holder.page.empty.visibility =
-                if (items.isEmpty() && addictions.isNotEmpty()) View.VISIBLE else View.GONE
-        }
+    /** Opens the screen to add a tracker (the "+" button of the counters section). */
+    fun addTracker() {
+        addNewAddiction.launch(
+            Intent(this, Create::class.java)
+                .putStringArrayListExtra(EXTRA_NAMES, addictions.mapTo(arrayListOf()) { it.name })
+        )
     }
 
     // ---------------------------------------------------------------------------------------
     // Card actions (TrackerCardAdapter.Actions)
     // ---------------------------------------------------------------------------------------
 
-    private fun positionOf(addiction: Addiction) = addictions.indexOf(addiction)
+    // By identity: two entries could have equal content (data class equality).
+    private fun positionOf(addiction: Addiction) = addictions.indexOfFirst { it === addiction }
 
     private fun notTrackedYet(addiction: Addiction) =
         Snackbar.make(binding.root, getString(R.string.not_tracked_yet, addiction.name), Snackbar.LENGTH_SHORT).show()
@@ -409,24 +447,13 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     override fun onResume() {
         super.onResume()
-        // Tabs, sort order, feature switches or data may have been changed on another screen.
-        refreshAll()
+        // Feature switches may have been changed in the settings.
+        updateSections()
         invalidateOptionsMenu()
-        tickHandler.removeCallbacks(tick)
-        tickHandler.post(tick)
         if (!startLogged) {
             startLogged = true
             DiagnosticsLog.event("app_start", "ms" to (SystemClock.elapsedRealtime() - createdAt), "trackers" to addictions.size)
         }
-    }
-
-    override fun onPause() {
-        tickHandler.removeCallbacks(tick)
-        if (tickCount > 0) {
-            DiagnosticsLog.event("ticks", "count" to tickCount, "slow" to slowTickCount, "max_ms" to maxTickMs)
-            tickCount = 0; slowTickCount = 0; maxTickMs = 0L
-        }
-        super.onPause()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -434,18 +461,16 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         return true
     }
 
-    /** Hides the entries of feature groups that are turned off (checked every time it opens). */
+    /** "Manage filters" only belongs to the counters section. */
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.help_now)?.isVisible = isFeatureOn(Feature.HELP_NOW)
-        menu.findItem(R.id.statistics)?.isVisible = isFeatureOn(Feature.STATISTICS)
+        menu.findItem(R.id.manage_tabs)?.isVisible = sections.getOrNull(binding.pager.currentItem) == Section.COUNTERS
         return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        val section = sections.getOrNull(binding.pager.currentItem) ?: Section.COUNTERS
         when (item.itemId) {
-            R.id.help_now -> openHelpNow()
-            R.id.info -> showInfo(R.string.app_name, R.string.info_main_neo)
-            R.id.statistics -> startActivity(Intent(this, Statistics::class.java))
+            R.id.info -> showInfo(if (section == Section.COUNTERS) R.string.app_name else section.title, section.info)
             R.id.manage_tabs -> startActivity(Intent(this, Tabs::class.java))
             R.id.go_to_settings -> goToSettings.launch(Intent(this, Settings::class.java))
             else -> return super.onOptionsItemSelected(item)

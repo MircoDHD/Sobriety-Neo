@@ -26,6 +26,7 @@ import com.katiearose.sobriety.utils.loadAddictionFromIntent
 import com.katiearose.sobriety.utils.getDateFormatPattern
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.moodEmoji
+import com.katiearose.sobriety.utils.addMoodButtons
 import com.katiearose.sobriety.utils.moodName
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.write
@@ -140,21 +141,7 @@ class DailyNotes : AppCompatActivity() {
         dialog.setContentView(sheet.root)
 
         // Mood buttons 1..5; the checked one is the mood (none checked = no mood).
-        val moodButtons = (Mood.MIN..Mood.MAX).associateWith { mood ->
-            MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                id = View.generateViewId()
-                text = moodEmoji(mood)
-                textSize = 22f
-                // Five equal buttons over the full width (each would otherwise be at least 88 dp
-                // wide, and five do not fit on a phone); they stay at least 48 dp high.
-                minWidth = 0
-                minimumWidth = 0
-                setPadding(0, paddingTop, 0, paddingBottom)
-                contentDescription = moodName(mood)
-                sheet.moodGroup.addView(this, android.widget.LinearLayout.LayoutParams(0,
-                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            }
-        }
+        val moodButtons = addMoodButtons(sheet.moodGroup)
         fun chosenMood(): Int? = moodButtons.entries.firstOrNull { it.value.id == sheet.moodGroup.checkedButtonId }?.key
         fun showMoodLabel() {
             sheet.moodLabel.text = chosenMood()?.let { moodName(it) }.orEmpty()

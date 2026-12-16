@@ -3,6 +3,11 @@ package com.katiearose.sobriety.utils
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.DailyNotes
 import com.katiearose.sobriety.activities.Main
@@ -52,3 +57,22 @@ fun Activity.handleCheckInIntent(intent: Intent?) {
         )
     }
 }
+
+/**
+ * Adds one button per mood (1..5, face symbol, read as the word) to [group], equally wide over
+ * the full width (each would otherwise be at least 88 dp wide, and five do not fit on a phone).
+ * @return the buttons by mood
+ */
+fun Context.addMoodButtons(group: MaterialButtonToggleGroup): Map<Int, MaterialButton> =
+    (Mood.MIN..Mood.MAX).associateWith { mood ->
+        MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+            id = View.generateViewId()
+            text = moodEmoji(mood)
+            textSize = 22f
+            minWidth = 0
+            minimumWidth = 0
+            setPadding(0, paddingTop, 0, paddingBottom)
+            contentDescription = moodName(mood)
+            group.addView(this, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+    }

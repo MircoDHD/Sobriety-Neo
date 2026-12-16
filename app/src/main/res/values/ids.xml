@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- View ids created in code (Sobriety Neo). -->
+<resources>
+    <!-- Container of a screen that only hosts one fragment (e.g. HelpNow, Cravings, Statistics). -->
+    <item name="fragment_container" type="id" />
+</resources>

@@ -1,25 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Top bar of the main screen (new UI). -->
+<!-- Top bar of the main screen (new UI). "Help now" and the statistics are sections now. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-
-    <!-- Sobriety Neo: "Help now" screen for a moment of strong craving -->
-    <item
-        android:id="@+id/help_now"
-        android:title="@string/help_now"
-        android:icon="@drawable/favorite_24px"
-        app:showAsAction="ifRoom"/>
 
     <item
         android:id="@+id/info"
         android:title="@string/info"
         android:icon="@drawable/info_24px"
-        app:showAsAction="ifRoom"/>
-
-    <item
-        android:id="@+id/statistics"
-        android:title="@string/statistics"
-        android:icon="@drawable/bar_chart_24px"
         app:showAsAction="ifRoom"/>
 
     <item

@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Craving log of one entry (Sobriety Neo), see activities/Cravings.kt. -->
+<!-- Craving log of one entry (Sobriety Neo), see fragments/CravingsFragment.kt. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activities.Cravings">
 
+    <!-- Entry selector, only in the section of the new main screen (see CravingsFragment.kt). -->
+    <Button
+        android:id="@+id/entry_selector"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="6dp"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/craving_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_below="@id/entry_selector"
         android:clipToPadding="false"
         android:paddingBottom="88dp" />
 

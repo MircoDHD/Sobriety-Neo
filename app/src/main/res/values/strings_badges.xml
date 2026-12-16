@@ -5,6 +5,7 @@
     <string name="badges_count">%1$d of %2$d badges earned</string>
     <string name="badge_earned_on">Earned on %s</string>
     <string name="badge_earned">Earned</string>
+    <string name="badges_choose_entry">Badges: choose an entry above to see its badges.</string>
     <string name="badge_progress">%d%% done</string>
 
     <string name="badge_first_day">First day</string>

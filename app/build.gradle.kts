@@ -1,6 +1,7 @@
 // Build file of the Android app module.
 // The shared (platform independent) code lives in the :shared module.
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -100,15 +101,13 @@ android {
     compileOptions {
         // Core library desugaring lets java.time (used all over the app) work on Android 5 to 7.
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_1_9
-        targetCompatibility = JavaVersion.VERSION_1_9
-    }
-    kotlinOptions {
-        jvmTarget = "9"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         // View binding generates a class per layout (ActivityMainBinding ...), no findViewById.
         viewBinding = true
+        buildConfig = true
     }
     lint {
         // New texts are only written in English; translations are added by contributors.
@@ -116,6 +115,13 @@ android {
     }
     // Package of the code and of the generated R / BuildConfig classes (not the app id!).
     namespace = "com.katiearose.sobriety"
+}
+
+kotlin {
+    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
@@ -133,11 +139,8 @@ dependencies {
     //required for AndroidX Preference library
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs") {
-        version {
-            strictly ("1.2.0") //2.0.0 requires gradle 7.4.0-alpha10
-        }
-    }
+    // Core library desugaring (java.time on Android 5 to 7); 2.1.x requires AGP 8.1+.
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation("com.github.vipulasri:timelineview:1.1.5")
     // Sobriety Neo app lock: Android's own fingerprint / face dialog (works on all supported
     // Android versions, nothing leaves the phone).

@@ -2,10 +2,14 @@
 <!--
   All data stays on the device (internal storage). Export and import use the system file picker,
   which needs no permission. There is no internet permission.
-  The only permissions belong to the optional milestone notifications (Sobriety Neo, off by
-  default, see notifications/MilestoneNotifier.kt):
-  - POST_NOTIFICATIONS: Android 13+ asks the user when the setting is turned on,
-  - RECEIVE_BOOT_COMPLETED: to set the milestone alarm again after the phone restarted.
+  The only permissions belong to notifications and gentle haptics (Sobriety Neo):
+  - POST_NOTIFICATIONS: Android 13+ asks the user when milestone or check-in notifications are
+    turned on; the ongoing wait timer notification uses it if already granted and never asks,
+  - POST_PROMOTED_NOTIFICATIONS: normal permission so Android 16+ can promote the ongoing wait
+    timer notification to a Live Update chip (see notifications/WaitTimerNotification.kt),
+  - RECEIVE_BOOT_COMPLETED: to set the milestone and check-in alarms again after a restart,
+  - VIBRATE: normal permission for soft breathing haptics (utils/Haptics.kt) and the milestone
+    notification vibration pattern.
   The library androidx.biometric (optional fingerprint unlock of the app lock) adds
   USE_BIOMETRIC / USE_FINGERPRINT by itself; they only allow showing Android's fingerprint dialog.
 -->
@@ -13,7 +17,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!--
       Note on privacy: allowBackup="true" lets Android copy the app data to the user's Google

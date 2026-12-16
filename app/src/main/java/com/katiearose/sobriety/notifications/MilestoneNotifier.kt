@@ -49,11 +49,22 @@ import kotlinx.datetime.DateTimeUnit
  */
 object MilestoneNotifier {
 
-    private const val CHANNEL_ID = "milestones"
+    /**
+     * Versioned channel id so existing installs receive the gentle double-pulse vibration pattern.
+     * Android ignores vibration pattern changes on an already-created channel (see [createChannel]).
+     */
+    private const val CHANNEL_ID = "milestones_v2"
+    private const val OLD_CHANNEL_ID = "milestones"
     private const val PREF_ENABLED = "milestone_notifications"
     private const val PREF_LAST_CHECK = "milestone_last_check"
     private const val PREF_NOTIFIED = "milestone_notified"
     private const val REQUEST_ALARM = 4201
+
+    /**
+     * Gentle double-pulse vibration pattern (delay, vibrate, pause, vibrate in ms): two short,
+     * soft pulses so a reached milestone feels distinct without being jarring.
+     */
+    private val MILESTONE_VIBRATION_PATTERN = longArrayOf(0L, 120L, 100L, 120L)
 
     /** Milestones reached longer ago than this are not announced any more (7 days). */
     private const val MAX_AGE_MILLIS = 7L * 24 * 60 * 60 * 1000
@@ -178,17 +189,48 @@ object MilestoneNotifier {
         }
     }
 
-    /** The "Milestones" channel; users can change its sound or turn it off in Android's settings. */
+    /**
+     * The "Milestones" channel; users can change its sound, vibration or importance in Android's
+     * settings.
+     *
+     * Why "milestones_v2": once a [NotificationChannel] is created, Android does not allow an app
+     * to change its vibration pattern. Creating a new channel gives milestone notifications their
+     * gentle double-pulse pattern, while copying the user's importance (and keeping vibration off
+     * if they blocked the old "milestones" channel or made it silent) before deleting the old
+     * channel so only one "Milestones" channel appears in system settings.
+     */
     private fun createChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        manager.createNotificationChannel(
-            NotificationChannel(
-                CHANNEL_ID,
-                context.getString(R.string.milestone_channel_name),
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply { description = context.getString(R.string.milestone_channel_description) }
-        )
+
+        val oldChannel = manager.getNotificationChannel(OLD_CHANNEL_ID)
+        // Keep the user's choice of importance (e.g. silent, or blocked = IMPORTANCE_NONE).
+        val importance = oldChannel?.importance ?: NotificationManager.IMPORTANCE_DEFAULT
+        // Why not oldChannel.shouldVibrate(): the old channel was created without
+        // enableVibration(true), so it reports false for everyone, also for users who never
+        // touched it. Whether a user turned vibration off themselves can not be read by apps,
+        // so only a blocked or silent channel keeps the vibration off.
+        val keepVibration = importance >= NotificationManager.IMPORTANCE_DEFAULT
+
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            context.getString(R.string.milestone_channel_name),
+            importance
+        ).apply {
+            description = context.getString(R.string.milestone_channel_description)
+            if (keepVibration) {
+                // Only set vibrationPattern when vibration stays enabled: Android's
+                // setVibrationPattern implicitly re-enables vibration on the channel.
+                enableVibration(true)
+                vibrationPattern = MILESTONE_VIBRATION_PATTERN
+            } else {
+                enableVibration(false)
+            }
+        }
+        manager.createNotificationChannel(channel)
+        if (oldChannel != null) {
+            manager.deleteNotificationChannel(OLD_CHANNEL_ID)
+        }
     }
 
     private fun alarmIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(

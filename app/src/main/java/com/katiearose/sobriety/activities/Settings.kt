@@ -12,7 +12,9 @@ import android.view.WindowManager
 import android.view.View
 import android.text.InputFilter
 import com.katiearose.sobriety.notifications.CheckInReminder
+import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.PREF_BREATH_VIBRATION
 import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.notifications.MilestoneNotifier
@@ -192,6 +194,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             setUpScreenShareProtection()
             setUpNotifications()
             setUpCheckInReminder()
+            setUpHelpNowPreferences()
             setUpFeatures()
             setUpDiagnostics()
             setUpDefaultMilestones()
@@ -521,10 +524,36 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     if (feature == Feature.MILESTONES && newValue && MilestoneNotifier.isEnabled(ctx)) MilestoneNotifier.onEnabled(ctx)
                     else MilestoneNotifier.reschedule(ctx)
                     CheckInReminder.reschedule(ctx)
+                    if (feature == Feature.HELP_NOW && !newValue) WaitTimerNotification.cancel(ctx)
                     // Widgets show the next milestone and must follow the switch.
                     StreakWidget.updateAll(ctx)
                     DiagnosticsLog.event("feature", "name" to feature.name, "on" to newValue)
                     false
+                }
+            }
+        }
+
+        /**
+         * Sobriety Neo: settings for the Help now wait timer notification and breathing haptics.
+         * Never prompts for POST_NOTIFICATIONS (the timer notification silently skips when
+         * permission is missing); turning the timer notification off dismisses any active one.
+         */
+        private fun setUpHelpNowPreferences() {
+            val helpNowOn = requireContext().isFeatureOn(Feature.HELP_NOW)
+            findPreference<SwitchPreferenceCompat>(WaitTimerNotification.PREF_ENABLED)?.let { switch ->
+                if (!helpNowOn) {
+                    switch.isEnabled = false
+                    switch.summary = getString(R.string.feature_off_hint)
+                }
+                switch.setOnPreferenceChangeListener { _, newValue ->
+                    if (!(newValue as Boolean)) WaitTimerNotification.cancel(requireContext())
+                    true
+                }
+            }
+            findPreference<SwitchPreferenceCompat>(PREF_BREATH_VIBRATION)?.let { switch ->
+                if (!helpNowOn) {
+                    switch.isEnabled = false
+                    switch.summary = getString(R.string.feature_off_hint)
                 }
             }
         }

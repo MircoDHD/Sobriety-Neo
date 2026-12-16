@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Background of the floating bottom bar of the new main screen: a rounded "pill" with a thin
+  contour, floating above the content (ColorOS-like floating bar).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/colorSurface" />
+    <stroke android:width="1dp" android:color="?attr/colorSurfaceVariant" />
+    <corners android:radius="28dp" />
+</shape>

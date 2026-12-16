@@ -3,6 +3,10 @@ package com.katiearose.sobriety.utils
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Color
+import androidx.core.view.WindowInsetsControllerCompat
+import com.google.android.material.color.DynamicColors
+import com.google.android.material.color.MaterialColors
 import com.katiearose.sobriety.BuildConfig
 import android.os.SystemClock
 import android.view.View
@@ -172,13 +176,30 @@ fun Activity.applyThemes() {
         "dark" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         "system" -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
     }
-    if (preferences.getBoolean("material_you", false)) {
+    val materialYou = preferences.getBoolean("material_you", false)
+    if (BuildConfig.NEW_UI) {
+        // Sobriety Neo, new UI: Material 3 theme with rounded shapes (themes_neo.xml). "Material
+        // You" only swaps in the wallpaper colours (Android 12+); the shapes stay the same.
+        setTheme(R.style.Theme_Sobriety_Neo)
+        if (materialYou) DynamicColors.applyToActivityIfAvailable(this)
+    } else if (materialYou) {
         setTheme(R.style.Theme_Sobriety_Material3)
     } else setTheme(R.style.Theme_Sobriety)
     // Sobriety Neo, new UI: true black backgrounds in dark mode.
     val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-    if (BuildConfig.NEW_UI && night && preferences.getBoolean("amoled_black", false)) {
+    val amoled = BuildConfig.NEW_UI && night && preferences.getBoolean("amoled_black", false)
+    if (amoled) {
         theme.applyStyle(R.style.ThemeOverlay_Sobriety_Amoled, true)
+    }
+    if (BuildConfig.NEW_UI && !amoled) {
+        // Status and navigation bar in the surface colour (also the wallpaper colour with
+        // Material You), with dark icons on a light background.
+        val surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, Color.WHITE)
+        window.statusBarColor = surface
+        window.navigationBarColor = surface
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = !night
+        controller.isAppearanceLightNavigationBars = !night
     }
 }
 

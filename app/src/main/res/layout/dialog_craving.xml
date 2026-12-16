@@ -43,7 +43,7 @@
 
             <Button
                 android:id="@+id/btn_craving_time"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/craving_time_now"

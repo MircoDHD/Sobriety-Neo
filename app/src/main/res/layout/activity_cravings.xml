@@ -9,7 +9,7 @@
     <!-- Entry selector, only in the section of the new main screen (see CravingsFragment.kt). -->
     <Button
         android:id="@+id/entry_selector"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+        style="?attr/borderlessButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"

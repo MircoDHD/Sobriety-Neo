@@ -1,355 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  All settings. Sobriety Neo: the main page only lists groups; each group opens its own page
+  (nested PreferenceScreen, opened by Settings.onPreferenceStartScreen), so the settings are no
+  longer one long page. Keys stay the same, so saved settings are kept.
+-->
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- Sobriety Neo: feature groups that can be turned off (utils/Features.kt). Only hides them;
-         no data is deleted. Keys must match Feature.prefKey. -->
-    <PreferenceCategory app:title="@string/features"
-        app:iconSpaceReserved="false">
+    <PreferenceScreen
+        app:key="screen_features"
+        app:title="@string/features"
+        app:summary="@string/settings_features_summary"
+        app:icon="@drawable/tune_24px">
+        <!-- Sobriety Neo: feature groups that can be turned off (utils/Features.kt). Only hides them;
+             no data is deleted. Keys must match Feature.prefKey. -->
+        <PreferenceCategory app:title="@string/features"
+            app:iconSpaceReserved="false">
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_savings"
-            app:summary="@string/feature_savings_summary"
-            app:title="@string/feature_savings" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_savings"
+                app:summary="@string/feature_savings_summary"
+                app:title="@string/feature_savings" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_milestones"
-            app:summary="@string/feature_milestones_summary"
-            app:title="@string/feature_milestones" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_milestones"
+                app:summary="@string/feature_milestones_summary"
+                app:title="@string/feature_milestones" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_check_in"
-            app:summary="@string/feature_check_in_summary"
-            app:title="@string/feature_check_in" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_check_in"
+                app:summary="@string/feature_check_in_summary"
+                app:title="@string/feature_check_in" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_help_now"
-            app:summary="@string/feature_help_now_summary"
-            app:title="@string/feature_help_now" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_help_now"
+                app:summary="@string/feature_help_now_summary"
+                app:title="@string/feature_help_now" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_cravings"
-            app:summary="@string/feature_cravings_summary"
-            app:title="@string/feature_cravings" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_cravings"
+                app:summary="@string/feature_cravings_summary"
+                app:title="@string/feature_cravings" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_statistics"
-            app:summary="@string/feature_statistics_summary"
-            app:title="@string/feature_statistics" />
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_statistics"
+                app:summary="@string/feature_statistics_summary"
+                app:title="@string/feature_statistics" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"
-            app:key="feature_badges"
-            app:summary="@string/feature_badges_summary"
-            app:title="@string/feature_badges" />
-    </PreferenceCategory>
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
+                app:key="feature_badges"
+                app:summary="@string/feature_badges_summary"
+                app:title="@string/feature_badges" />
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/appearance"
-        app:iconSpaceReserved="false">
+    <PreferenceScreen
+        app:key="screen_appearance"
+        app:title="@string/appearance"
+        app:summary="@string/settings_appearance_summary"
+        app:icon="@drawable/palette_24px">
+        <PreferenceCategory app:title="@string/appearance"
+            app:iconSpaceReserved="false">
 
-        <ListPreference
-            app:key="theme"
-            app:title="@string/theme"
-            app:entryValues="@array/theme_entry_values"
-            app:entries="@array/theme_entries"
-            app:defaultValue="system"
-            app:iconSpaceReserved="false"
-            app:useSimpleSummaryProvider="true"/>
+            <ListPreference
+                app:key="theme"
+                app:title="@string/theme"
+                app:entryValues="@array/theme_entry_values"
+                app:entries="@array/theme_entries"
+                app:defaultValue="system"
+                app:iconSpaceReserved="false"
+                app:useSimpleSummaryProvider="true"/>
 
-        <SwitchPreferenceCompat
-            app:key="material_you"
-            app:title="@string/material_you"
-            app:summary="@string/material_you_subtext"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"/>
+            <SwitchPreferenceCompat
+                app:key="material_you"
+                app:title="@string/material_you"
+                app:summary="@string/material_you_subtext"
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"/>
 
-        <!-- Sobriety Neo, new UI only (removed in the classic variant, see Settings.kt) -->
-        <SwitchPreferenceCompat
-            app:key="amoled_black"
-            app:title="@string/amoled_black"
-            app:summary="@string/amoled_black_summary"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"/>
+            <!-- Sobriety Neo, new UI only (removed in the classic variant, see Settings.kt) -->
+            <SwitchPreferenceCompat
+                app:key="amoled_black"
+                app:title="@string/amoled_black"
+                app:summary="@string/amoled_black_summary"
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"/>
 
-    </PreferenceCategory>
+        </PreferenceCategory>
 
-    <!-- Sobriety Neo, new UI only: tabs and order of the cards -->
-    <PreferenceCategory
-        app:key="category_layout"
-        app:title="@string/layout"
-        app:iconSpaceReserved="false">
+        <!-- Sobriety Neo, new UI only: tabs and order of the cards -->
+        <PreferenceCategory
+            app:key="category_layout"
+            app:title="@string/layout"
+            app:iconSpaceReserved="false">
 
-        <Preference
-            app:key="manage_tabs"
-            app:persistent="false"
-            app:title="@string/manage_tabs"
-            app:summary="@string/manage_tabs_summary"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:key="manage_tabs"
+                app:persistent="false"
+                app:title="@string/manage_tabs"
+                app:summary="@string/manage_tabs_summary"
+                app:iconSpaceReserved="false" />
 
-        <SwitchPreferenceCompat
-            app:key="show_all_tab"
-            app:title="@string/show_all_tab"
-            app:summary="@string/show_all_tab_summary"
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"/>
+            <SwitchPreferenceCompat
+                app:key="show_all_tab"
+                app:title="@string/show_all_tab"
+                app:summary="@string/show_all_tab_summary"
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"/>
 
-        <ListPreference
-            app:key="card_sort"
-            app:title="@string/card_sort"
-            app:entries="@array/card_sort_entries"
-            app:entryValues="@array/card_sort_values"
-            app:defaultValue="priority"
-            app:useSimpleSummaryProvider="true"
-            app:iconSpaceReserved="false"/>
+            <ListPreference
+                app:key="card_sort"
+                app:title="@string/card_sort"
+                app:entries="@array/card_sort_entries"
+                app:entryValues="@array/card_sort_values"
+                app:defaultValue="priority"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false"/>
 
-    </PreferenceCategory>
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-    <PreferenceCategory app:title="@string/general"
-        app:iconSpaceReserved="false">
+    <PreferenceScreen
+        app:key="screen_entries"
+        app:title="@string/settings_entries"
+        app:summary="@string/settings_entries_summary"
+        app:icon="@drawable/edit_note_24px">
+        <PreferenceCategory app:title="@string/general"
+            app:iconSpaceReserved="false">
 
-        <!-- Sobriety Neo: opens the modular tutorials again (activities/Tutorial.kt). -->
-        <Preference
-            app:iconSpaceReserved="false"
-            app:key="open_tutorials"
-            app:summary="@string/settings_tutorials_summary"
-            app:title="@string/settings_tutorials" />
+            <ListPreference
+                app:key="date_format"
+                app:title="@string/date_format"
+                app:entryValues="@array/date_format_patterns"
+                app:defaultValue="MMMM dd uuuu"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
 
-        <ListPreference
-            app:key="date_format"
-            app:title="@string/date_format"
-            app:entryValues="@array/date_format_patterns"
-            app:defaultValue="MMMM dd uuuu"
-            app:useSimpleSummaryProvider="true"
-            app:iconSpaceReserved="false" />
+            <SwitchPreferenceCompat
+                app:key="add_note_after_relapse"
+                app:title="@string/add_note_after_relapse_pref"
+                app:summary="@string/add_note_after_relapse_pref_summary"
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"/>
 
-        <SwitchPreferenceCompat
-            app:key="add_note_after_relapse"
-            app:title="@string/add_note_after_relapse_pref"
-            app:summary="@string/add_note_after_relapse_pref_summary"
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"/>
+            <EditTextPreference
+                app:key="average_attempts_window"
+                app:title="@string/average_attempts_window_pref"
+                app:defaultValue="3"
+                app:useSimpleSummaryProvider="true"
 
-        <EditTextPreference
-            app:key="average_attempts_window"
-            app:title="@string/average_attempts_window_pref"
-            app:defaultValue="3"
-            app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false"/>
 
-            app:iconSpaceReserved="false"/>
+        </PreferenceCategory>
 
-    </PreferenceCategory>
+        <PreferenceCategory app:title="@string/timeline"
+            app:iconSpaceReserved="false">
 
-    <PreferenceCategory app:title="@string/timeline"
-        app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:key="alt_timeline_view"
+                app:title="@string/use_alt_timeline_view"
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"/>
 
-        <SwitchPreferenceCompat
-            app:key="alt_timeline_view"
-            app:title="@string/use_alt_timeline_view"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"/>
+        </PreferenceCategory>
 
-    </PreferenceCategory>
+        <PreferenceCategory app:title="@string/daily_notes"
+            app:iconSpaceReserved="false">
 
-    <PreferenceCategory app:title="@string/daily_notes"
-        app:iconSpaceReserved="false">
+            <ListPreference
+                app:key="sort_notes"
+                app:title="@string/sort_order"
+                app:entries="@array/sort_entries"
+                app:entryValues="@array/sort_entry_values"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false"
+                app:defaultValue="asc"/>
 
-        <ListPreference
-            app:key="sort_notes"
-            app:title="@string/sort_order"
-            app:entries="@array/sort_entries"
-            app:entryValues="@array/sort_entry_values"
-            app:useSimpleSummaryProvider="true"
-            app:iconSpaceReserved="false"
-            app:defaultValue="asc"/>
+        </PreferenceCategory>
 
-    </PreferenceCategory>
+        <PreferenceCategory app:title="@string/milestones"
+            app:iconSpaceReserved="false">
 
-    <PreferenceCategory app:title="@string/milestones"
-        app:iconSpaceReserved="false">
+            <ListPreference
+                app:key="sort_milestones"
+                app:title="@string/sort_order"
+                app:entries="@array/sort_entries"
+                app:entryValues="@array/sort_entry_values"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false"
+                app:defaultValue="asc"/>
 
-        <ListPreference
-            app:key="sort_milestones"
-            app:title="@string/sort_order"
-            app:entries="@array/sort_entries"
-            app:entryValues="@array/sort_entry_values"
-            app:useSimpleSummaryProvider="true"
-            app:iconSpaceReserved="false"
-            app:defaultValue="asc"/>
+            <SwitchPreferenceCompat
+                app:key="hide_completed_milestones"
+                app:title="@string/hide_completed_milestones"
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"/>
 
-        <SwitchPreferenceCompat
-            app:key="hide_completed_milestones"
-            app:title="@string/hide_completed_milestones"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"/>
+            <!-- Sobriety Neo: default milestones for new entries (opt-out), see DefaultMilestones.kt -->
+            <SwitchPreferenceCompat
+                app:key="default_milestones_enabled"
+                app:title="@string/default_milestones"
+                app:summary="@string/default_milestones_summary"
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"/>
 
-        <!-- Sobriety Neo: default milestones for new entries (opt-out), see DefaultMilestones.kt -->
-        <SwitchPreferenceCompat
-            app:key="default_milestones_enabled"
-            app:title="@string/default_milestones"
-            app:summary="@string/default_milestones_summary"
-            app:defaultValue="true"
-            app:iconSpaceReserved="false"/>
+            <Preference
+                app:key="edit_default_milestones"
+                app:persistent="false"
+                app:title="@string/edit_default_milestones"
+                app:dependency="default_milestones_enabled"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:key="edit_default_milestones"
-            app:persistent="false"
-            app:title="@string/edit_default_milestones"
-            app:dependency="default_milestones_enabled"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:key="apply_default_milestones"
+                app:persistent="false"
+                app:title="@string/apply_default_milestones"
+                app:summary="@string/apply_default_milestones_summary"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:key="apply_default_milestones"
-            app:persistent="false"
-            app:title="@string/apply_default_milestones"
-            app:summary="@string/apply_default_milestones_summary"
-            app:iconSpaceReserved="false" />
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-    </PreferenceCategory>
+    <PreferenceScreen
+        app:key="screen_notifications"
+        app:title="@string/notifications"
+        app:summary="@string/settings_notifications_summary"
+        app:icon="@drawable/notifications_24px">
+        <!-- Sobriety Neo: milestone notifications (notifications/MilestoneNotifier.kt), off by default. -->
+        <PreferenceCategory app:title="@string/notifications"
+            app:iconSpaceReserved="false">
 
-    <PreferenceCategory app:title="@string/data"
-        app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"
+                app:key="milestone_notifications"
+                app:summary="@string/milestone_notifications_summary"
+                app:title="@string/milestone_notifications" />
 
-        <Preference
-            app:key="data_export"
-            app:title="@string/data_export"
-            app:iconSpaceReserved="false" />
+            <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt), off by default. -->
+            <SwitchPreferenceCompat
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"
+                app:key="check_in_reminder"
+                app:summary="@string/check_in_reminder_summary"
+                app:title="@string/check_in_reminder" />
 
-        <Preference
-            app:key="data_import"
-            app:title="@string/data_import"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:dependency="check_in_reminder"
+                app:iconSpaceReserved="false"
+                app:key="check_in_reminder_time_pref"
+                app:title="@string/check_in_reminder_time" />
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-    </PreferenceCategory>
+    <PreferenceScreen
+        app:key="screen_privacy"
+        app:title="@string/settings_privacy"
+        app:summary="@string/settings_privacy_summary"
+        app:icon="@drawable/lock_24px">
+        <!-- Sobriety Neo: app lock with PIN / fingerprint (utils/AppLock.kt), off by default. -->
+        <PreferenceCategory app:title="@string/app_lock"
+            app:iconSpaceReserved="false">
 
-    <!-- Sobriety Neo: app lock with PIN / fingerprint (utils/AppLock.kt), off by default. -->
-    <PreferenceCategory app:title="@string/app_lock"
-        app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"
+                app:key="app_lock_enabled"
+                app:summary="@string/app_lock_enabled_summary"
+                app:title="@string/app_lock_enabled" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"
-            app:key="app_lock_enabled"
-            app:summary="@string/app_lock_enabled_summary"
-            app:title="@string/app_lock_enabled" />
+            <SwitchPreferenceCompat
+                app:defaultValue="false"
+                app:dependency="app_lock_enabled"
+                app:iconSpaceReserved="false"
+                app:key="app_lock_biometric"
+                app:summary="@string/app_lock_biometric_summary"
+                app:title="@string/app_lock_biometric" />
 
-        <SwitchPreferenceCompat
-            app:defaultValue="false"
-            app:dependency="app_lock_enabled"
-            app:iconSpaceReserved="false"
-            app:key="app_lock_biometric"
-            app:summary="@string/app_lock_biometric_summary"
-            app:title="@string/app_lock_biometric" />
+            <ListPreference
+                app:defaultValue="0"
+                app:dependency="app_lock_enabled"
+                app:entries="@array/app_lock_timeout_entries"
+                app:entryValues="@array/app_lock_timeout_values"
+                app:iconSpaceReserved="false"
+                app:key="app_lock_timeout"
+                app:title="@string/app_lock_timeout"
+                app:useSimpleSummaryProvider="true" />
 
-        <ListPreference
-            app:defaultValue="0"
-            app:dependency="app_lock_enabled"
-            app:entries="@array/app_lock_timeout_entries"
-            app:entryValues="@array/app_lock_timeout_values"
-            app:iconSpaceReserved="false"
-            app:key="app_lock_timeout"
-            app:title="@string/app_lock_timeout"
-            app:useSimpleSummaryProvider="true" />
+            <Preference
+                app:dependency="app_lock_enabled"
+                app:iconSpaceReserved="false"
+                app:key="app_lock_change_pin"
+                app:title="@string/app_lock_change_pin" />
+        </PreferenceCategory>
 
-        <Preference
-            app:dependency="app_lock_enabled"
-            app:iconSpaceReserved="false"
-            app:key="app_lock_change_pin"
-            app:title="@string/app_lock_change_pin" />
-    </PreferenceCategory>
+        <!-- Sobriety Neo: optional, anonymous diagnostics log (see utils/DiagnosticsLog.kt). -->
+        <PreferenceCategory app:title="@string/diagnostics"
+            app:iconSpaceReserved="false">
 
-    <!-- Sobriety Neo: milestone notifications (notifications/MilestoneNotifier.kt), off by default. -->
-    <PreferenceCategory app:title="@string/notifications"
-        app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:key="diagnostics_enabled"
+                app:title="@string/diagnostics_enabled"
+                app:summary="@string/diagnostics_enabled_summary"
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"/>
 
-        <SwitchPreferenceCompat
-            app:defaultValue="false"
-            app:dependency="feature_milestones"
-            app:iconSpaceReserved="false"
-            app:key="milestone_notifications"
-            app:summary="@string/milestone_notifications_summary"
-            app:title="@string/milestone_notifications" />
+            <Preference
+                app:key="diagnostics_info"
+                app:persistent="false"
+                app:title="@string/diagnostics_what"
+                app:icon="@drawable/info_24px" />
 
-        <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt), off by default. -->
-        <SwitchPreferenceCompat
-            app:defaultValue="false"
-            app:dependency="feature_check_in"
-            app:iconSpaceReserved="false"
-            app:key="check_in_reminder"
-            app:summary="@string/check_in_reminder_summary"
-            app:title="@string/check_in_reminder" />
+            <Preference
+                app:key="diagnostics_export"
+                app:persistent="false"
+                app:title="@string/diagnostics_export"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:dependency="check_in_reminder"
-            app:iconSpaceReserved="false"
-            app:key="check_in_reminder_time_pref"
-            app:title="@string/check_in_reminder_time" />
-    </PreferenceCategory>
+            <Preference
+                app:key="diagnostics_delete"
+                app:persistent="false"
+                app:title="@string/diagnostics_delete"
+                app:iconSpaceReserved="false" />
 
-    <!-- Sobriety Neo: optional, anonymous diagnostics log (see utils/DiagnosticsLog.kt). -->
-    <PreferenceCategory app:title="@string/diagnostics"
-        app:iconSpaceReserved="false">
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-        <SwitchPreferenceCompat
-            app:key="diagnostics_enabled"
-            app:title="@string/diagnostics_enabled"
-            app:summary="@string/diagnostics_enabled_summary"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false"/>
+    <PreferenceScreen
+        app:key="screen_data"
+        app:title="@string/data"
+        app:summary="@string/settings_data_summary"
+        app:icon="@drawable/save_24px">
+        <PreferenceCategory app:title="@string/data"
+            app:iconSpaceReserved="false">
 
-        <Preference
-            app:key="diagnostics_info"
-            app:persistent="false"
-            app:title="@string/diagnostics_what"
-            app:icon="@drawable/info_24px" />
+            <Preference
+                app:key="data_export"
+                app:title="@string/data_export"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:key="diagnostics_export"
-            app:persistent="false"
-            app:title="@string/diagnostics_export"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:key="data_import"
+                app:title="@string/data_import"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:key="diagnostics_delete"
-            app:persistent="false"
-            app:title="@string/diagnostics_delete"
-            app:iconSpaceReserved="false" />
+        </PreferenceCategory>
+    </PreferenceScreen>
 
-    </PreferenceCategory>
+    <PreferenceScreen
+        app:key="screen_about"
+        app:title="@string/settings_help_about"
+        app:summary="@string/settings_help_about_summary"
+        app:icon="@drawable/info_24px">
+        <PreferenceCategory app:title="@string/about"
+            app:iconSpaceReserved="false">
 
-    <PreferenceCategory app:title="@string/about"
-        app:iconSpaceReserved="false">
 
-        <Preference
-            app:key="pref_app_version"
-            app:persistent="false"
-            app:title="@string/version"
-            app:iconSpaceReserved="false" />
+            <!-- Sobriety Neo: opens the modular tutorials again (activities/Tutorial.kt). -->
+            <Preference
+                app:iconSpaceReserved="false"
+                app:key="open_tutorials"
+                app:summary="@string/settings_tutorials_summary"
+                app:title="@string/settings_tutorials" />
 
-        <Preference
-            app:key="pref_app_issue_tracker"
-            app:persistent="false"
-            app:title="@string/report_an_issue"
-            app:summary="@string/opens_issue_tracker"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:key="pref_app_version"
+                app:persistent="false"
+                app:title="@string/version"
+                app:iconSpaceReserved="false" />
 
-        <Preference
-            app:key="pref_app_license"
-            app:persistent="false"
-            app:title="@string/license"
-            app:summary="@string/app_license"
-            app:iconSpaceReserved="false" />
+            <Preference
+                app:key="pref_app_issue_tracker"
+                app:persistent="false"
+                app:title="@string/report_an_issue"
+                app:summary="@string/opens_issue_tracker"
+                app:iconSpaceReserved="false" />
 
-    </PreferenceCategory>
+            <Preference
+                app:key="pref_app_license"
+                app:persistent="false"
+                app:title="@string/license"
+                app:summary="@string/app_license"
+                app:iconSpaceReserved="false" />
+
+        </PreferenceCategory>
+    </PreferenceScreen>
 
 </PreferenceScreen>

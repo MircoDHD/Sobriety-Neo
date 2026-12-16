@@ -78,7 +78,7 @@
 
             <Button
                 android:id="@+id/btn_relapse_time"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/relapse_time_now"

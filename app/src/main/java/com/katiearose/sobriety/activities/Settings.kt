@@ -32,6 +32,8 @@ import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.utils.MAX_AVERAGE_ATTEMPTS_WINDOW
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.animationsEnabled
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.Trackers
@@ -50,7 +52,7 @@ import java.time.format.DateTimeFormatter
  * this class only adds the behavior that XML can not express (theme switching, data export and
  * import, input checks).
  */
-class Settings : AppCompatActivity() {
+class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         applyThemes()
@@ -62,6 +64,35 @@ class Settings : AppCompatActivity() {
                 .replace(R.id.settings, SettingsFragment())
                 .commit()
         }
+        // The title follows the page: "Settings" on the main page, the group name on a sub page
+        // (also after going back and after a rotation).
+        supportFragmentManager.addOnBackStackChangedListener { showPageTitle() }
+        showPageTitle()
+    }
+
+    private fun showPageTitle() {
+        val top = supportFragmentManager.backStackEntryCount
+        title = if (top == 0) getString(R.string.settings)
+            else supportFragmentManager.getBackStackEntryAt(top - 1).breadCrumbTitle ?: getString(R.string.settings)
+    }
+
+    /**
+     * Sobriety Neo: a group of the main page was tapped. Its settings open as their own page
+     * (same fragment class with the group as root), sliding in from the side; Back returns.
+     */
+    override fun onPreferenceStartScreen(caller: PreferenceFragmentCompat, pref: PreferenceScreen): Boolean {
+        val page = SettingsFragment().apply {
+            arguments = Bundle().apply { putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.key) }
+        }
+        val transaction = supportFragmentManager.beginTransaction()
+        if (animationsEnabled()) transaction.setCustomAnimations(
+            R.anim.page_push_enter, R.anim.page_push_exit, R.anim.page_pop_enter, R.anim.page_pop_exit
+        )
+        transaction.replace(R.id.settings, page, pref.key)
+            .setBreadCrumbTitle(pref.title)
+            .addToBackStack(pref.key)
+            .commit()
+        return true
     }
 
     // "i" button in the top bar (Sobriety Neo), see utils/InfoUtils.kt.
@@ -87,47 +118,33 @@ class Settings : AppCompatActivity() {
         private lateinit var cacheHandler: CacheHandler
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            // rootKey: null for the main page, or the key of a group page (Sobriety Neo). Each page
+            // only contains its own settings, so every lookup below may find nothing.
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
-            val themePref = requireNotNull(findPreference<ListPreference>("theme")) { "Wrong key passed for theme preference" }
-            // Android 9 and older have no system-wide dark mode, so they get a shorter list.
-            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-                themePref.setEntries(R.array.theme_entries_p)
-                themePref.setEntryValues(R.array.theme_entry_values_p)
-            }
             cacheHandler = CacheHandler(requireContext())
-            themePref.setOnPreferenceChangeListener { _, _ ->
-                requireActivity().recreate()
-                true
-            }
-            val materialYouPref = requireNotNull(findPreference<SwitchPreferenceCompat>("material_you")) { "Wrong key passed for M3 preference" }
-            materialYouPref.setOnPreferenceChangeListener { _, _ ->
-                requireActivity().recreate()
-                true
-            }
-            val dateFormatPref = requireNotNull(findPreference<ListPreference>("date_format")) { "Wrong key passed for date format preference" }
-            // Show an example date next to each pattern so people do not have to read "MMMM dd uuuu".
-            dateFormatPref.entries = dateFormatPref.entryValues.map {
-                DateTimeFormatter.ofPattern(it.toString()).format(sampleDate)
-            }.toTypedArray()
-
-            val averageAttemptsWindow = requireNotNull(findPreference<EditTextPreference>("average_attempts_window"))
-            averageAttemptsWindow.setOnBindEditTextListener { editText ->
-                editText.inputType = InputType.TYPE_CLASS_NUMBER
-            }
-            // Only accept a whole number from 0 to MAX_AVERAGE_ATTEMPTS_WINDOW. An empty field
-            // used to be saved and then crashed the app on every start.
-            averageAttemptsWindow.setOnPreferenceChangeListener { _, newValue ->
-                val number = newValue.toString().trim().toIntOrNull()
-                val valid = number != null && number in 0..MAX_AVERAGE_ATTEMPTS_WINDOW
-                if (!valid) {
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.error_invalid_attempts_window, MAX_AVERAGE_ATTEMPTS_WINDOW),
-                        Toast.LENGTH_SHORT
-                    ).show()
+            findPreference<ListPreference>("theme")?.let { themePref ->
+                // Android 9 and older have no system-wide dark mode, so they get a shorter list.
+                if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+                    themePref.setEntries(R.array.theme_entries_p)
+                    themePref.setEntryValues(R.array.theme_entry_values_p)
                 }
-                valid // returning false means "do not save this value"
+                themePref.setOnPreferenceChangeListener { _, _ ->
+                    requireActivity().recreate()
+                    true
+                }
             }
+            findPreference<SwitchPreferenceCompat>("material_you")?.setOnPreferenceChangeListener { _, _ ->
+                requireActivity().recreate()
+                true
+            }
+            findPreference<ListPreference>("date_format")?.let { dateFormatPref ->
+                // Show an example date next to each pattern so people do not have to read "MMMM dd uuuu".
+                dateFormatPref.entries = dateFormatPref.entryValues.map {
+                    DateTimeFormatter.ofPattern(it.toString()).format(sampleDate)
+                }.toTypedArray()
+            }
+
+            findPreference<EditTextPreference>("average_attempts_window")?.let { setUpAttemptsWindow(it) }
 
             // Export: the system file picker asks where to save, then everything is written there.
             val getExport = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
@@ -182,6 +199,27 @@ class Settings : AppCompatActivity() {
             }
         }
 
+        /** Number of attempts for the average: a whole number only (see the check below). */
+        private fun setUpAttemptsWindow(averageAttemptsWindow: EditTextPreference) {
+            averageAttemptsWindow.setOnBindEditTextListener { editText ->
+                editText.inputType = InputType.TYPE_CLASS_NUMBER
+            }
+            // Only accept a whole number from 0 to MAX_AVERAGE_ATTEMPTS_WINDOW. An empty field
+            // used to be saved and then crashed the app on every start.
+            averageAttemptsWindow.setOnPreferenceChangeListener { _, newValue ->
+                val number = newValue.toString().trim().toIntOrNull()
+                val valid = number != null && number in 0..MAX_AVERAGE_ATTEMPTS_WINDOW
+                if (!valid) {
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.error_invalid_attempts_window, MAX_AVERAGE_ATTEMPTS_WINDOW),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                valid // returning false means "do not save this value"
+            }
+        }
+
         /**
          * Sobriety Neo: settings that only exist in the new UI (true black theme, tabs, order of
          * the cards). They are removed in the classic variant.
@@ -190,7 +228,7 @@ class Settings : AppCompatActivity() {
             val amoled = findPreference<SwitchPreferenceCompat>("amoled_black")
             if (!BuildConfig.NEW_UI) {
                 amoled?.let { it.parent?.removePreference(it) }
-                findPreference<PreferenceCategory>("category_layout")?.let { preferenceScreen.removePreference(it) }
+                findPreference<PreferenceCategory>("category_layout")?.let { it.parent?.removePreference(it) }
                 return
             }
             amoled?.setOnPreferenceChangeListener { _, _ ->
@@ -403,6 +441,11 @@ class Settings : AppCompatActivity() {
             }
             // The setting may still be on although the permission was taken away in Android's settings.
             if (switch.isChecked && !MilestoneNotifier.hasPermission(requireContext())) switch.isChecked = false
+            // Milestones turned off (Settings → Features): the switch can not be used.
+            if (!requireContext().isFeatureOn(Feature.MILESTONES)) {
+                switch.isEnabled = false
+                switch.summary = getString(R.string.feature_off_hint)
+            }
             switch.setOnPreferenceChangeListener { _, newValue ->
                 val on = newValue as Boolean
                 when {
@@ -461,6 +504,11 @@ class Settings : AppCompatActivity() {
         private fun setUpCheckInReminder() {
             val switch = findPreference<SwitchPreferenceCompat>(CheckInReminder.PREF_ENABLED) ?: return
             val timePref = findPreference<Preference>("check_in_reminder_time_pref") ?: return
+            // Daily check-in turned off (Settings → Features): the reminder can not be used.
+            if (!requireContext().isFeatureOn(Feature.CHECK_IN)) {
+                switch.isEnabled = false
+                switch.summary = getString(R.string.feature_off_hint)
+            }
             fun showTime() {
                 val ctx = context ?: return
                 val minutes = CheckInReminder.minutes(ctx)

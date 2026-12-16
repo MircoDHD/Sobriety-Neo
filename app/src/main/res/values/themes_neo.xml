@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Theme of the new UI (flavor "neo"): Material 3 with rounded shapes. The classic variant keeps
+  Theme.Sobriety (Material 2, like the original app). Chosen in applyThemes() (Utils.kt).
+
+  Colours: a static Material 3 scheme from a purple seed (close to the old purple), so the app
+  looks the same on every phone. With "Material You" on, Android 12+ replaces it with the
+  wallpaper colours (DynamicColors). The tracker cards use the tertiary (pink) container colours,
+  which continue the pink cards of earlier versions.
+-->
+<resources>
+    <style name="Theme.Sobriety.Neo" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/neo_primary</item>
+        <item name="colorOnPrimary">@color/neo_on_primary</item>
+        <item name="colorPrimaryContainer">@color/neo_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/neo_on_primary_container</item>
+        <item name="colorSecondary">@color/neo_secondary</item>
+        <item name="colorOnSecondary">@color/neo_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/neo_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/neo_on_secondary_container</item>
+        <item name="colorTertiary">@color/neo_tertiary</item>
+        <item name="colorOnTertiary">@color/neo_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/neo_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/neo_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/neo_surface</item>
+        <item name="colorSurface">@color/neo_surface</item>
+        <item name="colorOnSurface">@color/neo_on_surface</item>
+        <item name="colorSurfaceVariant">@color/neo_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/neo_on_surface_variant</item>
+        <item name="colorOutline">@color/neo_outline</item>
+
+        <!-- Custom attributes of this app (tracker cards). -->
+        <item name="cardColor">@color/neo_tertiary_container</item>
+        <item name="colorTextOnCard">@color/neo_on_tertiary_container</item>
+        <item name="colorIconOnCard">@color/neo_tertiary</item>
+        <item name="android:textColor">@color/neo_on_surface</item>
+
+        <!-- Flat, light top bar and system bars in the surface colour (modern look). -->
+        <item name="android:statusBarColor">@color/neo_surface</item>
+        <item name="android:navigationBarColor">@color/neo_surface</item>
+        <item name="actionBarStyle">@style/Widget.Sobriety.Neo.ActionBar</item>
+
+        <!-- Rounded shapes everywhere. -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Sobriety.Neo.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Sobriety.Neo.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Sobriety.Neo.Large</item>
+        <item name="materialCardViewStyle">@style/Widget.Sobriety.Neo.Card</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Sobriety.Neo.BottomSheet</item>
+        <item name="alertDialogTheme">@style/AlertDialogTheme.Material3</item>
+        <item name="materialAlertDialogTheme">@style/AlertDialogTheme.Material3</item>
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.MaterialSwitchPreference</item>
+
+        <!-- Screens open with a soft zoom and close the same way (ColorOS-like). -->
+        <item name="android:windowAnimationStyle">@style/Animation.Sobriety.Neo.Activity</item>
+    </style>
+
+    <style name="Widget.Sobriety.Neo.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">?attr/colorSurface</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Sobriety.Neo.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Sobriety.Neo.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Sobriety.Neo.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <!-- Cards: 20 dp corners like ColorOS, no hard border. -->
+    <style name="Widget.Sobriety.Neo.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Bottom sheets with large rounded top corners. -->
+    <style name="ThemeOverlay.Sobriety.Neo.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Sobriety.Neo.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Sobriety.Neo.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.Sobriety.Neo.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Sobriety.Neo.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">32dp</item>
+        <item name="cornerSizeTopRight">32dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Animation.Sobriety.Neo.Activity" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close_exit</item>
+    </style>
+</resources>

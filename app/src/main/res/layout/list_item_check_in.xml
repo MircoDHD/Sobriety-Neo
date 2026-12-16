@@ -49,7 +49,7 @@
 
             <Button
                 android:id="@+id/btn_check_in_note"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="?attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/check_in_write_note"
@@ -57,7 +57,7 @@
 
             <Button
                 android:id="@+id/btn_check_in_history"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="?attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/check_in_history"

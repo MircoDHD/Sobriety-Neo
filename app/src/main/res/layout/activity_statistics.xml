@@ -123,7 +123,7 @@
 
                     <Button
                         android:id="@+id/chart_per_month"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -133,7 +133,7 @@
 
                     <Button
                         android:id="@+id/chart_attempts"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"

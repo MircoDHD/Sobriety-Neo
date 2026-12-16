@@ -30,4 +30,17 @@
     <string name="filter_title">Show entries</string>
     <string name="filter_a11y">Filter: %s</string>
     <string name="info_section_progress">Your progress: statistics and badges.\n\nChoose \"All\" or one entry at the top. Four tiles show the key numbers, the chart shows your relapses per month or, for one entry, the length of each attempt.\n\nBelow you find the badges of the chosen entry: earned ones with their date, the others with how far you are.\n\nStatistics and badges can be turned off in Settings → Features.</string>
+
+    <!-- Groups of the settings main page (each opens its own page) -->
+    <string name="settings_features_summary">Turn parts of the app on or off</string>
+    <string name="settings_appearance_summary">Theme, colours, filters and order of the cards</string>
+    <string name="settings_entries">Entries and screens</string>
+    <string name="settings_entries_summary">Date format, notes, timeline, milestones</string>
+    <string name="settings_notifications_summary">Milestones and the daily check-in reminder</string>
+    <string name="settings_privacy">Privacy and security</string>
+    <string name="settings_privacy_summary">App lock and diagnostics</string>
+    <string name="settings_data_summary">Export and import (backup)</string>
+    <string name="settings_help_about">Help and about</string>
+    <string name="settings_help_about_summary">Tutorials, version, licence</string>
+    <string name="feature_off_hint">Turned off in Settings → Features</string>
 </resources>

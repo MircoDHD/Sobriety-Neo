@@ -20,7 +20,7 @@
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="?attr/cardColor"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="24dp"
     app:cardElevation="2dp"
     tools:ignore="UnusedAttribute">
 

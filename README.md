@@ -203,6 +203,10 @@ Everything listed under [v11.1.0](#whats-new):
 - ✅ Wait timer as a Live Update, breathing you can feel, widgets in Material You colours
 - ✅ Privacy: hide the app while sharing the screen, backups only when encrypted
 
+**Coming next**
+- Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
+  derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
+
 **Ideas for later**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold
   shower) once, for all entries. For each entry you rate how well a habit helps against cravings,

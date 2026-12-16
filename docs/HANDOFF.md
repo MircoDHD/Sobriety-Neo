@@ -159,8 +159,10 @@ Also: automatic local backups, personal challenges, translations (German).
 - `allowBackup="true"` in the manifest stays; on the owner's request (2026-12-16) the cloud backup
   only runs when it is end-to-end encrypted (`disableIfNoEncryptionCapabilities`, `requireFlags`).
   The owner wants future-proof crypto (AES-256, not AES-128); Android's own backup uses AES-256-GCM
-  in AOSP, but the app can not choose the cipher. A password-protected export with our own
-  AES-256-GCM would be the way to control it fully (not built yet).
+  in AOSP, but the app can not choose the cipher. **Planned next (owner's decision 2026-12-16):**
+  a password-protected export with our own AES-256-GCM (key from PBKDF2-HMAC-SHA256, 600,000
+  iterations, random salt and nonce stored in the file header; import must still read the old
+  unencrypted files). Comes after the test build of the Android 15-17 features.
 - New strings exist only in English; `values-tr` (Turkish) misses them (falls back to English).
 - Store-ready release signing: debug builds use a public key. A real release needs a private key
   stored as a GitHub secret and a `release` signing config (R8 is enabled for release builds;

@@ -28,6 +28,8 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
+            android:paddingStart="@dimen/tracker_list_padding_horizontal"
+            android:paddingEnd="@dimen/tracker_list_padding_horizontal"
             android:paddingTop="4dp"
             android:paddingBottom="88dp" />
     </LinearLayout>

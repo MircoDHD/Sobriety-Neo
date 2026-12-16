@@ -229,8 +229,10 @@ fun View.cancelEnter() {
 
 /**
  * Schedules a staggered slide-up + fade-in for the currently laid-out children of this
- * [RecyclerView] right before the next frame is drawn. Returns the pre-draw listener so the
- * caller can cancel it in onPause / onDestroyView if layout has not drawn yet.
+ * [RecyclerView] right before the next frame is drawn. Works generically with any
+ * [RecyclerView.LayoutManager] (linear, grid, staggered grid) by sorting laid-out children in
+ * visual reading order (top to bottom, start to end respecting RTL). Returns the pre-draw
+ * listener so the caller can cancel it in onPause / onDestroyView if layout has not drawn yet.
  */
 fun RecyclerView.runStaggeredEnter(
     slideOffsetDp: Float = 18f,
@@ -240,7 +242,12 @@ fun RecyclerView.runStaggeredEnter(
     if (!context.animationsEnabled()) return null
     return doOnPreDraw {
         if (!isAttachedToWindow) return@doOnPreDraw
-        val children = (0 until childCount).mapNotNull { getChildAt(it) }
+        val isRtl = layoutDirection == View.LAYOUT_DIRECTION_RTL
+        // Sort visually (row by row, start to end) rather than relying on RecyclerView's raw child
+        // index order, which can differ from visual order in grids or after recycling.
+        val children = (0 until childCount)
+            .mapNotNull { getChildAt(it) }
+            .sortedWith(compareBy<View> { it.top }.thenBy { if (isRtl) -it.right else it.left })
         staggerEnterViews(children, slideOffsetDp = slideOffsetDp, durationMs = durationMs, staggerMs = staggerMs)
     }
 }

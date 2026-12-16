@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two-column tracker card grid on tablets, unfolded foldables and wide windows (>= 600dp). -->
+<resources>
+    <integer name="counter_columns">2</integer>
+</resources>

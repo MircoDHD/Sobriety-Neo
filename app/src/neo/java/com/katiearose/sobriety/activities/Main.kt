@@ -73,6 +73,8 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         const val EXTRA_NAMES = "com.katiearose.sobriety.EXTRA_NAMES"
         // Position of the tracker in [addictions]; detail screens use it to find the tracker.
         const val EXTRA_ADDICTION_POSITION = "com.katiearose.sobriety.EXTRA_ADDICTION_POSITION"
+        /** Saved [Section.name] so rotation restores the exact section even if feature toggles changed. */
+        private const val STATE_CURRENT_SECTION = "state_current_section"
 
         /** All trackers. The list lives in [Trackers] and is shared with every screen. */
         val addictions: ArrayList<Addiction> get() = Trackers.addictions
@@ -179,6 +181,12 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
         sections = enabledSections()
         binding.pager.adapter = sectionsAdapter
+        // Restore the active section by enum name before building the bottom bar so the right
+        // page, highlight and title appear immediately after a rotation without flashing "Counters".
+        savedInstanceState?.getString(STATE_CURRENT_SECTION)
+            ?.let { savedName -> sections.indexOfFirst { it.name == savedName } }
+            ?.takeIf { it >= 0 }
+            ?.let { binding.pager.setCurrentItem(it, false) }
         // Keep the neighbouring sections ready, so swiping to them never shows an empty page.
         binding.pager.offscreenPageLimit = 1
         binding.pager.setPageTransformer(sectionPageTransformer())
@@ -210,6 +218,15 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         if (savedInstanceState == null && intent.getBooleanExtra(CheckInReminder.EXTRA_CHECK_IN, false) &&
             intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
             showSection(Section.CHECK_IN)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::binding.isInitialized) {
+            sections.getOrNull(binding.pager.currentItem)?.let {
+                outState.putString(STATE_CURRENT_SECTION, it.name)
+            }
         }
     }
 

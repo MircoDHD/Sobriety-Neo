@@ -147,8 +147,15 @@ private fun Context.bindBadge(b: ListItemBadgeBinding, state: BadgeState, dateFo
     }
 }
 
-/** Two columns on phones, more on wide screens (about 180 dp per badge). */
-fun Context.badgeColumns(): Int = (resources.configuration.screenWidthDp / 180).coerceIn(2, 5)
+/**
+ * Two columns on phones, up to 4 on wide screens (about 180 dp per badge), bounded by
+ * `max_content_width` so badges fit comfortably inside the centered wide-screen container.
+ */
+fun Context.badgeColumns(): Int {
+    val maxWidthDp = (resources.getDimension(R.dimen.max_content_width) / resources.displayMetrics.density).toInt()
+    val effectiveWidthDp = minOf(resources.configuration.screenWidthDp, maxWidthDp)
+    return (effectiveWidthDp / 180).coerceIn(2, 5)
+}
 
 /**
  * The badges to show: badges that reward a turned-off feature group (Settings → Features) are

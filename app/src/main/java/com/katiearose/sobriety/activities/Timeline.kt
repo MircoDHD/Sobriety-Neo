@@ -42,6 +42,10 @@ import com.katiearose.sobriety.utils.toast
  */
 class Timeline : AppCompatActivity() {
 
+    private companion object {
+        const val STATE_AVG_DURATION = "state_avg_duration"
+    }
+
     private lateinit var binding: ActivityTimelineBinding
     private lateinit var addiction: Addiction
 
@@ -57,6 +61,7 @@ class Timeline : AppCompatActivity() {
             return
         }
         binding.timelineNotice.text = getString(R.string.showing_timeline, addiction.name)
+        savedInstanceState?.getCharSequence(STATE_AVG_DURATION)?.let { binding.avgDuration.text = it }
         with(binding.timelineList) {
             layoutManager = LinearLayoutManager(this@Timeline)
             setHasFixedSize(true)
@@ -64,6 +69,13 @@ class Timeline : AppCompatActivity() {
                 addItemDecoration(DividerItemDecoration(this@Timeline, DividerItemDecoration.VERTICAL))
         }
         showHistory()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::binding.isInitialized) {
+            outState.putCharSequence(STATE_AVG_DURATION, binding.avgDuration.text)
+        }
     }
 
     /**

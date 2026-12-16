@@ -3,32 +3,42 @@
   Main screen of the new UI: sections (counters, check-in, help now, cravings, progress) that are
   switched by swiping left / right or with the symbols at the bottom. Sections of turned-off
   features are left out. See activities/Main.kt in src/neo.
+
+  Uses ConstraintLayout so the floating bottom pill stays centered and capped at
+  @dimen/bottom_nav_max_width on wide screens while keeping its exact phone layout unchanged.
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     tools:context=".activities.Main">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/pager"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginBottom="0dp" />
 
-    <!-- Floating, rounded bottom bar ("pill") with a small shadow. -->
+    <!-- Floating, rounded bottom bar ("pill") with a small shadow, centered and width-capped. -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:layout_marginTop="4dp"
         android:layout_marginBottom="12dp"
         android:background="@drawable/bottom_nav_pill"
         android:clipToOutline="true"
         app:elevation="6dp"
-        app:labelVisibilityMode="labeled" />
-</LinearLayout>
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/bottom_nav_max_width" />
+</androidx.constraintlayout.widget.ConstraintLayout>

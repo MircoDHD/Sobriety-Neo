@@ -28,6 +28,12 @@ import java.util.*
  * "name", "instant" (epoch milliseconds) and "priority" (ordinal).
  */
 class Create : AppCompatActivity() {
+
+    private companion object {
+        const val TAG_DATE_PICKER = "create_date_picker"
+        const val TAG_TIME_PICKER = "create_time_picker"
+    }
+
     // The chosen start. Starts as "now" and is changed by the date and time pickers.
     private var startDateTime = ZonedDateTime.now(ZoneId.systemDefault())
     private var priority = Addiction.Priority.MEDIUM
@@ -68,6 +74,15 @@ class Create : AppCompatActivity() {
         }
 
         names = intent.getStringArrayListExtra(Main.EXTRA_NAMES) as ArrayList<String>
+
+        // Re-attach listeners if a date or time picker dialog survived a screen rotation.
+        @Suppress("UNCHECKED_CAST")
+        (supportFragmentManager.findFragmentByTag(TAG_DATE_PICKER) as? MaterialDatePicker<Long>)?.let {
+            attachDatePickerListener(it)
+        }
+        (supportFragmentManager.findFragmentByTag(TAG_TIME_PICKER) as? MaterialTimePicker)?.let {
+            attachTimePickerListener(it)
+        }
     }
 
     /** Shows a notice if the chosen start is in the future (the addiction will be "waiting"). */
@@ -96,6 +111,11 @@ class Create : AppCompatActivity() {
         val datePicker = MaterialDatePicker.Builder.datePicker()
             .setTitleText(R.string.pick_starting_date)
             .build()
+        attachDatePickerListener(datePicker)
+        datePicker.show(supportFragmentManager, TAG_DATE_PICKER)
+    }
+
+    private fun attachDatePickerListener(datePicker: MaterialDatePicker<Long>) {
         datePicker.addOnPositiveButtonClickListener {
             // The date picker returns midnight in UTC; read the date in UTC and then combine it
             // with the time of day in the local time zone.
@@ -107,7 +127,6 @@ class Create : AppCompatActivity() {
             binding.tvDate.text = startDateTime.toLocalDate().toString()
             checkFutureDateTime()
         }
-        datePicker.show(supportFragmentManager, null)
     }
 
     private fun pickTime() {
@@ -117,16 +136,20 @@ class Create : AppCompatActivity() {
             .setHour(startDateTime.hour)
             .setMinute(startDateTime.minute)
             .build()
+        attachTimePickerListener(timePicker)
+        timePicker.show(supportFragmentManager, TAG_TIME_PICKER)
+    }
+
+    private fun attachTimePickerListener(timePicker: MaterialTimePicker) {
         timePicker.addOnPositiveButtonClickListener {
             startDateTime = ZonedDateTime.of(
                 startDateTime.toLocalDate(),
                 LocalTime.of(timePicker.hour, timePicker.minute),
                 ZoneId.systemDefault()
             )
-            binding.tvTime.text = startDateTime.toLocalTime().toString()
+            binding.tvTime.text = startDateTime.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))
             checkFutureDateTime()
         }
-        timePicker.show(supportFragmentManager, null)
     }
 
     /** Checks the name and returns the result to the main screen. */

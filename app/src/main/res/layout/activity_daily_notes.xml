@@ -2,8 +2,11 @@
 <!--
   Daily notes / daily check-in of one entry. Sobriety Neo: a card at the top shows today's
   check-in, the average mood of the last 7 days and the check-in streak (see DailyNotes.kt).
+  Centered and capped at @dimen/max_content_width on wide screens; layout-land places the
+  summary card beside the list so short landscape viewports keep plenty of scrolling space.
 -->
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,10 +15,13 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/check_in_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_margin="6dp">
+        android:layout_margin="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/max_content_width">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -64,21 +70,25 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/notes_list"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/check_in_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="88dp" />
+        android:paddingBottom="88dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/check_in_card"
+        app:layout_constraintWidth_max="@dimen/max_content_width" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/add_note_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
         android:layout_margin="@dimen/fab_margin"
-        android:src="@drawable/add_24px"
         android:contentDescription="@string/check_in_now"
-        android:tooltipText="@string/check_in_now" />
+        android:src="@drawable/add_24px"
+        android:tooltipText="@string/check_in_now"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -259,10 +259,8 @@ class HelpNowFragment : Fragment(), SectionPage {
     }
 
     /** Every card inside the Help screen's vertical container. */
-    private fun helpCards(): List<MaterialCardView> {
-        val container = binding.root.getChildAt(0) as? ViewGroup ?: return emptyList()
-        return (0 until container.childCount).mapNotNull { container.getChildAt(it) as? MaterialCardView }
-    }
+    private fun helpCards(): List<MaterialCardView> =
+        (0 until binding.helpContent.childCount).mapNotNull { binding.helpContent.getChildAt(it) as? MaterialCardView }
 
     private fun helpButtons(): List<View> = listOf(
         binding.btnWait,

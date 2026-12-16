@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Number of tracker card columns in the neo main screen (CountersFragment).
+  Phones keep a single vertical column; wider windows switch to a multi-column grid
+  (values-w600dp = 2, values-w1240dp = 3).
+-->
+<resources>
+    <integer name="counter_columns">1</integer>
+</resources>

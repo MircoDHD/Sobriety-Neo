@@ -29,7 +29,6 @@ import com.katiearose.sobriety.utils.savingsDetailText
 import com.katiearose.sobriety.utils.setInfoClick
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.toDoubleLenient
-import com.katiearose.sobriety.utils.toggleVisibility
 import com.katiearose.sobriety.utils.write
 
 /**
@@ -44,6 +43,10 @@ import com.katiearose.sobriety.utils.write
  *  - the name is optional; without a name the category name is used ("Money", "Time").
  */
 class Savings : AppCompatActivity() {
+
+    private companion object {
+        const val STATE_LIST_EXPANDED = "state_list_expanded"
+    }
 
     private lateinit var binding: ActivitySavingsBinding
     private lateinit var addiction: Addiction
@@ -67,14 +70,10 @@ class Savings : AppCompatActivity() {
 
         binding.btnAddOther.setOnClickListener { showAddSavingDialog(null) }
         // Expand / collapse the list (the icon, content description and tooltip follow).
+        val expanded = savedInstanceState?.getBoolean(STATE_LIST_EXPANDED, true) ?: true
+        applyListExpanded(expanded)
         binding.btnExpandCollapseOther.setOnClickListener {
-            binding.otherSavingsList.toggleVisibility()
-            val visible = binding.otherSavingsList.visibility == View.VISIBLE
-            binding.btnExpandCollapseOther.apply {
-                setImageResource(if (visible) R.drawable.expand_less_24px else R.drawable.expand_more_24px)
-                contentDescription = getString(if (visible) R.string.collapse else R.string.expand)
-                tooltipText = getString(if (visible) R.string.collapse else R.string.expand)
-            }
+            applyListExpanded(binding.otherSavingsList.visibility != View.VISIBLE)
         }
 
         adapter = SavingsAdapter(addiction, this, { showAddSavingDialog(it) }, {
@@ -87,6 +86,22 @@ class Savings : AppCompatActivity() {
         })
         binding.otherSavingsList.layoutManager = LinearLayoutManager(this)
         binding.otherSavingsList.adapter = adapter
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::binding.isInitialized) {
+            outState.putBoolean(STATE_LIST_EXPANDED, binding.otherSavingsList.visibility == View.VISIBLE)
+        }
+    }
+
+    private fun applyListExpanded(visible: Boolean) {
+        binding.otherSavingsList.visibility = if (visible) View.VISIBLE else View.GONE
+        binding.btnExpandCollapseOther.apply {
+            setImageResource(if (visible) R.drawable.expand_less_24px else R.drawable.expand_more_24px)
+            contentDescription = getString(if (visible) R.string.collapse else R.string.expand)
+            tooltipText = getString(if (visible) R.string.collapse else R.string.expand)
+        }
     }
 
     /** A name that is not used yet: "Money", "Money (2)", ... */

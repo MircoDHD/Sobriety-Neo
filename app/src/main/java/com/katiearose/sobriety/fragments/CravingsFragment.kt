@@ -89,7 +89,8 @@ class CravingsFragment : Fragment(), SectionPage {
         binding.cravingList.adapter = adapter
         binding.cravingList.applyElasticOverscroll()
         detachListener = binding.cravingList.resetAnimationsOnChildDetach()
-        animateFirstShow = true
+        // Only stagger on fresh creation, not when recreating after a rotation or resize.
+        animateFirstShow = savedInstanceState == null
         binding.addCravingFab.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.addCravingFab.setOnClickListener {
             addiction?.let {

@@ -22,6 +22,12 @@ import com.katiearose.sobriety.utils.setInfoClick
  */
 class StreakWidgetConfigure : AppCompatActivity() {
 
+    private companion object {
+        const val STATE_SELECTED_ENTRY = "state_selected_entry"
+        const val STATE_SHOW_NAME = "state_show_name"
+        const val STATE_OWN_LABEL = "state_own_label"
+    }
+
     private lateinit var binding: ActivityWidgetConfigureBinding
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
@@ -52,7 +58,8 @@ class StreakWidgetConfigure : AppCompatActivity() {
             binding.noEntries.visibility = View.VISIBLE
             binding.btnAdd.isEnabled = false
         }
-        // One radio button per entry; the current one (when reconfiguring) or the first is checked.
+        val selectedEntry = savedInstanceState?.getString(STATE_SELECTED_ENTRY) ?: current?.entryName
+        // One radio button per entry; the restored / current one (when reconfiguring) or the first is checked.
         names.forEachIndexed { index, name ->
             val button = RadioButton(this).apply {
                 id = View.generateViewId()
@@ -60,17 +67,27 @@ class StreakWidgetConfigure : AppCompatActivity() {
                 tag = name
             }
             binding.entries.addView(button)
-            if (name == current?.entryName || (current == null && index == 0)) binding.entries.check(button.id)
+            if (name == selectedEntry || (selectedEntry == null && index == 0)) binding.entries.check(button.id)
         }
 
-        binding.showName.isChecked = current?.showName ?: false
-        binding.labelInput.setText(current?.ownLabel ?: "")
+        binding.showName.isChecked = savedInstanceState?.getBoolean(STATE_SHOW_NAME, current?.showName ?: false)
+            ?: current?.showName ?: false
+        binding.labelInput.setText(savedInstanceState?.getString(STATE_OWN_LABEL) ?: current?.ownLabel ?: "")
         // The own label is only used while the name is hidden.
         fun updateLabelState() { binding.labelLayout.isEnabled = !binding.showName.isChecked }
         binding.showName.setOnCheckedChangeListener { _, _ -> updateLabelState() }
         updateLabelState()
 
         binding.btnAdd.setOnClickListener { save() }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (!::binding.isInitialized) return
+        val checked = binding.entries.findViewById<RadioButton>(binding.entries.checkedRadioButtonId)
+        (checked?.tag as? String)?.let { outState.putString(STATE_SELECTED_ENTRY, it) }
+        outState.putBoolean(STATE_SHOW_NAME, binding.showName.isChecked)
+        outState.putString(STATE_OWN_LABEL, binding.labelInput.text?.toString().orEmpty())
     }
 
     private fun save() {

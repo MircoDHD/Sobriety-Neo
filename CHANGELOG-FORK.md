@@ -7,6 +7,10 @@ Newest entries first.
 ## Next version (not released yet)
 
 ### Changed
+- **Minimum Android version raised:** Sobriety Neo needs Android 12 (API 31) or newer, Sobriety
+  Neo Classic Android 8.0 (API 26) or newer (before: Android 5.0 for both). This makes the app
+  smaller (no java.time desugaring) and lets the new look rely on Material You. Phones with
+  Android 8 to 11 can use Classic.
 - **Build tools updated** (no visible change for users): Gradle 9.6.1, Android Gradle Plugin
   9.5.3, Kotlin 2.5.0, JDK 17, kotlinx-datetime 0.8.0, kotlinx-serialization 1.13.0. The data
   format is unchanged; files of earlier versions are read and written exactly as before.

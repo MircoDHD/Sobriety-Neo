@@ -37,9 +37,11 @@ new features step by step.
 
 1. Open the [Releases page](https://github.com/MircoDHD/Sobriety-Neo/releases) on your phone.
 2. Tap the newest entry and download the `.apk` file of the variant you want:
-   - **`…-neo-release.apk` – Sobriety Neo**: the new look with tabs, progress rings and many options.
-   - **`…-classic-release.apk` – Sobriety Neo Classic**: the look of the original app, with all the
-     new features that fit into it.
+   - **`…-neo-release.apk` – Sobriety Neo** (needs **Android 12** or newer): the new look with
+     sections, progress rings and many options.
+   - **`…-classic-release.apk` – Sobriety Neo Classic** (needs **Android 8.0** or newer): the look
+     of the original app, with all the new features that fit into it. Choose this one if your phone
+     runs Android 8 to 11.
 3. Open the file. Android may ask you to allow installing apps from your browser or file manager.
 
 Both variants can be installed side by side, but each keeps its own data. To move your entries from

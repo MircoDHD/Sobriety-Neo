@@ -167,8 +167,9 @@ Also: automatic local backups, personal challenges, translations (German).
 - The neo info text mentions a "⚙" button; the icon on the card is a "tune" (sliders) icon.
 - `app/src/classic/.../AddictionCardAdapter.kt` has an unused `getFormattedDate()`.
 - Toolchain upgraded (2026-12-16) to Gradle 9.6.1 / AGP 9.5.3 / Kotlin 2.5.0 / JDK 17,
-  kotlinx-datetime 0.8.0 (JSON format unchanged). Still open: raising minSdk (neo 31, classic 26)
-  and targetSdk (neo 37, classic 34), each its own tested step.
+  kotlinx-datetime 0.8.0 (JSON format unchanged). minSdk raised the same day (neo 31, classic 26,
+  shared 26; desugaring removed). Still open: targetSdk (neo 37 via 35/36, classic 34) incl.
+  edge-to-edge, predictive back, lock screen widget opt-out (needs compileSdk 36+).
 - Upstream issues and feature requests (https://github.com/seaglade/Sobriety/issues) were never
   read (the cloud session could not reach them). Worth a look for bug reports.
 

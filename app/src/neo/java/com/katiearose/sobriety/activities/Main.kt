@@ -188,6 +188,9 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         // Keep the neighbouring sections ready, so swiping to them never shows an empty page.
         binding.pager.offscreenPageLimit = 1
         binding.pager.setPageTransformer(sectionPageTransformer())
+        // The pager may apply the transformer once before its first layout, with a wrong position,
+        // which left the first section faint. Apply it again once the pages are laid out.
+        binding.pager.post { binding.pager.requestTransform() }
         binding.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 val section = sections.getOrNull(position) ?: return
@@ -476,6 +479,7 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         super.onResume()
         // Feature switches may have been changed in the settings.
         updateSections()
+        binding.pager.post { binding.pager.requestTransform() }
         // After a rotation the pager restores its page without calling onPageSelected: bring the
         // bottom bar and the title in line with the page that is shown.
         sections.getOrNull(binding.pager.currentItem)?.let { section ->

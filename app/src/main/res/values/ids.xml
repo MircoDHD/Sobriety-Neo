@@ -3,4 +3,6 @@
 <resources>
     <!-- Container of a screen that only hosts one fragment (e.g. HelpNow, Cravings, Statistics). -->
     <item name="fragment_container" type="id" />
+    <!-- View tag: the running enter animator of a card (utils/Animations.kt). -->
+    <item name="tag_enter_animator" type="id" />
 </resources>

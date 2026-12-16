@@ -35,6 +35,7 @@ import com.katiearose.sobriety.utils.extendIfNeeded
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
 import com.katiearose.sobriety.utils.resetElasticOverscroll
+import com.katiearose.sobriety.utils.isElasticallyStretched
 import com.katiearose.sobriety.utils.runStaggeredEnter
 
 /**
@@ -66,7 +67,9 @@ class CountersFragment : Fragment(), SectionPage {
         override fun run() {
             val started = SystemClock.elapsedRealtime()
             // A tracker whose start time has passed starts now; that changes the whole list.
-            if (main.activateDueAndSave()) refresh() else adapter.tick()
+            if (main.activateDueAndSave()) refresh()
+            // Skipped for a moment while the list is stretched by the elastic overscroll.
+            else if (!binding.list.isElasticallyStretched()) adapter.tick()
             tickHandler.postDelayed(this, 1000)
             val took = SystemClock.elapsedRealtime() - started
             tickCount++

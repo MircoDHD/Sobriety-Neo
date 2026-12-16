@@ -8,6 +8,7 @@ import android.os.SystemClock
 import com.katiearose.sobriety.notifications.CheckInReminder
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.AppLock
+import com.katiearose.sobriety.utils.applyNightStyling
 import com.katiearose.sobriety.utils.DiagnosticsLog
 
 /**
@@ -50,6 +51,8 @@ class SobrietyApp : Application() {
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
                 created[activity] = SystemClock.elapsedRealtime()
+                // Theme parts that need the final light / dark mode (see Utils.kt).
+                activity.applyNightStyling()
                 AppLock.onActivityCreated(activity)
             }
 

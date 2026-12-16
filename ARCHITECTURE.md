@@ -109,6 +109,16 @@ killed the process.
 - `fragments/` (src/main): `HelpNowFragment`, `CravingsFragment` (with an entry selector when used as a
   section, see `utils/EntrySelection.kt`), `StatisticsFragment` (`showBadges` for the progress section),
   `CheckInFragment`. The activities `HelpNow`, `Cravings`, `Statistics` only host them.
+- Look of the new UI: `Theme.Sobriety.Neo` (Material 3, `res/values*/themes_neo.xml`, `colors_neo.xml`),
+  chosen in `applyThemes()`; classic keeps `Theme.Sobriety`. Shared layouts use theme attributes for
+  button styles (`?attr/materialButtonOutlinedStyle`, `?attr/borderlessButtonStyle`).
+- Motion: `utils/Animations.kt` (transitions, entrances, cross-fades) and `utils/SpringMotion.kt`
+  (press feedback, elastic overscroll, spring pops, haptics). Everything checks `animationsEnabled()`.
+  Entrances of list items use their own animators, because RecyclerView cancels `view.animate()` on
+  item changes (the counters change every second).
+- Settings: `root_preferences.xml` has one nested `PreferenceScreen` per group; `Settings` opens a group
+  as its own `SettingsFragment` page (`onPreferenceStartScreen`). Setup code must expect every
+  preference to be missing (it is only on its own page).
 - `views/NestedScrollableHost.kt` lets horizontal rows (statistics chips) scroll inside the section pager.
 
 ## Home screen widget

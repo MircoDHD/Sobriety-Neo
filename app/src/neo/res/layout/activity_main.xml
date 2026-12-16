@@ -28,6 +28,7 @@
         android:layout_marginTop="4dp"
         android:layout_marginBottom="12dp"
         android:background="@drawable/bottom_nav_pill"
-        android:elevation="6dp"
+        android:clipToOutline="true"
+        app:elevation="6dp"
         app:labelVisibilityMode="labeled" />
 </LinearLayout>

@@ -196,6 +196,7 @@ Everything listed under [v11.1.0](#whats-new):
 **Also done**
 - ✅ Turn off the parts of the app you do not need (Settings → Features)
 - ✅ New main screen with sections at the bottom: counters, check-in, help, cravings, progress
+- ✅ Modern Material 3 look with rounded shapes, springy animations and settings in groups
 
 **Ideas for later**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold

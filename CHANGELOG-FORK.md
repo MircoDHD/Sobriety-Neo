@@ -18,6 +18,18 @@ Newest entries first.
   (classic UI, summary menu) and as sections of the new main screen.
 - Smooth animations: section transitions, cards appearing, mood choice, breathing circle,
   badges; all skipped when animations are turned off in Android (`utils/Animations.kt`).
+- **Modern look (new UI):** Material 3 with a purple colour scheme (Material You uses the
+  wallpaper colours), rounded cards and sheets, flat top bar in the background colour, a
+  floating rounded bottom bar, and soft zoom transitions between screens (`themes_neo.xml`).
+  The classic variant keeps its look.
+- **Motion inspired by current phone systems:** cards and buttons shrink slightly while pressed
+  and spring back, lists stretch elastically at their ends, the day number and the ring count up
+  when shown, spring pops in the bottom bar, light haptic feedback for mood choice, breathing
+  phases, the end of the 15 minute timer and saved cravings (`utils/SpringMotion.kt`, uses
+  `androidx.dynamicanimation`).
+- **Settings in groups:** the settings page lists seven groups (features, appearance, entries,
+  notifications, privacy and security, data, help and about), each with its own page. All saved
+  settings are kept.
 
 ### Added
 - **Feature switches (both variants):** Settings → Features turns off savings, milestones,

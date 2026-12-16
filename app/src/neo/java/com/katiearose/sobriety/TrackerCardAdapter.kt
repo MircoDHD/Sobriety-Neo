@@ -114,7 +114,8 @@ class TrackerCardAdapter(
     }
 
     override fun onViewDetachedFromWindow(holder: CardViewHolder) {
-        holder.cancelAnimations(snapToFinal = false)
+        // Snap to the final values: a card that comes back from the cache is not bound again.
+        holder.cancelAnimations(snapToFinal = true)
         super.onViewDetachedFromWindow(holder)
     }
 
@@ -256,10 +257,12 @@ class TrackerCardAdapter(
         fun cancelAnimations(snapToFinal: Boolean) {
             countUpAnimator?.cancel()
             countUpAnimator = null
-            revealEndElapsedMs = 0L
             if (snapToFinal && lastDays >= 0) {
                 b.ringNumber.text = lastDays.toString()
             }
+            // The ring may still be filling up from 0: show its final value right away.
+            if (snapToFinal && revealEndElapsedMs > 0L) b.ring.setProgressCompat(revealTargetProgress, false)
+            revealEndElapsedMs = 0L
             b.ringNumber.cancelSpringPop()
             b.card.cancelPressFeedback()
             b.btnRelapse.cancelPressFeedback()

@@ -81,6 +81,9 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
      * (same fragment class with the group as root), sliding in from the side; Back returns.
      */
     override fun onPreferenceStartScreen(caller: PreferenceFragmentCompat, pref: PreferenceScreen): Boolean {
+        // Groups are only one level deep: a second tap during the slide (or a tap while the
+        // screen is being saved) must not push another page.
+        if (supportFragmentManager.isStateSaved || supportFragmentManager.backStackEntryCount > 0) return true
         val page = SettingsFragment().apply {
             arguments = Bundle().apply { putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.key) }
         }
@@ -116,6 +119,15 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
         }
 
         private lateinit var cacheHandler: CacheHandler
+
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            // Opaque page, so the pages do not shine through each other while sliding.
+            val background = android.util.TypedValue()
+            if (requireContext().theme.resolveAttribute(android.R.attr.colorBackground, background, true)) {
+                view.setBackgroundColor(background.data)
+            }
+        }
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             // rootKey: null for the main page, or the key of a group page (Sobriety Neo). Each page

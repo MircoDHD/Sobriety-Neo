@@ -185,30 +185,49 @@ fun staggerEnterViews(
     }
     val offsetPx = slideOffsetDp * context.resources.displayMetrics.density
     views.forEachIndexed { index, view ->
-        view.animate().withEndAction(null).cancel()
+        view.cancelEnterAnimator()
         view.alpha = 0f
         view.translationY = offsetPx
         view.scaleX = startScale
         view.scaleY = startScale
-        val delay = minOf(index, MAX_STAGGER_STEPS) * staggerMs
-        view.animate()
-            .alpha(1f)
-            .translationY(0f)
-            .scaleX(1f)
-            .scaleY(1f)
-            .setStartDelay(delay)
-            .setDuration(durationMs)
-            .setInterpolator(FAST_OUT_SLOW_IN)
-            .withEndAction(null)
-            .start()
+        // Own ValueAnimator instead of view.animate(): RecyclerView's item animator cancels
+        // view.animate() whenever an item changes (the counters change every second), which
+        // froze the cards half transparent. This animator is not touched by it.
+        val animator = ValueAnimator.ofFloat(0f, 1f).apply {
+            startDelay = minOf(index, MAX_STAGGER_STEPS) * staggerMs
+            duration = durationMs
+            interpolator = FAST_OUT_SLOW_IN
+            addUpdateListener {
+                val f = it.animatedValue as Float
+                view.alpha = f
+                view.translationY = offsetPx * (1f - f)
+                val sc = startScale + (1f - startScale) * f
+                view.scaleX = sc
+                view.scaleY = sc
+            }
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    if (view.getTag(R.id.tag_enter_animator) === animation) view.setTag(R.id.tag_enter_animator, null)
+                }
+            })
+        }
+        view.setTag(R.id.tag_enter_animator, animator)
+        animator.start()
     }
+}
+
+/** Cancels the enter animator of [staggerEnterViews] on this view (leaves the values as they are). */
+private fun View.cancelEnterAnimator() {
+    (getTag(R.id.tag_enter_animator) as? Animator)?.cancel()
+    setTag(R.id.tag_enter_animator, null)
+    animate().withEndAction(null).cancel()
 }
 
 /** Cancels a running enter animation on this view and restores its resting alpha, offset and scale. */
 fun View.cancelEnter() {
     cancelPressFeedback(resetScale = false)
     cancelSpringPop()
-    animate().withEndAction(null).cancel()
+    cancelEnterAnimator()
     alpha = 1f
     translationY = 0f
     scaleX = 1f

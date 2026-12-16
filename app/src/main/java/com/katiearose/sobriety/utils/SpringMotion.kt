@@ -11,6 +11,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.widget.EdgeEffect
 import androidx.dynamicanimation.animation.DynamicAnimation
+import androidx.dynamicanimation.animation.FloatValueHolder
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import androidx.recyclerview.widget.RecyclerView
@@ -288,34 +289,93 @@ private class SpringPopState(
 
 /**
  * Installs [ElasticEdgeEffectFactory] on this [RecyclerView] so pulling or flinging past the top
- * or bottom translates the list elastically instead of drawing the platform glow/stretch.
+ * or bottom moves the items elastically instead of drawing the platform glow / stretch.
  */
 fun RecyclerView.applyElasticOverscroll(): ElasticEdgeEffectFactory {
-    val factory = ElasticEdgeEffectFactory()
+    (edgeEffectFactory as? ElasticEdgeEffectFactory)?.let { return it }
+    val factory = ElasticEdgeEffectFactory(this)
     edgeEffectFactory = factory
     return factory
 }
 
-/** Cancels any active elastic overscroll spring and resets `translationY` to 0 immediately. */
+/**
+ * True while the items are moved by the elastic overscroll (pulled or springing back). Lists that
+ * update their items regularly (the counters, every second) skip that update meanwhile: the
+ * RecyclerView item animator would otherwise animate the moved items back to 0 during the pull.
+ */
+fun RecyclerView.isElasticallyStretched(): Boolean =
+    (edgeEffectFactory as? ElasticEdgeEffectFactory)?.isStretched == true
+
+/** Stops a running elastic overscroll and puts the items back in place immediately. */
 fun RecyclerView.resetElasticOverscroll() {
-    (edgeEffectFactory as? ElasticEdgeEffectFactory)?.reset(this)
-    translationY = 0f
+    (edgeEffectFactory as? ElasticEdgeEffectFactory)?.reset()
 }
 
 /**
- * [RecyclerView.EdgeEffectFactory] implementing ColorOS-17-style elastic vertical overscroll:
- * pulls translate the [RecyclerView] itself at ~30 % resistance (capped at ~100 dp), releases
- * settle smoothly with a critically damped spring, and edge flings give a proportional bounce.
+ * [RecyclerView.EdgeEffectFactory] with ColorOS-17-style elastic overscroll: pulling past an end
+ * moves the ITEMS (their translationY) at ~30 % resistance, capped at ~100 dp; on release they
+ * settle back with a critically damped spring; a fling into an end gives a small bounce.
+ *
+ * Why the items and not the RecyclerView itself: moving the RecyclerView shifts the coordinates
+ * of the next touch events, which RecyclerView does not expect; holding the finger still then
+ * made the list jitter. The items do not take part in touch handling.
+ *
+ * One signed offset is shared by both ends (positive = items moved down after pulling at the
+ * top), so a pull that turns around passes smoothly through 0; each [EdgeEffect] only reports
+ * itself as active while the offset is on its side.
  */
-class ElasticEdgeEffectFactory : RecyclerView.EdgeEffectFactory() {
+class ElasticEdgeEffectFactory(private val recyclerView: RecyclerView) : RecyclerView.EdgeEffectFactory() {
 
-    private var spring: SpringAnimation? = null
+    /** Current elastic offset in px (positive: items moved down). */
+    private var offset = 0f
 
-    /** Cancels any running return/bounce spring and resets the list's vertical offset. */
-    fun reset(recyclerView: RecyclerView) {
-        spring?.cancel()
-        spring = null
-        recyclerView.translationY = 0f
+    private val springValue = FloatValueHolder()
+    private val spring = SpringAnimation(springValue).apply {
+        spring = SpringForce(0f)
+            .setDampingRatio(OVERSCROLL_SPRING_DAMPING)
+            .setStiffness(OVERSCROLL_SPRING_STIFFNESS)
+        addUpdateListener { _, value, _ -> setOffset(value) }
+        addEndListener { _, _, _, _ -> setOffset(0f) }
+    }
+
+    init {
+        // Items that appear while the list is stretched (or are reused) get the current offset.
+        recyclerView.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+            override fun onChildViewAttachedToWindow(view: View) {
+                if (offset != 0f) view.translationY = offset
+            }
+            override fun onChildViewDetachedFromWindow(view: View) {
+                if (offset != 0f) view.translationY = 0f
+            }
+        })
+    }
+
+    /** True while the items are moved (pulled, or the spring is bringing them back). */
+    val isStretched: Boolean get() = offset != 0f || spring.isRunning
+
+    private fun maxPx(): Float = OVERSCROLL_MAX_DP * recyclerView.resources.displayMetrics.density
+
+    /** Moves all visible items to [value]; only touches them while there is (or was) an offset. */
+    private fun setOffset(value: Float) {
+        if (value == offset && value == 0f) return
+        offset = value
+        for (i in 0 until recyclerView.childCount) recyclerView.getChildAt(i)?.translationY = value
+    }
+
+    /** Stops a running spring and puts the items back in place immediately. */
+    fun reset() {
+        if (spring.isRunning) spring.cancel()
+        setOffset(0f)
+    }
+
+    /** Lets the offset spring back to 0, starting with [velocity] (px / s). */
+    private fun springBack(velocity: Float) {
+        if (!recyclerView.context.animationsEnabled()) return reset()
+        if (spring.isRunning) spring.cancel()
+        springValue.value = offset
+        spring.setStartValue(offset)
+        spring.setStartVelocity(velocity)
+        spring.start()
     }
 
     override fun createEdgeEffect(view: RecyclerView, direction: Int): EdgeEffect {
@@ -324,110 +384,72 @@ class ElasticEdgeEffectFactory : RecyclerView.EdgeEffectFactory() {
             DIRECTION_BOTTOM -> -1f
             else -> return super.createEdgeEffect(view, direction)
         }
-        return ElasticEdgeEffect(view, sign)
+        return ElasticEdgeEffect(sign)
     }
 
-    private fun ensureSpring(recyclerView: RecyclerView): SpringAnimation {
-        return spring ?: SpringAnimation(recyclerView, DynamicAnimation.TRANSLATION_Y, 0f).apply {
-            spring = SpringForce(0f)
-                .setDampingRatio(OVERSCROLL_SPRING_DAMPING)
-                .setStiffness(OVERSCROLL_SPRING_STIFFNESS)
-        }.also { spring = it }
-    }
+    private inner class ElasticEdgeEffect(private val sign: Float) : EdgeEffect(recyclerView.context) {
 
-    private inner class ElasticEdgeEffect(
-        private val recyclerView: RecyclerView,
-        private val sign: Float
-    ) : EdgeEffect(recyclerView.context) {
-
-        private fun maxTranslationPx(): Float =
-            OVERSCROLL_MAX_DP * recyclerView.resources.displayMetrics.density
+        /** Applies a pull of [deltaDistance] (fraction of the height, > 0 = into this edge). */
+        private fun pull(deltaDistance: Float): Float {
+            if (!recyclerView.context.animationsEnabled() || recyclerView.height <= 0) {
+                reset()
+                return 0f
+            }
+            if (spring.isRunning) spring.cancel()
+            val resistanceHeight = recyclerView.height * OVERSCROLL_RESISTANCE
+            val before = offset
+            // Signed and continuous: turning around passes through 0 without a jump.
+            val after = (offset + sign * deltaDistance * resistanceHeight).coerceIn(-maxPx(), maxPx())
+            setOffset(after)
+            return if (resistanceHeight > 0f) sign * (after - before) / resistanceHeight else 0f
+        }
 
         override fun onPull(deltaDistance: Float) {
-            handlePull(deltaDistance)
+            pull(deltaDistance)
         }
 
         override fun onPull(deltaDistance: Float, displacement: Float) {
-            handlePull(deltaDistance)
+            pull(deltaDistance)
         }
 
-        // API 31+ RecyclerView uses onPullDistance + getDistance so dragging back unwinds the
-        // overscroll smoothly before the list begins scrolling. Never calls super so the platform
-        // stretch effect is never activated.
+        // API 31+: RecyclerView 1.3 asks how much of a pull was used, so pulling back first
+        // unwinds the stretch before the list scrolls. Never calls super: no platform stretch.
         override fun onPullDistance(deltaDistance: Float, displacement: Float): Float {
-            if (!recyclerView.context.animationsEnabled() || recyclerView.height <= 0) {
-                reset(recyclerView)
-                return 0f
+            if (deltaDistance < 0f) {
+                // Pulling back: only as far as the stretch on this side goes.
+                val onThisSide = (sign * offset).coerceAtLeast(0f)
+                val resistanceHeight = recyclerView.height * OVERSCROLL_RESISTANCE
+                if (onThisSide <= 0f || resistanceHeight <= 0f) return 0f
+                val limited = deltaDistance.coerceAtLeast(-onThisSide / resistanceHeight)
+                return pull(limited)
             }
-            spring?.cancel()
-            val maxPx = maxTranslationPx()
-            val resistanceHeight = recyclerView.height * OVERSCROLL_RESISTANCE
-            val currentOffset = (recyclerView.translationY * sign).coerceAtLeast(0f)
-            val nextOffset = (currentOffset + deltaDistance * resistanceHeight).coerceIn(0f, maxPx)
-            recyclerView.translationY = nextOffset * sign
-            return if (deltaDistance < 0f && resistanceHeight > 0f) {
-                ((nextOffset - currentOffset) / resistanceHeight).coerceIn(deltaDistance, 0f)
-            } else {
-                deltaDistance
-            }
+            return pull(deltaDistance)
         }
 
         override fun getDistance(): Float {
-            val maxPx = maxTranslationPx()
-            if (maxPx <= 0f) return 0f
-            val offset = (recyclerView.translationY * sign).coerceAtLeast(0f)
-            return (offset / maxPx).coerceIn(0f, 1f)
+            val max = maxPx()
+            return if (max <= 0f) 0f else ((sign * offset) / max).coerceIn(0f, 1f)
         }
 
         override fun onRelease() {
-            if (recyclerView.translationY * sign <= 0f) return
-            if (!recyclerView.context.animationsEnabled()) {
-                reset(recyclerView)
-                return
-            }
-            val s = ensureSpring(recyclerView)
-            s.cancel()
-            s.setStartValue(recyclerView.translationY)
-            s.setStartVelocity(0f)
-            s.start()
+            // Called on every move while not finished: do not restart a spring that is already
+            // bringing the items back, and ignore an offset on the other side.
+            if (sign * offset <= 0f || spring.isRunning) return
+            springBack(0f)
         }
 
         override fun onAbsorb(velocity: Int) {
-            if (!recyclerView.context.animationsEnabled()) {
-                reset(recyclerView)
-                return
-            }
-            val maxVelocity = maxTranslationPx() * OVERSCROLL_FLING_MAX_VELOCITY_SCALE
-            val startVelocity = (velocity * OVERSCROLL_FLING_VELOCITY_FACTOR).coerceAtMost(maxVelocity) * sign
-            val s = ensureSpring(recyclerView)
-            s.cancel()
-            s.setStartValue(recyclerView.translationY)
-            s.setStartVelocity(startVelocity)
-            s.start()
+            val maxVelocity = maxPx() * OVERSCROLL_FLING_MAX_VELOCITY_SCALE
+            springBack(sign * (velocity * OVERSCROLL_FLING_VELOCITY_FACTOR).coerceAtMost(maxVelocity))
         }
 
         override fun draw(canvas: Canvas): Boolean = false
 
-        override fun isFinished(): Boolean =
-            spring?.isRunning != true && recyclerView.translationY * sign <= 0f
+        /** Only this side counts: a stretch at the other end does not keep this edge busy. */
+        override fun isFinished(): Boolean = sign * offset <= 0f
 
         override fun finish() {
-            if (recyclerView.translationY * sign > 0f || spring?.isRunning == true) {
-                reset(recyclerView)
-            }
-        }
-
-        private fun handlePull(deltaDistance: Float) {
-            if (!recyclerView.context.animationsEnabled() || recyclerView.height <= 0) {
-                reset(recyclerView)
-                return
-            }
-            spring?.cancel()
-            val maxPx = maxTranslationPx()
-            val currentOffset = (recyclerView.translationY * sign).coerceAtLeast(0f)
-            val nextOffset = (currentOffset + deltaDistance * recyclerView.height * OVERSCROLL_RESISTANCE)
-                .coerceIn(0f, maxPx)
-            recyclerView.translationY = nextOffset * sign
+            if (sign * offset > 0f) reset()
         }
     }
 }

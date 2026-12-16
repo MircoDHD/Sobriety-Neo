@@ -58,21 +58,35 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
+                    <!--
+                      Fixed boxes with auto-size: with a large system font (up to 200 %) the texts
+                      grow until they fill the inside of the ring, but never spill over the ring (the minimum
+                      sizes are in dp, because sp minimums would grow with the font, too).
+                      The full duration next to the ring scales freely.
+                    -->
                     <TextView
                         android:id="@+id/ring_number"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="62dp"
+                        android:layout_height="30dp"
+                        android:gravity="center"
+                        android:maxLines="1"
                         android:textColor="?attr/colorTextOnCard"
-                        android:textSize="22sp"
                         android:textStyle="bold"
+                        app:autoSizeMaxTextSize="22sp"
+                        app:autoSizeMinTextSize="10dp"
+                        app:autoSizeTextType="uniform"
                         tools:text="45" />
 
                     <TextView
                         android:id="@+id/ring_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="56dp"
+                        android:layout_height="18dp"
+                        android:gravity="center"
+                        android:maxLines="1"
                         android:textColor="?attr/colorTextOnCard"
-                        android:textSize="11sp"
+                        app:autoSizeMaxTextSize="11sp"
+                        app:autoSizeMinTextSize="7dp"
+                        app:autoSizeTextType="uniform"
                         tools:text="days" />
                 </LinearLayout>
             </FrameLayout>

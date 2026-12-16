@@ -35,10 +35,10 @@
     <string name="settings_features_summary">Turn parts of the app on or off</string>
     <string name="settings_appearance_summary">Theme, colours, filters and order of the cards</string>
     <string name="settings_entries">Entries and screens</string>
-    <string name="settings_entries_summary">Date format, notes, timeline, milestones</string>
-    <string name="settings_notifications_summary">Milestones and the daily check-in reminder</string>
+    <string name="settings_entries_summary">Date format, notes, timeline, milestones, breathing</string>
+    <string name="settings_notifications_summary">Milestones, check-in reminder, wait timer</string>
     <string name="settings_privacy">Privacy and security</string>
-    <string name="settings_privacy_summary">App lock and diagnostics</string>
+    <string name="settings_privacy_summary">App lock, screen sharing, diagnostics</string>
     <string name="settings_data_summary">Export and import (backup)</string>
     <string name="settings_help_about">Help and about</string>
     <string name="settings_help_about_summary">Tutorials, version, licence</string>

@@ -7,6 +7,17 @@ Newest entries first.
 ## Next version (not released yet)
 
 ### Changed
+- **Backups only encrypted:** Android's cloud backup includes the app's data only when it is
+  encrypted on the phone (end-to-end, with the screen lock); otherwise the app is left out of
+  the cloud backup. Moving to a new phone directly still works, and the PIN of the app lock is
+  never backed up.
+- **Widgets in Material You colours** on Android 12 and newer, with the launcher's corner radius
+  and sample texts in the widget picker. The cover screen widget keeps its look.
+- **Milestone notifications** vibrate with their own gentle double pulse (new notification
+  channel; a silent or blocked channel stays that way).
+- **Accessibility:** durations in the statistics are read in full words by screen readers
+  ("3 months 2 weeks" instead of "3 mo 2 w"); the day count in the cards' ring stays inside the
+  ring with the largest system font.
 - **Built for Android 17:** Sobriety Neo targets Android 17 (API 37), Classic Android 14 (API 34).
   The new look now runs edge-to-edge (the background reaches behind the status and navigation
   bar), the back gesture shows a preview of where it goes (predictive back), and the three home
@@ -44,6 +55,23 @@ Newest entries first.
   settings are kept.
 
 ### Added
+- **Wait timer in the notifications:** while the 15 minute timer of "Help now" runs, a silent
+  notification with neutral text shows the countdown, so you can leave the app. On Android 16 and
+  newer it appears as a Live Update in the status bar and on the lock screen. It removes itself
+  at the end; switch in Settings → Notifications, on by default
+  (`notifications/WaitTimerNotification.kt`).
+- **Breathing you can feel:** a soft vibration swells while breathing in and fades while breathing
+  out (Android 16 envelope effects, a gentle ramp on older phones, nothing on phones that can only
+  buzz). Switch in Settings → Entries and screens, on by default (`utils/Haptics.kt`).
+- **Hide the app while sharing the screen (Android 15+):** in video calls or screen recordings the
+  app's screens and dialogs appear blank to others; on by default, Settings → Privacy and
+  security (`utils/ScreenShareProtection.kt`).
+- **Language per app (Android 13+):** the app's language can be chosen in Android's settings
+  (generated locale config).
+- **Large screens:** on tablets, foldables and wide windows the counters show in two or three
+  columns, the other sections and screens keep a readable width, and the bottom bar stays
+  compact. Landscape works on every screen; the open section, chart choice, date pickers and
+  widget set-up survive a rotation.
 - **Feature switches (both variants):** Settings → Features turns off savings, milestones,
   daily check-in, help now, craving log, statistics or badges. A turned-off group disappears
   from cards, menus, sections and the relapse sheet, its notifications stop, and its badges are

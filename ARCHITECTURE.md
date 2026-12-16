@@ -120,6 +120,16 @@ killed the process.
   as its own `SettingsFragment` page (`onPreferenceStartScreen`). Setup code must expect every
   preference to be missing (it is only on its own page).
 - `views/NestedScrollableHost.kt` lets horizontal rows (statistics chips) scroll inside the section pager.
+- Large screens: `CountersFragment` switches to a `GridLayoutManager` with `R.integer.counter_columns`
+  (1 / 2 from `w600dp` / 3 from `w1240dp`, `src/neo/res`); other sections and screens cap their content at
+  `@dimen/max_content_width` (no cap below `w840dp`, 720 dp above), the bottom bar at
+  `bottom_nav_max_width`. `runStaggeredEnter()` and the elastic overscroll work with any layout manager.
+- Haptics beyond simple feedback: `utils/Haptics.kt` (breathing vibration; envelope effects on API 36+,
+  amplitude ramp below, preference `breath_vibration`).
+- Privacy helpers: `utils/ScreenShareProtection.kt` marks every screen (and, via `AppLock.secureDialog`,
+  every dialog with entry data) as sensitive content on API 35+ (preference `hide_on_screen_share`).
+  Backups: `res/xml/data_extraction_rules.xml` (cloud backup only with client-side encryption) and
+  `backup_rules.xml` (Android ≤ 11, `requireFlags="clientSideEncryption"`); the app lock PIN is excluded.
 
 ## Home screen widget
 
@@ -129,6 +139,16 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 (`utils/Utils.kt`) calls `StreakWidget.updateAll()` after every save; Android also updates it every
 30 minutes. Days and progress come from `currentAttemptElapsed()` / `streakProgressPerMille()` in
 `utils/TimeFormat.kt`, the same helpers the neo cards use.
+
+## Wait timer notification
+
+`notifications/WaitTimerNotification.kt`: while the 15 minute timer of `HelpNowFragment` runs, an ongoing
+notification (channel `wait_timer`, silent) with a count-down chronometer and neutral text. It uses the
+platform `Notification.Builder` (the bundled androidx.core is too old) and asks for promotion to a Live
+Update on API 36+ (`setRequestPromotedOngoing`, `setShortCriticalText`, permission
+`POST_PROMOTED_NOTIFICATIONS`). `setTimeoutAfter` removes it at the end; the fragment cancels it when the
+timer is stopped or found finished. Preference `wait_timer_notification`; never asks for the
+notification permission itself.
 
 ## Milestone notifications
 

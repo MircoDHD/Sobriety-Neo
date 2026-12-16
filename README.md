@@ -199,6 +199,9 @@ Everything listed under [v11.1.0](#whats-new):
 - ✅ Turn off the parts of the app you do not need (Settings → Features)
 - ✅ New main screen with sections at the bottom: counters, check-in, help, cravings, progress
 - ✅ Modern Material 3 look with rounded shapes, springy animations and settings in groups
+- ✅ Built for Android 17: edge-to-edge, predictive back, large screens (tablets, foldables)
+- ✅ Wait timer as a Live Update, breathing you can feel, widgets in Material You colours
+- ✅ Privacy: hide the app while sharing the screen, backups only when encrypted
 
 **Ideas for later**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold

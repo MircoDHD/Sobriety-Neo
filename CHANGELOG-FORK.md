@@ -4,7 +4,7 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
-## Next version (not released yet)
+## v12.0.0 - help now, check-in, craving log, badges, new main screen, Android 17
 
 ### Changed
 - **Backups only encrypted:** Android's cloud backup includes the app's data only when it is

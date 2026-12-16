@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Home screen widget (Sobriety Neo). Only views that RemoteViews supports are used
-  (LinearLayout, TextView, ProgressBar). The texts are set in widget/StreakWidget.kt; the tools
-  texts are only for the layout preview.
+  (LinearLayout, TextView, ProgressBar). The runtime texts are set in widget/StreakWidget.kt;
+  the default android:text values below are shown in the Android widget picker (previewLayout).
+  Uses @android:id/background and Widget.Sobriety.WidgetRoot so Android 12+ launchers round it
+  consistently.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/widget_root"
+    android:id="@android:id/background"
+    style="@style/Widget.Sobriety.WidgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
@@ -20,10 +22,10 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
+        android:text="@string/widget_preview_label"
         android:textColor="@color/widget_text_secondary"
         android:textSize="14sp"
-        android:textStyle="bold"
-        tools:text="Smoking" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widget_days"
@@ -58,9 +60,7 @@
         android:layout_marginTop="4dp"
         android:ellipsize="end"
         android:maxLines="1"
+        android:text="@string/widget_preview_next"
         android:textColor="@color/widget_text_secondary"
-        android:textSize="12sp"
-        android:visibility="gone"
-        tools:text="Next: 1 month"
-        tools:visibility="visible" />
+        android:textSize="12sp" />
 </LinearLayout>

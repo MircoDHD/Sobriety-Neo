@@ -2,10 +2,11 @@
 <!--
   Wide (4x1) variant of the streak widget: the number on the left, label, bar and next milestone
   on the right. Same view ids as widget_streak.xml (see widget/StreakWidget.kt).
+  The default android:text values below are shown in the Android widget picker (previewLayout).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/widget_root"
+    android:id="@android:id/background"
+    style="@style/Widget.Sobriety.WidgetRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
@@ -55,10 +56,10 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
+            android:text="@string/widget_preview_label"
             android:textColor="@color/widget_text"
             android:textSize="15sp"
-            android:textStyle="bold"
-            tools:text="Smoking" />
+            android:textStyle="bold" />
 
         <ProgressBar
             android:id="@+id/widget_progress"
@@ -76,10 +77,8 @@
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="1"
+            android:text="@string/widget_preview_next"
             android:textColor="@color/widget_text_secondary"
-            android:textSize="12sp"
-            android:visibility="gone"
-            tools:text="Next: 1 month"
-            tools:visibility="visible" />
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

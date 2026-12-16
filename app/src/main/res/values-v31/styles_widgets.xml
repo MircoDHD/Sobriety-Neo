@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Root style for home screen widgets on Android 12+ (API 31+): clipToOutline ensures launchers
+  consistently clip child content to @drawable/widget_background's rounded outline.
+-->
+<resources>
+    <style name="Widget.Sobriety.WidgetRoot" parent="">
+        <item name="android:clipToOutline">true</item>
+    </style>
+</resources>

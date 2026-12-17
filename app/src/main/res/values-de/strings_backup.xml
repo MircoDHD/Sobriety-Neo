@@ -41,7 +41,7 @@
     <string name="auto_backup_night_to">Nacht endet</string>
     <string name="auto_backup_charging">Nur beim Laden</string>
     <string name="auto_backup_screen_off">Nur bei ausgeschaltetem Display</string>
-    <string name="auto_backup_check_interval">Prüfen alle</string>
+    <string name="auto_backup_check_interval">Prüfintervall</string>
     <string name="auto_backup_keep">Neueste behalten</string>
     <string name="auto_backup_choose_folder">Ordner für die Sicherungen wählen</string>
     <string name="auto_backup_last">Letzte Sicherung: %s</string>
@@ -49,7 +49,7 @@
     <string name="auto_backup_last_problem">Letzte Sicherung fehlgeschlagen: %s</string>
     <string name="auto_backup_problem_folder">kein Zugriff auf den Ordner</string>
     <string name="auto_backup_problem_key">Passwortschlüssel fehlt, bitte lege das Passwort erneut fest</string>
-    <string name="auto_backup_problem_write">die Datei konnte nicht geschrieben werden</string>
+    <string name="auto_backup_problem_write">Die Datei konnte nicht geschrieben werden</string>
     <string name="auto_backup_done">Sicherung gespeichert</string>
     <string name="auto_backup_nothing">Es gibt noch keine Daten zum Sichern</string>
     <string name="auto_backup_failed">Sicherung fehlgeschlagen</string>

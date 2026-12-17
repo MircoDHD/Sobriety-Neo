@@ -19,7 +19,7 @@
     <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
 
     <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
-    <string name="info_tutorial">Diese kurzen Anleitungen erklären jeden Teil der App in ein paar schnellen Karten.\n\n• Tippe auf ein Thema, um es in deinem eigenen Tempo zu lesen. Wische nach links und rechts oder nutze „Weiter“ und „Zurück“.\n• Abgeschlossene Themen bekommen ein Häkchen, damit du siehst, was du schon gelesen hast. Du kannst jedes Thema jederzeit wieder öffnen.\n• Jeder Bildschirm der App hat außerdem oben eine eigene (i)-Schaltfläche mit einer Erklärung genau dort, wo du sie brauchst.</string>
+    <string name="info_tutorial">Diese kurzen Anleitungen erklären jeden Teil der App in ein paar kompakten Karten.\n\n• Tippe auf ein Thema, um es in deinem eigenen Tempo zu lesen. Wische nach links und rechts oder nutze „Weiter“ und „Zurück“.\n• Abgeschlossene Themen bekommen ein Häkchen, damit du siehst, was du schon gelesen hast. Du kannst jedes Thema jederzeit wieder öffnen.\n• Jeder Bildschirm der App hat außerdem oben eine eigene (i)-Schaltfläche mit einer Erklärung genau dort, wo du sie brauchst.</string>
 
     <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
     <string name="tutorial_topic_help_title">Schwere Momente</string>
@@ -37,7 +37,7 @@
     <string name="tutorial_start_p1_title">Dein erster Eintrag</string>
     <string name="tutorial_start_p1_body">Tippe auf dem Hauptbildschirm auf +, um etwas hinzuzufügen, worauf du verzichten möchtest. Gib ihm einen Namen, wähle, wann du aufgehört hast (oder ein Datum in der Zukunft, um später zu beginnen), und lege eine Priorität fest.</string>
     <string name="tutorial_start_p2_title">Kalendergenauer Zähler</string>
-    <string name="tutorial_start_p2_body">Der Zähler misst, wie lange du schon rückfallfrei bist, und nutzt für Monate und Jahre den echten Kalender in deiner Zeitzone. Im Hintergrund läuft nichts: Die Zeit wird aus deinen gespeicherten Zeitstempeln berechnet. Ein Tipp auf eine Karte öffnet eine ausführliche Übersicht.</string>
+    <string name="tutorial_start_p2_body">Der Zähler misst, wie lange du schon rückfallfrei bist, und nutzt für Monate und Jahre den echten Kalender in deiner Zeitzone. Im Hintergrund läuft nichts: Die Zeit wird aus deinen gespeicherten Zeitstempeln berechnet. Tippen auf eine Karte öffnet eine ausführliche Übersicht.</string>
     <string name="tutorial_start_p3_title">Einen Rückfall erfassen</string>
     <string name="tutorial_start_p3_body">Wenn es zu einem Rückfall kommt, tippe auf der Karte auf „Rückfall“, um den aktuellen Versuch zu beenden und eine neue Serie zu beginnen. Frühere Versuche bleiben in deinem Verlauf erhalten, und die App kann dir anbieten, eine Tagesnotiz zu speichern.</string>
     <string name="tutorial_start_p4_title">Hilfe auf jedem Bildschirm</string>
@@ -68,7 +68,7 @@
     <string name="tutorial_milestones_p1_body">Meilensteine sind Ziele wie 7 Tage oder 3 Monate. Sie werden nach demselben Kalender berechnet wie dein Zähler. Neue Einträge erhalten automatisch eine Reihe von Standard-Meilensteinen, die du in den Einstellungen anpassen oder zu vorhandenen Einträgen hinzufügen kannst.</string>
     <string name="tutorial_milestones_p2_title">Deinen Fortschritt sehen</string>
     <string name="tutorial_milestones_p2_body_neo">Auf jeder Karte füllt sich der Fortschrittsring bis zu deinem nächsten Meilenstein, in seiner Mitte stehen deine vollen Tage. Öffne „Meilensteine“ für Fortschrittsbalken und Zieldaten zu jedem Ziel oder tippe auf die Karte für eine Übersicht mit Balken für jede Zeiteinheit.</string>
-    <string name="tutorial_milestones_p2_body_classic">Öffne „Meilensteine“, um für jedes Ziel einen Fortschrittsbalken und das Zieldatum zu sehen. Ein Tipp auf eine Karte auf dem Hauptbildschirm öffnet außerdem eine Übersicht mit Fortschrittsbalken für jede Zeiteinheit.</string>
+    <string name="tutorial_milestones_p2_body_classic">Öffne „Meilensteine“, um für jedes Ziel einen Fortschrittsbalken und das Zieldatum zu sehen. Tippen auf eine Karte auf dem Hauptbildschirm öffnet außerdem eine Übersicht mit Fortschrittsbalken für jede Zeiteinheit.</string>
 
     <!-- Topic e: Looks and filters (Neo) / Display options (Classic) -->
     <string name="tutorial_topic_looks_title_neo">Aussehen und Filter</string>
@@ -78,7 +78,7 @@
     <string name="tutorial_looks_p2_title_neo">Schaltflächen ausblenden</string>
     <string name="tutorial_looks_p2_body_neo">Im selben Dialog kannst du Schaltflächen abwählen, die du nicht brauchst, damit deine Karten aufgeräumt bleiben. Die Anzeigeoptionen und die Schaltfläche „Rückfall“ bleiben immer erreichbar, sodass du ausgeblendete Schaltflächen jederzeit wieder einblenden kannst.</string>
     <string name="tutorial_looks_p3_title_neo">Bereiche, Filter und Sortierung</string>
-    <string name="tutorial_looks_p3_body_neo">Wische nach links und rechts oder tippe unten auf die Symbole, um zwischen den Bereichen zu wechseln; Bereiche, die du nicht brauchst, schaltest du unter Einstellungen → Funktionen aus. Über den Karten wählst du einen Filter; unter „Filter verwalten“ gruppierst du Einträge automatisch nach Priorität oder Status, von Hand oder beides. In den Einstellungen kannst du außerdem die Sortierung der Karten ändern und das Design wechseln, auch zu echtem Schwarz (AMOLED).</string>
+    <string name="tutorial_looks_p3_body_neo">Wische nach links und rechts oder tippe unten auf die Symbole, um zwischen den Bereichen zu wechseln; Bereiche, die du nicht brauchst, schaltest du unter Einstellungen → Funktionen aus. Über den Karten wählst du einen Filter; unter „Filter verwalten“ gruppierst du Einträge automatisch nach Priorität oder Status, von Hand oder kombinierst beides. In den Einstellungen kannst du außerdem die Sortierung der Karten ändern und das Design wechseln, auch zu echtem Schwarz (AMOLED).</string>
 
     <string name="tutorial_topic_looks_title_classic">Anzeigeoptionen</string>
     <string name="tutorial_topic_looks_summary_classic">Zähler oder Countdown wählen und die Genauigkeit je Eintrag anpassen.</string>

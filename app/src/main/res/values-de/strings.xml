@@ -231,7 +231,7 @@
     <string name="widget_configure_title">Widget für den Startbildschirm</string>
     <string name="widget_choose_entry">Welchen Eintrag soll das Widget anzeigen?</string>
     <string name="widget_no_entries">Es gibt noch keine Einträge. Lege zuerst einen in der App an und füge das Widget dann erneut hinzu.</string>
-    <string name="widget_show_name">Name des Eintrags anzeigen</string>
+    <string name="widget_show_name">Namen des Eintrags anzeigen</string>
     <string name="widget_label_hint">Eigene Beschriftung (optional)</string>
     <string name="widget_privacy_note">Alle, die deinen Startbildschirm sehen, sehen auch das Widget. Ohne Namen zeigt es nur die Anzahl der Tage oder deine eigene Beschriftung (zum Beispiel ein Emoji).</string>
     <string name="widget_add">Widget hinzufügen</string>
@@ -246,7 +246,7 @@ Es wird jedes Mal aktualisiert, wenn die App etwas speichert (einen Rückfall, e
 
 Datenschutz: Das Widget ist für alle sichtbar, die deinen Startbildschirm sehen, auch während die App gesperrt ist. Standardmäßig zeigt es keinen Namen. Du kannst stattdessen den Namen des Eintrags oder eine eigene Beschriftung anzeigen lassen, zum Beispiel ein Emoji, das nur du verstehst.
 
-Es gibt mehrere Größen: „Serie“ (2×2) mit Balken und nächstem Meilenstein, „Serie (klein)“ (1×1) nur mit der Zahl, „Serie (breit)“ (4×1) mit allem in einer Zeile und „Serie (Außendisplay)“ für das kleine Außendisplay von Klapp-Smartphones: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Einstellungen unter Cover-Bildschirm → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
+Es gibt mehrere Größen: „Serie“ (2×2) mit Balken und nächstem Meilenstein, „Serie (klein)“ (1×1) nur mit der Zahl, „Serie (breit)“ (4×1) mit allem in einer Zeile und „Serie (Außendisplay)“ für das kleine Außendisplay von Klapp-Smartphones: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Android-Einstellungen unter Frontdisplay → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
     <string name="add_note_after_past_relapse">Möchtest du aufschreiben, was am %s passiert ist?\nDie Notiz wird unter „Tagesnotizen“ mit diesem Datum gespeichert.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -444,7 +444,7 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Wie oft:</b> täglich, alle 2 oder 3 Tage oder wöchentlich.<br>
 <b>Nur nachts, Nacht beginnt / Nacht endet:</b> Sicherungen finden nur zwischen diesen beiden Uhrzeiten statt (standardmäßig 23:00 bis 06:00 Uhr).<br>
 <b>Nur beim Laden, Nur bei ausgeschaltetem Display:</b> standardmäßig an. Solange eine Sicherung fällig ist, prüft die App regelmäßig, ob diese Bedingungen erfüllt sind. So klappt es auch, wenn du jede Nacht zu einer anderen Zeit schlafen gehst: Die erste Prüfung, nachdem sich dein Display im Nachtzeitraum ausgeschaltet hat, erstellt die Sicherung.<br>
-<b>Prüfen alle:</b> wie oft die App die Bedingungen prüft, solange eine Sicherung fällig ist (15 Minuten bis 1 Stunde). Die Prüfungen sind winzig; um Akku zu sparen, kann Android eine Prüfung etwas verzögern, nachts manchmal um bis zu eine Stunde.<br>
+<b>Prüfintervall:</b> wie oft die App die Bedingungen prüft, solange eine Sicherung fällig ist (15 Minuten bis 1 Stunde). Die Prüfungen sind winzig; um Akku zu sparen, kann Android eine Prüfung etwas verzögern, nachts manchmal um bis zu eine Stunde.<br>
 <b>Neueste behalten:</b> Ältere Sicherungen dieser App im Ordner werden gelöscht. Andere Dateien dort werden nie angerührt.<br>
 <b>Android-Sicherung:</b> Die automatische Cloud-Sicherung von Android enthält die Daten dieser App nur, wenn sie vorher auf deinem Smartphone verschlüsselt werden (dafür ist eine Displaysperre nötig), damit niemand sonst sie lesen kann. Ohne Displaysperre bleibt die App bei der Cloud-Sicherung außen vor; der direkte Umzug vom alten auf ein neues Smartphone funktioniert trotzdem. Android 8.0 und 8.1 können Sicherungen nicht auf diese Weise verschlüsseln, deshalb ist die App dort nie Teil der Android-Sicherung; nutze stattdessen den Export. Die PIN der App-Sperre wird nie gesichert.<br><br>
 <b><u>Über die App</u></b><br>

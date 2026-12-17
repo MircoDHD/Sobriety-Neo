@@ -25,7 +25,7 @@
     <string name="help_reasons_title">Deine Gründe</string>
     <string name="help_reasons_empty">Du hast noch keine Gründe aufgeschrieben. Schreib auf, warum du aufhören möchtest: In einem schweren Moment die eigenen Gründe zu lesen, kann helfen.</string>
     <string name="help_reasons_edit">Gründe bearbeiten</string>
-    <string name="help_reasons_dialog_title">Gründe für „%s“</string>
+    <string name="help_reasons_dialog_title">Gründe: „%s“</string>
     <string name="help_reasons_shortened">Gespeichert. Behalten werden nur bis zu %1$d Gründe mit je höchstens %2$d Zeichen.</string>
     <string name="help_reasons_label">Ein Grund pro Zeile</string>
     <string name="help_reasons_hint">Zum Beispiel: „Ich möchte frei atmen können, wenn ich Treppen steige“</string>
@@ -33,7 +33,7 @@
     <string name="help_ideas_another">Noch eine Idee</string>
     <string name="help_craving_title">Schreib es auf</string>
     <string name="help_craving_text">Ein Verlangen zu notieren, hilft dir zu erkennen, was es auslöst – und gibt dem Drang ein paar Minuten, um abzuklingen.</string>
-    <string name="help_emergency">Wenn du in Gefahr bist oder daran denkst, dir etwas anzutun, ruf jetzt die Notrufnummer in deiner Nähe an.</string>
+    <string name="help_emergency">Wenn du in Gefahr bist oder daran denkst, dir etwas anzutun, ruf jetzt die örtliche Notrufnummer an.</string>
     <string name="help_choose_entry">Wähle einen Eintrag</string>
     <string name="help_no_entries">Füge zuerst einen Eintrag hinzu.</string>
     <string name="help_only_craving">Nur ein Verlangen? Zur Soforthilfe</string>
@@ -44,7 +44,7 @@
         <item>Melde dich bei jemandem, den du magst, per Anruf oder Nachricht. Über das Verlangen musst du nicht sprechen.</item>
         <item>Geh duschen oder wasch dir das Gesicht mit kaltem Wasser.</item>
         <item>Mach 20 Kniebeugen oder Liegestütze oder dehn dich fünf Minuten lang.</item>
-        <item>Iss eine kleine, gesunde Kleinigkeit, zum Beispiel Obst oder Nüsse.</item>
+        <item>Iss etwas Kleines und Gesundes, zum Beispiel Obst oder Nüsse.</item>
         <item>Hör dir ein Lied an, das du liebst, mit voller Aufmerksamkeit.</item>
         <item>Räum eine kleine Ecke auf: eine Schublade, deinen Schreibtisch, deine Tasche.</item>
         <item>Wechsle den Raum oder geh nach draußen. Ein neuer Ort kann den Drang durchbrechen.</item>
@@ -92,6 +92,6 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nDu öffnest ihn über das Herz in der oberen Leiste des Hauptbildschirms, in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die Notrufnummer in deiner Nähe an.</string>
+    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nDu öffnest ihn über das Herz in der oberen Leiste des Hauptbildschirms, in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die örtliche Notrufnummer an.</string>
     <string name="info_cravings">Das Verlangen-Protokoll listet die Momente auf, in denen du für diesen Eintrag ein Verlangen notiert hast: wann, wie stark (1 bis 10), was es ausgelöst hat und eine Notiz.\n\nOben siehst du, wie oft du insgesamt und in den letzten 7 Tagen ein Verlangen notiert hast, die durchschnittliche Stärke und deine häufigsten Auslöser. Wenn du deine Auslöser kennst, kannst du sie meiden oder dich auf sie einstellen.\n\nEin Verlangen ist kein Rückfall; es zu notieren, ändert deinen Zähler nicht. Tippe auf ein notiertes Verlangen, um es zu löschen. Notiertes Verlangen ist Teil des Exports.</string>
 </resources>

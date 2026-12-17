@@ -3,7 +3,7 @@
 <resources>
     <string name="badges">Insignias</string>
     <string name="badges_count">%1$d de %2$d insignias conseguidas</string>
-    <string name="badge_earned_on">Conseguida el %s</string>
+    <string name="badge_earned_on">Conseguida: %s</string>
     <string name="badge_earned">Conseguida</string>
     <string name="badges_choose_entry">Insignias: elige arriba una entrada para ver sus insignias.</string>
     <string name="badge_progress">%d%% completado</string>

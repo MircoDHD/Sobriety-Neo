@@ -51,7 +51,7 @@
     <string name="auto_backup_problem_key">falta la clave de la contraseña; vuelve a definir la contraseña</string>
     <string name="auto_backup_problem_write">no se pudo escribir el archivo</string>
     <string name="auto_backup_done">Copia de seguridad guardada</string>
-    <string name="auto_backup_nothing">Aún no hay datos que copiar</string>
+    <string name="auto_backup_nothing">Aún no hay datos para la copia de seguridad</string>
     <string name="auto_backup_failed">No se pudo hacer la copia de seguridad</string>
 
     <string-array name="auto_backup_frequency_entries">

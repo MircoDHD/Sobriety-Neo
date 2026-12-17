@@ -28,7 +28,7 @@
     <string name="relapse_confirm">¿Registrar una recaída en «%s»?</string>
     <string name="stop">Detener</string>
     <string name="stop_confirm">¿Detener el seguimiento de «%s»?</string>
-    <string name="stop_notice">Seguimiento detenido el %s\nTu intento duró %s</string>
+    <string name="stop_notice">Seguimiento detenido: %s\nTu intento duró %s</string>
     <string name="already_stopped">El seguimiento de «%s» ya está detenido.\nToca el botón Recaída para empezar de nuevo.</string>
     <string name="timeline">Historial</string>
     <string name="showing_timeline">Historial de «%s»</string>
@@ -51,7 +51,7 @@
     <string name="no_sort">Sin ordenar</string>
     <string name="hide_completed_milestones">Ocultar hitos alcanzados</string>
     <string name="future_time_notice">Has elegido una fecha u hora futura. La app empezará a hacer el seguimiento de esta adicción a partir de ese momento.</string>
-    <string name="time_until_tracked">El seguimiento empieza dentro de %s</string>
+    <string name="time_until_tracked">El seguimiento empieza en %s</string>
     <string name="not_tracked_yet">El seguimiento de «%s» aún no ha empezado. Si quieres empezarlo ahora, toca el botón Recaída.</string>
     <string name="track_now">Empezar ahora</string>
     <string name="start_tracking_now">¿Quieres empezar ya el seguimiento de «%s»?</string>
@@ -64,7 +64,7 @@
     <string name="save">Guardar</string>
     <string name="expand">Expandir</string>
     <string name="collapse">Contraer</string>
-    <string name="delete_note_confirm">¿Quieres eliminar la nota del %s?\nEsta acción no se puede deshacer.</string>
+    <string name="delete_note_confirm">¿Quieres eliminar la nota de %s?\nEsta acción no se puede deshacer.</string>
     <string name="savings">Ahorros</string>
     <string name="time_saved_per_day">Tiempo ahorrado al día</string>
     <string name="select_time_saved">Elige el tiempo ahorrado</string>
@@ -178,7 +178,7 @@
     <string name="timeline_delete_relapse">Eliminar la recaída</string>
     <string name="timeline_edit_start_time">Cambiar el inicio del seguimiento</string>
     <string name="timeline_delete_relapse_title">¿Eliminar la recaída?</string>
-    <string name="timeline_delete_relapse_message">Se eliminará la recaída del %1$s. Los intentos %2$d y %3$d se unirán en uno solo. También se eliminarán el dinero y el tiempo que anotaste con esta recaída.</string>
+    <string name="timeline_delete_relapse_message">Se eliminará la recaída (%1$s). Los intentos %2$d y %3$d se unirán en uno solo. También se eliminarán el dinero y el tiempo que anotaste con esta recaída.</string>
     <string name="timeline_add_relapse">Añadir una recaída pasada</string>
     <string name="settings_tutorials">Tutoriales</string>
     <string name="notifications">Notificaciones</string>
@@ -234,7 +234,7 @@
     <string name="widget_label_hint">Etiqueta propia (opcional)</string>
     <string name="widget_privacy_note">Cualquiera que vea tu pantalla de inicio puede ver el widget. Sin el nombre, solo muestra el número de días o tu propia etiqueta (por ejemplo, un emoji).</string>
     <string name="widget_add">Añadir widget</string>
-    <string name="widget_entry_missing">No se encontró la entrada</string>
+    <string name="widget_entry_missing">Entrada no encontrada</string>
     <string name="widget_stopped">detenida</string>
     <string name="widget_not_started">sin empezar</string>
     <string name="widget_next">Siguiente: %s</string>
@@ -245,7 +245,7 @@ Se actualiza cada vez que la app guarda algo (una recaída, un cambio) y, si no,
 Privacidad: el widget es visible para cualquiera que vea tu pantalla de inicio, también mientras la app está bloqueada. De forma predeterminada no muestra ningún nombre. En su lugar, puedes mostrar el nombre de la entrada o una etiqueta propia, por ejemplo, un emoji que solo tú entiendas.
 
 Hay varios tamaños: «Racha» (2×2), con la barra y el siguiente hito; «Racha (mini)» (1×1), solo con el número; «Racha (horizontal)» (4×1), con todo en una fila, y «Racha (pantalla exterior)», para la pequeña pantalla exterior de los plegables de tipo concha: números grandes en blanco sobre negro. En un Samsung Galaxy Z Flip lo encontrarás en los ajustes de Android, en Pantalla de cubierta → Widgets. Si no lo configuras, muestra tu primera entrada, sin nombre.\n\nAñade varios widgets para varias entradas. Para cambiar un widget, quítalo y vuelve a añadirlo (en Android 12 y versiones posteriores también puedes mantenerlo presionado y elegir sus ajustes).</string>
-    <string name="add_note_after_past_relapse">¿Quieres anotar lo que pasó el %s?\nSe guardará en «Notas diarias» con esa fecha.</string>
+    <string name="add_note_after_past_relapse">¿Quieres anotar lo que pasó el día %s?\nSe guardará en «Notas diarias» con esa fecha.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
     <string name="diagnostics">Diagnóstico</string>
@@ -289,7 +289,7 @@ Hay varios tamaños: «Racha» (2×2), con la barra y el siguiente hito; «Racha
     <!-- Label below the number in the ring of a card: "1 día" / "45 días" -->
     <plurals name="days_label"><item quantity="one">día</item><item quantity="many">días</item><item quantity="other">días</item></plurals>
     <string name="less_than">menos de %s</string>
-    <string name="next_milestone_countdown">Siguiente hito (%1$s) dentro de %2$s</string>
+    <string name="next_milestone_countdown">Siguiente hito (%1$s) en %2$s</string>
 
     <string name="display_options">Opciones de visualización</string>
     <string name="display_options_for">Opciones de visualización: %s</string>

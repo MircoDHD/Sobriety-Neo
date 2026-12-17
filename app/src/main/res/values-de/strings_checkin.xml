@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the daily check-in (Sobriety Neo), see activities/DailyNotes.kt and shared/CheckIns.kt. -->
+<resources>
+    <string name="check_in_title">Täglicher Check-in</string>
+    <string name="check_in_now">Jetzt einchecken</string>
+    <string name="check_in_today_done">Heute: %s</string>
+    <string name="check_in_today_open">Wie geht es dir heute? Eine Stimmung und eine kurze Notiz genügen.</string>
+    <string name="check_in_mood_question">Wie fühlst du dich?</string>
+    <string name="check_in_empty">Wähle eine Stimmung oder schreib eine Notiz.</string>
+    <string name="check_in_average">Durchschnittliche Stimmung, letzte 7 Tage: %1$s von %2$d</string>
+    <string name="check_in_streak">Check-ins in Folge: %d</string>
+    <string name="check_in_delete_confirm">Check-in vom %s löschen (Stimmung und Notiz)?</string>
+    <string name="check_in_mood_line">Stimmung: %s</string>
+
+    <string name="check_in_write_note">Notiz schreiben</string>
+    <string name="check_in_history">Alle Tage</string>
+    <string name="check_in_stats_line">Check-ins in Folge: %1$d · Durchschnitt %2$s von %3$d</string>
+    <string name="check_in_question_with_mood">Wie fühlst du dich heute? %s</string>
+    <string name="check_in_question_open">Wie fühlst du dich heute?</string>
+    <string name="check_in_saved">Für heute gespeichert.</string>
+    <string name="info_section_check_in">Dein täglicher Check-in für jeden Eintrag: Tippe auf ein Gesicht, um die heutige Stimmung sofort zu speichern, und noch einmal, um sie wieder zu entfernen.\n\n„Notiz schreiben“ fügt eine Notiz für heute hinzu, „Alle Tage“ zeigt jeden Check-in des Eintrags mit seinen Notizen.\n\nUnter den Gesichtern siehst du, an wie vielen Tagen in Folge du eingecheckt hast, und deine durchschnittliche Stimmung der letzten 7 Tage. Eine optionale tägliche Erinnerung kannst du in den Einstellungen einschalten.</string>
+
+    <!-- Reminder (Settings → Notifications) -->
+    <string name="check_in_reminder">Tägliche Check-in-Erinnerung</string>
+    <string name="check_in_reminder_summary">Einmal am Tag eine Erinnerung, wenn du noch nicht eingecheckt hast</string>
+    <string name="check_in_reminder_time">Uhrzeit der Erinnerung</string>
+    <string name="check_in_reminder_text">Wie war dein Tag? Nimm dir einen Moment für deinen Check-in.</string>
+
+    <!-- Moods 1 to 5 -->
+    <string name="mood_1">Sehr schlecht</string>
+    <string name="mood_2">Schlecht</string>
+    <string name="mood_3">Geht so</string>
+    <string name="mood_4">Gut</string>
+    <string name="mood_5">Sehr gut</string>
+</resources>

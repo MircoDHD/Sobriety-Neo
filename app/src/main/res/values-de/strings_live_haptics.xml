@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts for the ongoing wait timer notification (Live Update on Android 16+) and breathing
+  haptics (Sobriety Neo, feature: live_haptics).
+-->
+<resources>
+    <!-- Ongoing 15-minute wait timer notification (never contains entry names) -->
+    <string name="wait_timer_channel_name">Warte-Timer</string>
+    <string name="wait_timer_channel_description">Lautloser, dauerhafter Timer, während du ein Verlangen aussitzt</string>
+    <string name="wait_timer_notification_title">Warte-Timer</string>
+    <string name="wait_timer_notification_text">Das Verlangen geht vorbei. Halte durch.</string>
+
+    <!-- Settings -->
+    <string name="wait_timer_notification">Warte-Timer in Benachrichtigungen anzeigen</string>
+    <string name="wait_timer_notification_summary">Den 15-Minuten-Timer sichtbar lassen, wenn du die App verlässt</string>
+    <string name="breath_vibration">Vibration beim Atmen</string>
+    <string name="breath_vibration_summary">Sanfte Vibration, die beim Einatmen anschwillt und beim Ausatmen abklingt</string>
+
+</resources>

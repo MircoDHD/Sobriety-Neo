@@ -75,7 +75,7 @@ term only everywhere at once.
 | badge | Abzeichen | insignia | odznaka | відзнака | награда |
 | daily check-in | täglicher Check-in | registro diario | codzienny check-in | щоденна відмітка | ежедневная отметка |
 | savings | Ersparnisse | ahorros | oszczędności | заощадження | сбережения |
-| Help now | Hilfe jetzt | Ayuda ahora | Szybka pomoc | Допомога зараз | Помощь сейчас |
+| Help now | Soforthilfe | Ayuda ahora | Szybka pomoc | Допомога зараз | Помощь сейчас |
 | trigger | Auslöser | desencadenante | wyzwalacz | тригер | триггер |
 | reasons (for quitting) | Gründe | motivos | powody | причини | причины |
 | app lock | App-Sperre | bloqueo de la app | blokada aplikacji | блокування застосунку | блокировка приложения |

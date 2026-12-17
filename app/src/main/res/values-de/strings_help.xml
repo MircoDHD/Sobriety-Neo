@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the "Help now" screen, the craving log and the personal reasons (Sobriety Neo).
+  Kept in their own file so translators can find them together.
+-->
+<resources>
+    <!-- Help now screen -->
+    <string name="help_now">Soforthilfe</string>
+    <string name="help_now_intro_title">Das geht vorbei</string>
+    <string name="help_now_intro">Verlangen steigt an, erreicht einen Höhepunkt und ebbt wieder ab, oft schon nach wenigen Minuten. Du musst ihm nicht nachgeben. Probier eine der Möglichkeiten unten aus.</string>
+    <string name="help_wait_title">15 Minuten warten</string>
+    <string name="help_wait_text">Schieb die Entscheidung 15 Minuten auf. Meist wird das Verlangen in dieser Zeit schwächer.</string>
+    <string name="help_wait_start">15 Minuten starten</string>
+    <string name="help_wait_stop">Timer stoppen</string>
+    <string name="help_wait_left">Noch %s</string>
+    <string name="help_wait_done">15 Minuten geschafft. Wie stark ist das Verlangen jetzt? Wenn du möchtest, kannst du noch einmal starten.</string>
+    <string name="help_breathe_title">Langsam atmen</string>
+    <string name="help_breathe_text">Atme 4 Sekunden lang ein, halte die Luft 4 Sekunden an und atme 6 Sekunden lang aus. Folge ein paar Minuten lang dem Kreis.</string>
+    <string name="help_breathe_start">Atemübung starten</string>
+    <string name="help_breathe_stop">Beenden</string>
+    <string name="help_breathe_in">Einatmen</string>
+    <string name="help_breathe_hold">Halten</string>
+    <string name="help_breathe_out">Ausatmen</string>
+    <string name="help_breathe_ready">Starte, wenn du so weit bist</string>
+    <string name="help_reasons_title">Deine Gründe</string>
+    <string name="help_reasons_empty">Du hast noch keine Gründe aufgeschrieben. Schreib auf, warum du aufhören möchtest: In einem schweren Moment die eigenen Gründe zu lesen, kann helfen.</string>
+    <string name="help_reasons_edit">Gründe bearbeiten</string>
+    <string name="help_reasons_dialog_title">Gründe für „%s“</string>
+    <string name="help_reasons_shortened">Gespeichert. Behalten werden nur bis zu %1$d Gründe mit je höchstens %2$d Zeichen.</string>
+    <string name="help_reasons_label">Ein Grund pro Zeile</string>
+    <string name="help_reasons_hint">Zum Beispiel: „Ich möchte frei atmen können, wenn ich Treppen steige“</string>
+    <string name="help_ideas_title">Mach etwas anderes</string>
+    <string name="help_ideas_another">Noch eine Idee</string>
+    <string name="help_craving_title">Schreib es auf</string>
+    <string name="help_craving_text">Ein Verlangen zu notieren, hilft dir zu erkennen, was es auslöst – und gibt dem Drang ein paar Minuten, um abzuklingen.</string>
+    <string name="help_emergency">Wenn du in Gefahr bist oder daran denkst, dir etwas anzutun, ruf jetzt die Notrufnummer in deiner Nähe an.</string>
+    <string name="help_choose_entry">Wähle einen Eintrag</string>
+    <string name="help_no_entries">Füge zuerst einen Eintrag hinzu.</string>
+    <string name="help_only_craving">Nur ein Verlangen? Zur Soforthilfe</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Geh spazieren, auch wenn es nur einmal um den Block ist.</item>
+        <item>Trink langsam ein großes Glas kaltes Wasser.</item>
+        <item>Melde dich bei jemandem, den du magst, per Anruf oder Nachricht. Über das Verlangen musst du nicht sprechen.</item>
+        <item>Geh duschen oder wasch dir das Gesicht mit kaltem Wasser.</item>
+        <item>Mach 20 Kniebeugen oder Liegestütze oder dehn dich fünf Minuten lang.</item>
+        <item>Iss eine kleine, gesunde Kleinigkeit, zum Beispiel Obst oder Nüsse.</item>
+        <item>Hör dir ein Lied an, das du liebst, mit voller Aufmerksamkeit.</item>
+        <item>Räum eine kleine Ecke auf: eine Schublade, deinen Schreibtisch, deine Tasche.</item>
+        <item>Wechsle den Raum oder geh nach draußen. Ein neuer Ort kann den Drang durchbrechen.</item>
+        <item>Schreib in drei Sätzen auf, wie du dich gerade fühlst.</item>
+        <item>Nenne fünf Dinge, die du sehen kannst, vier, die du hören kannst, und drei, die du berühren kannst.</item>
+        <item>Putz dir die Zähne oder kau einen Kaugummi.</item>
+        <item>Spiel ein kurzes Spiel oder löse ein Rätsel auf Papier.</item>
+        <item>Lies dir deine Gründe noch einmal durch, ganz langsam.</item>
+        <item>Plane etwas Schönes für morgen und schreib es auf.</item>
+    </string-array>
+
+    <!-- Craving log -->
+    <string name="cravings">Verlangen-Protokoll</string>
+    <string name="craving_log_this">Verlangen notieren</string>
+    <string name="craving_dialog_title">Verlangen nach „%s“</string>
+    <string name="craving_when">Wann?</string>
+    <string name="craving_time_now">Jetzt</string>
+    <string name="craving_pick_date">Wann hattest du das Verlangen?</string>
+    <string name="craving_pick_time">Um welche Uhrzeit?</string>
+    <string name="craving_in_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
+    <string name="craving_intensity">Wie stark? %1$d von %2$d</string>
+    <string name="craving_trigger">Was hat es ausgelöst? (optional)</string>
+    <string name="craving_trigger_hint">Zum Beispiel Stress</string>
+    <string name="craving_note">Notiz (optional)</string>
+    <string name="craving_saved">Verlangen notiert. Gut, dass du innegehalten hast.</string>
+    <string name="craving_delete_confirm">Dieses notierte Verlangen löschen?</string>
+    <string name="craving_empty">Noch kein Verlangen notiert. Tippe auf +, wenn du einen Drang spürst.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Insgesamt: %1$d · letzte 7 Tage: %2$d</string>
+    <string name="craving_summary_average">Durchschnittliche Stärke: %1$s von %2$d</string>
+    <string name="craving_summary_triggers">Häufigste Auslöser: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Stress</item>
+        <item>Langeweile</item>
+        <item>Einsamkeit</item>
+        <item>Müdigkeit</item>
+        <item>Wut</item>
+        <item>Traurigkeit</item>
+        <item>Feiern</item>
+        <item>Bestimmte Menschen</item>
+        <item>Bestimmter Ort</item>
+        <item>Gewohnheit, Tageszeit</item>
+    </string-array>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nDu öffnest ihn über das Herz in der oberen Leiste des Hauptbildschirms, in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die Notrufnummer in deiner Nähe an.</string>
+    <string name="info_cravings">Das Verlangen-Protokoll listet die Momente auf, in denen du für diesen Eintrag ein Verlangen notiert hast: wann, wie stark (1 bis 10), was es ausgelöst hat und eine Notiz.\n\nOben siehst du, wie oft du insgesamt und in den letzten 7 Tagen ein Verlangen notiert hast, die durchschnittliche Stärke und deine häufigsten Auslöser. Wenn du deine Auslöser kennst, kannst du sie meiden oder dich auf sie einstellen.\n\nEin Verlangen ist kein Rückfall; es zu notieren, ändert deinen Zähler nicht. Tippe auf ein notiertes Verlangen, um es zu löschen. Notiertes Verlangen ist Teil des Exports.</string>
+</resources>

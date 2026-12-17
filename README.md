@@ -22,8 +22,7 @@ new features step by step.
 
 - [Download and install](#download-and-install)
 - [Moving your data from the original app](#moving-your-data-from-the-original-app)
-- [What's new](#whats-new)
-- [What has been fixed](#what-has-been-fixed)
+- [What's new and fixed](#whats-new-and-fixed)
 - [Diagnostics (optional)](#diagnostics-optional)
 - [Roadmap](#roadmap)
 - [How this project is made](#how-this-project-is-made)
@@ -65,9 +64,9 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
 
 ---
 
-## What's new
+## What's new and fixed
 
-**v12.0.0: help in hard moments, daily check-in, craving log and a new main screen**
+**New in v12.0.0: help in hard moments, daily check-in, craving log and a new main screen**
 - **Help now.** For a moment of strong craving: a 15 minute timer (also in the notifications),
   a slow breathing exercise you can feel as a gentle vibration, your own reasons for quitting and
   ideas for something else to do.
@@ -80,154 +79,46 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
   hidden while you share your screen, and Android backups only when they are encrypted.
 - Sobriety Neo now needs Android 12 or newer; Sobriety Neo Classic runs from Android 8.0.
 
-**v11.1.0: relapses at any time, widgets, notifications and an app lock**
-- **Log a relapse at the moment it happened.** "When did it happen?" is "Now" unless you pick
-  another day and time. A relapse you forgot to log is added to your history without touching your
-  current streak.
-- **Correct your history.** In the timeline, tap an attempt to change the time of a relapse, delete
-  a relapse, or change when you started. The + button adds a past relapse.
-- **Home screen widget.** Your streak in days on the home screen, with a bar towards the next
-  milestone, in several sizes, including one for the outer screen of flip phones. It shows no name unless you want it to, or a label of your own.
-- **App lock.** Protect the app with a PIN or your fingerprint. It is also hidden in the list of
-  recent apps while the lock is on.
-- **Milestone notifications.** Turn them on in the settings and get a short message when an entry
-  reaches a milestone. The lock screen does not show the name.
-- **Tutorials.** Short guided tours, one topic at a time. Skip them, or open them later in the settings.
-- **Your streak, your way.** Show it as "45 days", "6 weeks 3 days" or "1083 hours" instead of
-  years, months and weeks (display options of each entry).
-
-**v11.0.0: the new look**
-- **New main screen.** Cards with a progress ring that fills up towards your next milestone, the
-  number of days inside, and the money and time you saved.
-- **Tabs.** Swipe between tabs you set up yourself. A tab can be filled automatically (for example
-  "high priority" or "running") or by hand, or both. An "All" tab shows everything and can be
-  hidden. Cards can be sorted by priority, streak or name.
-- **Display options per entry.** Show the counter, a countdown to the next milestone, or both.
-  Choose how exact the time is shown (for example only years, or hours and minutes without
-  seconds); the time is still tracked exactly. In the new look you can also hide card buttons you do
-  not need (the relapse button always stays).
-- **Statistics.** Choose "All" or one entry; tiles with the key numbers in short form ("3 mo 2 w")
-  and one chart at a time: relapses per month or the length of your attempts.
-- **Savings in your current streak.** Cards and the Savings screen show what you saved in total and
-  since your last relapse, for example the time you got back with "8 hours per week".
-- **Default milestones.** New entries get 1 day, 1 week, 1, 3 and 6 months, and 1, 2 and 5 years.
-  The set can be changed or turned off in the settings, and removed from any entry.
-- **Savings:** time is now a category like money, and the name is optional for money and time.
-- **True black (AMOLED)** dark theme.
-- **Detailed explanation of every setting** behind the ⓘ button on the settings screen.
-- **Two variants:** Sobriety Neo (new look) and Sobriety Neo Classic (original look).
-
-**v10.2.0 (preview)**
-- **Savings that add up.** Every saving now has a category (money or other) and a period (per day,
-  week or month). The app calculates what you have saved, in total and in the current month.
-  Money and time saved are shown directly on the main screen next to the counter.
-- **Honest totals after a relapse.** When you log a relapse you can optionally enter how much money
-  and time you spent. Both are subtracted from your savings.
-- **Explanations everywhere.** Every screen has an ⓘ button that explains what it does.
-- **Optional diagnostics.** An anonymous log that helps to find problems, off by default
-  (see [below](#diagnostics-optional)).
-- **No background activity.** The counters are calculated from the saved times. The app only
-  updates the display while it is open and does nothing in the background.
-
----
-
-## What has been fixed
-
-Version `v10.1.0-neo.1` focuses on reliability. The full list with technical details is in
+Earlier versions: [release history](docs/RELEASE-HISTORY.md). All details:
 [CHANGELOG-FORK.md](CHANGELOG-FORK.md).
 
-**Counter and time calculation**
-- **The counter showed one day too many.** After a relapse in the evening, the counter jumped to
-  "1 day" at midnight even though only a few hours had passed. Days, hours and minutes now come from
-  a single calculation, which also stays correct when the clocks change for daylight saving time.
-- The day progress bar could go above 100% for some start dates.
-- Milestones now use the same calendar months as the counter, can no longer go above 100%, and keep
-  their progress when tracking is stopped.
-- Entries scheduled to start in the future now start reliably, even if the app was closed.
-
-**Crashes and data safety**
-- The app no longer crashes on every start when the setting "Number of Relapses" is left empty.
-- Data is now saved atomically, so it can no longer be lost or corrupted if the app is closed while
-  saving. A damaged data file no longer prevents the app from starting; it is kept as a copy and you
-  are notified.
-- A broken or empty import file no longer crashes the app. Exporting over an existing file no longer
-  leaves old content behind.
-- Detail screens (summary, timeline, notes, savings, milestones) no longer crash after Android has
-  closed the app in the background.
-- Entering an amount with a decimal comma ("4,50") or a very large milestone number no longer crashes
-  the app.
-- The summary screen no longer keeps counting for stopped entries and no longer crashes right after a
-  relapse.
-
-**Performance**
-- Every card used to start its own timer that never stopped, which drained memory and battery. There
-  is now a single timer per screen that only runs while the screen is visible.
-
-**For developers**
-- Detailed comments for all Kotlin files, the build files and the manifest.
-- Two product flavors (`neo` and `classic`) that share the data model, the detail screens and all
-  logic; see [ARCHITECTURE.md](ARCHITECTURE.md).
-- Unit tests for the time calculation and the data model.
-- An architecture overview: [ARCHITECTURE.md](ARCHITECTURE.md).
-- Automatic checks: every push runs the tests and builds the app. Releases are published by hand.
+<!--
+  From the next update on, this section shows only the newest version: "**vX.Y.Z: title**", what
+  is new, then "**Fixed**" with the bugs of earlier versions that it fixes. Move the previous
+  version's entry to docs/RELEASE-HISTORY.md (newest first) when a new version is added here.
+-->
 
 ---
 
 ## Roadmap
 
 The work is done in stages. Each stage is tested on a real device before the next one starts.
+Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
 
-### Stage 1: Bug fixes and documentation ✅
-Everything listed under [What has been fixed](#what-has-been-fixed).
+- ✅ [Stage 1: Bug fixes and documentation](docs/ROADMAP.md#stage-1-bug-fixes-and-documentation) (v10.1.0)
+- ✅ [Stage 2: Savings, explanations and diagnostics](docs/ROADMAP.md#stage-2-savings-explanations-and-diagnostics) (v10.2.0 preview)
+- ✅ [Stage 3: Display options, statistics and a new look](docs/ROADMAP.md#stage-3-display-options-statistics-and-a-new-look) (v11.0.0)
+- ✅ [Stage 4: Relapses at any time, widgets, tutorials, notifications, app lock](docs/ROADMAP.md#stage-4-relapses-at-any-time-widgets-tutorials-notifications-app-lock) (v11.1.0)
+- ✅ [Stage 5: More features](docs/ROADMAP.md#stage-5-more-features) (v12.0.0)
 
-### Stage 2: Savings, explanations and diagnostics ✅ (preview)
-Everything listed under [What's new](#whats-new).
-
-### Stage 3: Display options, statistics and a new look ✅ (v11.0.0)
-Everything listed under [v11.0.0](#whats-new). Both variants get the display options, the milestone
-countdown, statistics and default milestones; the new look adds tabs, the new cards, button choices
-and the true black theme.
-
-### Stage 4: Relapses at any time, widgets, tutorials, notifications, app lock ✅ (v11.1.0)
-Everything listed under [v11.1.0](#whats-new):
-
-| | Feature |
-|:-:|---|
-| ![1](https://img.shields.io/badge/1-2ea44f?style=flat-square) | ✅ Log a relapse at a chosen date and time, and edit or delete past entries |
-| ![2](https://img.shields.io/badge/2-55b33c?style=flat-square) | ✅ Home screen widget (also for the outer screen of flip phones) |
-| ![3](https://img.shields.io/badge/3-80c22a?style=flat-square) | ✅ Show the streak in different ways, for example as total days ("45 days") |
-| ![4](https://img.shields.io/badge/4-aacf1c?style=flat-square) | ✅ Tutorials on first start, split into short topics, skippable and available again in the settings |
-| ![5](https://img.shields.io/badge/5-d4d212?style=flat-square) | ✅ Notification when a milestone is reached |
-| ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | ✅ App lock with PIN or fingerprint |
-
-### Stage 5: More features ✅ (v12.0.0)
-
-**Planned next**
-- ✅ Achievement badges
-- ✅ A "help now" screen for difficult moments: your personal reasons, breathing exercise, distraction ideas
-- ✅ Daily check-in with mood and a short note
-- ✅ Craving log: when, how strong, what triggered it
-
-**Also done**
-- ✅ Turn off the parts of the app you do not need (Settings → Features)
-- ✅ New main screen with sections at the bottom: counters, check-in, help, cravings, progress
-- ✅ Modern Material 3 look with rounded shapes, springy animations and settings in groups
-- ✅ Built for Android 17: edge-to-edge, predictive back, large screens (tablets, foldables)
-- ✅ Wait timer as a Live Update, breathing you can feel, widgets in Material You colours
-- ✅ Privacy: hide the app while sharing the screen, backups only when encrypted
+### Stage 5.1: Even more features
 
 **Coming next**
 - Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
   derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
+- Automatic local backups
 
-**Ideas for later**
+**Coming soon**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold
   shower) once, for all entries. For each entry you rate how well a habit helps against cravings,
   together with your mood. Over time the app shows whether a habit was done (or skipped) before a
   relapse and whether it helped, so you can recognize the patterns that lead up to a relapse.
-- Automatic local backups
-- Personal challenges, for example "30 days"
+
+**Coming sometime**
 - More translations
+
+**Ideas for later**
+- Personal challenges, for example "30 days"
 
 The roadmap is a plan, not a promise. Priorities may change.
 

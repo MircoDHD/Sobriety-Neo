@@ -14,8 +14,10 @@
     android:layout_height="match_parent"
     tools:context=".activities.Main">
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/pager"
+    <!-- SectionSwipeHost: dead zone, so scrolling up or down with a slight sideways drift does
+         not switch the section. -->
+    <com.katiearose.sobriety.views.SectionSwipeHost
+        android:id="@+id/pager_host"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginBottom="4dp"
@@ -23,7 +25,13 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_goneMarginBottom="0dp" />
+        app:layout_goneMarginBottom="0dp">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/pager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.katiearose.sobriety.views.SectionSwipeHost>
 
     <!-- Floating, rounded bottom bar ("pill") with a small shadow, centered and width-capped. -->
     <com.google.android.material.bottomnavigation.BottomNavigationView

@@ -120,6 +120,8 @@ killed the process.
   as its own `SettingsFragment` page (`onPreferenceStartScreen`). Setup code must expect every
   preference to be missing (it is only on its own page).
 - `views/NestedScrollableHost.kt` lets horizontal rows (statistics chips) scroll inside the section pager.
+- `views/SectionSwipeHost.kt` (src/neo) wraps the section pager: dead zone and angle check before a
+  sideways swipe switches the section, so vertical scrolling with a slight drift stays in the section.
 - Large screens: `CountersFragment` switches to a `GridLayoutManager` with `R.integer.counter_columns`
   (1 / 2 from `w600dp` / 3 from `w1240dp`, `src/neo/res`); other sections and screens cap their content at
   `@dimen/max_content_width` (no cap below `w840dp`, 720 dp above), the bottom bar at

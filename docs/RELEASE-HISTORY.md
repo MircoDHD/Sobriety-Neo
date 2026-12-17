@@ -1,0 +1,93 @@
+# Release history
+
+What earlier versions of Sobriety Neo brought, in short. The newest version is described in the
+[README](../README.md#whats-new-and-fixed); the full list with technical details is in
+[CHANGELOG-FORK.md](../CHANGELOG-FORK.md).
+
+## v11.1.0: relapses at any time, widgets, notifications and an app lock
+- **Log a relapse at the moment it happened.** "When did it happen?" is "Now" unless you pick
+  another day and time. A relapse you forgot to log is added to your history without touching your
+  current streak.
+- **Correct your history.** In the timeline, tap an attempt to change the time of a relapse, delete
+  a relapse, or change when you started. The + button adds a past relapse.
+- **Home screen widget.** Your streak in days on the home screen, with a bar towards the next
+  milestone, in several sizes, including one for the outer screen of flip phones. It shows no name unless you want it to, or a label of your own.
+- **App lock.** Protect the app with a PIN or your fingerprint. It is also hidden in the list of
+  recent apps while the lock is on.
+- **Milestone notifications.** Turn them on in the settings and get a short message when an entry
+  reaches a milestone. The lock screen does not show the name.
+- **Tutorials.** Short guided tours, one topic at a time. Skip them, or open them later in the settings.
+- **Your streak, your way.** Show it as "45 days", "6 weeks 3 days" or "1083 hours" instead of
+  years, months and weeks (display options of each entry).
+
+## v11.0.0: the new look
+- **New main screen.** Cards with a progress ring that fills up towards your next milestone, the
+  number of days inside, and the money and time you saved.
+- **Tabs.** Swipe between tabs you set up yourself. A tab can be filled automatically (for example
+  "high priority" or "running") or by hand, or both. An "All" tab shows everything and can be
+  hidden. Cards can be sorted by priority, streak or name.
+- **Display options per entry.** Show the counter, a countdown to the next milestone, or both.
+  Choose how exact the time is shown (for example only years, or hours and minutes without
+  seconds); the time is still tracked exactly. In the new look you can also hide card buttons you do
+  not need (the relapse button always stays).
+- **Statistics.** Choose "All" or one entry; tiles with the key numbers in short form ("3 mo 2 w")
+  and one chart at a time: relapses per month or the length of your attempts.
+- **Savings in your current streak.** Cards and the Savings screen show what you saved in total and
+  since your last relapse, for example the time you got back with "8 hours per week".
+- **Default milestones.** New entries get 1 day, 1 week, 1, 3 and 6 months, and 1, 2 and 5 years.
+  The set can be changed or turned off in the settings, and removed from any entry.
+- **Savings:** time is now a category like money, and the name is optional for money and time.
+- **True black (AMOLED)** dark theme.
+- **Detailed explanation of every setting** behind the ⓘ button on the settings screen.
+- **Two variants:** Sobriety Neo (new look) and Sobriety Neo Classic (original look).
+
+## v10.2.0 (preview)
+- **Savings that add up.** Every saving now has a category (money or other) and a period (per day,
+  week or month). The app calculates what you have saved, in total and in the current month.
+  Money and time saved are shown directly on the main screen next to the counter.
+- **Honest totals after a relapse.** When you log a relapse you can optionally enter how much money
+  and time you spent. Both are subtracted from your savings.
+- **Explanations everywhere.** Every screen has an ⓘ button that explains what it does.
+- **Optional diagnostics.** An anonymous log that helps to find problems, off by default
+  (see [Diagnostics](../README.md#diagnostics-optional)).
+- **No background activity.** The counters are calculated from the saved times. The app only
+  updates the display while it is open and does nothing in the background.
+
+## v10.1.0: what was fixed
+
+The first version of the fork focused on reliability.
+
+**Counter and time calculation**
+- **The counter showed one day too many.** After a relapse in the evening, the counter jumped to
+  "1 day" at midnight even though only a few hours had passed. Days, hours and minutes now come from
+  a single calculation, which also stays correct when the clocks change for daylight saving time.
+- The day progress bar could go above 100% for some start dates.
+- Milestones now use the same calendar months as the counter, can no longer go above 100%, and keep
+  their progress when tracking is stopped.
+- Entries scheduled to start in the future now start reliably, even if the app was closed.
+
+**Crashes and data safety**
+- The app no longer crashes on every start when the setting "Number of Relapses" is left empty.
+- Data is now saved atomically, so it can no longer be lost or corrupted if the app is closed while
+  saving. A damaged data file no longer prevents the app from starting; it is kept as a copy and you
+  are notified.
+- A broken or empty import file no longer crashes the app. Exporting over an existing file no longer
+  leaves old content behind.
+- Detail screens (summary, timeline, notes, savings, milestones) no longer crash after Android has
+  closed the app in the background.
+- Entering an amount with a decimal comma ("4,50") or a very large milestone number no longer crashes
+  the app.
+- The summary screen no longer keeps counting for stopped entries and no longer crashes right after a
+  relapse.
+
+**Performance**
+- Every card used to start its own timer that never stopped, which drained memory and battery. There
+  is now a single timer per screen that only runs while the screen is visible.
+
+**For developers**
+- Detailed comments for all Kotlin files, the build files and the manifest.
+- Two product flavors (`neo` and `classic`) that share the data model, the detail screens and all
+  logic; see [ARCHITECTURE.md](../ARCHITECTURE.md).
+- Unit tests for the time calculation and the data model.
+- An architecture overview: [ARCHITECTURE.md](../ARCHITECTURE.md).
+- Automatic checks: every push runs the tests and builds the app. Releases are published by hand.

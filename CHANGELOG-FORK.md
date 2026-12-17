@@ -4,6 +4,17 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
+## Next version (not released yet)
+
+### Fixed
+- **Sections switched while scrolling (Sobriety Neo):** scrolling up or down with a slight
+  sideways drift often moved to the next section. A sideways swipe now has to be clearly sideways
+  and a bit longer before the section changes (`views/SectionSwipeHost.kt`).
+
+### Changed
+- README shorter: finished roadmap stages are links to `docs/ROADMAP.md`, earlier release notes
+  moved to `docs/RELEASE-HISTORY.md`, "What's new" and "What has been fixed" became one section.
+
 ## v12.0.0 - help now, check-in, craving log, badges, new main screen, Android 17
 
 ### Changed

@@ -1,0 +1,449 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prompt">Para añadir una adicción, toca el botón «+» en la esquina inferior derecha.</string>
+    <string name="add_new_addiction">Añadir nueva adicción</string>
+    <string name="addiction_name">Nombre de la adicción</string>
+    <string name="date">Fecha</string>
+    <string name="pick_starting_date">Elige la fecha de inicio</string>
+    <string name="time">Hora</string>
+    <string name="pick_starting_time">Elige la hora de inicio</string>
+    <string name="priority">Prioridad</string>
+    <string name="edit_priority">Editar prioridad</string>
+    <string name="edit">Editar</string>
+    <string name="edit_priority_success">Prioridad cambiada correctamente</string>
+    <string name="high">Alta</string>
+    <string name="medium">Media</string>
+    <string name="low">Baja</string>
+    <string name="create">Crear</string>
+    <string name="error_empty_name">El nombre no puede estar vacío</string>
+    <string name="error_duplicate_entry">No se pueden crear entradas duplicadas</string>
+    <!-- How the parts of a duration are joined: "3 días y 5 segundos" (two parts), "2 semanas, 6
+         días y 12 segundos" (more parts; %1$s is everything before the last part). No comma before "y". -->
+    <string name="duration_list_two">%1$s y %2$s</string>
+    <string name="duration_list_middle">%1$s, %2$s</string>
+    <string name="duration_list_last">%1$s y %2$s</string>
+    <string name="recent_avg">Promedio reciente: %s</string>
+    <string name="delete">Eliminar</string>
+    <string name="delete_confirm">¿Quieres eliminar la entrada «%s»?\nEsta acción no se puede deshacer.</string>
+    <string name="relapse">Recaída</string>
+    <string name="relapse_confirm">¿Registrar una recaída en «%s»?</string>
+    <string name="stop">Detener</string>
+    <string name="stop_confirm">¿Detener el seguimiento de «%s»?</string>
+    <string name="stop_notice">Seguimiento detenido el %s\nTu intento duró %s</string>
+    <string name="already_stopped">El seguimiento de «%s» ya está detenido.\nToca el botón Recaída para empezar de nuevo.</string>
+    <string name="timeline">Historial</string>
+    <string name="showing_timeline">Historial de «%s»</string>
+    <string name="attempt">Intento %d</string>
+    <string name="time_started">Inicio: %s</string>
+    <string name="time_range">Inicio: %s\nↆ\nFin: %s</string>
+    <string name="duration">Duración: %s</string>
+    <string name="ongoing">En curso… ¡Sigue así!</string>
+    <string name="settings">Ajustes</string>
+    <string name="appearance">Apariencia</string>
+    <string name="theme">Tema</string>
+    <string name="light_theme">Tema claro</string>
+    <string name="dark_theme">Tema oscuro</string>
+    <string name="system_theme">Tema del sistema</string>
+    <string name="material_you">Material You</string>
+    <string name="material_you_subtext">¡Buenas noticias si usas Android 12 o una versión posterior!</string>
+    <string name="sort_order">Orden</string>
+    <string name="asc">Ascendente</string>
+    <string name="desc">Descendente</string>
+    <string name="no_sort">Sin ordenar</string>
+    <string name="hide_completed_milestones">Ocultar hitos alcanzados</string>
+    <string name="future_time_notice">Has elegido una fecha u hora futura. La app empezará a hacer el seguimiento de esta adicción a partir de ese momento.</string>
+    <string name="time_until_tracked">El seguimiento empieza dentro de %s</string>
+    <string name="not_tracked_yet">El seguimiento de «%s» aún no ha empezado. Si quieres empezarlo ahora, toca el botón Recaída.</string>
+    <string name="track_now">Empezar ahora</string>
+    <string name="start_tracking_now">¿Quieres empezar ya el seguimiento de «%s»?</string>
+    <string name="misc">Más opciones</string>
+    <string name="daily_notes">Notas diarias</string>
+    <string name="add_note">Añadir nota</string>
+    <string name="note">Nota</string>
+    <string name="note_hint">Escribe una nota…</string>
+    <string name="error_empty_note">La nota no puede estar vacía</string>
+    <string name="save">Guardar</string>
+    <string name="expand">Expandir</string>
+    <string name="collapse">Contraer</string>
+    <string name="delete_note_confirm">¿Quieres eliminar la nota del %s?\nEsta acción no se puede deshacer.</string>
+    <string name="savings">Ahorros</string>
+    <string name="time_saved_per_day">Tiempo ahorrado al día</string>
+    <string name="select_time_saved">Elige el tiempo ahorrado</string>
+    <string name="no_set">Sin definir</string>
+    <string name="other_savings">Otros ahorros</string>
+    <string name="add_new_saving">Añadir nuevo ahorro</string>
+    <string name="add_new_saving_hint">¿Qué ahorras al dejarlo?</string>
+    <string name="saving_name">Nombre del ahorro</string>
+    <string name="amount_saved">Cantidad ahorrada al día</string>
+    <string name="unit">Unidad</string>
+    <string name="error_empty_amount">La cantidad no puede estar vacía</string>
+    <string name="error_empty_unit">La unidad no puede estar vacía</string>
+    <string name="other_saved_per_day">Cantidad ahorrada al día: %.2f %s</string>
+    <string name="delete_saving_confirm">¿Quieres eliminar el ahorro «%s»?\nEsta acción no se puede deshacer.</string>
+    <string name="milestones">Hitos</string>
+    <string name="unit_hour">Horas</string>
+    <string name="unit_day">Días</string>
+    <string name="unit_week">Semanas</string>
+    <string name="unit_month">Meses</string>
+    <string name="unit_year">Años</string>
+    <string name="number">Número</string>
+    <string name="completed">Alcanzado</string>
+    <string name="delete_milestone_confirm">¿Quieres eliminar este hito?\nEsta acción no se puede deshacer.</string>
+    <string name="calc_avg_durations">Calcular el promedio de duración</string>
+    <string name="only_one_attempt">Solo hay un intento</string>
+    <string name="avg_duration">Promedio de los intentos</string>
+    <string name="nothing_is_chosen">No has elegido ningún intento</string>
+    <string name="only_one_attempt_is_chosen">Solo has elegido un intento</string>
+    <string name="attempt_started">Inicio del intento %d</string>
+    <string name="attempt_ended">Fin del intento %d\nDuración: %s</string>
+    <string name="present">Ahora</string>
+    <string name="use_alt_timeline_view">Usar la vista alternativa del historial</string>
+    <string name="general">General</string>
+    <string name="date_format">Formato de fecha</string>
+    <string name="add_note_after_relapse">Acabas de registrar una recaída.\n¿Quieres anotar lo que ha pasado hoy?\nSe guardará en «Notas diarias» con la fecha de hoy.</string>
+    <string name="dont_show_dialog_again">No volver a mostrar</string>
+    <string name="add_note_after_relapse_pref">Añadir nota tras una recaída</string>
+    <string name="add_note_after_relapse_pref_summary">Al registrar una recaída, ofrece crear una nota para ese día (o editarla, si ya existe)</string>
+    <string name="data">Datos</string>
+    <string name="data_export">Exportar</string>
+    <string name="data_import">Importar</string>
+    <string name="about">Acerca de</string>
+    <string name="version">Versión</string>
+    <string name="report_an_issue">Informar de un problema</string>
+    <string name="opens_issue_tracker">Abre la página de incidencias</string>
+    <string name="license">Licencia</string>
+    <string name="average_attempts_window_pref">Número de recaídas (0 para desactivar)</string>
+    <string name="summary">Resumen</string>
+    <!-- Added in the fork: input validation messages -->
+    <string name="error_invalid_amount">Escribe un número válido, por ejemplo, 4,50</string>
+    <string name="error_amount_too_large">El número es demasiado grande (máximo %d)</string>
+    <string name="error_invalid_attempts_window">Escribe un número entero entre 0 y %d</string>
+    <!-- ===== Sobriety Neo: savings with categories and totals ===== -->
+    <string name="info">Información</string>
+    <string name="saving_category">Categoría</string>
+    <string name="saving_category_money">Dinero</string>
+    <string name="saving_category_other">Otro</string>
+    <string name="saving_period">Periodo</string>
+    <string name="rate_day">al día</string>
+    <string name="rate_week">a la semana</string>
+    <string name="rate_month">al mes</string>
+    <string name="amount_saved_short">Cantidad</string>
+    <string name="saving_currency_hint">Moneda, p. ej., € o $</string>
+    <string name="saving_unit_hint">Unidad, p. ej., cigarrillos</string>
+    <!-- "20,00 € a la semana · Dinero" -->
+    <string name="saving_rate_line">%1$s %2$s · %3$s</string>
+    <string name="savings_totals">Total ahorrado</string>
+    <string name="savings_totals_empty">Aún no hay nada que calcular. Añade un ahorro abajo o define el tiempo ahorrado al día.</string>
+    <!-- "Dinero: 123,40 € (esta racha: 12,00 € · este mes: 45,10 €)" -->
+    <string name="savings_total_line">%1$s: %2$s (esta racha: %3$s · este mes: %4$s)</string>
+    <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
+    <string name="savings_total_line_no_streak">%1$s: %2$s (este mes: %3$s)</string>
+    <string name="savings_spent_money_line">Dinero gastado en recaídas: %1$s (este mes: %2$s)</string>
+    <string name="savings_spent_time_line">Tiempo empleado en recaídas: %1$s (este mes: %2$s)</string>
+    <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
+    <string name="card_savings_money">💰 %1$s de ahorro · %2$s en esta racha</string>
+    <string name="card_savings_time">⏱ %1$s de ahorro · %2$s en esta racha</string>
+    <string name="card_savings_money_total">💰 %1$s de ahorro</string>
+    <string name="card_savings_time_total">⏱ %1$s de ahorro</string>
+    <string name="duration_days_hours">%1$d d %2$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <!-- ===== Sobriety Neo: relapse dialog ===== -->
+    <string name="relapse_costs_optional">Opcional: ¿cuánto te costó?</string>
+    <string name="relapse_money_spent">Dinero gastado</string>
+    <string name="relapse_money_spent_with_currency">Dinero gastado (%s)</string>
+    <string name="relapse_hours_spent">Horas empleadas</string>
+    <string name="relapse_minutes_spent">Minutos empleados</string>
+    <string name="relapse_log_button">Registrar recaída</string>
+
+    <!-- ===== Sobriety Neo: relapse at a chosen moment, editing the history ===== -->
+    <string name="relapse_when">¿Cuándo ocurrió?</string>
+    <string name="relapse_time_now">Ahora</string>
+    <string name="relapse_time_use_now">Usar ahora</string>
+    <string name="pick_relapse_date">Fecha de la recaída</string>
+    <string name="pick_relapse_time">Hora de la recaída</string>
+    <string name="pick_start_date">Fecha de inicio del seguimiento</string>
+    <string name="pick_start_time">Hora de inicio del seguimiento</string>
+    <string name="relapse_added_to_history">La recaída se ha añadido a tu historial. Tu racha actual no ha cambiado.</string>
+    <string name="history_saved">Guardado</string>
+    <string name="history_error_in_future">Este momento está en el futuro.</string>
+    <string name="history_error_before_first_start">Este momento es anterior al inicio del seguimiento.</string>
+    <string name="history_error_in_stopped_time">En este momento el seguimiento estaba detenido.</string>
+    <string name="history_error_same_time">Ya hay una recaída o un inicio registrado exactamente en este momento.</string>
+    <string name="history_error_before_previous">Este momento es anterior a la recaída previa o al inicio. Elige un momento posterior.</string>
+    <string name="history_error_after_next">Este momento es posterior a la siguiente recaída o al final de este intento. Elige un momento anterior.</string>
+    <string name="history_error_not_running">Esto no es posible en una entrada que aún no ha empezado.</string>
+    <string name="history_error_not_a_relapse">Aquí el seguimiento se reanudó después de detenerse. No es una recaída, así que no se puede cambiar aquí.</string>
+    <string name="timeline_edit_title">Intento %d</string>
+    <string name="timeline_edit_relapse_time">Cambiar la hora de la recaída</string>
+    <string name="timeline_delete_relapse">Eliminar la recaída</string>
+    <string name="timeline_edit_start_time">Cambiar el inicio del seguimiento</string>
+    <string name="timeline_delete_relapse_title">¿Eliminar la recaída?</string>
+    <string name="timeline_delete_relapse_message">Se eliminará la recaída del %1$s. Los intentos %2$d y %3$d se unirán en uno solo. También se eliminarán el dinero y el tiempo que anotaste con esta recaída.</string>
+    <string name="timeline_add_relapse">Añadir una recaída pasada</string>
+    <string name="settings_tutorials">Tutoriales</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="app_lock">Bloqueo de la app</string>
+    <string name="app_lock_enabled">Bloquear la app con un PIN</string>
+    <string name="app_lock_enabled_summary">Pide tu PIN al abrir la app. También la oculta en la lista de apps recientes.</string>
+    <string name="app_lock_biometric">Desbloquear con huella digital</string>
+    <string name="app_lock_biometric_summary">Usa la huella digital o el desbloqueo facial de este teléfono en lugar del PIN</string>
+    <string name="app_lock_biometric_unavailable">En este teléfono no se ha configurado ninguna huella digital ni el desbloqueo facial</string>
+    <string name="app_lock_timeout">Volver a bloquear</string>
+    <string name="app_lock_timeout_immediately">Al salir de la app</string>
+    <string name="app_lock_timeout_1min">Tras 1 minuto en segundo plano</string>
+    <string name="app_lock_timeout_5min">Tras 5 minutos en segundo plano</string>
+    <string name="app_lock_change_pin">Cambiar PIN</string>
+    <string name="app_lock_set_pin_title">Elige tu PIN</string>
+    <string name="app_lock_set_pin_text">De 4 a 8 dígitos. Importante: un PIN olvidado no se puede recuperar. La única forma de volver a entrar es borrar los datos de la app en los ajustes de Android, lo que elimina todas las entradas. Exporta antes una copia de seguridad (Ajustes → Datos → Exportar).</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pin_repeat">Repite el PIN</string>
+    <string name="app_lock_pin_too_short">Usa de 4 a 8 dígitos</string>
+    <string name="app_lock_pin_mismatch">Los dos PIN no coinciden</string>
+    <string name="app_lock_pin_saved">PIN guardado</string>
+    <string name="lock_title">Sobriety Neo está bloqueada</string>
+    <string name="lock_pin_hint">PIN</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_use_fingerprint">Usar huella digital</string>
+    <string name="lock_use_pin">Usar PIN</string>
+    <string name="lock_wrong_pin">PIN incorrecto</string>
+    <string name="lock_wait">Demasiados intentos fallidos. Vuelve a intentarlo en %d s.</string>
+    <string name="milestone_notifications">Notificaciones de hitos</string>
+    <string name="milestone_notifications_summary">Una notificación cuando una entrada alcanza un hito</string>
+    <string name="milestone_notifications_denied">Las notificaciones no están permitidas para esta app. Puedes permitirlas en los ajustes de Android.</string>
+    <string name="milestone_channel_name">Hitos</string>
+    <string name="milestone_channel_description">Cuando una entrada alcanza uno de sus hitos</string>
+    <string name="milestone_notification_title">Hito alcanzado</string>
+    <string name="milestone_notification_text">%1$s: %2$s. ¡Bien hecho, sigue así!</string>
+    <string name="milestone_notification_public">Has alcanzado un hito.</string>
+    <string name="settings_tutorials_summary">Visitas guiadas breves por la app</string>
+
+    <!-- ===== Sobriety Neo: home screen widget ===== -->
+    <string name="widget_name">Racha</string>
+    <string name="widget_description">Muestra los días de tu racha actual de una entrada</string>
+    <string name="widget_small_name">Racha (mini)</string>
+    <string name="widget_small_description">Solo el número de días, en una sola celda</string>
+    <string name="widget_wide_name">Racha (horizontal)</string>
+    <string name="widget_wide_description">Días, etiqueta y progreso en una fila</string>
+    <string name="widget_cover_name">Racha (pantalla exterior)</string>
+    <string name="widget_cover_description">Grande y de alto contraste, para la pantalla exterior de los plegables de tipo concha</string>
+    <string name="widget_preview_unit">días</string>
+    <string name="widget_configure_title">Widget de la pantalla de inicio</string>
+    <string name="widget_choose_entry">¿Qué entrada debe mostrar el widget?</string>
+    <string name="widget_no_entries">Todavía no hay entradas. Primero añade una en la app y luego vuelve a añadir el widget.</string>
+    <string name="widget_show_name">Mostrar el nombre de la entrada</string>
+    <string name="widget_label_hint">Etiqueta propia (opcional)</string>
+    <string name="widget_privacy_note">Cualquiera que vea tu pantalla de inicio puede ver el widget. Sin el nombre, solo muestra el número de días o tu propia etiqueta (por ejemplo, un emoji).</string>
+    <string name="widget_add">Añadir widget</string>
+    <string name="widget_entry_missing">No se encontró la entrada</string>
+    <string name="widget_stopped">detenida</string>
+    <string name="widget_not_started">sin empezar</string>
+    <string name="widget_next">Siguiente: %s</string>
+    <string name="info_widget">El widget muestra en tu pantalla de inicio los días de la racha actual de una entrada. Tócalo para abrir la app.
+
+Se actualiza cada vez que la app guarda algo (una recaída, un cambio) y, si no, aproximadamente cada 30 minutos, lo que basta, porque el número solo cambia una vez al día. La barra se va llenando a medida que te acercas al siguiente hito.
+
+Privacidad: el widget es visible para cualquiera que vea tu pantalla de inicio, también mientras la app está bloqueada. De forma predeterminada no muestra ningún nombre. En su lugar, puedes mostrar el nombre de la entrada o una etiqueta propia, por ejemplo, un emoji que solo tú entiendas.
+
+Hay varios tamaños: «Racha» (2×2), con la barra y el siguiente hito; «Racha (mini)» (1×1), solo con el número; «Racha (horizontal)» (4×1), con todo en una fila, y «Racha (pantalla exterior)», para la pequeña pantalla exterior de los plegables de tipo concha: números grandes en blanco sobre negro. En un Samsung Galaxy Z Flip lo encontrarás en los ajustes de Android, en Pantalla de cubierta → Widgets. Si no lo configuras, muestra tu primera entrada, sin nombre.\n\nAñade varios widgets para varias entradas. Para cambiar un widget, quítalo y vuelve a añadirlo (en Android 12 y versiones posteriores también puedes mantenerlo presionado y elegir sus ajustes).</string>
+    <string name="add_note_after_past_relapse">¿Quieres anotar lo que pasó el %s?\nSe guardará en «Notas diarias» con esa fecha.</string>
+
+    <!-- ===== Sobriety Neo: diagnostics ===== -->
+    <string name="diagnostics">Diagnóstico</string>
+    <string name="diagnostics_enabled">Recopilar registros de diagnóstico</string>
+    <string name="diagnostics_enabled_summary">Desactivado de forma predeterminada. Guarda datos anónimos de rendimiento y de fallos solo en este dispositivo. No se envía nada a ningún sitio.</string>
+    <string name="diagnostics_what">¿Qué se recopila?</string>
+    <string name="diagnostics_export">Exportar registros de diagnóstico</string>
+    <string name="diagnostics_delete">Eliminar registros de diagnóstico</string>
+    <string name="diagnostics_size">Tamaño actual: %d KB</string>
+    <string name="diagnostics_delete_confirm">¿Eliminar todos los datos de diagnóstico registrados?</string>
+    <string name="diagnostics_exported">Diagnóstico exportado</string>
+    <string name="diagnostics_export_failed">No se pudo exportar el diagnóstico</string>
+
+    <!-- ===== Sobriety Neo: explanations behind the "i" buttons ===== -->
+    <string name="info_main">Cada tarjeta es algo que quieres dejar.\n\n• El contador muestra cuánto tiempo ha pasado desde tu última recaída. Se calcula a partir de la hora guardada, así que no hay nada funcionando en segundo plano.\n• Toca la tarjeta para ver un resumen detallado con barras de progreso.\n• Toca la prioridad para cambiarla. Las tarjetas se ordenan por prioridad.\n• ↺ registra una recaída (o reanuda el seguimiento).\n• ■ detiene el seguimiento. El tiempo queda guardado.\n• Historial muestra todos los intentos.\n• … abre las notas diarias, los ahorros, las opciones de visualización y los hitos.\n• 🗑 elimina la entrada definitivamente.\n\nOpciones de visualización: elige si la tarjeta muestra el contador, una cuenta atrás hasta el siguiente hito o ambos, y con qué precisión se muestra el tiempo.\n\nEl botón del gráfico de la parte superior abre tus estadísticas.</string>
+    <string name="info_relapse">Al registrar una recaída, el intento actual termina y empieza uno nuevo. Todo queda guardado en el historial.\n\n«¿Cuándo ocurrió?» es «Ahora», a menos que elijas otro día y otra hora. Si eliges un momento de tu intento actual, el contador vuelve a empezar desde ese momento. Si eliges un momento de un intento anterior (por ejemplo, una recaída que olvidaste registrar), ese intento se divide en dos y tu racha actual no cambia. No se pueden elegir momentos en el futuro, anteriores al inicio ni de periodos en los que el seguimiento estaba detenido.\n\nEl dinero y el tiempo empleados son opcionales. Si los indicas, se restan de tus ahorros para que los totales reflejen la realidad. Deja los campos vacíos si no quieres registrarlos.</string>
+    <string name="info_add_saving">Indica lo que ahorras al no hacerlo.\n\n• Dinero: la cantidad y su moneda. Todos los ahorros de dinero se suman y se muestran en la pantalla principal, tanto los de este mes como el total.\n• Tiempo: las horas que solías dedicarle (1,5 = una hora y media).\n• Otro: cualquier cosa que se pueda contar, por ejemplo, cigarrillos o bebidas.\n\n«Periodo» indica a la app si la cantidad es al día, a la semana o al mes. La app la convierte en un valor diario y la multiplica por el tiempo que has pasado sin recaer.\n\nEl nombre es opcional para el dinero y el tiempo. Sin nombre se usa la categoría, p. ej., «Dinero».</string>
+    <string name="info_savings">Aquí ves lo que te ha aportado hasta ahora el tiempo sin recaer.\n\nLos totales se calculan así: cantidad al día × el tiempo que has pasado sin recaer, sumando todos los intentos. Se restan el dinero y el tiempo que indicaste al registrar una recaída.\n\n«Esta racha» cuenta solo el tiempo desde tu última recaída (ahí no se resta lo que costaron las recaídas, porque pertenece al tiempo anterior). «Este mes» cuenta solo el mes en curso. Las tarjetas de la pantalla principal muestran el total y esta racha.\n\nEjemplo: si antes le dedicabas 8 horas a la semana, añade un ahorro de tiempo de 8 horas a la semana. Así verás cuánto tiempo has recuperado en total y en tu racha actual.\n\nCada ahorro tiene una categoría: dinero, tiempo u otro. Toca + para añadir uno y el lápiz para cambiarlo.</string>
+    <string name="info_timeline">El historial muestra todos los intentos: cuándo empezó cada uno, cuándo terminó y cuánto duró.\n\nToca un intento para corregirlo:\n• Cambia la hora de la recaída con la que empezó. El intento anterior se alarga o se acorta. La nueva hora tiene que quedar entre la recaída anterior y la siguiente.\n• Elimina la recaída. El intento anterior y este se unen en uno solo. También se eliminan el dinero y el tiempo que anotaste con esta recaída.\n• En el primer intento: cambia cuándo empezó el seguimiento.\n\nUn inicio después de «Detener» no es una recaída y no se puede cambiar aquí.\n\nEl botón + añade una recaída que olvidaste registrar: el intento en el que cae se divide en dos.\n\nEl botón del reloj de arena calcula la duración promedio de los intentos que elijas.</string>
+    <string name="info_milestones">Los hitos son metas como «7 días» o «3 meses». La barra muestra lo cerca que estás y la fecha indica cuándo lo alcanzarás.\n\nLos meses y los años siguen el calendario, exactamente igual que el contador.</string>
+    <string name="info_daily_notes">El registro diario: cómo te sientes (de muy mal a muy bien) y una nota sobre cómo fue el día, qué te ayudó o qué te costó. Hay un registro por día; también vale solo el estado de ánimo o solo una nota.\n\nArriba ves el registro de hoy, tu estado de ánimo promedio de los últimos 7 días y cuántos días seguidos has hecho el registro. Toca + o «Registrar ahora» para hacer el registro, el lápiz para cambiar un día y la papelera para eliminarlo.\n\nSi lo activas en los ajustes, la app te ofrece escribir una nota después de una recaída. En los ajustes también puedes activar un recordatorio diario opcional.</string>
+    <string name="info_summary">El resumen muestra tu intento actual con una barra de progreso para cada unidad de tiempo.\n\nCada barra muestra cuánto llevas de la siguiente unidad, por ejemplo, qué parte del día o del mes en curso ha pasado ya.</string>
+    <string name="info_create">Ponle un nombre a la entrada y elige cuándo lo dejaste. Puedes elegir una fecha pasada, o una futura si quieres empezar más adelante.\n\nLa prioridad decide el orden de las tarjetas en la pantalla principal.</string>
+    <string name="info_diagnostics">Si lo activas, la app registra datos técnicos anónimos en este dispositivo:\n\n• cuánto tardan en abrirse la app y cada pantalla\n• cuánto tardan la carga y el guardado, y cuántas entradas hay\n• si las actualizaciones del contador funcionan con fluidez\n• fallos (solo el tipo de error y su ubicación en el código)\n\nNunca se registran: los nombres de tus entradas, las notas, las cantidades, las fechas de las recaídas ni nada que te identifique a ti o a tu teléfono.\n\nEl registro se queda en tu teléfono (máx. 256 KB). Solo sale del teléfono si lo exportas y se lo envías tú a alguien.</string>
+    <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
+    <string name="saving_category_time">Tiempo</string>
+    <string name="saving_hours_hint">Horas</string>
+    <string name="saving_name_optional">Nombre (opcional)</string>
+    <string name="savings_list">Ahorros</string>
+    <string name="add">Añadir</string>
+    <string name="reset_to_standard">Restablecer</string>
+    <string name="unit_minute">Minutos</string>
+    <string name="unit_second">Segundos</string>
+    <plurals name="years_plain"><item quantity="one">%d año</item><item quantity="many">%d años</item><item quantity="other">%d años</item></plurals>
+    <plurals name="months_plain"><item quantity="one">%d mes</item><item quantity="many">%d meses</item><item quantity="other">%d meses</item></plurals>
+    <plurals name="weeks_plain"><item quantity="one">%d semana</item><item quantity="many">%d semanas</item><item quantity="other">%d semanas</item></plurals>
+    <plurals name="days_plain"><item quantity="one">%d día</item><item quantity="many">%d días</item><item quantity="other">%d días</item></plurals>
+    <plurals name="hours_plain"><item quantity="one">%d hora</item><item quantity="many">%d horas</item><item quantity="other">%d horas</item></plurals>
+    <plurals name="minutes_plain"><item quantity="one">%d minuto</item><item quantity="many">%d minutos</item><item quantity="other">%d minutos</item></plurals>
+    <plurals name="seconds_plain"><item quantity="one">%d segundo</item><item quantity="many">%d segundos</item><item quantity="other">%d segundos</item></plurals>
+    <!-- Label below the number in the ring of a card: "1 día" / "45 días" -->
+    <plurals name="days_label"><item quantity="one">día</item><item quantity="many">días</item><item quantity="other">días</item></plurals>
+    <string name="less_than">menos de %s</string>
+    <string name="next_milestone_countdown">Siguiente hito (%1$s) dentro de %2$s</string>
+
+    <string name="display_options">Opciones de visualización</string>
+    <string name="display_options_for">Opciones de visualización: %s</string>
+    <string name="display_mode">Qué muestra la tarjeta</string>
+    <string name="mode_counter">Contador (tiempo desde la última recaída)</string>
+    <string name="mode_milestone">Cuenta atrás hasta el siguiente hito</string>
+    <string name="mode_both">Ambos</string>
+    <string name="display_max_units">Número de unidades visibles</string>
+    <string name="max_units_all">Todas</string>
+    <string name="display_smallest_unit">Unidad más pequeña visible</string>
+    <string name="display_largest_unit">Unidad más grande visible</string>
+    <string name="largest_unit_years">Años (contador de calendario normal)</string>
+    <string name="display_preview">Vista previa: %s</string>
+    <string name="info_display_options">Estas opciones solo cambian cómo se muestra el tiempo. El tiempo siempre se cuenta al segundo.\n\n• Qué muestra la tarjeta: el contador desde tu última recaída, una cuenta atrás hasta tu siguiente hito o ambos. Si no quedan hitos, se muestra el contador.\n• Número de unidades: cuántas unidades se muestran, empezando por la más grande que hayas alcanzado. «1» muestra solo «2 años», o «5 horas» el primer día.\n• Unidad más grande: todo lo que está por encima se cuenta en esta unidad. «Días» muestra «45 días» en lugar de «1 mes 2 semanas 1 día», «Semanas» muestra «6 semanas 3 días» y «Horas» muestra «1083 horas». Los días siguen el calendario, como en el contador normal.\n• Unidad más pequeña: oculta todo lo que está por debajo; por ejemplo, «Minutos» oculta los segundos. Con «Días» como unidad más grande y «Días» como unidad más pequeña, solo verás «45 días».\n\nEjemplo: con 2 unidades y «Minutos» como unidad más pequeña, el primer día se muestra «5 horas 30 minutos» y más adelante «3 días 4 horas».</string>
+    <string name="visible_buttons">Botones de la tarjeta</string>
+    <string name="tabs_for_tracker">Mostrar en estos filtros</string>
+
+    <string name="statistics">Estadísticas</string>
+    <string name="statistics_empty">Añade una entrada para ver estadísticas.</string>
+    <string name="statistics_relapses_per_month">Recaídas por mes</string>
+    <!-- Statistics screen: selector and key number tiles -->
+    <string name="statistics_all">Todas</string>
+    <string name="statistics_entries">Entradas</string>
+    <string name="statistics_current_streak">Racha actual</string>
+    <string name="statistics_longest_streak">Racha más larga</string>
+    <string name="statistics_relapses_total">Recaídas en total</string>
+    <string name="statistics_relapses_30_days">Recaídas, últimos 30 días</string>
+    <string name="statistics_clean_total">Total sin recaídas</string>
+    <string name="statistics_stopped">Detenida</string>
+    <string name="statistics_not_started">Sin empezar</string>
+    <!-- Short units of the Statistics screen ("3 m 2 sem"). Seconds are never shown there. -->
+    <string name="duration_short_years">%d a</string>
+    <string name="duration_short_months">%d m</string>
+    <string name="duration_short_weeks">%d sem</string>
+    <string name="duration_short_days">%d d</string>
+    <string name="duration_short_hours">%d h</string>
+    <string name="duration_short_minutes">%d min</string>
+    <string name="duration_short_seconds">%d s</string>
+    <string name="duration_short_less_than_minute">&lt; 1 min</string>
+    <!-- Chart toggle; short so that both fit next to each other on small phones. -->
+    <string name="statistics_toggle_months">Por mes</string>
+    <string name="statistics_toggle_attempts">Intentos</string>
+    <string name="statistics_caption_months">Número de recaídas en cada uno de los últimos 12 meses; el más reciente, a la derecha.</string>
+    <string name="statistics_caption_attempts">Días sin recaer en cada intento; el más reciente, a la derecha (como máximo, los últimos %d).</string>
+    <!-- Appended below the attempt chart: "Promedio de los intentos terminados: 3 sem 2 d" -->
+    <string name="statistics_average_attempt">Promedio de los intentos terminados: %s</string>
+    <string name="statistics_no_relapses">Aún no hay recaídas. Los gráficos aparecen después de la primera recaída.</string>
+    <string name="statistics_no_relapses_all">Aún no hay recaídas en ninguna entrada. El gráfico aparece después de la primera recaída.</string>
+    <string name="info_statistics">Elige arriba qué quieres ver: «Todas» o una entrada. La app recuerda tu elección.\n\n• Los recuadros muestran las cifras clave. Los tiempos se abrevian a las dos unidades más grandes, por ejemplo, «3 m 2 sem» (3 meses 2 semanas).\n• «Racha actual» es el tiempo desde tu última recaída; «Racha más larga», tu intento más largo hasta ahora, y «Total sin recaídas», todos los intentos juntos.\n• En una entrada puedes cambiar el gráfico entre las recaídas por mes (últimos 12 meses) y la duración de tus intentos en días. Debajo del gráfico de intentos ves el promedio de tus intentos terminados.\n• Los gráficos solo aparecen cuando ya ha habido una recaída; antes no hay nada que comparar.\n\nUnidades: a = años, m = meses, sem = semanas, d = días, h = horas, min = minutos.\n\nTodo se calcula en tu teléfono a partir de los tiempos que guardaste.</string>
+
+    <string name="default_milestones">Hitos predeterminados</string>
+    <string name="default_milestones_summary">Las entradas nuevas reciben un conjunto de hitos. Puedes quitarlos de una entrada cuando quieras.</string>
+    <string name="edit_default_milestones">Editar hitos predeterminados</string>
+    <string name="apply_default_milestones">Añadir a las entradas existentes</string>
+    <string name="apply_default_milestones_summary">Añade los hitos predeterminados a todas las entradas que aún no los tienen</string>
+    <string name="apply_default_milestones_confirm">¿Añadir los hitos predeterminados a todas las entradas existentes? Se conservan los hitos que ya tengan.</string>
+    <string name="apply_default_milestones_done">Entradas actualizadas: %d</string>
+
+    <!-- ===== Sobriety Neo 11: new UI ===== -->
+    <string name="amoled_black">Negro puro (AMOLED)</string>
+    <string name="amoled_black_summary">Fondos completamente negros en el modo oscuro. Ahorra batería en pantallas OLED.</string>
+    <string name="layout">Diseño</string>
+    <string name="manage_tabs">Gestionar filtros</string>
+    <string name="manage_tabs_summary">Añade, cambia de nombre, ordena y completa los filtros de los contadores</string>
+    <string name="show_all_tab">Mostrar el filtro «Todas»</string>
+    <string name="show_all_tab_summary">El filtro «Todas» muestra todas las entradas</string>
+    <string name="card_sort">Ordenar tarjetas por</string>
+    <string name="sort_priority">Prioridad</string>
+    <string name="sort_streak_desc">Racha más larga primero</string>
+    <string name="sort_streak_asc">Racha más corta primero</string>
+    <string name="sort_name">Nombre</string>
+    <string name="prompt_neo">Toca «Añadir» para empezar a hacer el seguimiento de algo que quieres dejar.</string>
+    <string name="add_tracker">Añadir</string>
+    <string name="tab_all">Todas</string>
+    <string name="tab_default_high">Prioridad alta</string>
+    <string name="tab_empty">Todavía no hay entradas en este filtro.\nToca el botón ⚙ de una tarjeta (o mantén presionada la tarjeta) para añadirla, o cambia el filtro en «Gestionar filtros».</string>
+    <string name="priority_dot">● %s</string>
+    <string name="tabs_empty">Todavía no hay filtros. Toca «Añadir filtro».</string>
+    <string name="add_tab">Añadir filtro</string>
+    <string name="edit_tab">Editar filtro</string>
+    <string name="tab_name">Nombre del filtro</string>
+    <string name="tab_rule">Completar automáticamente</string>
+    <string name="tab_members">Añadir manualmente</string>
+    <string name="tab_description">%1$s · añadidas manualmente: %2$d</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+    <string name="delete_tab_confirm">¿Eliminar el filtro «%s»? Las entradas que contiene no se eliminan.</string>
+    <string name="rule_none">Solo manualmente</string>
+    <string name="rule_high">Automático: prioridad alta</string>
+    <string name="rule_medium">Automático: prioridad media</string>
+    <string name="rule_low">Automático: prioridad baja</string>
+    <string name="rule_ongoing">Automático: en curso</string>
+    <string name="rule_stopped">Automático: detenidas</string>
+    <string name="info_main_neo">La pantalla principal tiene secciones. Cambia de una a otra deslizando hacia la izquierda o la derecha, o con los símbolos de la parte inferior: contadores, registro diario, ayuda ahora, registro de ansias y progreso (estadísticas e insignias). Las secciones que no necesites se pueden desactivar en Ajustes → Funciones.\n\nContadores: cada tarjeta es algo que quieres dejar.\n• El anillo se va llenando a medida que te acercas a tu siguiente hito. El número del centro es la cantidad de días completos.\n• Debajo del nombre ves el contador (o una cuenta atrás hasta tu siguiente hito) y lo que has ahorrado.\n• Toca la tarjeta para ver un resumen detallado. Toca la prioridad para cambiarla.\n• Recaída registra una recaída, si quieres con el dinero y el tiempo empleados.\n• ⚙ (o mantener presionada la tarjeta) abre las opciones de visualización: contador o cuenta atrás, con qué precisión se muestra el tiempo, qué botones se ven y en qué filtros aparece la entrada.\n• Los demás botones abren el historial, el registro diario, los ahorros y los hitos, detienen el seguimiento o eliminan la entrada.\n\nEl selector que hay encima de las tarjetas elige un filtro (todas las entradas o tus propios filtros; consulta «Gestionar filtros» en el menú).\n\nNo hay nada funcionando en segundo plano: el tiempo se calcula a partir de las marcas de tiempo guardadas.</string>
+    <string name="info_tabs">Los filtros deciden qué entradas muestran los contadores. Elige un filtro con el selector que hay encima de las tarjetas.\n\n• Completar automáticamente: el filtro muestra todas las entradas que cumplen la condición, por ejemplo, todas las de prioridad alta. Las entradas nuevas aparecen solas.\n• Añadir manualmente: marca las entradas que deben estar siempre en este filtro. También puedes hacerlo desde las opciones de visualización de una tarjeta.\n\nPuedes combinar ambas cosas. Usa las flechas para cambiar el orden. El filtro «Todas» se puede ocultar en los ajustes.</string>
+
+    <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->
+    <string name="info_settings_html"><![CDATA[<b><u>Funciones</u></b><br>
+Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario, ayuda ahora, registro de ansias, estadísticas e insignias. Una parte desactivada desaparece de las tarjetas, los menús y las secciones, y sus notificaciones se detienen. <b>No se elimina nada:</b> vuelve a activarla y todo estará como antes.<br><br>
+<b><u>Apariencia</u></b><br>
+<b>Tema:</b> claro, oscuro o según el ajuste del sistema.<br>
+<b>Material You:</b> usa los colores de tu fondo de pantalla (Android 12 y versiones posteriores).<br>
+<b>Negro puro (AMOLED):</b> fondos completamente negros en el modo oscuro (solo con el aspecto nuevo). Ahorra batería en pantallas OLED.<br>
+<b>Idioma:</b> en Android 13 y versiones posteriores puedes elegir el idioma solo para esta app en los ajustes de Android (Aplicaciones → Sobriety Neo → Idioma). Por ahora solo hay algunos textos traducidos.<br><br>
+<b><u>Diseño</u></b> (solo con el aspecto nuevo)<br>
+<b>Gestionar filtros:</b> añade, cambia de nombre, ordena y elimina los filtros de los contadores, y elige cómo se completan.<br>
+<b>Mostrar el filtro «Todas»:</b> el filtro con todas las entradas. Desactívalo si solo quieres tus propios filtros.<br>
+<b>Ordenar tarjetas por:</b> orden de las tarjetas dentro de un filtro: prioridad, racha más larga o más corta, o nombre.<br><br>
+<b><u>General</u></b><br>
+<b>Tutoriales:</b> visitas guiadas breves por la app, un tema cada vez. Se abren una vez en el primer inicio y puedes volver a abrirlas aquí cuando quieras.<br>
+<b>Formato de fecha:</b> cómo se escriben las fechas en toda la app.<br>
+<b>Añadir nota tras una recaída:</b> después de registrar una recaída (o de detener el seguimiento), la app te ofrece escribir una nota para hoy.<br>
+<b>Número de recaídas:</b> cuántos de los últimos intentos terminados se usan para el «Promedio reciente» de las tarjetas. Con 0 se oculta el promedio.<br><br>
+<b><u>Historial</u></b><br>
+<b>Usar la vista alternativa del historial:</b> muestra los intentos como una línea vertical con puntos en lugar de una lista de tarjetas.<br><br>
+<b><u>Notas diarias</u></b><br>
+<b>Orden:</b> primero la nota más antigua o la más reciente.<br><br>
+<b><u>Hitos</u></b><br>
+<b>Orden:</b> primero el hito más corto o el más largo.<br>
+<b>Ocultar hitos alcanzados:</b> los hitos que ya has alcanzado dejan de aparecer en la lista.<br>
+<b>Hitos predeterminados:</b> las entradas nuevas reciben automáticamente un conjunto de hitos (1 día, 1 semana, 1, 3 y 6 meses, 1, 2 y 5 años). Activado de forma predeterminada; puedes quitarlos de una entrada cuando quieras.<br>
+<b>Editar hitos predeterminados:</b> quita hitos del conjunto, añade los tuyos o restablece el conjunto estándar.<br>
+<b>Añadir a las entradas existentes:</b> añade el conjunto a todas las entradas que ya tienes.<br><br><b><u>Ayuda ahora</u></b><br>
+<b>Vibrar al respirar:</b> añade una vibración suave durante el ejercicio de respiración de la pantalla Ayuda ahora, que aumenta al inhalar y se desvanece al exhalar, con una pausa sin vibración mientras retienes el aire. Solo funciona en dispositivos compatibles con vibración suave de amplitud o de envolvente, y respeta el ajuste de respuesta táctil de tu teléfono. Activado de forma predeterminada.<br><br>
+
+<b><u>Bloqueo de la app</u></b><br>
+<b>Bloquear la app con un PIN:</b> la app pide tu PIN (de 4 a 8 dígitos) al abrirla. El PIN nunca se guarda tal cual, solo una huella criptográfica protegida (un hash con sal). Después de 5 intentos fallidos tienes que esperar, y la espera se alarga con cada nuevo error. Mientras el bloqueo está activado, la app se oculta en la lista de apps recientes y se bloquean las capturas de pantalla. Desactivado de forma predeterminada.<br>
+<b>Desbloquear con huella digital:</b> usa la huella digital o el desbloqueo facial de tu teléfono en lugar del PIN. El PIN también funciona siempre.<br>
+<b>Volver a bloquear:</b> en cuanto sales de la app, o tras 1 o 5 minutos en segundo plano.<br>
+<b>Cambiar PIN:</b> establece un PIN nuevo.<br>
+<b>Conviene saber:</b> un PIN olvidado no se puede recuperar (solo ayuda borrar los datos de la app en los ajustes de Android, lo que elimina todas las entradas), así que exporta antes una copia de seguridad. Android muestra el widget de la pantalla de inicio y las notificaciones de hitos fuera de la app, así que no se bloquean; no muestran nombres a menos que tú lo elijas.<br><br>
+<b><u>Compartir pantalla</u></b><br>
+<b>Ocultar al compartir pantalla:</b> cuando compartes o grabas toda la pantalla, por ejemplo, en una videollamada, los demás ven las pantallas de la app en blanco. Tú sigues viéndolo todo con normalidad en tu teléfono. Esto no afecta a las capturas de pantalla (de eso se encarga el bloqueo de la app). Android 15 y versiones posteriores; activado de forma predeterminada.<br><br>
+<b><u>Notificaciones</u></b><br>
+<b>Notificaciones de hitos:</b> una notificación cuando una entrada alcanza uno de sus hitos, por ejemplo, «1 semana». Desactivado de forma predeterminada. En Android 13 y versiones posteriores, la app pide permiso. En la pantalla de bloqueo, la notificación no muestra el nombre de la entrada. Puede llegar con unos minutos de retraso, porque la app no usa alarmas exactas (así ahorra batería). Después de una recaída, los hitos se cuentan desde el nuevo inicio.<br>
+<b>Recordatorio del registro diario:</b> una notificación al día a la hora que elijas (de forma predeterminada, a las 20:00) si aún no has hecho el registro de una entrada en curso. Nunca muestra nombres, estados de ánimo ni notas. Desactivado de forma predeterminada.<br>
+<b>Mostrar el temporizador de espera en las notificaciones:</b> muestra una notificación silenciosa y persistente con la cuenta atrás (y una actualización en vivo en Android 16 y versiones posteriores) mientras está en marcha el temporizador de 15 minutos de la pantalla Ayuda ahora, para que puedas salir de la app y seguir viendo cuánto tiempo queda. Solo usa textos neutros y nunca muestra nombres de entradas. Activado de forma predeterminada; en Android 13 y versiones posteriores necesita permiso para mostrar notificaciones.<br><br>
+<b><u>Diagnóstico</u></b><br>
+<b>Recopilar registros de diagnóstico:</b> guarda datos técnicos anónimos en este teléfono para encontrar problemas. Desactivado de forma predeterminada.<br>
+<b>¿Qué se recopila?:</b> muestra exactamente qué se registra (y qué no).<br>
+<b>Exportar registros de diagnóstico:</b> guarda el registro como archivo de texto, por ejemplo, para enviárselo a quien desarrolla la app.<br>
+<b>Eliminar registros de diagnóstico:</b> borra todo lo registrado hasta ahora.<br><br>
+<b><u>Datos</u></b><br>
+<b>Exportar:</b> guarda en un archivo todas las entradas, notas, ahorros e hitos. Hazlo con regularidad como copia de seguridad. Puedes proteger el archivo con una contraseña: entonces se cifra con AES-256 (la clave se obtiene de tu contraseña con PBKDF2-HMAC-SHA256 y 600 000 iteraciones, así que adivinar contraseñas es muy lento). Sin la contraseña nadie puede leer el archivo, y una contraseña olvidada no se puede recuperar.<br>
+<b>Importar:</b> añade las entradas de un archivo exportado, por ejemplo, de la app original Sobriety o de una copia de seguridad. No se sobrescribe nada. Si el archivo está cifrado, la app te pide su contraseña.<br>
+<b>Copias de seguridad automáticas:</b> desactivadas de forma predeterminada. La app guarda una copia de tus datos en una carpeta de este teléfono que tú eliges (por ejemplo, Documentos o una tarjeta SD), cifrada de forma predeterminada con una contraseña que defines una sola vez. La app solo guarda una clave obtenida de la contraseña, protegida en el almacén seguro de claves de este teléfono, así que las copias se hacen sin preguntarte. Para restaurar, usa Importar y escribe la contraseña.<br>
+<b>Hacer copia ahora:</b> hace una copia de seguridad al momento y muestra cuándo se hizo la última o qué falló.<br>
+<b>Frecuencia:</b> cada día, cada 2 o 3 días, o cada semana.<br>
+<b>Solo de noche, Inicio de la noche / Fin de la noche:</b> las copias solo se hacen entre estas dos horas (de forma predeterminada, de 23:00 a 06:00).<br>
+<b>Solo durante la carga, Solo con la pantalla apagada:</b> activados de forma predeterminada. Cuando toca hacer una copia, la app comprueba con regularidad si se cumplen estas condiciones, así que también funciona si te acuestas a una hora distinta cada noche: la primera comprobación después de que la pantalla se apague dentro del horario nocturno hace la copia.<br>
+<b>Comprobar cada:</b> con qué frecuencia comprueba la app las condiciones cuando toca hacer una copia (de 15 minutos a 1 hora). Las comprobaciones son mínimas; para ahorrar batería, Android puede retrasar un poco una comprobación, y de noche a veces hasta una hora.<br>
+<b>Conservar las más recientes:</b> se eliminan las copias más antiguas de esta app que haya en la carpeta. Los demás archivos de la carpeta nunca se tocan.<br>
+<b>Copia de seguridad de Android:</b> la copia de seguridad automática en la nube de Android solo incluye los datos de esta app si antes se cifran en tu teléfono (para ello hace falta un bloqueo de pantalla), de modo que nadie más pueda leerlos. Si no, la app queda fuera de la copia en la nube; pasar los datos directamente del teléfono antiguo al nuevo sigue funcionando. Android 8.0 y 8.1 no pueden cifrar las copias de esta forma, así que en esas versiones la app nunca forma parte de la copia de seguridad de Android; usa la exportación en su lugar. El PIN del bloqueo de la app nunca se incluye en la copia.<br><br>
+<b><u>Acerca de</u></b><br>
+<b>Versión</b>, <b>Informar de un problema</b> (abre la página de incidencias en GitHub) y <b>Licencia</b>.
+]]></string>
+</resources>

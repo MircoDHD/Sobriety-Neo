@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the daily check-in (Sobriety Neo), see activities/DailyNotes.kt and shared/CheckIns.kt. -->
+<resources>
+    <string name="check_in_title">Registro diario</string>
+    <string name="check_in_now">Registrar ahora</string>
+    <string name="check_in_today_done">Hoy: %s</string>
+    <string name="check_in_today_open">¿Cómo estás hoy? Basta con un estado de ánimo y una nota breve.</string>
+    <string name="check_in_mood_question">¿Cómo te sientes?</string>
+    <string name="check_in_empty">Elige un estado de ánimo o escribe una nota.</string>
+    <string name="check_in_average">Ánimo promedio (últimos 7 días): %1$s de %2$d</string>
+    <string name="check_in_streak">Días seguidos con registro: %d</string>
+    <string name="check_in_delete_confirm">¿Eliminar el registro del %s (ánimo y nota)?</string>
+    <string name="check_in_mood_line">Ánimo: %s</string>
+
+    <string name="check_in_write_note">Escribir una nota</string>
+    <string name="check_in_history">Todos los días</string>
+    <string name="check_in_stats_line">Días seguidos con registro: %1$d · promedio: %2$s de %3$d</string>
+    <string name="check_in_question_with_mood">¿Cómo te sientes hoy? %s</string>
+    <string name="check_in_question_open">¿Cómo te sientes hoy?</string>
+    <string name="check_in_saved">Guardado para hoy.</string>
+    <string name="info_section_check_in">Tu registro diario para cada entrada: toca una cara para guardar al instante el estado de ánimo de hoy y vuelve a tocarla para quitarlo.\n\n«Escribir una nota» añade una nota para hoy y «Todos los días» muestra todos los registros de la entrada con sus notas.\n\nDebajo de las caras ves cuántos días seguidos has hecho el registro y tu estado de ánimo promedio de los últimos 7 días. En los ajustes puedes activar un recordatorio diario opcional.</string>
+
+    <!-- Reminder (Settings → Notifications) -->
+    <string name="check_in_reminder">Recordatorio del registro diario</string>
+    <string name="check_in_reminder_summary">Un recordatorio al día si aún no has hecho el registro</string>
+    <string name="check_in_reminder_time">Hora del recordatorio</string>
+    <string name="check_in_reminder_text">¿Qué tal el día? Tómate un momento para hacer tu registro.</string>
+
+    <!-- Moods 1 to 5 -->
+    <string name="mood_1">Muy mal</string>
+    <string name="mood_2">Mal</string>
+    <string name="mood_3">Regular</string>
+    <string name="mood_4">Bien</string>
+    <string name="mood_5">Muy bien</string>
+</resources>

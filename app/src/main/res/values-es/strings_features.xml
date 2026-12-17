@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the feature switches (Sobriety Neo, Settings → Features), see utils/Features.kt. -->
+<resources>
+    <string name="features">Funciones</string>
+    <string name="feature_savings">Ahorros</string>
+    <string name="feature_savings_summary">Dinero y tiempo ahorrados, gastos de una recaída</string>
+    <string name="feature_milestones">Hitos</string>
+    <string name="feature_milestones_summary">Metas como «1 semana» y sus notificaciones</string>
+    <string name="feature_check_in">Registro diario</string>
+    <string name="feature_check_in_summary">Estado de ánimo y notas diarias, nota tras una recaída, recordatorio</string>
+    <string name="feature_help_now">Ayuda ahora</string>
+    <string name="feature_help_now_summary">Temporizador, respiración, ideas y tus motivos para cuando el ansia aprieta</string>
+    <string name="feature_cravings">Registro de ansias</string>
+    <string name="feature_cravings_summary">Anota cuándo sientes ansia y descubre tus desencadenantes</string>
+    <string name="feature_statistics">Estadísticas</string>
+    <string name="feature_statistics_summary">Gráficos y cifras de tus intentos</string>
+    <string name="feature_badges">Insignias</string>
+    <string name="feature_badges_summary">Recompensas por los pasos que das en tu camino</string>
+
+    <!-- Entry selector of the sections of the new main screen -->
+    <string name="entry_selector">%s ▾</string>
+    <string name="entry_selector_a11y">Entrada: %s</string>
+
+    <!-- Sections of the new main screen (bottom bar) -->
+    <string name="section_counters">Contadores</string>
+    <string name="section_check_in">Registro</string>
+    <string name="section_help">Ayuda</string>
+    <string name="section_cravings">Ansias</string>
+    <string name="section_progress">Progreso</string>
+    <string name="filter_title">Mostrar entradas</string>
+    <string name="filter_a11y">Filtro: %s</string>
+    <string name="info_section_progress">Tu progreso: estadísticas e insignias.\n\nElige arriba «Todas» o una entrada. Cuatro recuadros muestran las cifras clave; el gráfico muestra tus recaídas por mes o, en una entrada, la duración de cada intento.\n\nDebajo encontrarás las insignias de la entrada elegida: las conseguidas, con su fecha, y las demás, con tu avance.\n\nLas estadísticas y las insignias se pueden desactivar en Ajustes → Funciones.</string>
+
+    <!-- Groups of the settings main page (each opens its own page) -->
+    <string name="settings_features_summary">Activa o desactiva partes de la app</string>
+    <string name="settings_appearance_summary">Tema, colores, filtros y orden de las tarjetas</string>
+    <string name="settings_entries">Entradas y pantallas</string>
+    <string name="settings_entries_summary">Formato de fecha, notas, historial, hitos, respiración</string>
+    <string name="settings_notifications_summary">Hitos, recordatorio del registro, temporizador de espera</string>
+    <string name="settings_privacy">Privacidad y seguridad</string>
+    <string name="settings_privacy_summary">Bloqueo de la app, compartir pantalla, diagnóstico</string>
+    <string name="settings_data_summary">Exportar e importar (copia de seguridad)</string>
+    <string name="settings_help_about">Ayuda e información</string>
+    <string name="settings_help_about_summary">Tutoriales, versión, licencia</string>
+    <string name="feature_off_hint">Desactivado en Ajustes → Funciones</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the badges screen (Sobriety Neo), see activities/Badges.kt and shared/Badges.kt. -->
+<resources>
+    <string name="badges">Insignias</string>
+    <string name="badges_count">%1$d de %2$d insignias conseguidas</string>
+    <string name="badge_earned_on">Conseguida el %s</string>
+    <string name="badge_earned">Conseguida</string>
+    <string name="badges_choose_entry">Insignias: elige arriba una entrada para ver sus insignias.</string>
+    <string name="badge_progress">%d%% completado</string>
+
+    <string name="badge_first_day">Primer día</string>
+    <string name="badge_first_day_text">Alcanza 1 día seguido.</string>
+    <string name="badge_one_week">Una semana</string>
+    <string name="badge_one_week_text">Alcanza 1 semana seguida.</string>
+    <string name="badge_one_month">Un mes</string>
+    <string name="badge_one_month_text">Alcanza 1 mes seguido.</string>
+    <string name="badge_three_months">Tres meses</string>
+    <string name="badge_three_months_text">Alcanza 3 meses seguidos.</string>
+    <string name="badge_six_months">Medio año</string>
+    <string name="badge_six_months_text">Alcanza 6 meses seguidos.</string>
+    <string name="badge_one_year">Un año</string>
+    <string name="badge_one_year_text">Alcanza 1 año seguido.</string>
+    <string name="badge_two_years">Dos años</string>
+    <string name="badge_two_years_text">Alcanza 2 años seguidos.</string>
+    <string name="badge_five_years">Cinco años</string>
+    <string name="badge_five_years_text">Alcanza 5 años seguidos.</string>
+    <string name="badge_personal_best">Récord personal</string>
+    <string name="badge_personal_best_text">Supera tu intento anterior más largo (con un mínimo de 1 día).</string>
+    <string name="badge_comeback">Remontada</string>
+    <string name="badge_comeback_text">Vuelve a alcanzar 1 semana después de una recaída o de un reinicio.</string>
+    <string name="badge_first_craving">Prestar atención</string>
+    <string name="badge_first_craving_text">Anota el ansia por primera vez.</string>
+    <string name="badge_ten_cravings">Detectar patrones</string>
+    <string name="badge_ten_cravings_text">Anota el ansia 10 veces.</string>
+    <string name="badge_reasons">Conoce tu porqué</string>
+    <string name="badge_reasons_text">Escribe tus motivos para dejarlo.</string>
+    <string name="badge_seven_notes">Diario</string>
+    <string name="badge_seven_notes_text">Haz el registro diario 7 días (estado de ánimo o nota).</string>
+
+    <string name="info_badges">Las insignias reconocen los pasos que das en tu camino. Se calculan a partir de tus datos cada vez que abres esta pantalla; no se guarda nada adicional.\n\nLas insignias de tiempo cuentan tu racha más larga hasta ahora, también la de intentos anteriores, así que una recaída nunca te quita una insignia. «Récord personal» y «Remontada» son para los intentos posteriores al primero. Las demás insignias premian el uso de las herramientas que ayudan: anotar el ansia, escribir tus motivos y hacer el registro diario.\n\nSi cambias el historial, las insignias se adaptan a los datos modificados.</string>
+</resources>

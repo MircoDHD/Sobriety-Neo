@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the "Help now" screen, the craving log and the personal reasons (Sobriety Neo).
+  Kept in their own file so translators can find them together.
+  Spanish: "craving" = "ansia" (el ansia, un ansia, esta ansia, las ansias).
+-->
+<resources>
+    <!-- Help now screen -->
+    <string name="help_now">Ayuda ahora</string>
+    <string name="help_now_intro_title">Esto pasará</string>
+    <string name="help_now_intro">El ansia sube, llega a su punto máximo y vuelve a bajar, a menudo en pocos minutos. No tienes por qué dejarte llevar por ella. Prueba alguna de las opciones de abajo.</string>
+    <string name="help_wait_title">Espera 15 minutos</string>
+    <string name="help_wait_text">Aplaza la decisión 15 minutos. En ese tiempo, el ansia suele perder fuerza.</string>
+    <string name="help_wait_start">Empezar los 15 minutos</string>
+    <string name="help_wait_stop">Detener temporizador</string>
+    <string name="help_wait_left">Quedan %s</string>
+    <string name="help_wait_done">Han pasado los 15 minutos. ¿Con qué intensidad sientes ahora el ansia? Puedes volver a empezar si lo necesitas.</string>
+    <string name="help_breathe_title">Respira despacio</string>
+    <string name="help_breathe_text">Inhala durante 4 segundos, mantén el aire 4 y exhala durante 6. Sigue el círculo durante unos minutos.</string>
+    <string name="help_breathe_start">Empezar el ejercicio</string>
+    <string name="help_breathe_stop">Detener</string>
+    <string name="help_breathe_in">Inhala</string>
+    <string name="help_breathe_hold">Mantén</string>
+    <string name="help_breathe_out">Exhala</string>
+    <string name="help_breathe_ready">Cuando quieras</string>
+    <string name="help_reasons_title">Tus motivos</string>
+    <string name="help_reasons_empty">Todavía no has escrito ningún motivo. Escribe por qué quieres dejarlo: leer tus propios motivos en un momento difícil puede ayudar.</string>
+    <string name="help_reasons_edit">Editar motivos</string>
+    <string name="help_reasons_dialog_title">Motivos para dejar «%s»</string>
+    <string name="help_reasons_shortened">Guardado. Solo se conservan hasta %1$d motivos de %2$d caracteres como máximo cada uno.</string>
+    <string name="help_reasons_label">Un motivo por línea</string>
+    <string name="help_reasons_hint">Por ejemplo: «Quiero respirar sin problemas al subir escaleras»</string>
+    <string name="help_ideas_title">Haz otra cosa</string>
+    <string name="help_ideas_another">Otra idea</string>
+    <string name="help_craving_title">Anótalo</string>
+    <string name="help_craving_text">Anotar el ansia te ayuda a ver qué la desencadena y le da al impulso unos minutos para pasar.</string>
+    <string name="help_emergency">Si estás en peligro o piensas en hacerte daño, llama ahora al número de emergencias local.</string>
+    <string name="help_choose_entry">Elige una entrada</string>
+    <string name="help_no_entries">Primero añade una entrada.</string>
+    <string name="help_only_craving">¿Es solo ansia? Abre Ayuda ahora</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Sal a caminar, aunque solo sea una vuelta corta.</item>
+        <item>Bebe despacio un vaso grande de agua fría.</item>
+        <item>Llama o escribe a alguien a quien aprecies. No tienes que hablar del ansia.</item>
+        <item>Date una ducha o lávate la cara con agua fría.</item>
+        <item>Haz 20 sentadillas o flexiones, o estírate durante cinco minutos.</item>
+        <item>Come algo pequeño y saludable, por ejemplo, fruta o frutos secos.</item>
+        <item>Escucha una canción que te encante, con toda tu atención.</item>
+        <item>Ordena un rincón pequeño: un cajón, tu escritorio, tu mochila.</item>
+        <item>Cambia de habitación o sal a la calle. Un lugar nuevo puede cortar el impulso.</item>
+        <item>Escribe en tres frases cómo te sientes ahora mismo.</item>
+        <item>Nombra cinco cosas que puedas ver, cuatro que puedas oír y tres que puedas tocar.</item>
+        <item>Lávate los dientes o mastica chicle.</item>
+        <item>Juega una partida corta a algo o resuelve un pasatiempo en papel.</item>
+        <item>Vuelve a leer tus motivos, despacio.</item>
+        <item>Planea algo agradable para mañana y anótalo.</item>
+    </string-array>
+
+    <!-- Craving log -->
+    <string name="cravings">Registro de ansias</string>
+    <string name="craving_log_this">Anotar ansia</string>
+    <string name="craving_dialog_title">Ansia de «%s»</string>
+    <string name="craving_when">¿Cuándo?</string>
+    <string name="craving_time_now">Ahora</string>
+    <string name="craving_pick_date">¿Cuándo sentiste el ansia?</string>
+    <string name="craving_pick_time">¿A qué hora?</string>
+    <string name="craving_in_future">Este momento está en el futuro.</string>
+    <string name="craving_intensity">¿Con qué intensidad? %1$d de %2$d</string>
+    <string name="craving_trigger">¿Qué la desencadenó? (opcional)</string>
+    <string name="craving_trigger_hint">Por ejemplo, estrés</string>
+    <string name="craving_note">Nota (opcional)</string>
+    <string name="craving_saved">Ansia anotada. Hacer una pausa ya es un gran paso.</string>
+    <string name="craving_delete_confirm">¿Eliminar este registro de ansia?</string>
+    <string name="craving_empty">Aún no hay ansias anotadas. Toca + cuando sientas el impulso.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Total: %1$d · últimos 7 días: %2$d</string>
+    <string name="craving_summary_average">Intensidad promedio: %1$s de %2$d</string>
+    <string name="craving_summary_triggers">Desencadenantes más frecuentes: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Estrés</item>
+        <item>Aburrimiento</item>
+        <item>Soledad</item>
+        <item>Cansancio</item>
+        <item>Enfado</item>
+        <item>Tristeza</item>
+        <item>Celebración</item>
+        <item>Ciertas personas</item>
+        <item>Cierto lugar</item>
+        <item>Costumbre, hora del día</item>
+    </string-array>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="info_help_now">Abre esta pantalla cuando el ansia se haga fuerte.\n\nTe ofrece un temporizador de 15 minutos para aplazar la decisión, un ejercicio de respiración lenta, tus propios motivos para dejarlo, ideas para hacer otra cosa y una forma rápida de anotar el ansia.\n\nPuedes abrirla desde el corazón de la barra superior de la pantalla principal, desde el resumen de una entrada y desde el panel de recaída.\n\nMientras el temporizador de 15 minutos está en marcha, una notificación silenciosa con texto neutro puede mantener visible la cuenta atrás cuando sales de la app (como actualización en vivo en Android 16 y versiones posteriores). El ejercicio de respiración también puede guiarte con una vibración suave al inhalar y al exhalar. Ambas cosas se pueden desactivar en los ajustes.\n\nEsta pantalla no sustituye la ayuda profesional. Si estás en peligro, llama al número de emergencias local.</string>
+    <string name="info_cravings">El registro de ansias reúne los impulsos que has anotado para esta entrada: cuándo, con qué intensidad (de 1 a 10), qué los desencadenó y una nota.\n\nArriba ves cuántas veces has anotado el ansia en total y en los últimos 7 días, la intensidad promedio y tus desencadenantes más frecuentes. Conocer tus desencadenantes te ayuda a evitarlos o a prepararte para ellos.\n\nSentir ansia no es recaer: anotarla no cambia tu contador. Toca una anotación para eliminarla. Las ansias anotadas se incluyen en la exportación.</string>
+</resources>

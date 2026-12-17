@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts for the ongoing wait timer notification (Live Update on Android 16+) and breathing
+  haptics (Sobriety Neo, feature: live_haptics). Kept in its own file to avoid merge conflicts
+  with parallel work in strings.xml.
+-->
+<resources>
+    <!-- Ongoing 15-minute wait timer notification (never contains entry names) -->
+    <string name="wait_timer_channel_name">Temporizador de espera</string>
+    <string name="wait_timer_channel_description">Temporizador silencioso y persistente mientras esperas a que pase el ansia</string>
+    <string name="wait_timer_notification_title">Temporizador de espera</string>
+    <string name="wait_timer_notification_text">El ansia pasará. Aguanta un poco.</string>
+
+    <!-- Settings -->
+    <string name="wait_timer_notification">Mostrar el temporizador de espera en las notificaciones</string>
+    <string name="wait_timer_notification_summary">Mantiene visible el temporizador de 15 minutos cuando sales de la app</string>
+    <string name="breath_vibration">Vibrar al respirar</string>
+    <string name="breath_vibration_summary">Vibración suave que aumenta al inhalar y se desvanece al exhalar</string>
+
+</resources>

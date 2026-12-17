@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  User-visible texts for the modular Tutorials screen (see activities/Tutorial.kt and
+  utils/TutorialContent.kt). Kept in a separate resource file so tutorial copy is easy to maintain
+  and translate without cluttering strings.xml.
+-->
+<resources>
+    <string name="tutorial_title">Tutoriales</string>
+    <string name="tutorial_welcome_title">Te damos la bienvenida</string>
+    <string name="tutorial_welcome">Elige cualquiera de los temas breves de abajo para hacer un recorrido rápido, o empieza directamente. Puedes abrir estos tutoriales cuando quieras desde Ajustes.</string>
+    <string name="tutorial_skip">Omitir</string>
+    <string name="tutorial_back">Atrás</string>
+    <string name="tutorial_next">Siguiente</string>
+    <string name="tutorial_done">Terminar</string>
+    <!-- Current page out of total pages in a topic, e.g. "2 / 4". -->
+    <string name="tutorial_page_indicator">%1$d / %2$d</string>
+    <string name="tutorial_topic_completed">Visto</string>
+    <!-- Screen-reader announcement for a topic card that has already been completed. -->
+    <string name="tutorial_topic_a11y_done">%1$s. %2$s. Visto.</string>
+    <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
+
+    <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
+    <string name="info_tutorial">Estos tutoriales breves explican cada parte de la app en unas pocas tarjetas.\n\n• Toca cualquier tema para leerlo a tu ritmo. Desliza hacia la izquierda o la derecha, o usa Siguiente y Atrás.\n• Los temas que hayas terminado llevan una marca de verificación para que veas lo que ya has leído, y puedes volver a abrir cualquier tema cuando quieras.\n• Además, cada pantalla de la app tiene su propio botón (i) en la parte superior, con una explicación justo donde la necesitas.</string>
+
+    <!-- Topic a: Getting started -->
+    <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
+    <string name="tutorial_topic_help_title">Momentos difíciles</string>
+    <string name="tutorial_topic_help_summary">Ayuda ahora, registro de ansias, registro diario, tus motivos e insignias.</string>
+    <string name="tutorial_help_p1_title">Ayuda ahora</string>
+    <string name="tutorial_help_p1_body">Cuando el ansia se haga fuerte, abre Ayuda ahora: el corazón de la parte inferior de la pantalla principal (en el aspecto clásico, arriba). Ahí encontrarás un temporizador de 15 minutos, un ejercicio de respiración lenta, tus propios motivos e ideas para hacer otra cosa. El panel de recaída también te lleva ahí.</string>
+    <string name="tutorial_help_p2_title">Registro de ansias y motivos</string>
+    <string name="tutorial_help_p2_body">Anota cuándo llegó el impulso, con qué intensidad y qué lo desencadenó. Con el tiempo verás tus desencadenantes más frecuentes. En el resumen de una entrada (toca su tarjeta), el menú de la parte superior abre el registro de ansias y te permite escribir tus motivos. El botón de notas de una entrada abre el registro diario: tu estado de ánimo y una nota breve, con un recordatorio diario opcional.</string>
+    <string name="tutorial_help_p3_title">Insignias</string>
+    <string name="tutorial_help_p3_body">Las insignias reconocen los pasos que das en tu camino: tus rachas más largas, una remontada después de una recaída y el uso de las herramientas que ayudan. Una recaída nunca te quita una insignia. Ábrelas desde el menú del resumen de una entrada.</string>
+
+    <string name="tutorial_topic_start_title">Primeros pasos</string>
+    <string name="tutorial_topic_start_summary">Añade una entrada, entiende el contador y encuentra ayuda en cualquier pantalla.</string>
+    <string name="tutorial_start_p1_title">Añade tu primera entrada</string>
+    <string name="tutorial_start_p1_body">Toca el botón + de la pantalla principal para añadir algo que quieres dejar. Ponle un nombre, elige cuándo lo dejaste (o una fecha futura para empezar más adelante) y elige una prioridad.</string>
+    <string name="tutorial_start_p2_title">Contador fiel al calendario</string>
+    <string name="tutorial_start_p2_body">El contador mide cuánto tiempo llevas sin recaer y usa el calendario real de tu zona horaria para los meses y los años. No hay nada funcionando en segundo plano: el tiempo se calcula a partir de las marcas de tiempo guardadas, y al tocar una tarjeta se abre un resumen detallado.</string>
+    <string name="tutorial_start_p3_title">Registrar una recaída</string>
+    <string name="tutorial_start_p3_body">Si tienes una recaída, toca el botón Recaída de la tarjeta para terminar el intento actual y empezar una nueva racha. Los intentos anteriores se quedan en tu historial y, si quieres, la app puede ofrecerte guardar una nota del día.</string>
+    <string name="tutorial_start_p4_title">Ayuda en cada pantalla</string>
+    <string name="tutorial_start_p4_body">Cada pantalla, y también varios cuadros de diálogo, tiene un botón (i) en la barra superior. Tócalo cuando quieras para ver una breve explicación de cómo funciona esa pantalla u opción.</string>
+
+    <!-- Topic b: Your history -->
+    <string name="tutorial_topic_history_title">Tu historial</string>
+    <string name="tutorial_topic_history_summary">Consulta y edita los intentos en el historial y revisa las estadísticas.</string>
+    <string name="tutorial_history_p1_title">Historial de intentos</string>
+    <string name="tutorial_history_p1_body">El historial muestra cada intento con su inicio, su fin y su duración. Toca un intento para cambiar la fecha y la hora de una recaída o para eliminar una que registraste por error.</string>
+    <string name="tutorial_history_p2_title">Recaídas pasadas y olvidadas</string>
+    <string name="tutorial_history_p2_body">Al registrar una recaída desde una tarjeta, el panel de recaída te permite elegir otra fecha y hora si ocurrió antes. En el historial, toca el botón + cuando quieras para añadir una recaída olvidada.</string>
+    <string name="tutorial_history_p3_title">Estadísticas y gráficos</string>
+    <string name="tutorial_history_p3_body">Abre tus estadísticas con Progreso, en la parte inferior de la pantalla principal (en el aspecto clásico, con el icono del gráfico de barras de la parte superior). Compara tu racha actual, tu racha más larga, el tiempo total sin recaídas y los gráficos por mes o por intento de una entrada o de todas juntas.</string>
+
+    <!-- Topic c: Savings -->
+    <string name="tutorial_topic_savings_title">Ahorros</string>
+    <string name="tutorial_topic_savings_summary">Lleva la cuenta del dinero, el tiempo y otros ahorros mientras sigues sin recaer.</string>
+    <string name="tutorial_savings_p1_title">Dinero, tiempo y más</string>
+    <string name="tutorial_savings_p1_body">Abre Ahorros en una entrada para anotar lo que solías gastar al día, a la semana o al mes. Lleva la cuenta del dinero en tu moneda, de las horas o de cualquier otra cosa que se pueda contar, con totales de todos los intentos, de este mes y de tu racha actual.</string>
+    <string name="tutorial_savings_p2_title">Gastos de las recaídas</string>
+    <string name="tutorial_savings_p2_body">Al registrar una recaída, si quieres, puedes indicar el dinero y el tiempo que te costó. Esas cantidades se restan de tus ahorros totales y mensuales para que los totales reflejen la realidad.</string>
+
+    <!-- Topic d: Milestones -->
+    <string name="tutorial_topic_milestones_title">Hitos</string>
+    <string name="tutorial_topic_milestones_summary">Ponte metas como 7 días o 3 meses y sigue tu progreso.</string>
+    <string name="tutorial_milestones_p1_title">Metas y valores predeterminados</string>
+    <string name="tutorial_milestones_p1_body">Los hitos son metas como 7 días o 3 meses, calculadas con la misma aritmética de calendario que tu contador. Las entradas nuevas reciben automáticamente un conjunto predeterminado de hitos, que puedes personalizar o añadir a las entradas existentes en Ajustes.</string>
+    <string name="tutorial_milestones_p2_title">Ver tu progreso</string>
+    <string name="tutorial_milestones_p2_body_neo">En cada tarjeta, el anillo de progreso se va llenando a medida que te acercas a tu siguiente hito, con tus días completos en el centro. Abre Hitos para ver barras de progreso y fechas objetivo de cada meta, o toca la tarjeta para ver un resumen con barras para cada unidad de tiempo.</string>
+    <string name="tutorial_milestones_p2_body_classic">Abre Hitos para ver una barra de progreso y la fecha objetivo de cada meta. Al tocar una tarjeta de la pantalla principal también se abre un resumen con barras de progreso para cada unidad de tiempo.</string>
+
+    <!-- Topic e: Looks and filters (Neo) / Display options (Classic) -->
+    <string name="tutorial_topic_looks_title_neo">Aspecto y filtros</string>
+    <string name="tutorial_topic_looks_summary_neo">Ajusta las opciones de visualización, los botones de las tarjetas, las secciones, los filtros y el orden.</string>
+    <string name="tutorial_looks_p1_title_neo">Opciones de visualización por entrada</string>
+    <string name="tutorial_looks_p1_body_neo">Toca el icono de ajustes de una tarjeta (o mantén presionada la tarjeta) para abrir sus opciones de visualización. Elige entre el contador, una cuenta atrás hasta el siguiente hito o ambos, y ajusta cuántas unidades de tiempo se muestran.</string>
+    <string name="tutorial_looks_p2_title_neo">Botones de tarjeta que se pueden ocultar</string>
+    <string name="tutorial_looks_p2_body_neo">En ese mismo cuadro de opciones de visualización, desmarca los botones de las tarjetas que no necesites para que tus tarjetas se vean despejadas. Las opciones de visualización y el botón Recaída siempre están disponibles, así que puedes volver a mostrar los botones ocultos cuando quieras.</string>
+    <string name="tutorial_looks_p3_title_neo">Secciones, filtros y orden</string>
+    <string name="tutorial_looks_p3_body_neo">Desliza hacia la izquierda o la derecha, o toca los símbolos de la parte inferior para cambiar de sección; desactiva las que no necesites en Ajustes → Funciones. Encima de las tarjetas, elige un filtro; Gestionar filtros agrupa las entradas automáticamente por prioridad o estado, manualmente o de ambas formas. En Ajustes también puedes cambiar el orden de las tarjetas y el tema, incluido el negro puro AMOLED.</string>
+
+    <string name="tutorial_topic_looks_title_classic">Opciones de visualización</string>
+    <string name="tutorial_topic_looks_summary_classic">Elige contador o cuenta atrás y ajusta la precisión de cada entrada.</string>
+    <string name="tutorial_looks_p1_title_classic">Contador o cuenta atrás</string>
+    <string name="tutorial_looks_p1_body_classic">Abre el menú de más opciones (…) de una tarjeta y toca Opciones de visualización para elegir cómo se muestra el tiempo de esa entrada. Muestra el contador desde tu última recaída, una cuenta atrás hasta el siguiente hito o ambos.</string>
+    <string name="tutorial_looks_p2_title_classic">Precisión del tiempo</string>
+    <string name="tutorial_looks_p2_body_classic">Elige cuántas unidades aparecen a la vez y define la unidad visible más pequeña; por ejemplo, oculta los segundos para tener una pantalla más tranquila. El tiempo se sigue contando al segundo, y en Ajustes puedes cambiar entre los temas claro, oscuro y Material You.</string>
+
+    <!-- Topic f: Privacy and backup -->
+    <string name="tutorial_topic_privacy_title">Privacidad y copias de seguridad</string>
+    <string name="tutorial_topic_privacy_summary">Sin conexión por diseño, con exportación local y diagnóstico opcional.</string>
+    <string name="tutorial_privacy_p1_title">Todo se queda en tu teléfono</string>
+    <string name="tutorial_privacy_p1_body">Todo lo que anotas se queda solo en tu dispositivo. No hay cuentas de usuario, ni permiso de acceso a internet, ni anuncios, ni rastreadores de análisis.</string>
+    <string name="tutorial_privacy_p2_title">Exportar e importar copias de seguridad</string>
+    <string name="tutorial_privacy_p2_body">Ve a Ajustes → Datos para exportar todas las entradas, notas, ahorros e hitos a un archivo de copia de seguridad. Exporta con regularidad y antes de cambiar de teléfono, y usa Importar cuando quieras para añadir entradas desde una copia de seguridad sin sobrescribir las que ya tienes.</string>
+    <string name="tutorial_privacy_p3_title">Registro de diagnóstico opcional</string>
+    <string name="tutorial_privacy_p3_body">El registro de diagnóstico de Ajustes está desactivado de forma predeterminada y es completamente anónimo. Si lo activas, solo guarda localmente tiempos técnicos y la ubicación de los fallos —nunca nombres, notas, cantidades ni fechas de recaídas— y solo sale del teléfono si tú lo exportas.</string>
+
+    <!-- Added with later features (milestone notifications, streak style, widget). -->
+    <string name="tutorial_milestones_p3_title">Recibe avisos</string>
+    <string name="tutorial_milestones_p3_body">Activa Ajustes → Notificaciones → Notificaciones de hitos para recibir un mensaje breve cuando una entrada alcance un hito. En la pantalla de bloqueo solo se indica que has alcanzado un hito, sin el nombre.</string>
+    <string name="tutorial_looks_style_title">Días, semanas u horas</string>
+    <string name="tutorial_looks_style_body">En las opciones de visualización, «Unidad más grande visible» cambia cómo se cuenta tu racha: por ejemplo, «45 días», «6 semanas 3 días» o «1083 horas» en lugar de meses y semanas.</string>
+    <string name="tutorial_topic_widget_title">Widget de la pantalla de inicio</string>
+    <string name="tutorial_topic_widget_summary">Consulta tu racha en la pantalla de inicio, en tres tamaños.</string>
+    <string name="tutorial_widget_p1_title">Añadir un widget</string>
+    <string name="tutorial_widget_p1_body">Mantén presionado un espacio vacío de la pantalla de inicio, elige Widgets y busca Sobriety Neo. Elige un tamaño y, después, la entrada que mostrará.</string>
+    <string name="tutorial_widget_p2_title">Privado de forma predeterminada</string>
+    <string name="tutorial_widget_p2_body">Cualquiera que vea tu pantalla de inicio ve el widget. No muestra ningún nombre a menos que tú quieras; también puedes ponerle una etiqueta que solo tú entiendas.</string>
+    <string name="tutorial_privacy_lock_title">Bloquear la app</string>
+    <string name="tutorial_privacy_lock_body">Ajustes → Bloqueo de la app pide un PIN (o tu huella digital) al abrir la app y la oculta en la lista de apps recientes. Exporta antes una copia de seguridad: un PIN olvidado no se puede recuperar.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sobriety Neo: privacy settings added with the Android 15–17 features (screen sharing). -->
+<resources>
+    <string name="screen_share">Compartir pantalla</string>
+    <string name="hide_on_screen_share">Ocultar al compartir pantalla</string>
+    <string name="hide_on_screen_share_summary">La app se ve en blanco cuando compartes o grabas la pantalla</string>
+</resources>

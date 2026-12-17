@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Password-protected export / import and automatic local backups (both variants). -->
+<resources>
+    <!-- Password dialogs -->
+    <string name="backup_password">Contraseña</string>
+    <string name="backup_password_repeat">Repite la contraseña</string>
+    <string name="backup_password_use">Usar contraseña</string>
+    <string name="backup_without_password">Sin contraseña</string>
+    <string name="backup_password_too_short">Al menos %d caracteres</string>
+    <string name="backup_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="backup_password_wrong">Contraseña incorrecta</string>
+    <string name="backup_export_password_title">¿Proteger con una contraseña?</string>
+    <string name="backup_export_password_text">El archivo se cifra con tu contraseña (AES-256). Sin ella nadie puede leer el archivo, ni siquiera tú: no hay forma de recuperar una contraseña olvidada. Lo mejor es una frase larga de varias palabras.</string>
+    <string name="backup_import_password_title">Archivo cifrado</string>
+    <string name="backup_import_password_text">Este archivo está protegido con una contraseña. Escríbela para importar los datos.</string>
+    <string name="backup_working">Espera un momento…</string>
+    <string name="backup_encrypting">Cifrando…</string>
+    <string name="backup_decrypting">Comprobando la contraseña…</string>
+    <string name="data_exported">Datos exportados</string>
+    <string name="backup_export_failed">No se pudieron exportar los datos</string>
+    <string name="backup_import_failed">No se pudo importar este archivo</string>
+
+    <!-- Automatic backups -->
+    <string name="auto_backup_category">Copia de seguridad automática</string>
+    <string name="auto_backup">Copias de seguridad automáticas</string>
+    <string name="auto_backup_summary">Guarda una copia de tus datos en una carpeta de este teléfono</string>
+    <string name="auto_backup_now">Hacer copia ahora</string>
+    <string name="auto_backup_folder">Carpeta</string>
+    <string name="auto_backup_folder_none">No se ha elegido ninguna carpeta</string>
+    <string name="auto_backup_folder_lost">Ya no hay acceso a la carpeta. Toca para volver a elegirla.</string>
+    <string name="auto_backup_password">Contraseña</string>
+    <string name="auto_backup_password_on">Las copias se cifran con tu contraseña. Toca para cambiarla.</string>
+    <string name="auto_backup_password_off">Las copias no están cifradas. Toca para definir una contraseña.</string>
+    <string name="auto_backup_password_lost">La clave guardada ya no está (por ejemplo, tras cambiar de teléfono). Toca para volver a definir la contraseña.</string>
+    <string name="auto_backup_password_not_set">Se te pedirá al activar las copias automáticas</string>
+    <string name="auto_backup_password_title">Contraseña de las copias</string>
+    <string name="auto_backup_password_text">Las copias de seguridad automáticas se cifran con esta contraseña (AES-256). La necesitas para importar una copia y no se puede recuperar. La app solo guarda una clave obtenida de ella, protegida por el almacén seguro de claves de este teléfono.</string>
+    <string name="auto_backup_frequency">Frecuencia</string>
+    <string name="auto_backup_night_only">Solo de noche</string>
+    <string name="auto_backup_night_from">Inicio de la noche</string>
+    <string name="auto_backup_night_to">Fin de la noche</string>
+    <string name="auto_backup_charging">Solo durante la carga</string>
+    <string name="auto_backup_screen_off">Solo con la pantalla apagada</string>
+    <string name="auto_backup_check_interval">Comprobar cada</string>
+    <string name="auto_backup_keep">Conservar las más recientes</string>
+    <string name="auto_backup_choose_folder">Elige la carpeta para las copias</string>
+    <string name="auto_backup_last">Última copia: %s</string>
+    <string name="auto_backup_never">Aún no hay ninguna copia</string>
+    <string name="auto_backup_last_problem">El último intento falló: %s</string>
+    <string name="auto_backup_problem_folder">no hay acceso a la carpeta</string>
+    <string name="auto_backup_problem_key">falta la clave de la contraseña; vuelve a definir la contraseña</string>
+    <string name="auto_backup_problem_write">no se pudo escribir el archivo</string>
+    <string name="auto_backup_done">Copia de seguridad guardada</string>
+    <string name="auto_backup_nothing">Aún no hay datos que copiar</string>
+    <string name="auto_backup_failed">No se pudo hacer la copia de seguridad</string>
+
+    <string-array name="auto_backup_frequency_entries">
+        <item>Cada día</item>
+        <item>Cada 2 días</item>
+        <item>Cada 3 días</item>
+        <item>Cada semana</item>
+    </string-array>
+    <string-array name="auto_backup_check_interval_entries">
+        <item>15 minutos</item>
+        <item>30 minutos</item>
+        <item>1 hora</item>
+    </string-array>
+    <string-array name="auto_backup_keep_entries">
+        <item>3 copias</item>
+        <item>5 copias</item>
+        <item>10 copias</item>
+        <item>20 copias</item>
+    </string-array>
+</resources>

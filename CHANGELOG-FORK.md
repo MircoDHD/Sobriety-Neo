@@ -27,6 +27,10 @@ Newest entries first.
   `shared/.../AutoBackupSchedule.kt`, tested).
 
 ### Fixed
+- Durations are joined the way each language writes lists ("3 Tage und 5 Sekunden", no comma
+  before "and" in British English); the units no longer carry a comma themselves.
+- Help texts: the widget explanation keeps its paragraphs, the widget tutorial mentions all
+  sizes, and "Help now" explains where to open it in both variants.
 - **Sections switched while scrolling (Sobriety Neo):** scrolling up or down with a slight
   sideways drift often moved to the next section. A sideways swipe now has to be clearly sideways
   and a bit longer before the section changes (`views/SectionSwipeHost.kt`).

@@ -144,6 +144,16 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 30 minutes. Days and progress come from `currentAttemptElapsed()` / `streakProgressPerMille()` in
 `utils/TimeFormat.kt`, the same helpers the neo cards use.
 
+## Languages
+
+Source strings are US English (`res/resources.properties`: `unqualifiedResLocale=en-US`); translations in
+`values-de`, `-es`, `-pl`, `-uk`, `-ru` and `values-en-rGB` (only what differs). `generateLocaleConfig` builds
+Android's per-app language list from the folders. The in-app picker (`Settings.setUpLanguage`, keys
+`app_language_*` in `arrays.xml`) uses `AppCompatDelegate.setApplicationLocales`; on Android 12 and older AppCompat
+stores the choice (`AppLocalesMetadataHolderService`, autoStoreLocales). Durations are joined with
+`joinDurationParts()` (`duration_list_*` strings). Rules, glossary and checker: `docs/TRANSLATING.md`,
+`scripts/check_translations.py`.
+
 ## Backups: password-protected export and automatic local backups
 
 - `shared/.../BackupCrypto.kt` (androidMain): encrypted file format, a JSON envelope

@@ -12,7 +12,9 @@ has its own folder next to it with files of the same names:
 A translation lives in `values-<code>/` (for example `values-de/strings.xml`). Languages:
 `de` German, `es` Spanish, `pl` Polish, `uk` Ukrainian, `ru` Russian, `en-rGB` British English
 (only the strings that differ from US English), `tr` Turkish (incomplete, from the original app).
-Android shows the language of the phone, or the one chosen for the app in Android's settings.
+Android shows the language of the phone, or the one chosen for the app (Settings → Appearance →
+Language, or Android's own per-app setting). A new language also needs an entry in
+`app_language_entries` / `app_language_values` (`values/arrays.xml`).
 
 ## Check before every commit
 

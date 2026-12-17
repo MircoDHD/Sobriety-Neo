@@ -116,7 +116,7 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
   relapse and whether it helped, so you can recognize the patterns that lead up to a relapse.
 
 **Coming sometime**
-- More translations
+- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian, English (US and UK), with a language setting in the app
 
 **Ideas for later**
 - Personal challenges, for example "30 days"

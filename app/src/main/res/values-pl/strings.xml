@@ -1,0 +1,451 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="prompt">Aby dodać nałóg do śledzenia, naciśnij przycisk „+” w prawym dolnym rogu.</string>
+    <string name="add_new_addiction">Dodaj nowy nałóg</string>
+    <string name="addiction_name">Nazwa nałogu</string>
+    <string name="date">Data</string>
+    <string name="pick_starting_date">Wybierz datę rozpoczęcia</string>
+    <string name="time">Godzina</string>
+    <string name="pick_starting_time">Wybierz godzinę rozpoczęcia</string>
+    <string name="priority">Priorytet</string>
+    <string name="edit_priority">Zmień priorytet</string>
+    <string name="edit">Edytuj</string>
+    <string name="edit_priority_success">Zmieniono priorytet</string>
+    <string name="high">Wysoki</string>
+    <string name="medium">Średni</string>
+    <string name="low">Niski</string>
+    <string name="create">Utwórz</string>
+    <string name="error_empty_name">Nazwa nie może być pusta</string>
+    <string name="error_duplicate_entry">Taki wpis już istnieje</string>
+    <!-- How the parts of a duration are joined: "3 dni i 5 sekund" (two parts), "2 tygodnie,
+         6 dni i 12 sekund" (more parts; %1$s is everything before the last part). -->
+    <string name="duration_list_two">%1$s i %2$s</string>
+    <string name="duration_list_middle">%1$s, %2$s</string>
+    <string name="duration_list_last">%1$s i %2$s</string>
+    <string name="recent_avg">Średnia z ostatnich prób: %s</string>
+    <string name="delete">Usuń</string>
+    <string name="delete_confirm">Czy na pewno chcesz usunąć wpis „%s”?\nTej operacji nie można cofnąć.</string>
+    <string name="relapse">Nawrót</string>
+    <string name="relapse_confirm">Zapisać nawrót dla „%s”?</string>
+    <string name="stop">Zatrzymaj</string>
+    <string name="stop_confirm">Zakończyć abstynencję od „%s”?</string>
+    <string name="stop_notice">Zatrzymano: %s\nCzas trwania próby: %s</string>
+    <string name="already_stopped">Abstynencja od „%s” została już zakończona.\nNaciśnij przycisk Nawrót, aby zacząć od nowa.</string>
+    <string name="timeline">Oś czasu</string>
+    <string name="showing_timeline">Oś czasu dla „%s”</string>
+    <string name="attempt">Próba %d</string>
+    <string name="time_started">Początek: %s</string>
+    <string name="time_range">Początek: %s\nↆ\nKoniec: %s</string>
+    <string name="duration">Czas trwania: %s</string>
+    <string name="ongoing">Trwa… Tak trzymaj!</string>
+    <string name="settings">Ustawienia</string>
+    <string name="appearance">Wygląd</string>
+    <string name="theme">Motyw</string>
+    <string name="light_theme">Jasny motyw</string>
+    <string name="dark_theme">Ciemny motyw</string>
+    <string name="system_theme">Motyw systemowy</string>
+    <string name="material_you">Material You</string>
+    <string name="material_you_subtext">Gratka dla użytkowników Androida 12!</string>
+    <string name="sort_order">Kolejność sortowania</string>
+    <string name="asc">Rosnąco</string>
+    <string name="desc">Malejąco</string>
+    <string name="no_sort">Bez sortowania</string>
+    <string name="hide_completed_milestones">Ukryj osiągnięte kamienie milowe</string>
+    <string name="future_time_notice">Wybrano przyszłą datę lub godzinę. Aplikacja zacznie śledzić ten nałóg dopiero od tego momentu.</string>
+    <string name="time_until_tracked">Do rozpoczęcia: %s</string>
+    <string name="not_tracked_yet">Śledzenie „%s” jeszcze się nie rozpoczęło. Jeśli chcesz zacząć teraz, naciśnij przycisk Nawrót.</string>
+    <string name="track_now">Rozpocznij teraz</string>
+    <string name="start_tracking_now">Czy chcesz teraz rozpocząć śledzenie „%s”?</string>
+    <string name="misc">Różne</string>
+    <string name="daily_notes">Codzienne notatki</string>
+    <string name="add_note">Dodaj notatkę</string>
+    <string name="note">Notatka</string>
+    <string name="note_hint">Wpisz notatkę…</string>
+    <string name="error_empty_note">Notatka nie może być pusta</string>
+    <string name="save">Zapisz</string>
+    <string name="expand">Rozwiń</string>
+    <string name="collapse">Zwiń</string>
+    <string name="delete_note_confirm">Czy na pewno chcesz usunąć notatkę z dnia %s?\nTej operacji nie można cofnąć.</string>
+    <string name="savings">Oszczędności</string>
+    <string name="time_saved_per_day">Czas zaoszczędzony dziennie</string>
+    <string name="select_time_saved">Wybierz ilość zaoszczędzonego czasu</string>
+    <string name="no_set">Nie ustawiono</string>
+    <string name="other_savings">Inne oszczędności</string>
+    <string name="add_new_saving">Dodaj oszczędność</string>
+    <string name="add_new_saving_hint">Co oszczędzasz dzięki abstynencji?</string>
+    <string name="saving_name">Nazwa oszczędności</string>
+    <string name="amount_saved">Dzienna oszczędność</string>
+    <string name="unit">Jednostka</string>
+    <string name="error_empty_amount">Wartość nie może być pusta</string>
+    <string name="error_empty_unit">Jednostka nie może być pusta</string>
+    <string name="other_saved_per_day">Dzienna oszczędność: %.2f %s</string>
+    <string name="delete_saving_confirm">Czy na pewno chcesz usunąć oszczędność „%s”?\nTej operacji nie można cofnąć.</string>
+    <string name="milestones">Kamienie milowe</string>
+    <string name="unit_hour">Godziny</string>
+    <string name="unit_day">Dni</string>
+    <string name="unit_week">Tygodnie</string>
+    <string name="unit_month">Miesiące</string>
+    <string name="unit_year">Lata</string>
+    <string name="number">Liczba</string>
+    <string name="completed">Osiągnięty</string>
+    <string name="delete_milestone_confirm">Czy na pewno chcesz usunąć ten kamień milowy?\nTej operacji nie można cofnąć.</string>
+    <string name="calc_avg_durations">Oblicz średni czas trwania</string>
+    <string name="only_one_attempt">Jest tylko jedna próba</string>
+    <string name="avg_duration">Średnia z prób</string>
+    <string name="nothing_is_chosen">Nic nie wybrano</string>
+    <string name="only_one_attempt_is_chosen">Wybrano tylko jedną próbę</string>
+    <string name="attempt_started">Początek próby %d</string>
+    <string name="attempt_ended">Koniec próby %d\nCzas trwania: %s</string>
+    <string name="present">Teraz</string>
+    <string name="use_alt_timeline_view">Użyj alternatywnego widoku osi czasu</string>
+    <string name="general">Ogólne</string>
+    <string name="date_format">Format daty</string>
+    <string name="add_note_after_relapse">Wygląda na to, że właśnie doszło do nawrotu.\nCzy chcesz zapisać, co się dziś wydarzyło?\nNotatka zostanie zapisana w sekcji „Codzienne notatki” z dzisiejszą datą.</string>
+    <string name="dont_show_dialog_again">Nie pokazuj ponownie tego okna</string>
+    <string name="add_note_after_relapse_pref">Notatka po nawrocie</string>
+    <string name="add_note_after_relapse_pref_summary">Po zapisaniu nawrotu proponuj utworzenie notatki na ten dzień (lub jej edycję, jeśli już istnieje)</string>
+    <string name="data">Dane</string>
+    <string name="data_export">Eksportuj</string>
+    <string name="data_import">Importuj</string>
+    <string name="about">Informacje</string>
+    <string name="version">Wersja</string>
+    <string name="report_an_issue">Zgłoś problem</string>
+    <string name="opens_issue_tracker">Otwiera stronę zgłoszeń</string>
+    <string name="license">Licencja</string>
+    <string name="average_attempts_window_pref">Liczba nawrotów (0, aby wyłączyć)</string>
+    <string name="summary">Podsumowanie</string>
+    <!-- Added in the fork: input validation messages -->
+    <string name="error_invalid_amount">Wpisz prawidłową liczbę, na przykład 4,50</string>
+    <string name="error_amount_too_large">Liczba jest za duża (maksymalnie %d)</string>
+    <string name="error_invalid_attempts_window">Wpisz liczbę całkowitą od 0 do %d</string>
+    <!-- ===== Sobriety Neo: savings with categories and totals ===== -->
+    <string name="info">Informacje</string>
+    <string name="saving_category">Kategoria</string>
+    <string name="saving_category_money">Pieniądze</string>
+    <string name="saving_category_other">Inne</string>
+    <string name="saving_period">Okres</string>
+    <string name="rate_day">dziennie</string>
+    <string name="rate_week">tygodniowo</string>
+    <string name="rate_month">miesięcznie</string>
+    <string name="amount_saved_short">Wartość</string>
+    <string name="saving_currency_hint">Waluta, np. zł lub €</string>
+    <string name="saving_unit_hint">Jednostka, np. papierosy</string>
+    <!-- "20,00 zł tygodniowo · Pieniądze" -->
+    <string name="saving_rate_line">%1$s %2$s · %3$s</string>
+    <string name="savings_totals">Łącznie zaoszczędzono</string>
+    <string name="savings_totals_empty">Na razie nie ma czego liczyć. Dodaj oszczędność poniżej lub ustaw czas zaoszczędzony dziennie.</string>
+    <!-- "Pieniądze: 123,40 zł (w tej serii: 12,00 zł · w tym miesiącu: 45,10 zł)" -->
+    <string name="savings_total_line">%1$s: %2$s (w tej serii: %3$s · w tym miesiącu: %4$s)</string>
+    <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
+    <string name="savings_total_line_no_streak">%1$s: %2$s (w tym miesiącu: %3$s)</string>
+    <string name="savings_spent_money_line">Wydano podczas nawrotów: %1$s (w tym miesiącu: %2$s)</string>
+    <string name="savings_spent_time_line">Czas spędzony podczas nawrotów: %1$s (w tym miesiącu: %2$s)</string>
+    <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
+    <string name="card_savings_money">💰 zaoszczędzono %1$s · %2$s w tej serii</string>
+    <string name="card_savings_time">⏱ zaoszczędzono %1$s · %2$s w tej serii</string>
+    <string name="card_savings_money_total">💰 zaoszczędzono %1$s</string>
+    <string name="card_savings_time_total">⏱ zaoszczędzono %1$s</string>
+    <string name="duration_days_hours">%1$d d %2$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <!-- ===== Sobriety Neo: relapse dialog ===== -->
+    <string name="relapse_costs_optional">Opcjonalnie: ile to kosztowało?</string>
+    <string name="relapse_money_spent">Wydane pieniądze</string>
+    <string name="relapse_money_spent_with_currency">Wydane pieniądze (%s)</string>
+    <string name="relapse_hours_spent">Spędzone godziny</string>
+    <string name="relapse_minutes_spent">Spędzone minuty</string>
+    <string name="relapse_log_button">Zapisz nawrót</string>
+
+    <!-- ===== Sobriety Neo: relapse at a chosen moment, editing the history ===== -->
+    <string name="relapse_when">Kiedy to się stało?</string>
+    <string name="relapse_time_now">Teraz</string>
+    <string name="relapse_time_use_now">Ustaw bieżący czas</string>
+    <string name="pick_relapse_date">Data nawrotu</string>
+    <string name="pick_relapse_time">Godzina nawrotu</string>
+    <string name="pick_start_date">Data rozpoczęcia śledzenia</string>
+    <string name="pick_start_time">Godzina rozpoczęcia śledzenia</string>
+    <string name="relapse_added_to_history">Nawrót został dodany do historii. Twoja obecna seria się nie zmieniła.</string>
+    <string name="history_saved">Zapisano</string>
+    <string name="history_error_in_future">Ten moment jest w przyszłości.</string>
+    <string name="history_error_before_first_start">Ten moment jest przed rozpoczęciem śledzenia.</string>
+    <string name="history_error_in_stopped_time">W tym momencie śledzenie było zatrzymane.</string>
+    <string name="history_error_same_time">Dokładnie w tym momencie jest już zapisany nawrót lub rozpoczęcie.</string>
+    <string name="history_error_before_previous">Ten moment jest przed poprzednim nawrotem lub rozpoczęciem. Wybierz późniejszy moment.</string>
+    <string name="history_error_after_next">Ten moment jest po następnym nawrocie lub po końcu tej próby. Wybierz wcześniejszy moment.</string>
+    <string name="history_error_not_running">Nie jest to możliwe w przypadku wpisu, który jeszcze się nie rozpoczął.</string>
+    <string name="history_error_not_a_relapse">W tym miejscu śledzenie zostało wznowione po zatrzymaniu. To nie jest nawrót, więc nie można go tu zmienić.</string>
+    <string name="timeline_edit_title">Próba %d</string>
+    <string name="timeline_edit_relapse_time">Zmień czas nawrotu</string>
+    <string name="timeline_delete_relapse">Usuń nawrót</string>
+    <string name="timeline_edit_start_time">Zmień czas rozpoczęcia śledzenia</string>
+    <string name="timeline_delete_relapse_title">Usunąć nawrót?</string>
+    <string name="timeline_delete_relapse_message">Nawrót z %1$s zostanie usunięty. Próba %2$d i próba %3$d połączą się w jedną. Pieniądze i czas wpisane przy tym nawrocie również zostaną usunięte.</string>
+    <string name="timeline_add_relapse">Dodaj wcześniejszy nawrót</string>
+    <string name="settings_tutorials">Samouczki</string>
+    <string name="notifications">Powiadomienia</string>
+    <string name="app_lock">Blokada aplikacji</string>
+    <string name="app_lock_enabled">Blokuj aplikację kodem PIN</string>
+    <string name="app_lock_enabled_summary">Prosi o PIN przy każdym otwarciu. Ukrywa też aplikację na liście ostatnich aplikacji.</string>
+    <string name="app_lock_biometric">Odblokowywanie odciskiem palca</string>
+    <string name="app_lock_biometric_summary">Zamiast kodu PIN używaj odcisku palca (lub rozpoznawania twarzy) skonfigurowanego na tym telefonie</string>
+    <string name="app_lock_biometric_unavailable">Na tym telefonie nie skonfigurowano odcisku palca ani rozpoznawania twarzy</string>
+    <string name="app_lock_timeout">Blokuj ponownie</string>
+    <string name="app_lock_timeout_immediately">Od razu po wyjściu z aplikacji</string>
+    <string name="app_lock_timeout_1min">Po 1 minucie w tle</string>
+    <string name="app_lock_timeout_5min">Po 5 minutach w tle</string>
+    <string name="app_lock_change_pin">Zmień PIN</string>
+    <string name="app_lock_set_pin_title">Ustaw PIN</string>
+    <string name="app_lock_set_pin_text">Od 4 do 8 cyfr. Ważne: zapomnianego kodu PIN nie da się odzyskać. Jedynym wyjściem jest wyczyszczenie danych aplikacji w ustawieniach Androida, co usuwa wszystkie wpisy. Najpierw wyeksportuj kopię zapasową (Ustawienia → Dane → Eksportuj).</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pin_repeat">Powtórz PIN</string>
+    <string name="app_lock_pin_too_short">Użyj od 4 do 8 cyfr</string>
+    <string name="app_lock_pin_mismatch">Kody PIN nie są takie same</string>
+    <string name="app_lock_pin_saved">Zapisano PIN</string>
+    <string name="lock_title">Aplikacja Sobriety Neo jest zablokowana</string>
+    <string name="lock_pin_hint">PIN</string>
+    <string name="lock_unlock">Odblokuj</string>
+    <string name="lock_use_fingerprint">Użyj odcisku palca</string>
+    <string name="lock_use_pin">Użyj kodu PIN</string>
+    <string name="lock_wrong_pin">Nieprawidłowy PIN</string>
+    <string name="lock_wait">Zbyt wiele nieudanych prób. Spróbuj ponownie za %d s.</string>
+    <string name="milestone_notifications">Powiadomienia o kamieniach milowych</string>
+    <string name="milestone_notifications_summary">Powiadomienie, gdy wpis osiągnie kamień milowy</string>
+    <string name="milestone_notifications_denied">Powiadomienia z tej aplikacji są wyłączone. Możesz je włączyć w ustawieniach Androida.</string>
+    <string name="milestone_channel_name">Kamienie milowe</string>
+    <string name="milestone_channel_description">Gdy wpis osiągnie jeden ze swoich kamieni milowych</string>
+    <string name="milestone_notification_title">Osiągnięto kamień milowy</string>
+    <string name="milestone_notification_text">%1$s: %2$s. Brawo, tak trzymaj!</string>
+    <string name="milestone_notification_public">Udało ci się osiągnąć kamień milowy.</string>
+    <string name="settings_tutorials_summary">Krótkie przewodniki po aplikacji</string>
+
+    <!-- ===== Sobriety Neo: home screen widget ===== -->
+    <string name="widget_name">Seria</string>
+    <string name="widget_description">Pokazuje dni obecnej serii jednego wpisu</string>
+    <string name="widget_small_name">Seria (mała)</string>
+    <string name="widget_small_description">Sama liczba dni, zajmuje jedno pole</string>
+    <string name="widget_wide_name">Seria (szeroka)</string>
+    <string name="widget_wide_description">Dni, etykieta i postęp w jednym wierszu</string>
+    <string name="widget_cover_name">Seria (ekran zewnętrzny)</string>
+    <string name="widget_cover_description">Duży i kontrastowy, na zewnętrzny ekran telefonów z klapką</string>
+    <string name="widget_preview_unit">dni</string>
+    <string name="widget_configure_title">Widżet na ekranie głównym</string>
+    <string name="widget_choose_entry">Który wpis ma pokazywać widżet?</string>
+    <string name="widget_no_entries">Nie ma jeszcze żadnych wpisów. Najpierw dodaj wpis w aplikacji, a potem ponownie dodaj widżet.</string>
+    <string name="widget_show_name">Pokazuj nazwę wpisu</string>
+    <string name="widget_label_hint">Własna etykieta (opcjonalnie)</string>
+    <string name="widget_privacy_note">Widżet widzi każdy, kto widzi twój ekran główny. Bez nazwy pokazuje tylko liczbę dni albo twoją własną etykietę (na przykład emoji).</string>
+    <string name="widget_add">Dodaj widżet</string>
+    <string name="widget_entry_missing">Nie znaleziono wpisu</string>
+    <string name="widget_stopped">zatrzymano</string>
+    <string name="widget_not_started">jeszcze nie rozpoczęto</string>
+    <string name="widget_next">Następny: %s</string>
+    <string name="info_widget">Widżet pokazuje na ekranie głównym dni obecnej serii jednego wpisu. Dotknij go, aby otworzyć aplikację.
+
+Odświeża się za każdym razem, gdy aplikacja coś zapisuje (nawrót, zmianę), a poza tym mniej więcej co 30 minut – to wystarcza, bo liczba zmienia się tylko raz dziennie. Pasek wypełnia się w kierunku następnego kamienia milowego.
+
+Prywatność: widżet widzi każdy, kto widzi twój ekran główny, także gdy aplikacja jest zablokowana. Domyślnie nie pokazuje żadnej nazwy. Zamiast tego możesz pokazać nazwę wpisu albo własną etykietę, na przykład emoji zrozumiałe tylko dla ciebie.
+
+Dostępnych jest kilka rozmiarów: „Seria” (2×2) z paskiem i następnym kamieniem milowym, „Seria (mała)” (1×1) z samą liczbą, „Seria (szeroka)” (4×1) ze wszystkim w jednym wierszu oraz „Seria (ekran zewnętrzny)” na mały zewnętrzny ekran telefonów z klapką: duże białe cyfry na czarnym tle. Na Samsungu Galaxy Z Flip ten widżet znajdziesz w ustawieniach Androida w sekcji Ekran zewnętrzny → Widżety. Bez konfiguracji pokazuje twój pierwszy wpis, bez nazwy.\n\nAby śledzić kilka wpisów, dodaj kilka widżetów. Aby zmienić widżet, usuń go i dodaj ponownie (na Androidzie 12 i nowszym możesz go też przytrzymać i wybrać jego ustawienia).</string>
+    <string name="add_note_after_past_relapse">Czy chcesz zapisać, co się wydarzyło dnia %s?\nNotatka zostanie zapisana w sekcji „Codzienne notatki” z tą datą.</string>
+
+    <!-- ===== Sobriety Neo: diagnostics ===== -->
+    <string name="diagnostics">Diagnostyka</string>
+    <string name="diagnostics_enabled">Zapisuj dziennik diagnostyczny</string>
+    <string name="diagnostics_enabled_summary">Domyślnie wyłączone. Zapisuje anonimowe dane o wydajności i awariach wyłącznie na tym urządzeniu. Nic nie jest nigdzie wysyłane.</string>
+    <string name="diagnostics_what">Co jest zbierane?</string>
+    <string name="diagnostics_export">Eksportuj dziennik diagnostyczny</string>
+    <string name="diagnostics_delete">Usuń dziennik diagnostyczny</string>
+    <string name="diagnostics_size">Obecny rozmiar: %d KB</string>
+    <string name="diagnostics_delete_confirm">Usunąć wszystkie zapisane dane diagnostyczne?</string>
+    <string name="diagnostics_exported">Wyeksportowano dane diagnostyczne</string>
+    <string name="diagnostics_export_failed">Nie udało się wyeksportować danych diagnostycznych</string>
+
+    <!-- ===== Sobriety Neo: explanations behind the "i" buttons ===== -->
+    <string name="info_main">Każda karta to jedna rzecz, od której chcesz się trzymać z daleka.\n\n• Licznik pokazuje, ile czasu minęło od ostatniego nawrotu. Jest obliczany na podstawie zapisanego czasu, więc nic nie działa w tle.\n• Dotknij karty, aby zobaczyć szczegółowe podsumowanie z paskami postępu.\n• Dotknij priorytetu, aby go zmienić. Karty są sortowane według priorytetu.\n• ↺ zapisuje nawrót (lub ponownie rozpoczyna śledzenie).\n• ■ zatrzymuje śledzenie. Czas pozostaje zapisany.\n• Oś czasu pokazuje wszystkie próby.\n• … otwiera codzienne notatki, oszczędności, opcje wyświetlania i kamienie milowe.\n• 🗑 trwale usuwa wpis.\n\nOpcje wyświetlania: wybierz, czy karta ma pokazywać licznik, odliczanie do następnego kamienia milowego czy oba, oraz jak dokładnie ma być pokazywany czas.\n\nPrzycisk wykresu u góry otwiera twoje statystyki.</string>
+    <string name="info_relapse">Zapisanie nawrotu kończy obecną próbę i rozpoczyna nową. Twoja historia jest zachowywana na osi czasu.\n\nW polu „Kiedy to się stało?” ustawione jest „Teraz”, chyba że wybierzesz inny dzień i godzinę. Jeśli wybierzesz moment w obecnej próbie, licznik zacznie liczyć od nowa od tego momentu. Jeśli wybierzesz moment we wcześniejszej próbie (na przykład zapomniany nawrót), ta próba zostanie podzielona na dwie, a twoja obecna seria pozostanie bez zmian. Nie można wybrać momentów w przyszłości, przed rozpoczęciem śledzenia ani z okresu, w którym śledzenie było zatrzymane.\n\nWydane pieniądze i czas są opcjonalne. Jeśli je podasz, zostaną odjęte od twoich oszczędności, dzięki czemu sumy pozostaną rzetelne. Zostaw te pola puste, jeśli nie chcesz tego śledzić.</string>
+    <string name="info_add_saving">Wpisz, co oszczędzasz dzięki temu, że tego nie robisz.\n\n• Pieniądze: kwota i waluta. Wszystkie oszczędności pieniężne są sumowane i pokazywane na ekranie głównym – za bieżący miesiąc i łącznie.\n• Czas: ile godzin ci to dawniej zabierało (1,5 = półtorej godziny).\n• Inne: wszystko, co da się policzyć, na przykład papierosy lub drinki.\n\n„Okres” informuje aplikację, czy wartość dotyczy dnia, tygodnia czy miesiąca. Aplikacja przelicza ją na wartość dzienną i mnoży przez czas bez nawrotu.\n\nW przypadku pieniędzy i czasu nazwa jest opcjonalna. Bez nazwy używana jest kategoria, np. „Pieniądze”.</string>
+    <string name="info_savings">Tu widzisz, co dał ci dotąd czas bez nawrotu.\n\nSumy są obliczane tak: wartość dzienna × czas bez nawrotu, we wszystkich próbach łącznie. Pieniądze i czas podane przy zapisywaniu nawrotu są odejmowane.\n\n„W tej serii” obejmuje tylko czas od ostatniego nawrotu (koszty nawrotów nie są tu odejmowane, bo należą do wcześniejszego okresu). „W tym miesiącu” obejmuje tylko bieżący miesiąc kalendarzowy. Karty na ekranie głównym pokazują sumę łączną i obecną serię.\n\nPrzykład: jeśli dawniej zabierało ci to 8 godzin tygodniowo, dodaj oszczędność czasu w wysokości 8 godzin tygodniowo. Zobaczysz wtedy, ile czasu udało ci się odzyskać łącznie i w obecnej serii.\n\nKażda oszczędność ma kategorię: pieniądze, czas lub inne. Dotknij +, aby dodać nową, albo ołówka, aby ją zmienić.</string>
+    <string name="info_timeline">Oś czasu pokazuje każdą próbę: kiedy się zaczęła, kiedy się skończyła i jak długo trwała.\n\nDotknij próby, aby ją poprawić:\n• Zmień czas nawrotu, od którego się zaczęła. Poprzednia próba się wydłuży lub skróci. Nowy czas musi się mieścić między poprzednim a następnym nawrotem.\n• Usuń nawrót. Poprzednia próba i ta połączą się w jedną. Pieniądze i czas wpisane przy tym nawrocie również zostaną usunięte.\n• W przypadku pierwszej próby: zmień czas rozpoczęcia śledzenia.\n\nPonowne rozpoczęcie po „Zatrzymaj” nie jest nawrotem i nie można go tu zmienić.\n\nPrzycisk + dodaje zapomniany nawrót: próba, w którą on wypada, zostanie podzielona na dwie.\n\nPrzycisk klepsydry oblicza średnią długość wybranych prób.</string>
+    <string name="info_milestones">Kamienie milowe to cele, takie jak „7 dni” czy „3 miesiące”. Pasek pokazuje, jak blisko celu jesteś, a data – kiedy go osiągniesz.\n\nMiesiące i lata są liczone według kalendarza, dokładnie tak jak w liczniku.</string>
+    <string name="info_daily_notes">Codzienny check-in to twój nastrój (od bardzo złego do bardzo dobrego) i notatka o tym, jak minął dzień, co pomogło, a co było trudne. Na każdy dzień przypada jeden check-in; sam nastrój albo sama notatka też wystarczą.\n\nU góry widzisz dzisiejszy check-in, swój średni nastrój z ostatnich 7 dni oraz liczbę check-inów z rzędu. Dotknij + lub „Zrób check-in”, aby dodać check-in, ołówka, aby zmienić dany dzień, albo kosza, aby go usunąć.\n\nPo włączeniu tej opcji w ustawieniach aplikacja proponuje napisanie notatki po nawrocie. Opcjonalne codzienne przypomnienie możesz włączyć w ustawieniach.</string>
+    <string name="info_summary">Podsumowanie pokazuje obecną próbę z paskiem postępu dla każdej jednostki czasu.\n\nKażdy pasek pokazuje postęp w kolejnej jednostce, na przykład jaka część bieżącego dnia lub miesiąca już minęła.</string>
+    <string name="info_create">Nadaj wpisowi nazwę i wybierz datę rzucenia. Możesz wybrać datę w przeszłości albo w przyszłości, jeśli chcesz zacząć później.\n\nPriorytet decyduje o kolejności kart na ekranie głównym.</string>
+    <string name="info_diagnostics">Po włączeniu tej opcji aplikacja zapisuje na tym urządzeniu anonimowe dane techniczne:\n\n• jak długo uruchamia się aplikacja i poszczególne ekrany\n• jak długo trwa wczytywanie i zapisywanie oraz ile jest wpisów\n• czy licznik odświeża się płynnie\n• awarie (tylko rodzaj błędu i miejsce w kodzie)\n\nNigdy nie są zapisywane: nazwy twoich wpisów, notatki, kwoty, daty nawrotów ani nic, co pozwala zidentyfikować ciebie lub twój telefon.\n\nDziennik pozostaje na twoim telefonie (maks. 256 KB). Opuszcza go tylko wtedy, gdy samodzielnie go wyeksportujesz i komuś wyślesz.</string>
+    <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
+    <string name="saving_category_time">Czas</string>
+    <string name="saving_hours_hint">Godziny</string>
+    <string name="saving_name_optional">Nazwa (opcjonalnie)</string>
+    <string name="savings_list">Oszczędności</string>
+    <string name="add">Dodaj</string>
+    <string name="reset_to_standard">Przywróć domyślne</string>
+    <string name="unit_minute">Minuty</string>
+    <string name="unit_second">Sekundy</string>
+    <!-- Polish: one = 1, few = 2–4, 22–24, …, many = 0, 5–21, 25–31, …; other (fractions) uses the "many" form. -->
+    <plurals name="years_plain"><item quantity="one">%d rok</item><item quantity="few">%d lata</item><item quantity="many">%d lat</item><item quantity="other">%d lat</item></plurals>
+    <plurals name="months_plain"><item quantity="one">%d miesiąc</item><item quantity="few">%d miesiące</item><item quantity="many">%d miesięcy</item><item quantity="other">%d miesięcy</item></plurals>
+    <plurals name="weeks_plain"><item quantity="one">%d tydzień</item><item quantity="few">%d tygodnie</item><item quantity="many">%d tygodni</item><item quantity="other">%d tygodni</item></plurals>
+    <plurals name="days_plain"><item quantity="one">%d dzień</item><item quantity="few">%d dni</item><item quantity="many">%d dni</item><item quantity="other">%d dni</item></plurals>
+    <plurals name="hours_plain"><item quantity="one">%d godzina</item><item quantity="few">%d godziny</item><item quantity="many">%d godzin</item><item quantity="other">%d godzin</item></plurals>
+    <plurals name="minutes_plain"><item quantity="one">%d minuta</item><item quantity="few">%d minuty</item><item quantity="many">%d minut</item><item quantity="other">%d minut</item></plurals>
+    <plurals name="seconds_plain"><item quantity="one">%d sekunda</item><item quantity="few">%d sekundy</item><item quantity="many">%d sekund</item><item quantity="other">%d sekund</item></plurals>
+    <!-- Label below the number in the ring of a card: "1 dzień" / "45 dni" -->
+    <plurals name="days_label"><item quantity="one">dzień</item><item quantity="few">dni</item><item quantity="many">dni</item><item quantity="other">dni</item></plurals>
+    <string name="less_than">mniej niż %s</string>
+    <!-- Colon instead of "za" so the duration can stay in the nominative ("1 godzina"). -->
+    <string name="next_milestone_countdown">Do następnego kamienia milowego (%1$s): %2$s</string>
+
+    <string name="display_options">Opcje wyświetlania</string>
+    <string name="display_options_for">Opcje wyświetlania: %s</string>
+    <string name="display_mode">Widoczne na karcie</string>
+    <string name="mode_counter">Licznik (czas od ostatniego nawrotu)</string>
+    <string name="mode_milestone">Odliczanie do następnego kamienia milowego</string>
+    <string name="mode_both">Oba</string>
+    <string name="display_max_units">Liczba widocznych jednostek</string>
+    <string name="max_units_all">Wszystkie</string>
+    <string name="display_smallest_unit">Najmniejsza wyświetlana jednostka</string>
+    <string name="display_largest_unit">Największa wyświetlana jednostka</string>
+    <string name="largest_unit_years">Lata (zwykły licznik kalendarzowy)</string>
+    <string name="display_preview">Podgląd: %s</string>
+    <string name="info_display_options">Te opcje zmieniają tylko sposób wyświetlania czasu. Czas jest zawsze liczony co do sekundy.\n\n• Widoczne na karcie: licznik od ostatniego nawrotu, odliczanie do następnego kamienia milowego albo oba. Gdy nie zostały już żadne kamienie milowe, wyświetlany jest licznik.\n• Liczba jednostek: ile jednostek jest wyświetlanych, począwszy od największej osiągniętej. Wartość „1” pokazuje tylko „2 lata” albo, pierwszego dnia, „5 godzin”.\n• Największa jednostka: wszystko powyżej niej jest liczone w tej jednostce. Opcja „Dni” pokazuje „45 dni” zamiast „1 miesiąc 2 tygodnie 1 dzień”, „Tygodnie” – „6 tygodni 3 dni”, a „Godziny” – „1083 godziny”. Dni są liczone według kalendarza, tak jak w zwykłym liczniku.\n• Najmniejsza jednostka: ukrywa wszystko, co mniejsze, np. opcja „Minuty” ukrywa sekundy. Gdy największą i najmniejszą jednostką są „Dni”, zobaczysz samo „45 dni”.\n\nPrzykład: przy liczbie jednostek 2 i najmniejszej jednostce „Minuty” pierwszego dnia zobaczysz „5 godzin 30 minut”, a później „3 dni 4 godziny”.</string>
+    <string name="visible_buttons">Przyciski na karcie</string>
+    <string name="tabs_for_tracker">Pokazuj w tych filtrach</string>
+
+    <string name="statistics">Statystyki</string>
+    <string name="statistics_empty">Dodaj wpis, aby zobaczyć statystyki.</string>
+    <string name="statistics_relapses_per_month">Nawroty w poszczególnych miesiącach</string>
+    <!-- Statistics screen: selector and key number tiles -->
+    <string name="statistics_all">Wszystkie</string>
+    <string name="statistics_entries">Wpisy</string>
+    <string name="statistics_current_streak">Obecna seria</string>
+    <string name="statistics_longest_streak">Najdłuższa seria</string>
+    <string name="statistics_relapses_total">Nawroty łącznie</string>
+    <string name="statistics_relapses_30_days">Nawroty (ostatnie 30 dni)</string>
+    <string name="statistics_clean_total">Łącznie bez nawrotu</string>
+    <string name="statistics_stopped">Zatrzymano</string>
+    <string name="statistics_not_started">Nie rozpoczęto</string>
+    <!-- Short units of the Statistics screen ("3 mies. 2 tyg."). Seconds are never shown there. -->
+    <string name="duration_short_years">%d r.</string>
+    <string name="duration_short_months">%d mies.</string>
+    <string name="duration_short_weeks">%d tyg.</string>
+    <string name="duration_short_days">%d d</string>
+    <string name="duration_short_hours">%d h</string>
+    <string name="duration_short_minutes">%d min</string>
+    <string name="duration_short_seconds">%d s</string>
+    <string name="duration_short_less_than_minute">&lt; 1 min</string>
+    <!-- Chart toggle; short so that both fit next to each other on small phones. -->
+    <string name="statistics_toggle_months">Miesięcznie</string>
+    <string name="statistics_toggle_attempts">Próby</string>
+    <string name="statistics_caption_months">Liczba nawrotów w każdym z ostatnich 12 miesięcy, najnowsze po prawej.</string>
+    <string name="statistics_caption_attempts">Dni bez nawrotu w każdej próbie, najnowsze po prawej (maksymalnie %d ostatnich).</string>
+    <!-- Appended below the attempt chart: "Średnia zakończonych prób: 3 tyg. 2 d" -->
+    <string name="statistics_average_attempt">Średnia zakończonych prób: %s</string>
+    <string name="statistics_no_relapses">Nie było jeszcze nawrotu. Wykresy pojawią się po pierwszym nawrocie.</string>
+    <string name="statistics_no_relapses_all">W żadnym wpisie nie było jeszcze nawrotu. Wykres pojawi się po pierwszym nawrocie.</string>
+    <string name="info_statistics">U góry wybierz, co chcesz zobaczyć: „Wszystkie” lub jeden wpis. Twój wybór zostanie zapamiętany.\n\n• Kafelki pokazują najważniejsze liczby. Czasy są skracane do dwóch największych jednostek, na przykład „3 mies. 2 tyg.” (3 miesiące 2 tygodnie).\n• „Obecna seria” to czas od ostatniego nawrotu, „najdłuższa seria” to twoja dotychczas najdłuższa próba, a „łącznie bez nawrotu” to wszystkie próby razem.\n• W przypadku jednego wpisu możesz przełączać wykres między nawrotami w poszczególnych miesiącach (ostatnie 12 miesięcy) a długością prób w dniach. Pod wykresem prób widać średnią z zakończonych prób.\n• Wykresy pojawiają się dopiero po pierwszym nawrocie – wcześniej nie ma czego porównywać.\n\nJednostki: r. = lata, mies. = miesiące, tyg. = tygodnie, d = dni, h = godziny, min = minuty.\n\nWszystko jest obliczane na twoim telefonie na podstawie zapisanych czasów.</string>
+
+    <string name="default_milestones">Domyślne kamienie milowe</string>
+    <string name="default_milestones_summary">Nowe wpisy otrzymują zestaw kamieni milowych. W każdej chwili możesz je usunąć z wybranego wpisu.</string>
+    <string name="edit_default_milestones">Edytuj domyślne kamienie milowe</string>
+    <string name="apply_default_milestones">Dodaj do istniejących wpisów</string>
+    <string name="apply_default_milestones_summary">Dodaje domyślne kamienie milowe do wszystkich wpisów, które jeszcze ich nie mają</string>
+    <string name="apply_default_milestones_confirm">Dodać domyślne kamienie milowe do wszystkich istniejących wpisów? Kamienie milowe, które już mają, zostaną zachowane.</string>
+    <string name="apply_default_milestones_done">Zaktualizowane wpisy: %d</string>
+
+    <!-- ===== Sobriety Neo 11: new UI ===== -->
+    <string name="amoled_black">Czysta czerń (AMOLED)</string>
+    <string name="amoled_black_summary">Całkowicie czarne tło w trybie ciemnym. Oszczędza baterię na ekranach OLED.</string>
+    <string name="layout">Układ</string>
+    <string name="manage_tabs">Zarządzaj filtrami</string>
+    <string name="manage_tabs_summary">Dodawaj, zmieniaj nazwy, sortuj i wypełniaj filtry liczników</string>
+    <string name="show_all_tab">Pokazuj filtr „Wszystkie”</string>
+    <string name="show_all_tab_summary">Filtr „Wszystkie” pokazuje każdy wpis</string>
+    <string name="card_sort">Sortowanie kart</string>
+    <string name="sort_priority">Priorytet</string>
+    <string name="sort_streak_desc">Najpierw najdłuższa seria</string>
+    <string name="sort_streak_asc">Najpierw najkrótsza seria</string>
+    <string name="sort_name">Nazwa</string>
+    <string name="prompt_neo">Dotknij „Dodaj”, aby zacząć śledzić coś, od czego chcesz się trzymać z daleka.</string>
+    <string name="add_tracker">Dodaj</string>
+    <string name="tab_all">Wszystkie</string>
+    <string name="tab_default_high">Wysoki priorytet</string>
+    <string name="tab_empty">W tym filtrze nie ma jeszcze wpisów.\nDotknij przycisku ⚙ na karcie (lub przytrzymaj kartę), aby dodać wpis do filtra, albo zmień filtr w „Zarządzaj filtrami”.</string>
+    <string name="priority_dot">● %s</string>
+    <string name="tabs_empty">Nie ma jeszcze filtrów. Dotknij „Dodaj filtr”.</string>
+    <string name="add_tab">Dodaj filtr</string>
+    <string name="edit_tab">Edytuj filtr</string>
+    <string name="tab_name">Nazwa filtra</string>
+    <string name="tab_rule">Wypełniaj automatycznie</string>
+    <string name="tab_members">Dodaj ręcznie</string>
+    <string name="tab_description">%1$s · dodane ręcznie: %2$d</string>
+    <string name="move_up">Przenieś w górę</string>
+    <string name="move_down">Przenieś w dół</string>
+    <string name="delete_tab_confirm">Usunąć filtr „%s”? Wpisy w nim nie zostaną usunięte.</string>
+    <string name="rule_none">Tylko ręcznie</string>
+    <string name="rule_high">Automatycznie: wysoki priorytet</string>
+    <string name="rule_medium">Automatycznie: średni priorytet</string>
+    <string name="rule_low">Automatycznie: niski priorytet</string>
+    <string name="rule_ongoing">Automatycznie: trwające</string>
+    <string name="rule_stopped">Automatycznie: zatrzymane</string>
+    <string name="info_main_neo">Ekran główny jest podzielony na sekcje. Przełączaj się między nimi, przesuwając palcem w lewo i w prawo lub dotykając symboli na dole: liczniki, codzienny check-in, szybka pomoc, dziennik głodu i postępy (statystyki i odznaki). Niepotrzebne sekcje możesz wyłączyć w Ustawieniach → Funkcje.\n\nLiczniki: każda karta to jedna rzecz, od której chcesz się trzymać z daleka.\n• Pierścień wypełnia się w kierunku następnego kamienia milowego. Liczba w środku to liczba pełnych dni.\n• Pod nazwą widać licznik (lub odliczanie do następnego kamienia milowego) i to, ile udało ci się zaoszczędzić.\n• Dotknij karty, aby zobaczyć szczegółowe podsumowanie. Dotknij priorytetu, aby go zmienić.\n• Przycisk Nawrót zapisuje nawrót – opcjonalnie z wydanymi pieniędzmi i czasem.\n• ⚙ (lub przytrzymanie karty) otwiera opcje wyświetlania: licznik lub odliczanie, dokładność wyświetlania czasu, widoczne przyciski oraz filtry, w których pojawia się wpis.\n• Pozostałe przyciski otwierają oś czasu, codzienny check-in, oszczędności i kamienie milowe, zatrzymują śledzenie lub usuwają wpis.\n\nLista nad kartami służy do wyboru filtra (wszystkie wpisy lub twoje własne filtry, zob. „Zarządzaj filtrami” w menu).\n\nNic nie działa w tle: czas jest obliczany na podstawie zapisanych znaczników czasu.</string>
+    <string name="info_tabs">Filtry określają, które wpisy są widoczne w sekcji Liczniki. Filtr wybierzesz z listy nad kartami.\n\n• Wypełniaj automatycznie: filtr pokazuje każdy pasujący wpis, na przykład wszystkie wpisy o wysokim priorytecie. Nowe wpisy pojawiają się w nim automatycznie.\n• Dodaj ręcznie: zaznacz wpisy, które zawsze mają być w tym filtrze. Możesz to też zrobić w opcjach wyświetlania karty.\n\nObie metody można łączyć. Kolejność zmienisz strzałkami. Filtr „Wszystkie” można ukryć w ustawieniach.</string>
+
+    <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->
+    <string name="info_settings_html"><![CDATA[<b><u>Funkcje</u></b><br>
+Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie milowe, codzienny check-in, szybką pomoc, dziennik głodu, statystyki i odznaki. Wyłączona część znika z kart, menu i sekcji, a jej powiadomienia przestają się pojawiać. <b>Nic nie jest usuwane:</b> po ponownym włączeniu wszystko wraca.<br><br>
+<b><u>Wygląd</u></b><br>
+<b>Motyw:</b> jasny, ciemny lub zgodny z ustawieniem systemu.<br>
+<b>Material You:</b> używa kolorów twojej tapety (Android 12 i nowszy).<br>
+<b>Czysta czerń (AMOLED):</b> całkowicie czarne tło w trybie ciemnym (tylko w nowym wyglądzie). Oszczędza baterię na ekranach OLED.<br>
+<b>Język:</b> na Androidzie 13 i nowszym możesz wybrać język tylko dla tej aplikacji w ustawieniach Androida (Aplikacje → Sobriety Neo → Język). Na razie przetłumaczona jest tylko część tekstów.<br><br>
+<b><u>Układ</u></b> (tylko w nowym wyglądzie)<br>
+<b>Zarządzaj filtrami:</b> dodawaj, zmieniaj nazwy, sortuj i usuwaj filtry liczników oraz wybieraj, jak są wypełniane.<br>
+<b>Pokazuj filtr „Wszystkie”:</b> filtr ze wszystkimi wpisami. Wyłącz go, jeśli chcesz używać tylko własnych filtrów.<br>
+<b>Sortowanie kart:</b> kolejność kart w filtrze – według priorytetu, najdłuższej lub najkrótszej serii albo nazwy.<br><br>
+<b><u>Ogólne</u></b><br>
+<b>Samouczki:</b> krótkie przewodniki po aplikacji, po jednym temacie naraz. Otwierają się raz przy pierwszym uruchomieniu, a tutaj możesz je otworzyć ponownie w dowolnej chwili.<br>
+<b>Format daty:</b> sposób zapisu dat w całej aplikacji.<br>
+<b>Notatka po nawrocie:</b> po zapisaniu nawrotu (lub zatrzymaniu śledzenia) aplikacja proponuje napisanie notatki na dziś.<br>
+<b>Liczba nawrotów:</b> ile ostatnich zakończonych prób jest branych pod uwagę przy „Średniej z ostatnich prób” na kartach. 0 ukrywa średnią.<br><br>
+<b><u>Oś czasu</u></b><br>
+<b>Użyj alternatywnego widoku osi czasu:</b> pokazuje próby jako pionową linię z punktami zamiast listy kart.<br><br>
+<b><u>Codzienne notatki</u></b><br>
+<b>Kolejność sortowania:</b> najpierw najstarsze lub najnowsze notatki.<br><br>
+<b><u>Kamienie milowe</u></b><br>
+<b>Kolejność sortowania:</b> najpierw najkrótsze lub najdłuższe kamienie milowe.<br>
+<b>Ukryj osiągnięte kamienie milowe:</b> osiągnięte kamienie milowe znikają z listy.<br>
+<b>Domyślne kamienie milowe:</b> nowe wpisy automatycznie otrzymują zestaw kamieni milowych (1 dzień, 1 tydzień, 1, 3 i 6 miesięcy, 1, 2 i 5 lat). Domyślnie włączone; w każdej chwili możesz je usunąć z wybranego wpisu.<br>
+<b>Edytuj domyślne kamienie milowe:</b> usuń kamienie milowe z zestawu, dodaj własne albo przywróć zestaw standardowy.<br>
+<b>Dodaj do istniejących wpisów:</b> dodaje zestaw do wszystkich wpisów, które już masz.<br><br><b><u>Szybka pomoc</u></b><br>
+<b>Wibracje podczas oddychania:</b> podczas ćwiczenia oddechowego na ekranie „Szybka pomoc” dodaje delikatną wibrację, która narasta przy wdechu i słabnie przy wydechu, a w fazie wstrzymania oddechu ustaje. Działa tylko na urządzeniach obsługujących łagodne wibracje o zmiennej amplitudzie lub obwiedni i uwzględnia ustawienie reakcji na dotyk w telefonie. Domyślnie włączone.<br><br>
+
+<b><u>Blokada aplikacji</u></b><br>
+<b>Blokuj aplikację kodem PIN:</b> przy otwieraniu aplikacja prosi o PIN (od 4 do 8 cyfr). Sam PIN nigdy nie jest zapisywany – tylko jego zabezpieczony odcisk (skrót z solą). Po 5 nieudanych próbach trzeba odczekać, a po każdym kolejnym błędzie coraz dłużej. Gdy blokada jest włączona, aplikacja jest ukryta na liście ostatnich aplikacji, a zrzuty ekranu są zablokowane. Domyślnie wyłączone.<br>
+<b>Odblokowywanie odciskiem palca:</b> zamiast kodu PIN używa odcisku palca lub rozpoznawania twarzy z twojego telefonu. PIN też zawsze działa.<br>
+<b>Blokuj ponownie:</b> od razu po wyjściu z aplikacji albo po 1 lub 5 minutach w tle.<br>
+<b>Zmień PIN:</b> ustawia nowy PIN.<br>
+<b>Warto wiedzieć:</b> zapomnianego kodu PIN nie da się odzyskać (pomaga tylko wyczyszczenie danych aplikacji w ustawieniach Androida, co usuwa wszystkie wpisy), więc najpierw wyeksportuj kopię zapasową. Widżet na ekranie głównym i powiadomienia o kamieniach milowych są wyświetlane przez Androida poza aplikacją i nie są blokowane; nie pokazują nazw, chyba że tak ustawisz.<br><br>
+<b><u>Udostępnianie ekranu</u></b><br>
+<b>Ukrywaj podczas udostępniania ekranu:</b> gdy udostępniasz lub nagrywasz cały ekran, na przykład podczas rozmowy wideo, inni widzą ekrany aplikacji jako puste. Ty nadal widzisz wszystko normalnie na telefonie. Nie dotyczy to zrzutów ekranu (przed nimi chroni blokada aplikacji). Android 15 i nowszy; domyślnie włączone.<br><br>
+<b><u>Powiadomienia</u></b><br>
+<b>Powiadomienia o kamieniach milowych:</b> powiadomienie, gdy wpis osiągnie jeden ze swoich kamieni milowych, na przykład „1 tydzień”. Domyślnie wyłączone. Na Androidzie 13 i nowszym aplikacja prosi o zgodę. Na ekranie blokady powiadomienie nie pokazuje nazwy wpisu. Może przyjść z kilkuminutowym opóźnieniem, bo aplikacja nie używa dokładnych alarmów (oszczędza to baterię). Po nawrocie kamienie milowe są liczone od nowego początku.<br>
+<b>Przypomnienie o codziennym check-inie:</b> jedno powiadomienie dziennie o wybranej godzinie (domyślnie o 20:00), jeśli dla trwającego wpisu nie ma jeszcze dzisiejszego check-inu. Nigdy nie pokazuje nazw, nastrojów ani notatek. Domyślnie wyłączone.<br>
+<b>Pokazuj minutnik w powiadomieniach:</b> gdy działa 15-minutowy minutnik na ekranie „Szybka pomoc”, wyświetla ciche, stałe powiadomienie z odliczaniem (a na Androidzie 16 i nowszym aktualizację na żywo), dzięki czemu po wyjściu z aplikacji nadal widzisz, ile czasu zostało. Zawiera tylko neutralny tekst i nigdy nie pokazuje nazw wpisów. Domyślnie włączone; na Androidzie 13 i nowszym wymaga zgody na powiadomienia.<br><br>
+<b><u>Diagnostyka</u></b><br>
+<b>Zapisuj dziennik diagnostyczny:</b> zapisuje na tym telefonie anonimowe dane techniczne, które pomagają znaleźć problemy. Domyślnie wyłączone.<br>
+<b>Co jest zbierane?:</b> pokazuje dokładnie, co jest (a co nie jest) zapisywane.<br>
+<b>Eksportuj dziennik diagnostyczny:</b> zapisuje dziennik jako plik tekstowy, na przykład aby wysłać go deweloperowi.<br>
+<b>Usuń dziennik diagnostyczny:</b> usuwa wszystko, co do tej pory zapisano.<br><br>
+<b><u>Dane</u></b><br>
+<b>Eksportuj:</b> zapisuje w pliku wszystkie wpisy, notatki, oszczędności i kamienie milowe. Rób to regularnie – to twoja kopia zapasowa. Plik możesz zabezpieczyć hasłem: jest wtedy szyfrowany algorytmem AES-256 (klucz powstaje z twojego hasła za pomocą PBKDF2-HMAC-SHA256 z 600 000 iteracji, więc odgadywanie haseł trwa bardzo długo). Bez hasła nikt nie odczyta pliku, a zapomnianego hasła nie da się odzyskać.<br>
+<b>Importuj:</b> dodaje wpisy z pliku eksportu, na przykład z oryginalnej aplikacji Sobriety lub z kopii zapasowej. Nic nie zostaje nadpisane. W przypadku zaszyfrowanego pliku aplikacja prosi o hasło.<br>
+<b>Automatyczne kopie zapasowe:</b> domyślnie wyłączone. Aplikacja zapisuje kopię twoich danych w wybranym folderze na tym telefonie (na przykład w Dokumentach lub na karcie SD), domyślnie zaszyfrowaną hasłem, które ustawiasz tylko raz. Aplikacja przechowuje jedynie klucz utworzony z hasła, zabezpieczony w bezpiecznym magazynie kluczy tego telefonu, więc kopie są tworzone bez pytania o hasło. Aby przywrócić dane, użyj importu i wpisz hasło.<br>
+<b>Utwórz kopię teraz:</b> od razu tworzy kopię zapasową i pokazuje, kiedy powstała ostatnia kopia albo co poszło nie tak.<br>
+<b>Jak często:</b> codziennie, co 2 lub 3 dni albo co tydzień.<br>
+<b>Tylko w nocy, Początek nocy / Koniec nocy:</b> kopie są tworzone tylko między tymi dwiema godzinami (domyślnie od 23:00 do 6:00).<br>
+<b>Tylko podczas ładowania, Tylko przy wyłączonym ekranie:</b> domyślnie włączone. Gdy przypada termin kopii, aplikacja regularnie sprawdza, czy te warunki są spełnione, więc działa to także wtedy, gdy każdej nocy kładziesz się spać o innej porze: kopię tworzy pierwsze sprawdzenie po wyłączeniu ekranu w nocnym przedziale czasu.<br>
+<b>Sprawdzaj co:</b> jak często aplikacja sprawdza warunki, gdy przypada termin kopii (od 15 minut do 1 godziny). Sprawdzenia są bardzo lekkie; aby oszczędzać baterię, Android może je nieco opóźnić, w nocy czasem nawet o godzinę.<br>
+<b>Zachowuj najnowsze:</b> starsze kopie tej aplikacji w folderze są usuwane. Inne pliki w tym folderze nigdy nie są zmieniane.<br>
+<b>Kopia zapasowa Androida:</b> automatyczna kopia zapasowa Androida w chmurze obejmuje dane tej aplikacji tylko wtedy, gdy są one najpierw szyfrowane na twoim telefonie (wymaga to blokady ekranu), aby nikt inny nie mógł ich odczytać. W przeciwnym razie aplikacja jest pomijana w kopii w chmurze; przeniesienie danych bezpośrednio ze starego telefonu na nowy nadal działa. Android 8.0 i 8.1 nie potrafią w ten sposób szyfrować kopii, dlatego tam aplikacja nigdy nie trafia do kopii zapasowej Androida – zamiast tego użyj eksportu. PIN blokady aplikacji nigdy nie trafia do kopii zapasowej.<br><br>
+<b><u>Informacje</u></b><br>
+<b>Wersja</b>, <b>Zgłoś problem</b> (otwiera stronę zgłoszeń w serwisie GitHub) i <b>Licencja</b>.
+]]></string>
+</resources>

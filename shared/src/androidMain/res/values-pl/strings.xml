@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cant_import_data">Nie można zaimportować danych</string>
+    <string name="cant_export_data">Nie można wyeksportować danych</string>
+    <string name="cache_corrupt">Nie udało się odczytać zapisanych danych. Kopia uszkodzonego pliku została zachowana.</string>
+</resources>

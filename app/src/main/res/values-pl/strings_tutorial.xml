@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  User-visible texts for the modular Tutorials screen (see activities/Tutorial.kt and
+  utils/TutorialContent.kt).
+-->
+<resources>
+    <string name="tutorial_title">Samouczki</string>
+    <string name="tutorial_welcome_title">Witaj</string>
+    <string name="tutorial_welcome">Wybierz poniżej dowolny krótki temat, aby szybko poznać aplikację, albo od razu zacznij z niej korzystać. Samouczki możesz otworzyć w każdej chwili w Ustawieniach.</string>
+    <string name="tutorial_skip">Pomiń</string>
+    <string name="tutorial_back">Wstecz</string>
+    <string name="tutorial_next">Dalej</string>
+    <string name="tutorial_done">Gotowe</string>
+    <!-- Current page out of total pages in a topic, e.g. "2 / 4". -->
+    <string name="tutorial_page_indicator">%1$d / %2$d</string>
+    <string name="tutorial_topic_completed">Przeczytano</string>
+    <!-- Screen-reader announcement for a topic card that has already been completed. -->
+    <string name="tutorial_topic_a11y_done">%1$s. %2$s. Przeczytano.</string>
+    <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
+
+    <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
+    <string name="info_tutorial">Te krótkie samouczki objaśniają każdą część aplikacji na kilku szybkich kartach.\n\n• Dotknij dowolnego tematu, aby przeczytać go we własnym tempie. Przesuwaj palcem w lewo i w prawo albo używaj przycisków Dalej i Wstecz.\n• Ukończone tematy są oznaczane ptaszkiem, więc widzisz, co już zostało przeczytane, a każdy temat możesz otworzyć ponownie, kiedy tylko zechcesz.\n• Każdy ekran aplikacji ma też u góry własny przycisk (i) z objaśnieniem dokładnie tam, gdzie go potrzebujesz.</string>
+
+    <!-- Topic a: Getting started -->
+    <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
+    <string name="tutorial_topic_help_title">Trudne chwile</string>
+    <string name="tutorial_topic_help_summary">Szybka pomoc, dziennik głodu, codzienny check-in, twoje powody i odznaki.</string>
+    <string name="tutorial_help_p1_title">Szybka pomoc</string>
+    <string name="tutorial_help_p1_body">Gdy głód staje się silny, otwórz ekran „Szybka pomoc”: serce na dole ekranu głównego (w klasycznym wyglądzie: u góry). Znajdziesz tam 15-minutowy minutnik, ćwiczenie powolnego oddychania, twoje własne powody i pomysły na zajęcie się czymś innym. Prowadzi tam też link z okna zapisu nawrotu.</string>
+    <string name="tutorial_help_p2_title">Dziennik głodu i powody</string>
+    <string name="tutorial_help_p2_body">Zapisuj, kiedy pojawił się głód, jak był silny i co go wywołało. Z czasem zobaczysz swoje najczęstsze wyzwalacze. W podsumowaniu wpisu (dotknij jego karty) menu u góry otwiera dziennik głodu i pozwala spisać twoje powody. Przycisk notatek przy wpisie otwiera codzienny check-in: twój nastrój i krótką notatkę, z opcjonalnym codziennym przypomnieniem.</string>
+    <string name="tutorial_help_p3_title">Odznaki</string>
+    <string name="tutorial_help_p3_body">Odznaki nagradzają kolejne kroki na twojej drodze: najdłuższe serie, powrót po nawrocie i korzystanie z pomocnych narzędzi. Nawrót nigdy nie odbiera odznaki. Otworzysz je z menu w podsumowaniu wpisu.</string>
+
+    <string name="tutorial_topic_start_title">Pierwsze kroki</string>
+    <string name="tutorial_topic_start_summary">Dodaj wpis, odczytaj licznik i znajdź pomoc na każdym ekranie.</string>
+    <string name="tutorial_start_p1_title">Dodaj pierwszy wpis</string>
+    <string name="tutorial_start_p1_body">Dotknij przycisku + na ekranie głównym, aby dodać coś, od czego chcesz się trzymać z daleka. Nadaj wpisowi nazwę, wybierz datę rzucenia (albo datę w przyszłości, jeśli chcesz zacząć później) i ustaw priorytet.</string>
+    <string name="tutorial_start_p2_title">Licznik zgodny z kalendarzem</string>
+    <string name="tutorial_start_p2_body">Licznik pokazuje, ile czasu minęło bez nawrotu, a miesiące i lata liczy według prawdziwego kalendarza w twojej strefie czasowej. Nic nie działa w tle: czas jest obliczany na podstawie zapisanych znaczników czasu, a dotknięcie karty otwiera szczegółowe podsumowanie.</string>
+    <string name="tutorial_start_p3_title">Zapisywanie nawrotu</string>
+    <string name="tutorial_start_p3_body">Jeśli dojdzie do nawrotu, dotknij przycisku Nawrót na karcie, aby zakończyć obecną próbę i rozpocząć nową serię. Wcześniejsze próby pozostają w historii, a aplikacja może opcjonalnie zaproponować zapisanie notatki dnia.</string>
+    <string name="tutorial_start_p4_title">Pomoc na każdym ekranie</string>
+    <string name="tutorial_start_p4_body">Każdy ekran – i kilka okien dialogowych – ma na górnym pasku przycisk (i). Dotknij go w dowolnej chwili, aby przeczytać krótkie wyjaśnienie, jak działa dany ekran lub opcja.</string>
+
+    <!-- Topic b: Your history -->
+    <string name="tutorial_topic_history_title">Twoja historia</string>
+    <string name="tutorial_topic_history_summary">Przeglądaj i edytuj próby na osi czasu oraz sprawdzaj statystyki.</string>
+    <string name="tutorial_history_p1_title">Oś czasu prób</string>
+    <string name="tutorial_history_p1_body">Oś czasu pokazuje każdą próbę z jej początkiem, końcem i czasem trwania. Dotknij próby, aby zmienić datę i godzinę nawrotu albo usunąć nawrót zapisany przez pomyłkę.</string>
+    <string name="tutorial_history_p2_title">Wcześniejsze i zapomniane nawroty</string>
+    <string name="tutorial_history_p2_body">Gdy zapisujesz nawrót z poziomu karty, w oknie zapisu nawrotu możesz wybrać inną datę i godzinę, jeśli nastąpił wcześniej. Na osi czasu możesz w każdej chwili dotknąć przycisku +, aby dodać zapomniany nawrót.</string>
+    <string name="tutorial_history_p3_title">Statystyki i wykresy</string>
+    <string name="tutorial_history_p3_body">Statystyki otworzysz przyciskiem Postępy na dole ekranu głównego (w klasycznym wyglądzie: ikoną wykresu słupkowego u góry). Porównuj obecną serię, najdłuższą serię, łączny czas bez nawrotu oraz wykresy miesięczne lub dla poszczególnych prób – dla jednego wpisu albo dla wszystkich wpisów razem.</string>
+
+    <!-- Topic c: Savings -->
+    <string name="tutorial_topic_savings_title">Oszczędności</string>
+    <string name="tutorial_topic_savings_summary">Licz pieniądze, czas i inne rzeczy, które oszczędzasz bez nałogu.</string>
+    <string name="tutorial_savings_p1_title">Pieniądze, czas i nie tylko</string>
+    <string name="tutorial_savings_p1_body">Otwórz oszczędności wpisu, aby zapisać, ile kosztowało cię to dawniej – dziennie, tygodniowo lub miesięcznie. Śledź pieniądze w swojej walucie, czas w godzinach albo cokolwiek innego, co da się policzyć, z sumami dla wszystkich prób, bieżącego miesiąca i obecnej serii.</string>
+    <string name="tutorial_savings_p2_title">Koszty nawrotu</string>
+    <string name="tutorial_savings_p2_body">Przy zapisywaniu nawrotu możesz opcjonalnie podać wydane na niego pieniądze i czas. Te wartości są odejmowane od łącznych i miesięcznych oszczędności, dzięki czemu sumy pozostają rzetelne.</string>
+
+    <!-- Topic d: Milestones -->
+    <string name="tutorial_topic_milestones_title">Kamienie milowe</string>
+    <string name="tutorial_topic_milestones_summary">Wyznaczaj cele, takie jak 7 dni czy 3 miesiące, i obserwuj swoje postępy.</string>
+    <string name="tutorial_milestones_p1_title">Cele i ustawienia domyślne</string>
+    <string name="tutorial_milestones_p1_body">Kamienie milowe to cele, takie jak 7 dni czy 3 miesiące, liczone według tego samego kalendarza co licznik. Nowe wpisy automatycznie dostają domyślny zestaw kamieni milowych, który możesz dostosować albo dodać do istniejących wpisów w Ustawieniach.</string>
+    <string name="tutorial_milestones_p2_title">Twoje postępy</string>
+    <string name="tutorial_milestones_p2_body_neo">Na każdej karcie pierścień postępu wypełnia się w kierunku następnego kamienia milowego, a w środku widać liczbę pełnych dni. Otwórz Kamienie milowe, aby zobaczyć paski postępu i daty osiągnięcia poszczególnych celów, albo dotknij karty, aby zobaczyć podsumowanie z paskami dla każdej jednostki czasu.</string>
+    <string name="tutorial_milestones_p2_body_classic">Otwórz Kamienie milowe, aby zobaczyć pasek postępu i datę osiągnięcia każdego celu. Dotknięcie karty na ekranie głównym otwiera też podsumowanie z paskami postępu dla każdej jednostki czasu.</string>
+
+    <!-- Topic e: Looks and filters (Neo) / Display options (Classic) -->
+    <string name="tutorial_topic_looks_title_neo">Wygląd i filtry</string>
+    <string name="tutorial_topic_looks_summary_neo">Dostosuj opcje wyświetlania, przyciski na kartach, sekcje, filtry i kolejność sortowania.</string>
+    <string name="tutorial_looks_p1_title_neo">Opcje wyświetlania wpisu</string>
+    <string name="tutorial_looks_p1_body_neo">Dotknij ikony suwaków na karcie (lub przytrzymaj kartę), aby otworzyć jej opcje wyświetlania. Wybierz bieżący licznik, odliczanie do następnego kamienia milowego albo oba naraz i ustaw, ile jednostek czasu ma być widocznych.</string>
+    <string name="tutorial_looks_p2_title_neo">Ukrywanie przycisków na karcie</string>
+    <string name="tutorial_looks_p2_body_neo">W tym samym oknie opcji wyświetlania odznacz przyciski, których nie potrzebujesz, aby karty były przejrzyste. Opcje wyświetlania i przycisk Nawrót zawsze pozostają dostępne, więc ukryte przyciski możesz w każdej chwili przywrócić.</string>
+    <string name="tutorial_looks_p3_title_neo">Sekcje, filtry i sortowanie</string>
+    <string name="tutorial_looks_p3_body_neo">Przesuwaj palcem w lewo i w prawo albo dotykaj symboli na dole, aby przełączać sekcje; niepotrzebne wyłączysz w Ustawieniach → Funkcje. Nad kartami wybierz filtr; „Zarządzaj filtrami” grupuje wpisy automatycznie według priorytetu lub stanu, ręcznie albo na oba sposoby. W Ustawieniach możesz też zmienić kolejność sortowania kart i motyw, w tym czystą czerń AMOLED.</string>
+
+    <string name="tutorial_topic_looks_title_classic">Opcje wyświetlania</string>
+    <string name="tutorial_topic_looks_summary_classic">Wybierz licznik lub odliczanie i dostosuj dokładność dla każdego wpisu.</string>
+    <string name="tutorial_looks_p1_title_classic">Licznik czy odliczanie</string>
+    <string name="tutorial_looks_p1_body_classic">Otwórz menu (…) na karcie i dotknij „Opcje wyświetlania”, aby wybrać, jak ma być pokazywany czas tego wpisu. Wyświetlaj licznik od ostatniego nawrotu, odliczanie do następnego kamienia milowego albo oba naraz.</string>
+    <string name="tutorial_looks_p2_title_classic">Dokładność czasu</string>
+    <string name="tutorial_looks_p2_body_classic">Wybierz, ile jednostek ma być widocznych jednocześnie, i ustaw najmniejszą widoczną jednostkę – na przykład ukryj sekundy, by ekran był spokojniejszy. Czas nadal jest liczony co do sekundy, a w Ustawieniach możesz przełączać motywy: jasny, ciemny i Material You.</string>
+
+    <!-- Topic f: Privacy and backup -->
+    <string name="tutorial_topic_privacy_title">Prywatność i kopie zapasowe</string>
+    <string name="tutorial_topic_privacy_summary">Z założenia offline, z lokalnym eksportem i opcjonalną diagnostyką.</string>
+    <string name="tutorial_privacy_p1_title">Wszystko zostaje na telefonie</string>
+    <string name="tutorial_privacy_p1_body">Wszystko, co wpiszesz, pozostaje lokalnie na twoim urządzeniu. Nie ma kont użytkowników, uprawnień dostępu do internetu, reklam ani śledzących narzędzi analitycznych.</string>
+    <string name="tutorial_privacy_p2_title">Eksport i import kopii zapasowych</string>
+    <string name="tutorial_privacy_p2_body">W Ustawieniach → Dane możesz wyeksportować wszystkie wpisy, notatki, oszczędności i kamienie milowe do pliku kopii zapasowej. Eksportuj dane regularnie, zwłaszcza przed zmianą telefonu, a importu używaj w dowolnej chwili, aby dodać wpisy z kopii bez nadpisywania istniejących.</string>
+    <string name="tutorial_privacy_p3_title">Opcjonalny dziennik diagnostyczny</string>
+    <string name="tutorial_privacy_p3_body">Dziennik diagnostyczny w Ustawieniach jest domyślnie wyłączony i całkowicie anonimowy. Po włączeniu zapisuje lokalnie tylko czasy działania i miejsca awarii – nigdy nazw, notatek, kwot ani dat nawrotów – i opuszcza telefon tylko wtedy, gdy samodzielnie go wyeksportujesz.</string>
+
+    <!-- Added with later features (milestone notifications, streak style, widget). -->
+    <string name="tutorial_milestones_p3_title">Otrzymuj powiadomienia</string>
+    <string name="tutorial_milestones_p3_body">W Ustawieniach → Powiadomienia włącz „Powiadomienia o kamieniach milowych”, aby dostawać krótką wiadomość, gdy wpis osiągnie kamień milowy. Na ekranie blokady widać tylko informację o osiągniętym kamieniu milowym, bez nazwy.</string>
+    <string name="tutorial_looks_style_title">Dni, tygodnie czy godziny</string>
+    <string name="tutorial_looks_style_body">W opcjach wyświetlania ustawienie „Największa wyświetlana jednostka” zmienia sposób liczenia serii: na przykład „45 dni”, „6 tygodni 3 dni” albo „1083 godziny” zamiast miesięcy i tygodni.</string>
+    <string name="tutorial_topic_widget_title">Widżet na ekranie głównym</string>
+    <string name="tutorial_topic_widget_summary">Zobacz swoją serię na ekranie głównym, w trzech rozmiarach.</string>
+    <string name="tutorial_widget_p1_title">Dodaj widżet</string>
+    <string name="tutorial_widget_p1_body">Przytrzymaj puste miejsce na ekranie głównym, wybierz Widżety i znajdź Sobriety Neo. Wybierz rozmiar, a potem wpis, który ma być na nim pokazywany.</string>
+    <string name="tutorial_widget_p2_title">Domyślnie prywatny</string>
+    <string name="tutorial_widget_p2_body">Każdy, kto widzi twój ekran główny, widzi też widżet. Nie pokazuje on nazwy, chyba że tego chcesz; możesz też nadać mu etykietę zrozumiałą tylko dla ciebie.</string>
+    <string name="tutorial_privacy_lock_title">Zablokuj aplikację</string>
+    <string name="tutorial_privacy_lock_body">Ustawienia → Blokada aplikacji: przy otwieraniu aplikacja prosi o PIN (lub odcisk palca) i jest ukryta na liście ostatnich aplikacji. Najpierw wyeksportuj kopię zapasową: zapomnianego kodu PIN nie da się odzyskać.</string>
+</resources>

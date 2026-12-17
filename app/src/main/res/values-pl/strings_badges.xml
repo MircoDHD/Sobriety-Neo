@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the badges screen (Sobriety Neo), see activities/Badges.kt and shared/Badges.kt. -->
+<resources>
+    <string name="badges">Odznaki</string>
+    <string name="badges_count">Zdobyte odznaki: %1$d z %2$d</string>
+    <string name="badge_earned_on">Zdobyta %s</string>
+    <string name="badge_earned">Zdobyta</string>
+    <string name="badges_choose_entry">Odznaki: wybierz wpis powyżej, aby zobaczyć jego odznaki.</string>
+    <string name="badge_progress">Postęp: %d%%</string>
+
+    <string name="badge_first_day">Pierwszy dzień</string>
+    <string name="badge_first_day_text">Wytrwaj 1 dzień bez przerwy.</string>
+    <string name="badge_one_week">Jeden tydzień</string>
+    <string name="badge_one_week_text">Wytrwaj 1 tydzień bez przerwy.</string>
+    <string name="badge_one_month">Jeden miesiąc</string>
+    <string name="badge_one_month_text">Wytrwaj 1 miesiąc bez przerwy.</string>
+    <string name="badge_three_months">Trzy miesiące</string>
+    <string name="badge_three_months_text">Wytrwaj 3 miesiące bez przerwy.</string>
+    <string name="badge_six_months">Pół roku</string>
+    <string name="badge_six_months_text">Wytrwaj 6 miesięcy bez przerwy.</string>
+    <string name="badge_one_year">Jeden rok</string>
+    <string name="badge_one_year_text">Wytrwaj 1 rok bez przerwy.</string>
+    <string name="badge_two_years">Dwa lata</string>
+    <string name="badge_two_years_text">Wytrwaj 2 lata bez przerwy.</string>
+    <string name="badge_five_years">Pięć lat</string>
+    <string name="badge_five_years_text">Wytrwaj 5 lat bez przerwy.</string>
+    <string name="badge_personal_best">Osobisty rekord</string>
+    <string name="badge_personal_best_text">Wytrwaj dłużej niż w swojej najdłuższej wcześniejszej próbie (minimum 1 dzień).</string>
+    <string name="badge_comeback">Powrót</string>
+    <string name="badge_comeback_text">Po nawrocie lub ponownym starcie znowu wytrwaj 1 tydzień.</string>
+    <string name="badge_first_craving">Uważność</string>
+    <string name="badge_first_craving_text">Zapisz swój pierwszy epizod głodu.</string>
+    <string name="badge_ten_cravings">Na tropie wzorców</string>
+    <string name="badge_ten_cravings_text">Zapisz 10 epizodów głodu.</string>
+    <string name="badge_reasons">Znaj swoje powody</string>
+    <string name="badge_reasons_text">Zapisz powody, dla których chcesz rzucić.</string>
+    <string name="badge_seven_notes">Dziennik</string>
+    <string name="badge_seven_notes_text">Zrób check-in w 7 różnych dniach (nastrój lub notatka).</string>
+
+    <string name="info_badges">Odznaki nagradzają kolejne kroki na twojej drodze. Są wyliczane z twoich danych przy każdym otwarciu tego ekranu – nic dodatkowego nie jest zapisywane.\n\nOdznaki czasowe liczą twoją najdłuższą dotychczasową serię, także z wcześniejszych prób, więc nawrót nigdy nie odbiera odznaki. „Osobisty rekord” i „Powrót” dotyczą prób następujących po pierwszej. Pozostałe odznaki są za korzystanie z pomocnych narzędzi: zapisywanie epizodów głodu, spisanie swoich powodów i codzienny check-in.\n\nJeśli zmienisz historię, odznaki dostosują się do zmienionych danych.</string>
+</resources>

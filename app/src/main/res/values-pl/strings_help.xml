@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the "Help now" screen, the craving log and the personal reasons (Sobriety Neo).
+  Kept in their own file so translators can find them together.
+-->
+<resources>
+    <!-- Help now screen -->
+    <string name="help_now">Szybka pomoc</string>
+    <string name="help_now_intro_title">To minie</string>
+    <string name="help_now_intro">Głód narasta, osiąga szczyt i znowu słabnie – często w ciągu kilku minut. Nie musisz mu ulegać. Spróbuj jednej z poniższych rzeczy.</string>
+    <string name="help_wait_title">Odczekaj 15 minut</string>
+    <string name="help_wait_text">Odłóż decyzję o 15 minut. W tym czasie głód zwykle słabnie.</string>
+    <string name="help_wait_start">Odliczaj 15 minut</string>
+    <string name="help_wait_stop">Zatrzymaj minutnik</string>
+    <string name="help_wait_left">Pozostało: %s</string>
+    <string name="help_wait_done">Minęło 15 minut. Jak silny jest teraz głód? W razie potrzeby możesz zacząć od nowa.</string>
+    <string name="help_breathe_title">Oddychaj powoli</string>
+    <string name="help_breathe_text">Wdech przez 4 sekundy, wstrzymanie oddechu na 4, wydech przez 6. Przez kilka minut podążaj za kołem.</string>
+    <string name="help_breathe_start">Rozpocznij ćwiczenie</string>
+    <string name="help_breathe_stop">Zatrzymaj</string>
+    <string name="help_breathe_in">Wdech</string>
+    <string name="help_breathe_hold">Wstrzymaj</string>
+    <string name="help_breathe_out">Wydech</string>
+    <string name="help_breathe_ready">Zacznij, kiedy zechcesz</string>
+    <string name="help_reasons_title">Twoje powody</string>
+    <string name="help_reasons_empty">Nie masz jeszcze zapisanych powodów. Zapisz, dlaczego chcesz rzucić: w trudnej chwili przeczytanie własnych powodów może pomóc.</string>
+    <string name="help_reasons_edit">Edytuj powody</string>
+    <string name="help_reasons_dialog_title">Powody: „%s”</string>
+    <string name="help_reasons_shortened">Zapisano. Zachowywanych jest najwyżej %1$d powodów, każdy do %2$d znaków.</string>
+    <string name="help_reasons_label">Jeden powód w każdym wierszu</string>
+    <string name="help_reasons_hint">Na przykład: „Chcę swobodnie oddychać, kiedy wchodzę po schodach”</string>
+    <string name="help_ideas_title">Zrób coś innego</string>
+    <string name="help_ideas_another">Inny pomysł</string>
+    <string name="help_craving_title">Zapisz to</string>
+    <string name="help_craving_text">Zapisanie głodu pomaga dostrzec, co go wywołuje, a przy okazji daje mu kilka minut, by minął.</string>
+    <string name="help_emergency">Jeśli grozi ci niebezpieczeństwo lub myślisz o zrobieniu sobie krzywdy, zadzwoń teraz pod lokalny numer alarmowy.</string>
+    <string name="help_choose_entry">Wybierz wpis</string>
+    <string name="help_no_entries">Najpierw dodaj wpis.</string>
+    <string name="help_only_craving">To tylko głód? Otwórz szybką pomoc</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Wyjdź na spacer, nawet jeśli tylko dookoła bloku.</item>
+        <item>Wypij powoli dużą szklankę zimnej wody.</item>
+        <item>Zadzwoń albo napisz do kogoś, kogo lubisz. Nie musisz rozmawiać o głodzie.</item>
+        <item>Weź prysznic albo umyj twarz zimną wodą.</item>
+        <item>Zrób 20 przysiadów lub pompek albo rozciągaj się przez pięć minut.</item>
+        <item>Zjedz coś małego i zdrowego, na przykład owoc lub orzechy.</item>
+        <item>Posłuchaj z pełną uwagą jednej piosenki, którą uwielbiasz.</item>
+        <item>Uporządkuj jedno małe miejsce: szufladę, biurko, torbę.</item>
+        <item>Przejdź do innego pokoju albo wyjdź na zewnątrz. Nowe miejsce może przerwać głód.</item>
+        <item>Opisz w trzech zdaniach, jak się teraz czujesz.</item>
+        <item>Wymień pięć rzeczy, które widzisz, cztery, które słyszysz, i trzy, których możesz dotknąć.</item>
+        <item>Umyj zęby albo żuj gumę.</item>
+        <item>Zagraj w krótką grę albo rozwiąż łamigłówkę na papierze.</item>
+        <item>Przeczytaj jeszcze raz, powoli, swoje powody.</item>
+        <item>Zaplanuj coś miłego na jutro i zapisz to.</item>
+    </string-array>
+
+    <!-- Craving log -->
+    <string name="cravings">Dziennik głodu</string>
+    <string name="craving_log_this">Zapisz głód</string>
+    <string name="craving_dialog_title">Głód: „%s”</string>
+    <string name="craving_when">Kiedy?</string>
+    <string name="craving_time_now">Teraz</string>
+    <string name="craving_pick_date">Kiedy pojawił się głód?</string>
+    <string name="craving_pick_time">O której godzinie?</string>
+    <string name="craving_in_future">Ten moment jest w przyszłości.</string>
+    <string name="craving_intensity">Jak silny? %1$d z %2$d</string>
+    <string name="craving_trigger">Co go wywołało? (opcjonalnie)</string>
+    <string name="craving_trigger_hint">Na przykład stres</string>
+    <string name="craving_note">Notatka (opcjonalnie)</string>
+    <string name="craving_saved">Zapisano. Dobrze, że zatrzymujesz się na chwilę.</string>
+    <string name="craving_delete_confirm">Usunąć ten epizod głodu?</string>
+    <string name="craving_empty">Nie ma jeszcze zapisanych epizodów głodu. Dotknij +, gdy poczujesz głód.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Łącznie: %1$d · ostatnie 7 dni: %2$d</string>
+    <string name="craving_summary_average">Średnia siła: %1$s z %2$d</string>
+    <string name="craving_summary_triggers">Najczęstsze wyzwalacze: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Stres</item>
+        <item>Nuda</item>
+        <item>Samotność</item>
+        <item>Zmęczenie</item>
+        <item>Złość</item>
+        <item>Smutek</item>
+        <item>Świętowanie</item>
+        <item>Konkretne osoby</item>
+        <item>Konkretne miejsce</item>
+        <item>Nawyk, pora dnia</item>
+    </string-array>
+
+    <!-- Explanations behind the "i" buttons -->
+    <string name="info_help_now">Otwórz ten ekran, gdy głód staje się silny.\n\nZnajdziesz tu 15-minutowy minutnik, który pozwala odłożyć decyzję, ćwiczenie powolnego oddychania, twoje własne powody, dla których chcesz rzucić, pomysły na zajęcie się czymś innym oraz szybki sposób na zapisanie głodu.\n\nMożesz go otworzyć ikoną serca na górnym pasku ekranu głównego, z podsumowania wpisu oraz z okna zapisu nawrotu.\n\nGdy działa 15-minutowy minutnik, ciche powiadomienie z neutralnym tekstem może pokazywać odliczanie po wyjściu z aplikacji (na Androidzie 16 i nowszym jako aktualizacja na żywo). Ćwiczenie oddechowe może cię też prowadzić delikatną wibracją podczas wdechu i wydechu. Obie funkcje można wyłączyć w ustawieniach.\n\nTen ekran nie zastępuje profesjonalnej pomocy. Jeśli grozi ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.</string>
+    <string name="info_cravings">Dziennik głodu pokazuje epizody głodu zapisane dla tego wpisu: kiedy wystąpiły, jak były silne (od 1 do 10) i co je wywołało, a także notatki.\n\nU góry widzisz, ile epizodów głodu zapisano łącznie i w ciągu ostatnich 7 dni, średnią siłę oraz najczęstsze wyzwalacze. Znajomość wyzwalaczy pomaga ich unikać albo się na nie przygotować.\n\nGłód to nie nawrót – jego zapisanie nie zmienia licznika. Dotknij epizodu, aby go usunąć. Epizody głodu są częścią eksportu.</string>
+</resources>

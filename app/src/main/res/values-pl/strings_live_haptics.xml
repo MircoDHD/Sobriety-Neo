@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts for the ongoing wait timer notification (Live Update on Android 16+) and breathing
+  haptics (Sobriety Neo, feature: live_haptics).
+-->
+<resources>
+    <!-- Ongoing 15-minute wait timer notification (never contains entry names) -->
+    <string name="wait_timer_channel_name">Minutnik</string>
+    <string name="wait_timer_channel_description">Cichy minutnik podczas przeczekiwania głodu</string>
+    <string name="wait_timer_notification_title">Minutnik</string>
+    <string name="wait_timer_notification_text">Głód minie. Wytrzymaj jeszcze chwilę.</string>
+
+    <!-- Settings -->
+    <string name="wait_timer_notification">Pokazuj minutnik w powiadomieniach</string>
+    <string name="wait_timer_notification_summary">15-minutowy minutnik pozostaje widoczny także po wyjściu z aplikacji</string>
+    <string name="breath_vibration">Wibracje podczas oddychania</string>
+    <string name="breath_vibration_summary">Delikatna wibracja, która narasta przy wdechu i słabnie przy wydechu</string>
+
+</resources>

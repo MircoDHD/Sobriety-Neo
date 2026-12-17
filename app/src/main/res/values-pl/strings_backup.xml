@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Password-protected export / import and automatic local backups (both variants). -->
+<resources>
+    <!-- Password dialogs -->
+    <string name="backup_password">Hasło</string>
+    <string name="backup_password_repeat">Powtórz hasło</string>
+    <string name="backup_password_use">Użyj hasła</string>
+    <string name="backup_without_password">Bez hasła</string>
+    <string name="backup_password_too_short">Co najmniej %d znaków</string>
+    <string name="backup_password_mismatch">Hasła nie są takie same</string>
+    <string name="backup_password_wrong">Nieprawidłowe hasło</string>
+    <string name="backup_export_password_title">Zabezpieczyć hasłem?</string>
+    <string name="backup_export_password_text">Plik zostanie zaszyfrowany twoim hasłem (AES-256). Bez niego nikt nie odczyta pliku – nawet ty: zapomnianego hasła nie da się odzyskać. Najlepiej sprawdzi się długie hasło złożone z kilku słów.</string>
+    <string name="backup_import_password_title">Zaszyfrowany plik</string>
+    <string name="backup_import_password_text">Ten plik jest chroniony hasłem. Wpisz je, aby zaimportować dane.</string>
+    <string name="backup_working">Proszę czekać…</string>
+    <string name="backup_encrypting">Szyfrowanie…</string>
+    <string name="backup_decrypting">Sprawdzanie hasła…</string>
+    <string name="data_exported">Wyeksportowano dane</string>
+    <string name="backup_export_failed">Nie udało się wyeksportować danych</string>
+    <string name="backup_import_failed">Nie udało się zaimportować tego pliku</string>
+
+    <!-- Automatic backups -->
+    <string name="auto_backup_category">Automatyczna kopia zapasowa</string>
+    <string name="auto_backup">Automatyczne kopie zapasowe</string>
+    <string name="auto_backup_summary">Zapisuje kopię twoich danych w folderze na tym telefonie</string>
+    <string name="auto_backup_now">Utwórz kopię teraz</string>
+    <string name="auto_backup_folder">Folder</string>
+    <string name="auto_backup_folder_none">Nie wybrano folderu</string>
+    <string name="auto_backup_folder_lost">Brak dostępu do folderu. Dotknij, aby wybrać go ponownie.</string>
+    <string name="auto_backup_password">Hasło</string>
+    <string name="auto_backup_password_on">Kopie są szyfrowane twoim hasłem. Dotknij, aby je zmienić.</string>
+    <string name="auto_backup_password_off">Kopie nie są szyfrowane. Dotknij, aby ustawić hasło.</string>
+    <string name="auto_backup_password_lost">Zapisany klucz nie jest już dostępny (na przykład po przeniesieniu danych na nowy telefon). Dotknij, aby ponownie ustawić hasło.</string>
+    <string name="auto_backup_password_not_set">Ustawiane przy włączaniu automatycznych kopii</string>
+    <string name="auto_backup_password_title">Hasło do kopii zapasowych</string>
+    <string name="auto_backup_password_text">Automatyczne kopie zapasowe są szyfrowane tym hasłem (AES-256). Jest ono potrzebne do zaimportowania kopii i nie da się go odzyskać. Aplikacja przechowuje tylko klucz utworzony z hasła, zabezpieczony w bezpiecznym magazynie kluczy tego telefonu.</string>
+    <string name="auto_backup_frequency">Jak często</string>
+    <string name="auto_backup_night_only">Tylko w nocy</string>
+    <string name="auto_backup_night_from">Początek nocy</string>
+    <string name="auto_backup_night_to">Koniec nocy</string>
+    <string name="auto_backup_charging">Tylko podczas ładowania</string>
+    <string name="auto_backup_screen_off">Tylko przy wyłączonym ekranie</string>
+    <string name="auto_backup_check_interval">Sprawdzaj co</string>
+    <string name="auto_backup_keep">Zachowuj najnowsze</string>
+    <string name="auto_backup_choose_folder">Wybierz folder na kopie zapasowe</string>
+    <string name="auto_backup_last">Ostatnia kopia: %s</string>
+    <string name="auto_backup_never">Nie ma jeszcze żadnej kopii</string>
+    <string name="auto_backup_last_problem">Ostatnia próba nie powiodła się: %s</string>
+    <string name="auto_backup_problem_folder">brak dostępu do folderu</string>
+    <string name="auto_backup_problem_key">brak klucza hasła, ustaw hasło ponownie</string>
+    <string name="auto_backup_problem_write">nie udało się zapisać pliku</string>
+    <string name="auto_backup_done">Zapisano kopię zapasową</string>
+    <string name="auto_backup_nothing">Nie ma jeszcze danych do zapisania w kopii</string>
+    <string name="auto_backup_failed">Nie udało się utworzyć kopii zapasowej</string>
+
+    <string-array name="auto_backup_frequency_entries">
+        <item>Codziennie</item>
+        <item>Co 2 dni</item>
+        <item>Co 3 dni</item>
+        <item>Co tydzień</item>
+    </string-array>
+    <string-array name="auto_backup_check_interval_entries">
+        <item>15 minut</item>
+        <item>30 minut</item>
+        <item>1 godzina</item>
+    </string-array>
+    <string-array name="auto_backup_keep_entries">
+        <item>3 kopie</item>
+        <item>5 kopii</item>
+        <item>10 kopii</item>
+        <item>20 kopii</item>
+    </string-array>
+</resources>

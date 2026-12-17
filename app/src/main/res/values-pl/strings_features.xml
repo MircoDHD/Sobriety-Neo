@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the feature switches (Sobriety Neo, Settings → Features), see utils/Features.kt. -->
+<resources>
+    <string name="features">Funkcje</string>
+    <string name="feature_savings">Oszczędności</string>
+    <string name="feature_savings_summary">Zaoszczędzone pieniądze i czas, koszty nawrotu</string>
+    <string name="feature_milestones">Kamienie milowe</string>
+    <string name="feature_milestones_summary">Cele takie jak „1 tydzień” i powiadomienia o nich</string>
+    <string name="feature_check_in">Codzienny check-in</string>
+    <string name="feature_check_in_summary">Nastrój i codzienne notatki, notatka po nawrocie, przypomnienie</string>
+    <string name="feature_help_now">Szybka pomoc</string>
+    <string name="feature_help_now_summary">Minutnik, oddychanie, pomysły i twoje powody na chwile silnego głodu</string>
+    <string name="feature_cravings">Dziennik głodu</string>
+    <string name="feature_cravings_summary">Zapisuj epizody głodu i poznawaj swoje wyzwalacze</string>
+    <string name="feature_statistics">Statystyki</string>
+    <string name="feature_statistics_summary">Wykresy i liczby dotyczące twoich prób</string>
+    <string name="feature_badges">Odznaki</string>
+    <string name="feature_badges_summary">Nagrody za kolejne kroki na twojej drodze</string>
+
+    <!-- Entry selector of the sections of the new main screen -->
+    <string name="entry_selector">%s ▾</string>
+    <string name="entry_selector_a11y">Wpis: %s</string>
+
+    <!-- Sections of the new main screen (bottom bar) -->
+    <string name="section_counters">Liczniki</string>
+    <string name="section_check_in">Check-in</string>
+    <string name="section_help">Pomoc</string>
+    <string name="section_cravings">Głód</string>
+    <string name="section_progress">Postępy</string>
+    <string name="filter_title">Pokaż wpisy</string>
+    <string name="filter_a11y">Filtr: %s</string>
+    <string name="info_section_progress">Twoje postępy: statystyki i odznaki.\n\nU góry wybierz „Wszystkie” lub jeden wpis. Cztery kafelki pokazują najważniejsze liczby, a wykres – twoje nawroty w poszczególnych miesiącach lub, w przypadku jednego wpisu, długość każdej próby.\n\nPoniżej znajdziesz odznaki wybranego wpisu: zdobyte – z datą, pozostałe – z informacją, jak blisko celu jesteś.\n\nStatystyki i odznaki można wyłączyć w Ustawieniach → Funkcje.</string>
+
+    <!-- Groups of the settings main page (each opens its own page) -->
+    <string name="settings_features_summary">Włączanie i wyłączanie części aplikacji</string>
+    <string name="settings_appearance_summary">Motyw, kolory, filtry i kolejność kart</string>
+    <string name="settings_entries">Wpisy i ekrany</string>
+    <string name="settings_entries_summary">Format daty, notatki, oś czasu, kamienie milowe, oddychanie</string>
+    <string name="settings_notifications_summary">Kamienie milowe, przypomnienie o check-inie, minutnik</string>
+    <string name="settings_privacy">Prywatność i bezpieczeństwo</string>
+    <string name="settings_privacy_summary">Blokada aplikacji, udostępnianie ekranu, diagnostyka</string>
+    <string name="settings_data_summary">Eksport i import (kopia zapasowa)</string>
+    <string name="settings_help_about">Pomoc i informacje</string>
+    <string name="settings_help_about_summary">Samouczki, wersja, licencja</string>
+    <string name="feature_off_hint">Wyłączono w Ustawieniach → Funkcje</string>
+</resources>

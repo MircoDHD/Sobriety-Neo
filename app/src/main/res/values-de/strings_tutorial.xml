@@ -103,7 +103,7 @@
     <string name="tutorial_looks_style_title">Tage, Wochen oder Stunden</string>
     <string name="tutorial_looks_style_body">In den Anzeigeoptionen ändert „Größte angezeigte Einheit“, wie deine Serie gezählt wird: zum Beispiel „45 Tage“, „6 Wochen 3 Tage“ oder „1083 Stunden“ statt Monaten und Wochen.</string>
     <string name="tutorial_topic_widget_title">Widget für den Startbildschirm</string>
-    <string name="tutorial_topic_widget_summary">Deine Serie auf dem Startbildschirm, in drei Größen.</string>
+    <string name="tutorial_topic_widget_summary">Deine Serie auf dem Startbildschirm, in verschiedenen Größen.</string>
     <string name="tutorial_widget_p1_title">Widget hinzufügen</string>
     <string name="tutorial_widget_p1_body">Halte eine freie Stelle auf deinem Startbildschirm gedrückt, wähle „Widgets“ und suche nach Sobriety Neo. Wähle eine Größe und dann den Eintrag, den es anzeigen soll.</string>
     <string name="tutorial_widget_p2_title">Standardmäßig privat</string>

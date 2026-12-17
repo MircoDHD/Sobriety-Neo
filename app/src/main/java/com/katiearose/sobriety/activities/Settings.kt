@@ -168,6 +168,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
 
             findPreference<EditTextPreference>("average_attempts_window")?.let { setUpAttemptsWindow(it) }
 
+            setUpLanguage()
             setUpExportImport()
             setUpAutoBackup()
 
@@ -387,6 +388,32 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                 // The preference is saved after this listener returns; post so apply() reads the new value.
                 view?.post { activity?.let { ScreenShareProtection.apply(it) } }
                 DiagnosticsLog.event("screen_share_protection", "on" to (newValue as Boolean))
+                true
+            }
+        }
+
+        /**
+         * Language of this app, independent of the phone's language. Android 13+ also offers this
+         * in its own settings (both stay in sync); on older versions this is the only way. AppCompat
+         * stores the choice (AppLocalesMetadataHolderService in the manifest) and recreates the screens.
+         */
+        private fun setUpLanguage() {
+            val pref = findPreference<ListPreference>("app_language") ?: return
+            // The system picker (Android 13+) may store a region ("de-DE"): match the language then.
+            val values = pref.entryValues.map { it.toString() }
+            val tag = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore(',')
+            pref.value = when {
+                tag in values -> tag
+                tag.substringBefore('-') in values -> tag.substringBefore('-')
+                else -> ""
+            }
+            pref.setOnPreferenceChangeListener { _, newValue ->
+                val tag = newValue as String
+                DiagnosticsLog.event("app_language", "tag" to tag.ifEmpty { "system" })
+                androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    if (tag.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList()
+                    else androidx.core.os.LocaleListCompat.forLanguageTags(tag)
+                )
                 true
             }
         }

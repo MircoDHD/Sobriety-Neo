@@ -75,6 +75,16 @@
         <PreferenceCategory app:title="@string/appearance"
             app:iconSpaceReserved="false">
 
+            <!-- Language of this app (Settings.setUpLanguage); stored by AppCompat, not here. -->
+            <ListPreference
+                app:key="app_language"
+                app:title="@string/language"
+                app:entries="@array/app_language_entries"
+                app:entryValues="@array/app_language_values"
+                app:persistent="false"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+
             <ListPreference
                 app:key="theme"
                 app:title="@string/theme"

@@ -104,7 +104,7 @@
     <string name="tutorial_looks_style_title">Días, semanas u horas</string>
     <string name="tutorial_looks_style_body">En las opciones de visualización, «Unidad más grande visible» cambia cómo se cuenta tu racha: por ejemplo, «45 días», «6 semanas 3 días» o «1083 horas» en lugar de meses y semanas.</string>
     <string name="tutorial_topic_widget_title">Widget de la pantalla de inicio</string>
-    <string name="tutorial_topic_widget_summary">Consulta tu racha en la pantalla de inicio, en tres tamaños.</string>
+    <string name="tutorial_topic_widget_summary">Consulta tu racha en la pantalla de inicio, en varios tamaños.</string>
     <string name="tutorial_widget_p1_title">Añadir un widget</string>
     <string name="tutorial_widget_p1_body">Mantén presionado un espacio vacío de la pantalla de inicio, elige Widgets y busca Sobriety Neo. Elige un tamaño y, después, la entrada que mostrará.</string>
     <string name="tutorial_widget_p2_title">Privado de forma predeterminada</string>

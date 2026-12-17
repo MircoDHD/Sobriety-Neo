@@ -7,6 +7,13 @@ Newest entries first.
 ## Next version (not released yet)
 
 ### Added
+- **Full translations (both variants):** German, Spanish, Polish, Ukrainian, Russian and British
+  English next to US English, including all help texts and tutorials. Each language was
+  translated by one AI model and checked by a second one (Claude and Gemini); a glossary and
+  `scripts/check_translations.py` keep placeholders, plurals and terms consistent
+  (`docs/TRANSLATING.md`).
+- **Language setting in the app** (Settings → Appearance → Language), also on Android 12 and
+  older, which have no per-app language in Android's settings; on Android 13+ both stay in sync.
 - **Password-protected export (both variants):** an export can be encrypted with a password of
   at least 8 characters: AES-256-GCM, key from PBKDF2-HMAC-SHA256 with 600,000 iterations,
   random salt and IV, header authenticated. Import recognises encrypted files and asks for the

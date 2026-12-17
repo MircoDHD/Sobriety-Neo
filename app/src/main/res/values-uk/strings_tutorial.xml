@@ -102,7 +102,7 @@
     <string name="tutorial_looks_style_title">Дні, тижні або години</string>
     <string name="tutorial_looks_style_body">У параметрах відображення пункт «Найбільша видима одиниця» змінює спосіб підрахунку серії: наприклад, «45 днів», «6 тижнів 3 дні» або «1083 години» замість місяців і тижнів.</string>
     <string name="tutorial_topic_widget_title">Віджет на головному екрані</string>
-    <string name="tutorial_topic_widget_summary">Ваша серія на головному екрані в трьох розмірах.</string>
+    <string name="tutorial_topic_widget_summary">Ваша серія на головному екрані у кількох розмірах.</string>
     <string name="tutorial_widget_p1_title">Додайте віджет</string>
     <string name="tutorial_widget_p1_body">Утримуйте порожнє місце на головному екрані, виберіть «Віджети» й знайдіть Sobriety Neo. Виберіть розмір, а потім укажіть запис, який він показуватиме.</string>
     <string name="tutorial_widget_p2_title">Приватність за замовчуванням</string>

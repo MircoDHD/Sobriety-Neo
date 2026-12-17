@@ -243,13 +243,7 @@
     <string name="widget_stopped">stopped</string>
     <string name="widget_not_started">not started yet</string>
     <string name="widget_next">Next: %s</string>
-    <string name="info_widget">The widget shows the days of the current streak of one entry on your home screen. Tap it to open the app.
-
-It is updated whenever the app saves something (a relapse, an edit) and otherwise about every 30 minutes, which is enough because the number only changes once a day. The bar fills up towards the next milestone.
-
-Privacy: the widget is visible to everyone who sees your home screen, also while the app is locked. By default it shows no name. You can show the name of the entry or an own label instead, for example an emoji only you understand.
-
-There are several sizes: \"Streak\" (2×2) with the bar and the next milestone, \"Streak (small)\" (1×1) with only the number, and \"Streak (wide)\" (4×1) with everything in one row, and \"Streak (cover screen)\" for the small outer screen of flip phones: large white numbers on black. On a Samsung Galaxy Z Flip you find it in Android\'s settings under Cover screen → Widgets. Without a set-up it shows your first entry, without a name.\n\nAdd several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
+    <string name="info_widget">The widget shows the days of the current streak of one entry on your home screen. Tap it to open the app.\n\nIt is updated whenever the app saves something (a relapse, an edit) and otherwise about every 30 minutes, which is enough because the number only changes once a day. The bar fills up towards the next milestone.\n\nPrivacy: the widget is visible to everyone who sees your home screen, also while the app is locked. By default it shows no name. You can show the name of the entry or an own label instead, for example an emoji only you understand.\n\nThere are several sizes: \"Streak\" (2×2) with the bar and the next milestone, \"Streak (small)\" (1×1) with only the number, and \"Streak (wide)\" (4×1) with everything in one row, and \"Streak (cover screen)\" for the small outer screen of flip phones: large white numbers on black. On a Samsung Galaxy Z Flip you find it in Android\'s settings under Cover screen → Widgets. Without a set-up it shows your first entry, without a name.\n\nAdd several widgets for several entries. To change a widget, remove it and add it again (on Android 12 and newer you can also long-press it and choose its settings).</string>
     <string name="add_note_after_past_relapse">Would you like to write down what happened on %s?\nThis will be saved in the \"Daily notes\" section with that date.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -398,7 +392,7 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Theme:</b> light, dark, or follow the system setting.<br>
 <b>Material You:</b> uses the colors of your wallpaper (Android 12 and newer).<br>
 <b>True black (AMOLED):</b> pure black backgrounds in dark mode (new look only). Saves battery on OLED screens.<br>
-<b>Language:</b> on Android 13 and newer you can choose the language of this app alone in Android\'s settings (Apps → Sobriety Neo → Language). Only some texts are translated so far.<br><br>
+<b>Language:</b> the language of this app, independent of the phone\'s language: English (US or UK), German, Spanish, Polish, Ukrainian or Russian. “System default” follows the phone. On Android 13 and newer the same choice is also in Android\'s settings (Apps → Sobriety Neo → Language).<br><br>
 <b><u>Layout</u></b> (new look only)<br>
 <b>Manage filters:</b> add, rename, sort and delete the filters of the counters, and choose how they are filled.<br>
 <b>Show “All” filter:</b> the filter with every entry. Turn it off if you only want your own filters.<br>
@@ -451,4 +445,6 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b><u>About</u></b><br>
 <b>Version</b>, <b>Report an issue</b> (opens the issue page on GitHub) and <b>License</b>.
 ]]></string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
 </resources>

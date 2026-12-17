@@ -134,4 +134,25 @@
         <item>@string/rule_ongoing</item>
         <item>@string/rule_stopped</item>
     </string-array>
+    <!-- App language (Settings → Appearance). Language names are written in their own language. -->
+    <string-array name="app_language_entries" translatable="false">
+        <item>@string/language_system</item>
+        <item>English (US)</item>
+        <item>English (UK)</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Polski</item>
+        <item>Українська</item>
+        <item>Русский</item>
+    </string-array>
+    <string-array name="app_language_values" translatable="false">
+        <item></item>
+        <item>en-US</item>
+        <item>en-GB</item>
+        <item>de</item>
+        <item>es</item>
+        <item>pl</item>
+        <item>uk</item>
+        <item>ru</item>
+    </string-array>
 </resources>

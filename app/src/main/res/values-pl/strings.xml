@@ -238,13 +238,7 @@
     <string name="widget_stopped">zatrzymano</string>
     <string name="widget_not_started">nie rozpoczęto</string>
     <string name="widget_next">Następny: %s</string>
-    <string name="info_widget">Widżet pokazuje na ekranie głównym dni obecnej serii jednego wpisu. Dotknij go, aby otworzyć aplikację.
-
-Odświeża się za każdym razem, gdy aplikacja coś zapisuje (nawrót, zmianę), a poza tym mniej więcej co 30 minut – to wystarcza, bo liczba zmienia się tylko raz dziennie. Pasek wypełnia się w kierunku następnego kamienia milowego.
-
-Prywatność: widżet widzi każdy, kto widzi twój ekran główny, także gdy aplikacja jest zablokowana. Domyślnie nie pokazuje żadnej nazwy. Zamiast tego możesz pokazać nazwę wpisu albo własną etykietę, na przykład emoji zrozumiałe tylko dla ciebie.
-
-Dostępnych jest kilka rozmiarów: „Seria” (2×2) z paskiem i następnym kamieniem milowym, „Seria (mała)” (1×1) z samą liczbą, „Seria (szeroka)” (4×1) ze wszystkim w jednym wierszu oraz „Seria (ekran zewnętrzny)” na mały zewnętrzny ekran telefonów z klapką: duże białe cyfry na czarnym tle. Na Samsungu Galaxy Z Flip ten widżet znajdziesz w ustawieniach Androida w sekcji Ekran zewnętrzny → Widżety. Bez konfiguracji pokazuje twój pierwszy wpis, bez nazwy.\n\nAby śledzić kilka wpisów, dodaj kilka widżetów. Aby zmienić widżet, usuń go i dodaj ponownie (na Androidzie 12 i nowszym możesz go też przytrzymać i wybrać jego ustawienia).</string>
+    <string name="info_widget">Widżet pokazuje na ekranie głównym dni obecnej serii jednego wpisu. Dotknij go, aby otworzyć aplikację.\n\nOdświeża się za każdym razem, gdy aplikacja coś zapisuje (nawrót, zmianę), a poza tym mniej więcej co 30 minut – to wystarcza, bo liczba zmienia się tylko raz dziennie. Pasek wypełnia się w kierunku następnego kamienia milowego.\n\nPrywatność: widżet widzi każdy, kto widzi twój ekran główny, także gdy aplikacja jest zablokowana. Domyślnie nie pokazuje żadnej nazwy. Zamiast tego możesz pokazać nazwę wpisu albo własną etykietę, na przykład emoji zrozumiałe tylko dla ciebie.\n\nDostępnych jest kilka rozmiarów: „Seria” (2×2) z paskiem i następnym kamieniem milowym, „Seria (mała)” (1×1) z samą liczbą, „Seria (szeroka)” (4×1) ze wszystkim w jednym wierszu oraz „Seria (ekran zewnętrzny)” na mały zewnętrzny ekran telefonów z klapką: duże białe cyfry na czarnym tle. Na Samsungu Galaxy Z Flip ten widżet znajdziesz w ustawieniach Androida w sekcji Ekran zewnętrzny → Widżety. Bez konfiguracji pokazuje twój pierwszy wpis, bez nazwy.\n\nAby śledzić kilka wpisów, dodaj kilka widżetów. Aby zmienić widżet, usuń go i dodaj ponownie (na Androidzie 12 i nowszym możesz go też przytrzymać i wybrać jego ustawienia).</string>
     <string name="add_note_after_past_relapse">Czy chcesz zapisać, co się wydarzyło dnia %s?\nNotatka zostanie zapisana w sekcji „Codzienne notatki” z tą datą.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -395,7 +389,7 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Motyw:</b> jasny, ciemny lub zgodny z ustawieniem systemu.<br>
 <b>Material You:</b> używa kolorów twojej tapety (Android 12 i nowszy).<br>
 <b>Czysta czerń (AMOLED):</b> całkowicie czarne tło w trybie ciemnym (tylko w nowym wyglądzie). Oszczędza baterię na ekranach OLED.<br>
-<b>Język:</b> na Androidzie 13 i nowszym możesz wybrać język tylko dla tej aplikacji w ustawieniach Androida (Aplikacje → Sobriety Neo → Język). Na razie przetłumaczona jest tylko część tekstów.<br><br>
+<b>Język:</b> język tej aplikacji, niezależny od języka telefonu: angielski (USA lub Wielka Brytania), niemiecki, hiszpański, polski, ukraiński lub rosyjski. „Domyślny systemu” oznacza język telefonu. Na Androidzie 13 i nowszym ten sam wybór jest też w ustawieniach Androida (Aplikacje → Sobriety Neo → Język).<br><br>
 <b><u>Układ</u></b> (tylko w nowym wyglądzie)<br>
 <b>Zarządzaj filtrami:</b> dodawaj, zmieniaj nazwy, sortuj i usuwaj filtry liczników oraz wybieraj, jak są wypełniane.<br>
 <b>Pokazuj filtr „Wszystkie”:</b> filtr ze wszystkimi wpisami. Wyłącz go, jeśli chcesz używać tylko własnych filtrów.<br>
@@ -448,4 +442,6 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b><u>Informacje</u></b><br>
 <b>Wersja</b>, <b>Zgłoś problem</b> (otwiera stronę zgłoszeń w serwisie GitHub) i <b>Licencja</b>.
 ]]></string>
+    <string name="language">Język</string>
+    <string name="language_system">Domyślny systemu</string>
 </resources>

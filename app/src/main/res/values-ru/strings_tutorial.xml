@@ -103,7 +103,7 @@
     <string name="tutorial_looks_style_title">Дни, недели или часы</string>
     <string name="tutorial_looks_style_body">В параметрах отображения пункт «Наибольшая единица» меняет способ подсчёта серии: например, «45 дней», «6 недель и 3 дня» или «1083 часа» вместо месяцев и недель.</string>
     <string name="tutorial_topic_widget_title">Виджет на главном экране</string>
-    <string name="tutorial_topic_widget_summary">Ваша серия на главном экране — в трёх размерах.</string>
+    <string name="tutorial_topic_widget_summary">Ваша серия на главном экране — в нескольких размерах.</string>
     <string name="tutorial_widget_p1_title">Добавление виджета</string>
     <string name="tutorial_widget_p1_body">Удерживайте пустое место на главном экране, выберите «Виджеты» и найдите Sobriety Neo. Выберите размер, а затем запись, которую нужно показывать.</string>
     <string name="tutorial_widget_p2_title">Приватность по умолчанию</string>

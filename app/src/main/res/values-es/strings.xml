@@ -238,13 +238,7 @@
     <string name="widget_stopped">detenida</string>
     <string name="widget_not_started">sin empezar</string>
     <string name="widget_next">Siguiente: %s</string>
-    <string name="info_widget">El widget muestra en tu pantalla de inicio los días de la racha actual de una entrada. Tócalo para abrir la app.
-
-Se actualiza cada vez que la app guarda algo (una recaída, un cambio) y, si no, aproximadamente cada 30 minutos, lo que basta, porque el número solo cambia una vez al día. La barra se va llenando a medida que te acercas al siguiente hito.
-
-Privacidad: el widget es visible para cualquiera que vea tu pantalla de inicio, también mientras la app está bloqueada. De forma predeterminada no muestra ningún nombre. En su lugar, puedes mostrar el nombre de la entrada o una etiqueta propia, por ejemplo, un emoji que solo tú entiendas.
-
-Hay varios tamaños: «Racha» (2×2), con la barra y el siguiente hito; «Racha (mini)» (1×1), solo con el número; «Racha (horizontal)» (4×1), con todo en una fila, y «Racha (pantalla exterior)», para la pequeña pantalla exterior de los plegables de tipo concha: números grandes en blanco sobre negro. En un Samsung Galaxy Z Flip lo encontrarás en los ajustes de Android, en Pantalla de cubierta → Widgets. Si no lo configuras, muestra tu primera entrada, sin nombre.\n\nAñade varios widgets para varias entradas. Para cambiar un widget, quítalo y vuelve a añadirlo (en Android 12 y versiones posteriores también puedes mantenerlo presionado y elegir sus ajustes).</string>
+    <string name="info_widget">El widget muestra en tu pantalla de inicio los días de la racha actual de una entrada. Tócalo para abrir la app.\n\nSe actualiza cada vez que la app guarda algo (una recaída, un cambio) y, si no, aproximadamente cada 30 minutos, lo que basta, porque el número solo cambia una vez al día. La barra se va llenando a medida que te acercas al siguiente hito.\n\nPrivacidad: el widget es visible para cualquiera que vea tu pantalla de inicio, también mientras la app está bloqueada. De forma predeterminada no muestra ningún nombre. En su lugar, puedes mostrar el nombre de la entrada o una etiqueta propia, por ejemplo, un emoji que solo tú entiendas.\n\nHay varios tamaños: «Racha» (2×2), con la barra y el siguiente hito; «Racha (mini)» (1×1), solo con el número; «Racha (horizontal)» (4×1), con todo en una fila, y «Racha (pantalla exterior)», para la pequeña pantalla exterior de los plegables de tipo concha: números grandes en blanco sobre negro. En un Samsung Galaxy Z Flip lo encontrarás en los ajustes de Android, en Pantalla de cubierta → Widgets. Si no lo configuras, muestra tu primera entrada, sin nombre.\n\nAñade varios widgets para varias entradas. Para cambiar un widget, quítalo y vuelve a añadirlo (en Android 12 y versiones posteriores también puedes mantenerlo presionado y elegir sus ajustes).</string>
     <string name="add_note_after_past_relapse">¿Quieres anotar lo que pasó el día %s?\nSe guardará en «Notas diarias» con esa fecha.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -393,7 +387,7 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b>Tema:</b> claro, oscuro o según el ajuste del sistema.<br>
 <b>Material You:</b> usa los colores de tu fondo de pantalla (Android 12 y versiones posteriores).<br>
 <b>Negro puro (AMOLED):</b> fondos completamente negros en el modo oscuro (solo con el aspecto nuevo). Ahorra batería en pantallas OLED.<br>
-<b>Idioma:</b> en Android 13 y versiones posteriores puedes elegir el idioma solo para esta app en los ajustes de Android (Aplicaciones → Sobriety Neo → Idioma). Por ahora solo hay algunos textos traducidos.<br><br>
+<b>Idioma:</b> el idioma de esta app, independiente del idioma del teléfono: inglés (EE. UU. o Reino Unido), alemán, español, polaco, ucraniano o ruso. «Predeterminado del sistema» sigue el idioma del teléfono. En Android 13 y versiones posteriores, la misma opción también está en los ajustes de Android (Aplicaciones → Sobriety Neo → Idioma).<br><br>
 <b><u>Diseño</u></b> (solo con el aspecto nuevo)<br>
 <b>Gestionar filtros:</b> añade, cambia de nombre, ordena y elimina los filtros de los contadores, y elige cómo se completan.<br>
 <b>Mostrar el filtro «Todas»:</b> el filtro con todas las entradas. Desactívalo si solo quieres tus propios filtros.<br>
@@ -446,4 +440,6 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b><u>Acerca de</u></b><br>
 <b>Versión</b>, <b>Informar de un problema</b> (abre la página de incidencias en GitHub) y <b>Licencia</b>.
 ]]></string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Predeterminado del sistema</string>
 </resources>

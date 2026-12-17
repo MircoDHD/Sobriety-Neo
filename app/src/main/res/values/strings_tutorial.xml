@@ -104,7 +104,7 @@
     <string name="tutorial_looks_style_title">Days, weeks or hours</string>
     <string name="tutorial_looks_style_body">In the display options, \"Largest unit shown\" changes how your streak is counted: for example \"45 days\", \"6 weeks 3 days\" or \"1083 hours\" instead of months and weeks.</string>
     <string name="tutorial_topic_widget_title">Home screen widget</string>
-    <string name="tutorial_topic_widget_summary">See your streak on the home screen, in three sizes.</string>
+    <string name="tutorial_topic_widget_summary">See your streak on the home screen, in several sizes.</string>
     <string name="tutorial_widget_p1_title">Add a widget</string>
     <string name="tutorial_widget_p1_body">Hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo. Pick a size, then choose the entry it shows.</string>
     <string name="tutorial_widget_p2_title">Private by default</string>

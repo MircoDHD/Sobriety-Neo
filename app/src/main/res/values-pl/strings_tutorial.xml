@@ -103,7 +103,7 @@
     <string name="tutorial_looks_style_title">Dni, tygodnie czy godziny</string>
     <string name="tutorial_looks_style_body">W opcjach wyświetlania ustawienie „Największa wyświetlana jednostka” zmienia sposób liczenia serii: na przykład „45 dni”, „6 tygodni 3 dni” albo „1083 godziny” zamiast miesięcy i tygodni.</string>
     <string name="tutorial_topic_widget_title">Widżet na ekranie głównym</string>
-    <string name="tutorial_topic_widget_summary">Zobacz swoją serię na ekranie głównym, w trzech rozmiarach.</string>
+    <string name="tutorial_topic_widget_summary">Zobacz swoją serię na ekranie głównym, w kilku rozmiarach.</string>
     <string name="tutorial_widget_p1_title">Dodaj widżet</string>
     <string name="tutorial_widget_p1_body">Przytrzymaj puste miejsce na ekranie głównym, wybierz Widżety i znajdź Sobriety Neo. Wybierz rozmiar, a potem wpis, który ma być na nim pokazywany.</string>
     <string name="tutorial_widget_p2_title">Domyślnie prywatny</string>

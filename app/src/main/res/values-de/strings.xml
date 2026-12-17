@@ -240,13 +240,7 @@
     <string name="widget_not_started">noch nicht gestartet</string>
     <!-- "Nächster: 1 Monat" (the next milestone) -->
     <string name="widget_next">Nächster: %s</string>
-    <string name="info_widget">Das Widget zeigt die Tage der aktuellen Serie eines Eintrags auf deinem Startbildschirm. Tippe darauf, um die App zu öffnen.
-
-Es wird jedes Mal aktualisiert, wenn die App etwas speichert (einen Rückfall, eine Änderung), und sonst etwa alle 30 Minuten. Das reicht, weil sich die Zahl nur einmal am Tag ändert. Der Balken füllt sich bis zum nächsten Meilenstein.
-
-Datenschutz: Das Widget ist für alle sichtbar, die deinen Startbildschirm sehen, auch während die App gesperrt ist. Standardmäßig zeigt es keinen Namen. Du kannst stattdessen den Namen des Eintrags oder eine eigene Beschriftung anzeigen lassen, zum Beispiel ein Emoji, das nur du verstehst.
-
-Es gibt mehrere Größen: „Serie“ (2×2) mit Balken und nächstem Meilenstein, „Serie (klein)“ (1×1) nur mit der Zahl, „Serie (breit)“ (4×1) mit allem in einer Zeile und „Serie (Außendisplay)“ für das kleine Außendisplay von Klapp-Smartphones: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Android-Einstellungen unter Frontdisplay → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
+    <string name="info_widget">Das Widget zeigt die Tage der aktuellen Serie eines Eintrags auf deinem Startbildschirm. Tippe darauf, um die App zu öffnen.\n\nEs wird jedes Mal aktualisiert, wenn die App etwas speichert (einen Rückfall, eine Änderung), und sonst etwa alle 30 Minuten. Das reicht, weil sich die Zahl nur einmal am Tag ändert. Der Balken füllt sich bis zum nächsten Meilenstein.\n\nDatenschutz: Das Widget ist für alle sichtbar, die deinen Startbildschirm sehen, auch während die App gesperrt ist. Standardmäßig zeigt es keinen Namen. Du kannst stattdessen den Namen des Eintrags oder eine eigene Beschriftung anzeigen lassen, zum Beispiel ein Emoji, das nur du verstehst.\n\nEs gibt mehrere Größen: „Serie“ (2×2) mit Balken und nächstem Meilenstein, „Serie (klein)“ (1×1) nur mit der Zahl, „Serie (breit)“ (4×1) mit allem in einer Zeile und „Serie (Außendisplay)“ für das kleine Außendisplay von Klapp-Smartphones: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Android-Einstellungen unter Frontdisplay → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
     <string name="add_note_after_past_relapse">Möchtest du aufschreiben, was am %s passiert ist?\nDie Notiz wird unter „Tagesnotizen“ mit diesem Datum gespeichert.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
@@ -397,7 +391,7 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Design:</b> hell, dunkel oder wie in den Systemeinstellungen.<br>
 <b>Material You:</b> verwendet die Farben deines Hintergrunds (ab Android 12).<br>
 <b>Echtes Schwarz (AMOLED):</b> rein schwarze Hintergründe im dunklen Design (nur neue Oberfläche). Spart Akku bei OLED-Displays.<br>
-<b>Sprache:</b> Ab Android 13 kannst du in den Android-Einstellungen eine eigene Sprache nur für diese App wählen (Apps → Sobriety Neo → Sprache). Bisher sind nur einige Texte übersetzt.<br><br>
+<b>Sprache:</b> die Sprache dieser App, unabhängig von der Sprache des Handys: Englisch (USA oder Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch oder Russisch. „Systemstandard“ folgt dem Handy. Ab Android 13 findest du dieselbe Auswahl auch in den Android-Einstellungen (Apps → Sobriety Neo → Sprache).<br><br>
 <b><u>Anordnung</u></b> (nur neue Oberfläche)<br>
 <b>Filter verwalten:</b> Filter für die Zähler hinzufügen, umbenennen, sortieren und löschen und festlegen, wie sie befüllt werden.<br>
 <b>Filter „Alle“ anzeigen:</b> der Filter mit allen Einträgen. Schalte ihn aus, wenn du nur deine eigenen Filter möchtest.<br>
@@ -450,4 +444,6 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b><u>Über die App</u></b><br>
 <b>Version</b>, <b>Problem melden</b> (öffnet die Seite für Problemmeldungen auf GitHub) und <b>Lizenz</b>.
 ]]></string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemstandard</string>
 </resources>

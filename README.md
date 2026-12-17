@@ -104,9 +104,10 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
 ### Stage 5.1: Even more features
 
 **Coming next**
-- Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
+- ✅ Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
   derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
-- Automatic local backups
+- ✅ Automatic local backups: at night, while charging and with the screen off (all adjustable),
+  encrypted with your password
 
 **Coming soon**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold

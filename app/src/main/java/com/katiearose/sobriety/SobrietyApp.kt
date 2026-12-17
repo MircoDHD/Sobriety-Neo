@@ -37,6 +37,8 @@ class SobrietyApp : Application() {
         if (MilestoneNotifier.isEnabled(this)) MilestoneNotifier.check(this)
         // Same for the daily check-in reminder (also after a restore of a backup).
         if (CheckInReminder.isEnabled(this)) CheckInReminder.reschedule(this)
+        // And for automatic backups (the alarm also runs while the app process is started for it).
+        if (com.katiearose.sobriety.backup.AutoBackup.isEnabled(this)) com.katiearose.sobriety.backup.AutoBackup.reschedule(this)
 
         // Record crashes, then let Android handle them as usual.
         val previous = Thread.getDefaultUncaughtExceptionHandler()

@@ -144,6 +144,22 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 30 minutes. Days and progress come from `currentAttemptElapsed()` / `streakProgressPerMille()` in
 `utils/TimeFormat.kt`, the same helpers the neo cards use.
 
+## Backups: password-protected export and automatic local backups
+
+- `shared/.../BackupCrypto.kt` (androidMain): encrypted file format, a JSON envelope
+  `{"sobrietyNeoEncrypted":1, cipher, kdf, iterations, salt, iv, data}` with AES-256-GCM, PBKDF2-HMAC-SHA256
+  (600,000 iterations for new files, 100,000 to 10,000,000 accepted), header as AAD. Tests in
+  `shared/src/androidHostTest`. `CacheHandler.writeExport / readImportText / parseImport` use it.
+- `utils/BackupDialogs.kt`: password dialogs (CharArray, autofill off, secured) and `runWithProgress`
+  (background thread for the slow key derivation).
+- `backup/AutoBackup.kt`: settings keys, inexact `setAndAllowWhileIdle` alarm (`AutoBackupReceiver`, goAsync),
+  conditions (charging, screen off), the backup itself (Storage Access Framework tree URI, file names
+  `sobriety-neo[-classic]-backup-<time>.json`, retention), the derived key wrapped by an AndroidKeyStore AES key
+  (no user authentication, so it works at night). State and secret live in the preference files
+  `auto_backup_state` / `auto_backup_secret`, both excluded from Android backups. Timing is the pure
+  `shared/.../AutoBackupSchedule.kt` (due with a 3 hour tolerance, night window over midnight), tested in
+  commonTest. `SystemEventsReceiver` sets the alarm again after a reboot or clock change.
+
 ## Wait timer notification
 
 `notifications/WaitTimerNotification.kt`: while the 15 minute timer of `HelpNowFragment` runs, an ongoing

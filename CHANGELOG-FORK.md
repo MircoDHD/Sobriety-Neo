@@ -6,6 +6,19 @@ Newest entries first.
 
 ## Next version (not released yet)
 
+### Added
+- **Password-protected export (both variants):** an export can be encrypted with a password of
+  at least 8 characters: AES-256-GCM, key from PBKDF2-HMAC-SHA256 with 600,000 iterations,
+  random salt and IV, header authenticated. Import recognises encrypted files and asks for the
+  password; old plain files are read as before (`shared/.../BackupCrypto.kt`, tested).
+- **Automatic local backups (both variants, off by default):** copies of the data in a folder the
+  user picks, by default encrypted. Every day / 2 / 3 days / week; by default only at night
+  (23:00-06:00), while charging and with the screen off. While a backup is due, the app checks
+  every 15 / 30 / 60 minutes whether the conditions are met, so irregular bedtimes still get a
+  backup. Keeps the newest 3 / 5 / 10 / 20 files. The derived key is stored wrapped by the
+  Android Keystore and excluded from Android backups (`backup/AutoBackup.kt`,
+  `shared/.../AutoBackupSchedule.kt`, tested).
+
 ### Fixed
 - **Sections switched while scrolling (Sobriety Neo):** scrolling up or down with a slight
   sideways drift often moved to the next section. A sideways swipe now has to be clearly sideways

@@ -394,6 +394,100 @@
                 app:iconSpaceReserved="false" />
 
         </PreferenceCategory>
+
+        <!-- Automatic local backups (backup/AutoBackup.kt), set up in Settings.setUpAutoBackup(). -->
+        <PreferenceCategory app:title="@string/auto_backup_category"
+            app:iconSpaceReserved="false">
+
+            <SwitchPreferenceCompat
+                app:key="auto_backup"
+                app:defaultValue="false"
+                app:title="@string/auto_backup"
+                app:summary="@string/auto_backup_summary"
+                app:iconSpaceReserved="false" />
+
+            <Preference
+                app:key="auto_backup_now"
+                app:title="@string/auto_backup_now"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <Preference
+                app:key="auto_backup_folder"
+                app:title="@string/auto_backup_folder"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <Preference
+                app:key="auto_backup_password"
+                app:title="@string/auto_backup_password"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <ListPreference
+                app:key="auto_backup_frequency"
+                app:defaultValue="1"
+                app:title="@string/auto_backup_frequency"
+                app:entries="@array/auto_backup_frequency_entries"
+                app:entryValues="@array/auto_backup_frequency_values"
+                app:useSimpleSummaryProvider="true"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <SwitchPreferenceCompat
+                app:key="auto_backup_night_only"
+                app:defaultValue="true"
+                app:title="@string/auto_backup_night_only"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <Preference
+                app:key="auto_backup_night_from"
+                app:title="@string/auto_backup_night_from"
+                app:dependency="auto_backup_night_only"
+                app:iconSpaceReserved="false" />
+
+            <Preference
+                app:key="auto_backup_night_to"
+                app:title="@string/auto_backup_night_to"
+                app:dependency="auto_backup_night_only"
+                app:iconSpaceReserved="false" />
+
+            <SwitchPreferenceCompat
+                app:key="auto_backup_charging"
+                app:defaultValue="true"
+                app:title="@string/auto_backup_charging"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <SwitchPreferenceCompat
+                app:key="auto_backup_screen_off"
+                app:defaultValue="true"
+                app:title="@string/auto_backup_screen_off"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <ListPreference
+                app:key="auto_backup_check_interval"
+                app:defaultValue="30"
+                app:title="@string/auto_backup_check_interval"
+                app:entries="@array/auto_backup_check_interval_entries"
+                app:entryValues="@array/auto_backup_check_interval_values"
+                app:useSimpleSummaryProvider="true"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <ListPreference
+                app:key="auto_backup_keep"
+                app:defaultValue="10"
+                app:title="@string/auto_backup_keep"
+                app:entries="@array/auto_backup_keep_entries"
+                app:entryValues="@array/auto_backup_keep_values"
+                app:useSimpleSummaryProvider="true"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+        </PreferenceCategory>
     </PreferenceScreen>
 
     <PreferenceScreen

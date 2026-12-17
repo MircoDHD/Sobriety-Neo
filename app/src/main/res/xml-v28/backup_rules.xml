@@ -25,4 +25,8 @@
     <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
     <include domain="database" path="." requireFlags="deviceToDeviceTransfer" />
     <exclude domain="sharedpref" path="app_lock.xml" />
+    <!-- Automatic backups: the stored key only works with this phone's Keystore, the folder
+         access only on this phone. -->
+    <exclude domain="sharedpref" path="auto_backup_secret.xml" />
+    <exclude domain="sharedpref" path="auto_backup_state.xml" />
 </full-backup-content>

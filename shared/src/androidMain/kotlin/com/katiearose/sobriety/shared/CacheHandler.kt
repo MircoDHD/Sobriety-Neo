@@ -120,6 +120,55 @@ class CacheHandler(val context: Context) {
         }
     }
 
+    /** The export JSON of [addictions] (the same text as the cache file and a plain export). */
+    fun exportText(addictions: List<Addiction>): String =
+        JsonSerializer.encodeToString(listSerializer, addictions)
+
+    /**
+     * Writes an export to [output], encrypted with [password] when it is not null (see
+     * [BackupCrypto]). Slow with a password (the key derivation takes about a second), so call
+     * it off the main thread. Shows no message; the caller does.
+     *
+     * @throws Exception if the file could not be written
+     */
+    fun writeExport(addictions: List<Addiction>, output: Uri, password: CharArray?) {
+        val json = exportText(addictions)
+        val text = if (password == null) json else BackupCrypto.encrypt(json.toByteArray(Charsets.UTF_8), password)
+        // Mode "wt" = write and truncate (see exportData).
+        val stream = context.contentResolver.openOutputStream(output, "wt")
+            ?: throw FileNotFoundException("No output stream for $output")
+        stream.bufferedWriter(Charsets.UTF_8).use { it.write(text) }
+    }
+
+    /**
+     * Reads the text of a file the user picked for import. Check it with
+     * [BackupCrypto.isEncrypted] and turn it into entries with [parseImport].
+     *
+     * @throws Exception if the file can not be read
+     */
+    fun readImportText(input: Uri): String {
+        val stream = context.contentResolver.openInputStream(input)
+            ?: throw FileNotFoundException("No input stream for $input")
+        return stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
+
+    /**
+     * Turns the text of an import file into entries; [password] is needed for encrypted files.
+     * Slow for encrypted files, so call it off the main thread.
+     *
+     * @throws BackupCrypto.WrongPasswordException if the password is wrong or the file changed
+     * @throws Exception if the content is not valid data
+     */
+    fun parseImport(text: String, password: CharArray?): List<Addiction> {
+        val json = if (BackupCrypto.isEncrypted(text)) {
+            requireNotNull(password) { "Password needed" }
+            String(BackupCrypto.decrypt(text, password), Charsets.UTF_8)
+        } else {
+            text
+        }
+        return JsonSerializer.decodeFromString(listSerializer, json)
+    }
+
     /**
      * Reads data from a file the user picked and hands the result to [resultConsumer].
      * A file with invalid content is rejected with a message instead of crashing the app.

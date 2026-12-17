@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Password-protected export / import and automatic local backups (both variants). -->
+<resources>
+    <!-- Password dialogs -->
+    <string name="backup_password">Password</string>
+    <string name="backup_password_repeat">Repeat password</string>
+    <string name="backup_password_use">Use password</string>
+    <string name="backup_without_password">Without password</string>
+    <string name="backup_password_too_short">At least %d characters</string>
+    <string name="backup_password_mismatch">The passwords do not match</string>
+    <string name="backup_password_wrong">Wrong password</string>
+    <string name="backup_export_password_title">Protect with a password?</string>
+    <string name="backup_export_password_text">The file is encrypted with your password (AES-256). Without it, nobody can read the file, not even you: there is no way to recover a forgotten password. A long passphrase of several words is best.</string>
+    <string name="backup_import_password_title">Encrypted file</string>
+    <string name="backup_import_password_text">This file is protected with a password. Enter it to import the data.</string>
+    <string name="backup_working">Please wait…</string>
+    <string name="backup_encrypting">Encrypting…</string>
+    <string name="backup_decrypting">Checking the password…</string>
+    <string name="data_exported">Data exported</string>
+    <string name="backup_export_failed">Could not export the data</string>
+    <string name="backup_import_failed">Could not import this file</string>
+
+    <!-- Automatic backups -->
+    <string name="auto_backup_category">Automatic backup</string>
+    <string name="auto_backup">Automatic backups</string>
+    <string name="auto_backup_summary">Saves a copy of your data into a folder on this phone</string>
+    <string name="auto_backup_now">Back up now</string>
+    <string name="auto_backup_folder">Folder</string>
+    <string name="auto_backup_folder_none">No folder chosen</string>
+    <string name="auto_backup_folder_lost">No access to the folder any more. Tap to choose it again.</string>
+    <string name="auto_backup_password">Password</string>
+    <string name="auto_backup_password_on">Backups are encrypted with your password. Tap to change.</string>
+    <string name="auto_backup_password_off">Backups are not encrypted. Tap to set a password.</string>
+    <string name="auto_backup_password_lost">The stored key is gone (for example after moving to a new phone). Tap to set the password again.</string>
+    <string name="auto_backup_password_not_set">Asked when you turn on automatic backups</string>
+    <string name="auto_backup_password_title">Password for backups</string>
+    <string name="auto_backup_password_text">Automatic backups are encrypted with this password (AES-256). You need it to import a backup; it can not be recovered. The app keeps only a key made from it, locked by this phone\'s secure key store.</string>
+    <string name="auto_backup_frequency">How often</string>
+    <string name="auto_backup_night_only">Only at night</string>
+    <string name="auto_backup_night_from">Night starts</string>
+    <string name="auto_backup_night_to">Night ends</string>
+    <string name="auto_backup_charging">Only while charging</string>
+    <string name="auto_backup_screen_off">Only while the screen is off</string>
+    <string name="auto_backup_check_interval">Check every</string>
+    <string name="auto_backup_keep">Keep the newest</string>
+    <string name="auto_backup_choose_folder">Choose the folder for the backups</string>
+    <string name="auto_backup_last">Last backup: %s</string>
+    <string name="auto_backup_never">No backup yet</string>
+    <string name="auto_backup_last_problem">Last attempt failed: %s</string>
+    <string name="auto_backup_problem_folder">no access to the folder</string>
+    <string name="auto_backup_problem_key">password key missing, set the password again</string>
+    <string name="auto_backup_problem_write">the file could not be written</string>
+    <string name="auto_backup_done">Backup saved</string>
+    <string name="auto_backup_nothing">There is no data to back up yet</string>
+    <string name="auto_backup_failed">Backup failed</string>
+
+    <string-array name="auto_backup_frequency_entries">
+        <item>Every day</item>
+        <item>Every 2 days</item>
+        <item>Every 3 days</item>
+        <item>Every week</item>
+    </string-array>
+    <string-array name="auto_backup_frequency_values" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="auto_backup_check_interval_entries">
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+    </string-array>
+    <string-array name="auto_backup_check_interval_values" translatable="false">
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+    <string-array name="auto_backup_keep_entries">
+        <item>3 backups</item>
+        <item>5 backups</item>
+        <item>10 backups</item>
+        <item>20 backups</item>
+    </string-array>
+    <string-array name="auto_backup_keep_values" translatable="false">
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+    </string-array>
+</resources>

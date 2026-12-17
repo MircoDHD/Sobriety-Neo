@@ -33,6 +33,12 @@ import com.katiearose.sobriety.BuildConfig
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.BackupCrypto
+import com.katiearose.sobriety.backup.AutoBackup
+import android.provider.DocumentsContract
+import com.katiearose.sobriety.utils.askBackupPassword
+import com.katiearose.sobriety.utils.askNewBackupPassword
+import com.katiearose.sobriety.utils.runWithProgress
 import com.katiearose.sobriety.utils.MAX_AVERAGE_ATTEMPTS_WINDOW
 import com.katiearose.sobriety.utils.applyThemes
 import com.katiearose.sobriety.utils.animationsEnabled
@@ -133,6 +139,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
         }
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            exportWantsPassword = savedInstanceState?.getBoolean(STATE_EXPORT_WANTS_PASSWORD) ?: false
             // rootKey: null for the main page, or the key of a group page (Sobriety Neo). Each page
             // only contains its own settings, so every lookup below may find nothing.
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
@@ -161,34 +168,8 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
 
             findPreference<EditTextPreference>("average_attempts_window")?.let { setUpAttemptsWindow(it) }
 
-            // Export: the system file picker asks where to save, then everything is written there.
-            val getExport = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
-                if (uri != null) {
-                    cacheHandler.exportData(Main.addictions, uri)
-                }
-            }
-            findPreference<Preference>("data_export")?.setOnPreferenceClickListener {
-                getExport.launch("sobriety_data.json")
-                true
-            }
-
-            // Import: the file is added to the existing data (nothing is replaced). On success
-            // the screen closes and tells the main screen to sort and save the new list.
-            val getImport = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-                if (uri != null) {
-                    val success = cacheHandler.importData(uri) { imported -> addImported(imported) }
-                    if (success) {
-                        val intent = Intent()
-                            .putExtra("import", true)
-                        requireActivity().setResult(Activity.RESULT_OK, intent)
-                        requireActivity().finish()
-                    }
-                }
-            }
-            findPreference<Preference>("data_import")?.setOnPreferenceClickListener {
-                getImport.launch(arrayOf<String>("application/json"))
-                true
-            }
+            setUpExportImport()
+            setUpAutoBackup()
 
             setUpAppLock()
             setUpScreenShareProtection()
@@ -408,6 +389,334 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                 DiagnosticsLog.event("screen_share_protection", "on" to (newValue as Boolean))
                 true
             }
+        }
+
+        // --- Export and import ---------------------------------------------------------------
+
+        /** Password chosen for the export that waits for the file picker; wiped after use. */
+        private var pendingExportPassword: CharArray? = null
+
+        /**
+         * True while an export with password waits for the file picker. Unlike the password it
+         * survives a rotation or a restart of the screen: then the password is asked again,
+         * instead of silently writing the file without encryption.
+         */
+        private var exportWantsPassword = false
+
+        override fun onSaveInstanceState(outState: Bundle) {
+            super.onSaveInstanceState(outState)
+            outState.putBoolean(STATE_EXPORT_WANTS_PASSWORD, exportWantsPassword)
+        }
+
+        private val getExport = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
+            val password = pendingExportPassword
+            pendingExportPassword = null
+            val wantsPassword = exportWantsPassword
+            exportWantsPassword = false
+            if (uri == null) {
+                password?.fill('\u0000')
+                return@registerForActivityResult
+            }
+            if (password == null && wantsPassword) {
+                // The password was lost with the old screen: ask again, never write it unencrypted.
+                askNewBackupPassword(R.string.backup_export_password_title, R.string.backup_export_password_text, allowWithout = false) { again ->
+                    writeExport(uri, again)
+                }
+                return@registerForActivityResult
+            }
+            writeExport(uri, password)
+        }
+
+        /** Writes the export in the background (slow with a password) and reports the result. */
+        private fun writeExport(uri: Uri, password: CharArray?) {
+            // Copy the list on the main thread; the slow part (key derivation) runs in the background.
+            val snapshot = Main.addictions.toList()
+            runWithProgress(if (password != null) R.string.backup_encrypting else R.string.backup_working, {
+                try {
+                    cacheHandler.writeExport(snapshot, uri, password)
+                } finally {
+                    password?.fill('\u0000')
+                }
+            }) { result ->
+                Toast.makeText(
+                    requireContext(),
+                    if (result.isSuccess) R.string.data_exported else R.string.backup_export_failed,
+                    Toast.LENGTH_SHORT
+                ).show()
+                DiagnosticsLog.event("data_export", "ok" to result.isSuccess, "encrypted" to (password != null))
+            }
+        }
+
+        private val getImport = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
+            runWithProgress(R.string.backup_working, {
+                val text = cacheHandler.readImportText(uri)
+                // Plain files are read right away; encrypted ones need the password first.
+                if (BackupCrypto.isEncrypted(text)) ImportStep.NeedsPassword(text)
+                else ImportStep.Done(cacheHandler.parseImport(text, null))
+            }) { result ->
+                when (val step = result.getOrNull()) {
+                    is ImportStep.Done -> finishImport(step.addictions)
+                    is ImportStep.NeedsPassword -> askImportPassword(step.text, wrongBefore = false)
+                    null -> Toast.makeText(requireContext(), R.string.backup_import_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        /** Result of reading an import file. */
+        private sealed class ImportStep {
+            class Done(val addictions: List<Addiction>) : ImportStep()
+            class NeedsPassword(val text: String) : ImportStep()
+        }
+
+        /**
+         * Export asks first whether the file should be protected with a password (recommended:
+         * the file leaves the app and may end up in a cloud folder or a chat), then where to save.
+         * Import reads plain and encrypted files; for encrypted ones it asks for the password.
+         */
+        private fun setUpExportImport() {
+            findPreference<Preference>("data_export")?.setOnPreferenceClickListener {
+                askNewBackupPassword(R.string.backup_export_password_title, R.string.backup_export_password_text, allowWithout = true) { password ->
+                    pendingExportPassword = password
+                    exportWantsPassword = password != null
+                    getExport.launch(if (password != null) "sobriety_data_encrypted.json" else "sobriety_data.json")
+                }
+                true
+            }
+            findPreference<Preference>("data_import")?.setOnPreferenceClickListener {
+                getImport.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
+                true
+            }
+        }
+
+        private fun askImportPassword(text: String, wrongBefore: Boolean) {
+            askBackupPassword(wrongBefore) { password ->
+                runWithProgress(R.string.backup_decrypting, {
+                    try {
+                        cacheHandler.parseImport(text, password)
+                    } finally {
+                        password.fill('\u0000')
+                    }
+                }) { result ->
+                    val error = result.exceptionOrNull()
+                    when {
+                        error == null -> finishImport(result.getOrThrow())
+                        error is BackupCrypto.WrongPasswordException -> askImportPassword(text, wrongBefore = true)
+                        else -> Toast.makeText(requireContext(), R.string.backup_import_failed, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+
+        /** Adds the imported entries; the screen closes and the main screen sorts and saves them. */
+        private fun finishImport(imported: List<Addiction>) {
+            addImported(imported)
+            requireActivity().setResult(Activity.RESULT_OK, Intent().putExtra("import", true))
+            requireActivity().finish()
+        }
+
+        // --- Automatic backups (backup/AutoBackup.kt) -------------------------------------------
+
+        /** True while switching the backups on waits for the folder picker. */
+        private var enablingAutoBackup = false
+
+        private val pickBackupFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree: Uri? ->
+            val enabling = enablingAutoBackup
+            enablingAutoBackup = false
+            if (tree == null) return@registerForActivityResult
+            try {
+                AutoBackup.setFolder(requireContext(), tree)
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), R.string.auto_backup_folder_lost, Toast.LENGTH_LONG).show()
+                return@registerForActivityResult
+            }
+            refreshAutoBackup()
+            // Switching on: the password is the next step, then the switch turns on.
+            if (enabling) chooseAutoBackupPassword { turnOnAutoBackup() }
+            else AutoBackup.reschedule(requireContext())
+        }
+
+        private val TAG_BACKUP_TIME = "auto_backup_time"
+        private val STATE_EXPORT_WANTS_PASSWORD = "export_wants_password"
+
+        /**
+         * Settings → Data → Automatic backup. Switching on asks for the folder and the password
+         * first; the other options take effect at once (the alarm is set again after each change).
+         */
+        private fun setUpAutoBackup() {
+            val switch = findPreference<SwitchPreferenceCompat>(AutoBackup.PREF_ENABLED) ?: return
+            // A time picker brought back after a rotation lost its callback: close it.
+            (parentFragmentManager.findFragmentByTag(TAG_BACKUP_TIME) as? androidx.fragment.app.DialogFragment)
+                ?.dismissAllowingStateLoss()
+            switch.setOnPreferenceChangeListener { _, newValue ->
+                if (newValue as Boolean) {
+                    if (AutoBackup.hasFolderAccess(requireContext())) {
+                        chooseAutoBackupPassword { turnOnAutoBackup() }
+                    } else {
+                        enablingAutoBackup = true
+                        Toast.makeText(requireContext(), R.string.auto_backup_choose_folder, Toast.LENGTH_LONG).show()
+                        pickBackupFolder.launch(AutoBackup.folder(requireContext()))
+                    }
+                    false // turned on by turnOnAutoBackup() once everything is set
+                } else {
+                    view?.post { context?.let { AutoBackup.reschedule(it) } }
+                    DiagnosticsLog.event("auto_backup_on", "on" to false)
+                    true
+                }
+            }
+            findPreference<Preference>(AutoBackup.PREF_FOLDER)?.setOnPreferenceClickListener {
+                enablingAutoBackup = false
+                pickBackupFolder.launch(AutoBackup.folder(requireContext()))
+                true
+            }
+            findPreference<Preference>(AutoBackup.PREF_PASSWORD)?.setOnPreferenceClickListener {
+                chooseAutoBackupPassword { refreshAutoBackup() }
+                true
+            }
+            findPreference<Preference>(AutoBackup.PREF_NOW)?.setOnPreferenceClickListener {
+                val app = requireContext().applicationContext
+                runWithProgress(R.string.backup_working, { AutoBackup.run(app) }) { result ->
+                    val message = when (result.getOrNull()) {
+                        AutoBackup.Result.OK -> R.string.auto_backup_done
+                        AutoBackup.Result.NO_DATA -> R.string.auto_backup_nothing
+                        else -> R.string.auto_backup_failed
+                    }
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                    refreshAutoBackup()
+                    AutoBackup.reschedule(requireContext())
+                }
+                true
+            }
+            for (key in listOf(
+                AutoBackup.PREF_FREQUENCY, AutoBackup.PREF_NIGHT_ONLY, AutoBackup.PREF_CHARGING,
+                AutoBackup.PREF_SCREEN_OFF, AutoBackup.PREF_CHECK_INTERVAL, AutoBackup.PREF_KEEP
+            )) {
+                findPreference<Preference>(key)?.setOnPreferenceChangeListener { _, _ ->
+                    // The new value is stored after this listener returns.
+                    view?.post { context?.let { AutoBackup.reschedule(it) } }
+                    true
+                }
+            }
+            setUpBackupTime(AutoBackup.PREF_NIGHT_FROM, R.string.auto_backup_night_from) { AutoBackup.nightFrom(it) }
+            setUpBackupTime(AutoBackup.PREF_NIGHT_TO, R.string.auto_backup_night_to) { AutoBackup.nightTo(it) }
+            refreshAutoBackup()
+        }
+
+        private fun turnOnAutoBackup() {
+            findPreference<SwitchPreferenceCompat>(AutoBackup.PREF_ENABLED)?.isChecked = true
+            refreshAutoBackup()
+            AutoBackup.reschedule(requireContext())
+            DiagnosticsLog.event("auto_backup_on", "on" to true, "encrypted" to AutoBackup.isEncrypted(requireContext()))
+        }
+
+        /**
+         * Asks for the backup password (or "without password") and stores the derived key;
+         * [then] runs after it was stored. Cancel keeps everything as it was.
+         */
+        private fun chooseAutoBackupPassword(then: () -> Unit) {
+            askNewBackupPassword(R.string.auto_backup_password_title, R.string.auto_backup_password_text, allowWithout = true) { password ->
+                if (password == null) {
+                    AutoBackup.setKey(requireContext(), null)
+                    then()
+                    return@askNewBackupPassword
+                }
+                val app = requireContext().applicationContext
+                runWithProgress(R.string.backup_encrypting, {
+                    try {
+                        AutoBackup.setKey(app, BackupCrypto.deriveNewKey(password))
+                    } finally {
+                        password.fill('\u0000')
+                    }
+                }) { result ->
+                    if (result.isSuccess) then()
+                    else Toast.makeText(requireContext(), R.string.auto_backup_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        /** A time of day setting (minutes after midnight) with a time picker. */
+        private fun setUpBackupTime(key: String, title: Int, current: (android.content.Context) -> Int) {
+            val pref = findPreference<Preference>(key) ?: return
+            pref.summary = formatMinutes(current(requireContext()))
+            pref.setOnPreferenceClickListener {
+                if (parentFragmentManager.isStateSaved) return@setOnPreferenceClickListener true
+                val minutes = current(requireContext())
+                val picker = com.google.android.material.timepicker.MaterialTimePicker.Builder()
+                    .setTitleText(title)
+                    .setTimeFormat(
+                        if (android.text.format.DateFormat.is24HourFormat(requireContext()))
+                            com.google.android.material.timepicker.TimeFormat.CLOCK_24H
+                        else com.google.android.material.timepicker.TimeFormat.CLOCK_12H
+                    )
+                    .setHour(minutes / 60)
+                    .setMinute(minutes % 60)
+                    .build()
+                picker.addOnPositiveButtonClickListener {
+                    val ctx = context ?: return@addOnPositiveButtonClickListener
+                    ctx.getSharedPref().edit().putInt(key, picker.hour * 60 + picker.minute).apply()
+                    pref.summary = formatMinutes(picker.hour * 60 + picker.minute)
+                    AutoBackup.reschedule(ctx)
+                }
+                picker.show(parentFragmentManager, TAG_BACKUP_TIME)
+                true
+            }
+        }
+
+        /** A time of day in the phone's 12 / 24 hour format (fixed day: no daylight saving shift). */
+        private fun formatMinutes(minutes: Int): String =
+            android.text.format.DateFormat.getTimeFormat(requireContext()).format(
+                java.util.GregorianCalendar(2000, java.util.Calendar.JANUARY, 15, minutes / 60, minutes % 60).time
+            )
+
+        /** Updates the summaries: folder, password state and the last backup. */
+        private fun refreshAutoBackup() {
+            val ctx = context ?: return
+            findPreference<Preference>(AutoBackup.PREF_FOLDER)?.summary = when {
+                AutoBackup.folder(ctx) == null -> getString(R.string.auto_backup_folder_none)
+                !AutoBackup.hasFolderAccess(ctx) -> getString(R.string.auto_backup_folder_lost)
+                else -> folderName(AutoBackup.folder(ctx)!!)
+            }
+            findPreference<Preference>(AutoBackup.PREF_PASSWORD)?.summary = getString(
+                when {
+                    !AutoBackup.isEnabled(ctx) && !AutoBackup.hasKey(ctx) && AutoBackup.isEncrypted(ctx) ->
+                        R.string.auto_backup_password_not_set
+                    !AutoBackup.isEncrypted(ctx) -> R.string.auto_backup_password_off
+                    AutoBackup.hasKey(ctx) -> R.string.auto_backup_password_on
+                    else -> R.string.auto_backup_password_lost
+                }
+            )
+            val last = AutoBackup.lastSuccess(ctx)
+            val lastText = if (last > 0L) {
+                getString(R.string.auto_backup_last, android.text.format.DateUtils.formatDateTime(
+                    ctx, last,
+                    android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME
+                ))
+            } else getString(R.string.auto_backup_never)
+            val problem = when (AutoBackup.lastResult(ctx)) {
+                AutoBackup.Result.NO_FOLDER -> R.string.auto_backup_problem_folder
+                AutoBackup.Result.KEY_LOST -> R.string.auto_backup_problem_key
+                AutoBackup.Result.WRITE_FAILED -> R.string.auto_backup_problem_write
+                else -> null
+            }
+            findPreference<Preference>(AutoBackup.PREF_NOW)?.summary =
+                if (problem != null && AutoBackup.lastAttempt(ctx) > last) {
+                    lastText + "\n" + getString(R.string.auto_backup_last_problem, getString(problem))
+                } else lastText
+        }
+
+        /** The visible name of the chosen folder (falls back to the last part of its address). */
+        private fun folderName(tree: Uri): String = try {
+            val doc = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+            requireContext().contentResolver.query(doc, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        } catch (e: Exception) {
+            null
+        } ?: tree.lastPathSegment.orEmpty()
+
+        override fun onResume() {
+            super.onResume()
+            // A backup may have run in the background meanwhile.
+            refreshAutoBackup()
         }
 
         /** Dialog for a new PIN, entered twice; [onSaved] runs after it was stored. */

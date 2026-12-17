@@ -186,6 +186,10 @@
         <receiver
             android:name=".notifications.CheckInReminderReceiver"
             android:exported="false" />
+        <!-- Automatic local backups (backup/AutoBackup.kt): the app's own inexact alarm. -->
+        <receiver
+            android:name=".backup.AutoBackupReceiver"
+            android:exported="false" />
         <receiver
             android:name=".notifications.SystemEventsReceiver"
             android:exported="false">

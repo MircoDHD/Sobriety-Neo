@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Примеры текстов предпросмотра для виджетов Material You на главном экране (Sobriety Neo). -->
+<resources>
+    <string name="widget_preview_label">Ваша запись</string>
+    <string name="widget_preview_next">Далее: 1 месяц</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексты ежедневной отметки (Sobriety Neo), см. activities/DailyNotes.kt и shared/CheckIns.kt. -->
+<resources>
+    <string name="check_in_title">Ежедневная отметка</string>
+    <string name="check_in_now">Отметиться сейчас</string>
+    <string name="check_in_today_done">Сегодня: %s</string>
+    <string name="check_in_today_open">Как ваши дела сегодня? Достаточно настроения и короткой заметки.</string>
+    <string name="check_in_mood_question">Как вы себя чувствуете?</string>
+    <string name="check_in_empty">Выберите настроение или напишите заметку.</string>
+    <string name="check_in_average">Среднее настроение за 7 дней: %1$s из %2$d</string>
+    <string name="check_in_streak">Отметок подряд: %d</string>
+    <string name="check_in_delete_confirm">Удалить отметку за %s (настроение и заметку)?</string>
+    <string name="check_in_mood_line">Настроение: %s</string>
+
+    <string name="check_in_write_note">Написать заметку</string>
+    <string name="check_in_history">Все дни</string>
+    <string name="check_in_stats_line">Отметок подряд: %1$d · среднее: %2$s из %3$d</string>
+    <string name="check_in_question_with_mood">Как вы себя чувствуете сегодня? %s</string>
+    <string name="check_in_question_open">Как вы себя чувствуете сегодня?</string>
+    <string name="check_in_saved">Отметка за сегодня сохранена.</string>
+    <string name="info_section_check_in">Ваша ежедневная отметка для каждой записи: нажмите на смайлик, чтобы сразу сохранить сегодняшнее настроение, и нажмите ещё раз, чтобы убрать его.\n\nКнопка «Написать заметку» добавляет заметку за сегодня, а «Все дни» показывает все отметки для этой записи вместе с заметками.\n\nПод смайликами указано, сколько дней подряд вы отмечались, и ваше среднее настроение за последние 7 дней. При желании в настройках можно включить ежедневное напоминание.</string>
+
+    <!-- Напоминание (Настройки → Уведомления) -->
+    <string name="check_in_reminder">Напоминание о ежедневной отметке</string>
+    <string name="check_in_reminder_summary">Напоминание раз в день, если вы ещё не отметились</string>
+    <string name="check_in_reminder_time">Время напоминания</string>
+    <string name="check_in_reminder_text">Как прошёл ваш день? Уделите минутку, чтобы отметиться.</string>
+
+    <!-- Настроение от 1 до 5 -->
+    <string name="mood_1">Очень плохо</string>
+    <string name="mood_2">Плохо</string>
+    <string name="mood_3">Нормально</string>
+    <string name="mood_4">Хорошо</string>
+    <string name="mood_5">Очень хорошо</string>
+</resources>

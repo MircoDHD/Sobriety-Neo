@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексти щоденної відмітки (Sobriety Neo), див. activities/DailyNotes.kt і shared/CheckIns.kt. -->
+<resources>
+    <string name="check_in_title">Щоденна відмітка</string>
+    <string name="check_in_now">Відмітитися зараз</string>
+    <string name="check_in_today_done">Сьогодні: %s</string>
+    <string name="check_in_today_open">Як ви сьогодні? Достатньо вибрати настрій і додати коротку нотатку.</string>
+    <string name="check_in_mood_question">Як ви почуваєтеся?</string>
+    <string name="check_in_empty">Виберіть настрій або напишіть нотатку.</string>
+    <string name="check_in_average">Середній настрій за останні 7 днів: %1$s з %2$d</string>
+    <string name="check_in_streak">Відміток поспіль: %d</string>
+    <string name="check_in_delete_confirm">Видалити відмітку за %s (настрій і нотатку)?</string>
+    <string name="check_in_mood_line">Настрій: %s</string>
+
+    <string name="check_in_write_note">Написати нотатку</string>
+    <string name="check_in_history">Усі дні</string>
+    <string name="check_in_stats_line">Відміток поспіль: %1$d · середнє %2$s з %3$d</string>
+    <string name="check_in_question_with_mood">Як ви почуваєтеся сьогодні? %s</string>
+    <string name="check_in_question_open">Як ви почуваєтеся сьогодні?</string>
+    <string name="check_in_saved">Збережено за сьогодні.</string>
+    <string name="info_section_check_in">Ваша щоденна відмітка для кожного запису: торкніться смайлика, щоб одразу зберегти сьогоднішній настрій, або торкніться ще раз, щоб прибрати його.\n\n«Написати нотатку» додає нотатку за сьогодні, а «Усі дні» показує всі відмітки запису разом із нотатками.\n\nПід смайликами видно, скільки днів поспіль ви робили відмітки, і ваш середній настрій за останні 7 днів. У налаштуваннях можна ввімкнути щоденне нагадування.</string>
+
+    <!-- Нагадування (Налаштування → Сповіщення) -->
+    <string name="check_in_reminder">Нагадування про щоденну відмітку</string>
+    <string name="check_in_reminder_summary">Нагадування раз на день, якщо ви ще не відмітилися</string>
+    <string name="check_in_reminder_time">Час нагадування</string>
+    <string name="check_in_reminder_text">Як минув ваш день? Знайдіть хвилинку для відмітки.</string>
+
+    <!-- Настрої від 1 до 5 -->
+    <string name="mood_1">Дуже погано</string>
+    <string name="mood_2">Погано</string>
+    <string name="mood_3">Нормально</string>
+    <string name="mood_4">Добре</string>
+    <string name="mood_5">Дуже добре</string>
+</resources>

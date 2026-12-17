@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- British English: only the strings whose spelling or punctuation differs from US English
+     (values/). Everything else falls back to the US English source. -->
+<resources>
+    <string name="tutorial_milestones_p1_body">Milestones are goals like 7 days or 3 months, calculated with the same calendar arithmetic as your counter. New entries get a default set of milestones automatically, which you can customise or add to existing entries in Settings.</string>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Захищений паролем експорт/імпорт та автоматичні локальні резервні копії (обидва варіанти). -->
+<resources>
+    <!-- Діалоги введення пароля -->
+    <string name="backup_password">Пароль</string>
+    <string name="backup_password_repeat">Повторіть пароль</string>
+    <string name="backup_password_use">Використати пароль</string>
+    <string name="backup_without_password">Без пароля</string>
+    <string name="backup_password_too_short">Мінімальна кількість символів: %d</string>
+    <string name="backup_password_mismatch">Паролі не збігаються</string>
+    <string name="backup_password_wrong">Неправильний пароль</string>
+    <string name="backup_export_password_title">Захистити паролем?</string>
+    <string name="backup_export_password_text">Файл шифрується вашим паролем (AES-256). Без нього ніхто не зможе прочитати файл, навіть ви: відновити забутий пароль неможливо. Найкраще підійде довга парольна фраза з кількох слів.</string>
+    <string name="backup_import_password_title">Зашифрований файл</string>
+    <string name="backup_import_password_text">Цей файл захищено паролем. Введіть його, щоб імпортувати дані.</string>
+    <string name="backup_working">Зачекайте…</string>
+    <string name="backup_encrypting">Шифрування…</string>
+    <string name="backup_decrypting">Перевірка пароля…</string>
+    <string name="data_exported">Дані експортовано</string>
+    <string name="backup_export_failed">Не вдалося експортувати дані</string>
+    <string name="backup_import_failed">Не вдалося імпортувати цей файл</string>
+
+    <!-- Автоматичні резервні копії -->
+    <string name="auto_backup_category">Автоматичне резервне копіювання</string>
+    <string name="auto_backup">Автоматичні резервні копії</string>
+    <string name="auto_backup_summary">Зберігає копію ваших даних у папку на цьому телефоні</string>
+    <string name="auto_backup_now">Створити резервну копію зараз</string>
+    <string name="auto_backup_folder">Папка</string>
+    <string name="auto_backup_folder_none">Папку не вибрано</string>
+    <string name="auto_backup_folder_lost">Доступу до папки більше немає. Натисніть, щоб вибрати її знову.</string>
+    <string name="auto_backup_password">Пароль</string>
+    <string name="auto_backup_password_on">Резервні копії шифруються вашим паролем. Натисніть, щоб змінити.</string>
+    <string name="auto_backup_password_off">Резервні копії не шифруються. Натисніть, щоб задати пароль.</string>
+    <string name="auto_backup_password_lost">Збережений ключ втрачено (наприклад, після переходу на новий телефон). Натисніть, щоб задати пароль знову.</string>
+    <string name="auto_backup_password_not_set">Запитується під час увімкнення автоматичного резервного копіювання</string>
+    <string name="auto_backup_password_title">Пароль для резервних копій</string>
+    <string name="auto_backup_password_text">Автоматичні резервні копії шифруються цим паролем (AES-256). Він знадобиться для імпорту резервної копії; відновити його неможливо. Застосунок зберігає лише створений із нього ключ, захищений надійним сховищем ключів цього телефона.</string>
+    <string name="auto_backup_frequency">Як часто</string>
+    <string name="auto_backup_night_only">Лише вночі</string>
+    <string name="auto_backup_night_from">Початок ночі</string>
+    <string name="auto_backup_night_to">Кінець ночі</string>
+    <string name="auto_backup_charging">Лише під час заряджання</string>
+    <string name="auto_backup_screen_off">Лише з вимкненим екраном</string>
+    <string name="auto_backup_check_interval">Інтервал перевірки</string>
+    <string name="auto_backup_keep">Зберігати останні</string>
+    <string name="auto_backup_choose_folder">Виберіть папку для резервних копій</string>
+    <string name="auto_backup_last">Остання резервна копія: %s</string>
+    <string name="auto_backup_never">Резервних копій ще немає</string>
+    <string name="auto_backup_last_problem">Остання спроба не вдалася: %s</string>
+    <string name="auto_backup_problem_folder">немає доступу до папки</string>
+    <string name="auto_backup_problem_key">відсутній ключ пароля, задайте пароль знову</string>
+    <string name="auto_backup_problem_write">не вдалося записати файл</string>
+    <string name="auto_backup_done">Резервну копію збережено</string>
+    <string name="auto_backup_nothing">Ще немає даних для резервного копіювання</string>
+    <string name="auto_backup_failed">Помилка резервного копіювання</string>
+
+    <string-array name="auto_backup_frequency_entries">
+        <item>Щодня</item>
+        <item>Кожні 2 дні</item>
+        <item>Кожні 3 дні</item>
+        <item>Щотижня</item>
+    </string-array>
+    <string-array name="auto_backup_check_interval_entries">
+        <item>15 хвилин</item>
+        <item>30 хвилин</item>
+        <item>1 година</item>
+    </string-array>
+    <string-array name="auto_backup_keep_entries">
+        <item>3 резервні копії</item>
+        <item>5 резервних копій</item>
+        <item>10 резервних копій</item>
+        <item>20 резервних копій</item>
+    </string-array>
+</resources>

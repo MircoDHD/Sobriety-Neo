@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sobriety Neo: настройки конфиденциальности для функций Android 15–17 (демонстрация экрана). -->
+<resources>
+    <string name="screen_share">Демонстрация экрана</string>
+    <string name="hide_on_screen_share">Скрывать при демонстрации экрана</string>
+    <string name="hide_on_screen_share_summary">Приложение будет выглядеть пустым при демонстрации или записи экрана</string>
+</resources>

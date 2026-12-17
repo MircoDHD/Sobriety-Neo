@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prompt">Чтобы добавить запись в трекер, нажмите кнопку «+» в правом нижнем углу.</string>
+    <string name="add_new_addiction">Новая запись</string>
+    <string name="addiction_name">Название записи</string>
+    <string name="date">Дата</string>
+    <string name="pick_starting_date">Выберите дату начала</string>
+    <string name="time">Время</string>
+    <string name="pick_starting_time">Выберите время начала</string>
+    <string name="priority">Приоритет</string>
+    <string name="edit_priority">Изменить приоритет</string>
+    <string name="edit">Изменить</string>
+    <string name="edit_priority_success">Приоритет записи успешно изменён</string>
+    <string name="high">Высокий</string>
+    <string name="medium">Средний</string>
+    <string name="low">Низкий</string>
+    <string name="create">Создать</string>
+    <string name="error_empty_name">Название не может быть пустым</string>
+    <string name="error_duplicate_entry">Нельзя создать повторяющиеся записи</string>
+    <!-- Как соединяются части длительности: «3 дня и 5 секунд» (две части), «2 недели, 6
+         дней и 12 секунд» (больше частей; %1$s — всё перед последней частью). -->
+    <string name="duration_list_two">%1$s и %2$s</string>
+    <string name="duration_list_middle">%1$s, %2$s</string>
+    <string name="duration_list_last">%1$s и %2$s</string>
+    <string name="recent_avg">Среднее за последние попытки: %s</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_confirm">Действительно удалить запись «%s»?\nЭто действие нельзя отменить.</string>
+    <string name="relapse">Срыв</string>
+    <string name="relapse_confirm">Записать срыв для «%s»?</string>
+    <string name="stop">Остановить</string>
+    <string name="stop_confirm">Прекратить воздержание от «%s»?</string>
+    <string name="stop_notice">Остановлено: %s\nДлительность вашей попытки: %s</string>
+    <string name="already_stopped">Вы уже прекратили воздержание от «%s».\nНажмите кнопку «Срыв», чтобы начать заново.</string>
+    <string name="timeline">Хронология</string>
+    <string name="showing_timeline">Хронология для «%s»</string>
+    <string name="attempt">Попытка %d</string>
+    <string name="time_started">Начало: %s</string>
+    <string name="time_range">Начало: %s\nↆ\nОкончание: %s</string>
+    <string name="duration">Длительность: %s</string>
+    <string name="ongoing">Продолжается… Так держать!</string>
+    <string name="settings">Настройки</string>
+    <string name="appearance">Оформление</string>
+    <string name="theme">Тема</string>
+    <string name="light_theme">Светлая тема</string>
+    <string name="dark_theme">Тёмная тема</string>
+    <string name="system_theme">Системная тема</string>
+    <string name="material_you">Material You</string>
+    <string name="material_you_subtext">Для пользователей Android 12 и новее!</string>
+    <string name="sort_order">Порядок сортировки</string>
+    <string name="asc">По возрастанию</string>
+    <string name="desc">По убыванию</string>
+    <string name="no_sort">Без сортировки</string>
+    <string name="hide_completed_milestones">Скрывать достигнутые вехи</string>
+    <string name="future_time_notice">Вы выбрали дату или время в будущем. Приложение начнёт отслеживать эту запись только после наступления этого момента.</string>
+    <string name="time_until_tracked">До начала отслеживания: %s</string>
+    <string name="not_tracked_yet">Отслеживание «%s» ещё не началось. Если хотите начать сейчас, нажмите кнопку «Срыв».</string>
+    <string name="track_now">Начать сейчас</string>
+    <string name="start_tracking_now">Начать отслеживание «%s» прямо сейчас?</string>
+    <string name="misc">Разное</string>
+    <string name="daily_notes">Ежедневные заметки</string>
+    <string name="add_note">Добавить заметку</string>
+    <string name="note">Заметка</string>
+    <string name="note_hint">Введите заметку…</string>
+    <string name="error_empty_note">Заметка не может быть пустой</string>
+    <string name="save">Сохранить</string>
+    <string name="expand">Развернуть</string>
+    <string name="collapse">Свернуть</string>
+    <string name="delete_note_confirm">Действительно удалить заметку за %s?\nЭто действие нельзя отменить.</string>
+    <string name="savings">Сбережения</string>
+    <string name="time_saved_per_day">Сэкономленное время в день</string>
+    <string name="select_time_saved">Выберите количество сэкономленного времени</string>
+    <string name="no_set">Не задано</string>
+    <string name="other_savings">Другие сбережения</string>
+    <string name="add_new_saving">Добавить сбережение</string>
+    <string name="add_new_saving_hint">Что вы экономите благодаря воздержанию?</string>
+    <string name="saving_name">Название сбережения</string>
+    <string name="amount_saved">Экономия в день</string>
+    <string name="unit">Единица измерения</string>
+    <string name="error_empty_amount">Количество не может быть пустым</string>
+    <string name="error_empty_unit">Единица измерения не может быть пустой</string>
+    <string name="other_saved_per_day">Экономия в день: %.2f %s</string>
+    <string name="delete_saving_confirm">Действительно удалить сбережение «%s»?\nЭто действие нельзя отменить.</string>
+    <string name="milestones">Вехи</string>
+    <string name="unit_hour">Часы</string>
+    <string name="unit_day">Дни</string>
+    <string name="unit_week">Недели</string>
+    <string name="unit_month">Месяцы</string>
+    <string name="unit_year">Годы</string>
+    <string name="number">Число</string>
+    <string name="completed">Достигнуто</string>
+    <string name="delete_milestone_confirm">Действительно удалить эту веху?\nЭто действие нельзя отменить.</string>
+    <string name="calc_avg_durations">Вычислить среднюю длительность</string>
+    <string name="only_one_attempt">Есть только одна попытка</string>
+    <string name="avg_duration">Средняя длительность попыток</string>
+    <string name="nothing_is_chosen">Ничего не выбрано</string>
+    <string name="only_one_attempt_is_chosen">Выбрана только одна попытка</string>
+    <string name="attempt_started">Попытка %d началась</string>
+    <string name="attempt_ended">Попытка %d завершена\nДлительность: %s</string>
+    <string name="present">По настоящее время</string>
+    <string name="use_alt_timeline_view">Альтернативный вид хронологии</string>
+    <string name="general">Основные</string>
+    <string name="date_format">Формат даты</string>
+    <string name="add_note_after_relapse">Похоже, у вас только что произошёл срыв.\nХотите записать, что случилось сегодня?\nЗаметка сохранится в разделе «Ежедневные заметки» с сегодняшней датой.</string>
+    <string name="dont_show_dialog_again">Больше не показывать это окно</string>
+    <string name="add_note_after_relapse_pref">Заметка после срыва</string>
+    <string name="add_note_after_relapse_pref_summary">При записи срыва предлагать создать (или изменить, если уже есть) заметку за этот день</string>
+    <string name="data">Данные</string>
+    <string name="data_export">Экспорт</string>
+    <string name="data_import">Импорт</string>
+    <string name="about">О приложении</string>
+    <string name="version">Версия</string>
+    <string name="report_an_issue">Сообщить о проблеме</string>
+    <string name="opens_issue_tracker">Открывает трекер задач</string>
+    <string name="license">Лицензия</string>
+    <string name="average_attempts_window_pref">Число срывов (0 — отключить)</string>
+    <string name="summary">Сводка</string>
+    <!-- Сообщения проверки ввода -->
+    <string name="error_invalid_amount">Введите корректное число, например 4.50</string>
+    <string name="error_amount_too_large">Число слишком большое (максимум %d)</string>
+    <string name="error_invalid_attempts_window">Введите целое число от 0 до %d</string>
+    <!-- ===== Sobriety Neo: сбережения с категориями и итогами ===== -->
+    <string name="info">Справка</string>
+    <string name="saving_category">Категория</string>
+    <string name="saving_category_money">Деньги</string>
+    <string name="saving_category_other">Другое</string>
+    <string name="saving_period">Период</string>
+    <string name="rate_day">в день</string>
+    <string name="rate_week">в неделю</string>
+    <string name="rate_month">в месяц</string>
+    <string name="amount_saved_short">Количество</string>
+    <string name="saving_currency_hint">Валюта, например ₽, € или $</string>
+    <string name="saving_unit_hint">Единица, например сигареты</string>
+    <!-- «20.00 € в неделю · Деньги» -->
+    <string name="saving_rate_line">%1$s %2$s · %3$s</string>
+    <string name="savings_totals">Всего сэкономлено</string>
+    <string name="savings_totals_empty">Пока нечего подсчитывать. Добавьте сбережение ниже или укажите сэкономленное время в день.</string>
+    <!-- «Деньги: 123.40 € (за эту серию: 12.00 € · за этот месяц: 45.10 €)» -->
+    <string name="savings_total_line">%1$s: %2$s (за эту серию: %3$s · за этот месяц: %4$s)</string>
+    <!-- То же для остановленной записи или записи, начинающейся в будущем (нет текущей серии). -->
+    <string name="savings_total_line_no_streak">%1$s: %2$s (за этот месяц: %3$s)</string>
+    <string name="savings_spent_money_line">Потрачено при срывах: %1$s (за этот месяц: %2$s)</string>
+    <string name="savings_spent_time_line">Время, потраченное при срывах: %1$s (за этот месяц: %2$s)</string>
+    <!-- Карточки на главном экране: сэкономлено всего · сэкономлено с последнего срыва. -->
+    <string name="card_savings_money">💰 Сэкономлено %1$s · %2$s за эту серию</string>
+    <string name="card_savings_time">⏱ Сэкономлено %1$s · %2$s за эту серию</string>
+    <string name="card_savings_money_total">💰 Сэкономлено %1$s</string>
+    <string name="card_savings_time_total">⏱ Сэкономлено %1$s</string>
+    <string name="duration_days_hours">%1$d д %2$d ч</string>
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+
+    <!-- ===== Sobriety Neo: окно срыва ===== -->
+    <string name="relapse_costs_optional">Необязательно: во сколько это обошлось?</string>
+    <string name="relapse_money_spent">Потрачено денег</string>
+    <string name="relapse_money_spent_with_currency">Потрачено денег (%s)</string>
+    <string name="relapse_hours_spent">Потрачено часов</string>
+    <string name="relapse_minutes_spent">Потрачено минут</string>
+    <string name="relapse_log_button">Записать срыв</string>
+
+    <!-- ===== Sobriety Neo: срыв в выбранный момент, редактирование истории ===== -->
+    <string name="relapse_when">Когда это произошло?</string>
+    <string name="relapse_time_now">Сейчас</string>
+    <string name="relapse_time_use_now">Текущее время</string>
+    <string name="pick_relapse_date">Дата срыва</string>
+    <string name="pick_relapse_time">Время срыва</string>
+    <string name="pick_start_date">Дата начала отслеживания</string>
+    <string name="pick_start_time">Время начала отслеживания</string>
+    <string name="relapse_added_to_history">Срыв добавлен в историю. Ваша текущая серия не изменилась.</string>
+    <string name="history_saved">Сохранено</string>
+    <string name="history_error_in_future">Этот момент ещё не наступил.</string>
+    <string name="history_error_before_first_start">Этот момент раньше начала отслеживания.</string>
+    <string name="history_error_in_stopped_time">В этот момент отслеживание было остановлено.</string>
+    <string name="history_error_same_time">На этот момент уже записан срыв или начало отслеживания.</string>
+    <string name="history_error_before_previous">Этот момент раньше предыдущего срыва или начала. Выберите более позднее время.</string>
+    <string name="history_error_after_next">Этот момент позже следующего срыва или конца этой попытки. Выберите более раннее время.</string>
+    <string name="history_error_not_running">Это невозможно для записи, отслеживание которой ещё не началось.</string>
+    <string name="history_error_not_a_relapse">Здесь отслеживание было возобновлено после остановки. Это не срыв, поэтому изменить его здесь нельзя.</string>
+    <string name="timeline_edit_title">Попытка %d</string>
+    <string name="timeline_edit_relapse_time">Изменить время срыва</string>
+    <string name="timeline_delete_relapse">Удалить срыв</string>
+    <string name="timeline_edit_start_time">Изменить время начала отслеживания</string>
+    <string name="timeline_delete_relapse_title">Удалить срыв?</string>
+    <string name="timeline_delete_relapse_message">Срыв от %1$s будет удалён. Попытка %2$d и попытка %3$d объединятся в одну. Потраченные деньги и время, указанные для этого срыва, также будут удалены.</string>
+    <string name="timeline_add_relapse">Добавить прошлый срыв</string>
+    <string name="settings_tutorials">Руководства</string>
+    <string name="notifications">Уведомления</string>
+    <string name="app_lock">Блокировка приложения</string>
+    <string name="app_lock_enabled">Блокировать приложение PIN-кодом</string>
+    <string name="app_lock_enabled_summary">Запрашивает PIN-код при открытии приложения. Также скрывает его в списке недавних приложений.</string>
+    <string name="app_lock_biometric">Разблокировать отпечатком пальца</string>
+    <string name="app_lock_biometric_summary">Использовать настроенный на телефоне отпечаток пальца (или разблокировку по лицу) вместо PIN-кода</string>
+    <string name="app_lock_biometric_unavailable">На этом телефоне не настроен отпечаток пальца или разблокировка по лицу</string>
+    <string name="app_lock_timeout">Блокировать повторно</string>
+    <string name="app_lock_timeout_immediately">Сразу после выхода из приложения</string>
+    <string name="app_lock_timeout_1min">Через 1 минуту в фоне</string>
+    <string name="app_lock_timeout_5min">Через 5 минут в фоне</string>
+    <string name="app_lock_change_pin">Изменить PIN-код</string>
+    <string name="app_lock_set_pin_title">Задайте PIN-код</string>
+    <string name="app_lock_set_pin_text">От 4 до 8 цифр. Важно: забытый PIN-код невозможно восстановить. Единственный способ вернуть доступ — очистить данные приложения в настройках Android, что удалит все записи. Сначала экспортируйте резервную копию (Настройки → Данные → Экспорт).</string>
+    <string name="app_lock_pin">PIN-код</string>
+    <string name="app_lock_pin_repeat">Повторите PIN-код</string>
+    <string name="app_lock_pin_too_short">Введите от 4 до 8 цифр</string>
+    <string name="app_lock_pin_mismatch">PIN-коды не совпадают</string>
+    <string name="app_lock_pin_saved">PIN-код сохранён</string>
+    <string name="lock_title">Приложение Sobriety Neo заблокировано</string>
+    <string name="lock_pin_hint">PIN-код</string>
+    <string name="lock_unlock">Разблокировать</string>
+    <string name="lock_use_fingerprint">По отпечатку</string>
+    <string name="lock_use_pin">Ввести PIN-код</string>
+    <string name="lock_wrong_pin">Неверный PIN-код</string>
+    <string name="lock_wait">Слишком много неверных попыток. Повторите через %d с.</string>
+    <string name="milestone_notifications">Уведомления о вехах</string>
+    <string name="milestone_notifications_summary">Уведомление, когда запись достигает вехи</string>
+    <string name="milestone_notifications_denied">Уведомления для этого приложения запрещены. Их можно разрешить в настройках Android.</string>
+    <string name="milestone_channel_name">Вехи</string>
+    <string name="milestone_channel_description">Когда запись достигает одной из своих вех</string>
+    <string name="milestone_notification_title">Веха достигнута</string>
+    <string name="milestone_notification_text">%1$s: %2$s. Отлично, так держать!</string>
+    <string name="milestone_notification_public">Вы достигли новой вехи.</string>
+    <string name="settings_tutorials_summary">Короткие обзоры возможностей приложения</string>
+
+    <!-- ===== Sobriety Neo: виджет главного экрана ===== -->
+    <string name="widget_name">Серия</string>
+    <string name="widget_description">Показывает дни текущей серии для одной записи</string>
+    <string name="widget_small_name">Серия (мини)</string>
+    <string name="widget_small_description">Только число дней, для одной ячейки</string>
+    <string name="widget_wide_name">Серия (широкий)</string>
+    <string name="widget_wide_description">Дни, подпись и прогресс в одну строку</string>
+    <string name="widget_cover_name">Серия (внешний экран)</string>
+    <string name="widget_cover_description">Крупный и контрастный, для внешнего экрана раскладушек</string>
+    <string name="widget_preview_unit">дней</string>
+    <string name="widget_configure_title">Виджет на главном экране</string>
+    <string name="widget_choose_entry">Какую запись показывать в виджете?</string>
+    <string name="widget_no_entries">Записей пока нет. Сначала добавьте запись в приложении, а затем снова добавьте виджет.</string>
+    <string name="widget_show_name">Показывать название записи</string>
+    <string name="widget_label_hint">Своя подпись (необязательно)</string>
+    <string name="widget_privacy_note">Виджет виден всем, кто смотрит на ваш главный экран. Без названия он показывает только число дней или вашу собственную подпись (например, эмодзи).</string>
+    <string name="widget_add">Добавить виджет</string>
+    <string name="widget_entry_missing">Запись не найдена</string>
+    <string name="widget_stopped">остановлено</string>
+    <string name="widget_not_started">ещё не начато</string>
+    <string name="widget_next">Далее: %s</string>
+    <string name="info_widget">Виджет показывает количество дней текущей серии для одной записи на вашем главном экране. Нажмите на него, чтобы открыть приложение.
+
+Он обновляется всякий раз, когда приложение что-то сохраняет (срыв, правку), а в остальное время — примерно каждые 30 минут, чего достаточно, поскольку число меняется раз в день. Шкала прогресса заполняется по мере приближения к следующей вехе.
+
+Конфиденциальность: виджет виден всем, кто смотрит на ваш главный экран, даже когда приложение заблокировано. По умолчанию название не показывается. Вы можете отобразить название записи или собственную подпись — например, эмодзи, понятное только вам.
+
+Доступно несколько размеров: «Серия» (2×2) со шкалой прогресса и следующей вехой, «Серия (мини)» (1×1) только с числом, «Серия (широкий)» (4×1) со всем в одну строку и «Серия (внешний экран)» для небольшого внешнего экрана телефонов-раскладушек — крупные белые цифры на чёрном фоне. На Samsung Galaxy Z Flip его можно найти в настройках Android в разделе «Внешний экран» → «Виджеты». Без настройки он показывает вашу первую запись без названия.\n\nЧтобы отслеживать несколько записей, добавьте несколько виджетов. Чтобы изменить виджет, удалите его и добавьте снова (на Android 12 и новее можно также нажать на него, удерживать и выбрать его настройки).</string>
+    <string name="add_note_after_past_relapse">Хотите записать, что произошло %s?\nЗаметка сохранится в разделе «Ежедневные заметки» с этой датой.</string>
+
+    <!-- ===== Sobriety Neo: диагностика ===== -->
+    <string name="diagnostics">Диагностика</string>
+    <string name="diagnostics_enabled">Собирать журналы диагностики</string>
+    <string name="diagnostics_enabled_summary">Отключено по умолчанию. Записывает анонимные данные о производительности и сбоях только на этом устройстве. Ничего никуда не отправляется.</string>
+    <string name="diagnostics_what">Что собирается?</string>
+    <string name="diagnostics_export">Экспортировать журналы диагностики</string>
+    <string name="diagnostics_delete">Удалить журналы диагностики</string>
+    <string name="diagnostics_size">Текущий размер: %d КБ</string>
+    <string name="diagnostics_delete_confirm">Удалить все записанные данные диагностики?</string>
+    <string name="diagnostics_exported">Данные диагностики экспортированы</string>
+    <string name="diagnostics_export_failed">Не удалось экспортировать данные диагностики</string>
+
+    <!-- ===== Sobriety Neo: пояснения за кнопками «i» ===== -->
+    <string name="info_main">Каждая карточка — это то, от чего вы хотите отказаться.\n\n• Счётчик показывает, сколько времени прошло с последнего срыва. Он вычисляется по сохранённому времени, поэтому в фоне ничего не работает.\n• Нажмите на карточку, чтобы открыть подробную сводку со шкалами прогресса.\n• Нажмите на приоритет, чтобы изменить его. Карточки сортируются по приоритету.\n• ↺ записывает срыв (или снова запускает отслеживание).\n• ■ останавливает отслеживание. Время остаётся сохранённым.\n• Хронология показывает все попытки.\n• … открывает ежедневные заметки, сбережения, параметры отображения и вехи.\n• 🗑 навсегда удаляет запись.\n\nПараметры отображения: выберите, показывает ли карточка счётчик, обратный отсчёт до следующей вехи или оба варианта, а также с какой точностью отображается время.\n\nКнопка диаграммы вверху открывает вашу статистику.</string>
+    <string name="info_relapse">Запись срыва завершает текущую попытку и начинает новую. Вся история сохраняется в хронологии.\n\nВ поле «Когда это произошло?» стоит «Сейчас», если вы не выберете другие дату и время. Если выбрать момент в текущей попытке, счётчик начнёт отсчёт заново с этого момента. Если выбрать момент в более ранней попытке (например, срыв, который вы забыли записать), та попытка разделится на две, а текущая серия останется прежней. Нельзя выбрать момент в будущем, до начала отслеживания или во время, когда отслеживание было остановлено.\n\nПотраченные деньги и время указывать не обязательно. Если вы их введёте, они вычтутся из ваших сбережений, чтобы итоги оставались честными. Оставьте поля пустыми, если не хотите это учитывать.</string>
+    <string name="info_add_saving">Укажите, что вы экономите, воздерживаясь от привычки.\n\n• Деньги: сумма и её валюта. Все денежные сбережения суммируются и отображаются на главном экране — за текущий месяц и всего.\n• Время: часы, которые раньше на это уходили (1.5 = полтора часа).\n• Другое: всё, что можно посчитать, например сигареты или напитки.\n\nПоле «Период» указывает приложению, относится ли значение к дню, неделе или месяцу. Приложение пересчитывает его в дневное значение и умножает на время, которое вы держитесь без срывов.\n\nНазвание для денег и времени не обязательно. Без названия используется категория, например «Деньги».</string>
+    <string name="info_savings">Здесь показано, что дало вам воздержание к этому моменту.\n\nИтоги рассчитываются так: количество в день × время, которое вы держались без срывов, по всем попыткам вместе. Деньги и время, указанные при записи срывов, вычитаются.\n\n«За эту серию» учитывает только время с последнего срыва (затраты при срывах отсюда не вычитаются — они относятся к прошлому периоду). «За этот месяц» учитывает только текущий календарный месяц. На карточках главного экрана показаны общий итог и итог за текущую серию.\n\nПример: если раньше у вас уходило на это 8 часов в неделю, добавьте сбережение времени «8 часов в неделю». Тогда вы увидите, сколько времени вернули себе всего и за текущую серию.\n\nУ каждого сбережения есть категория: деньги, время или другое. Нажмите +, чтобы добавить, или карандаш, чтобы изменить.</string>
+    <string name="info_timeline">Хронология показывает каждую попытку: когда она началась, когда закончилась и сколько длилась.\n\nНажмите на попытку, чтобы исправить её:\n• Изменить время срыва, с которого она началась. Предыдущая попытка станет длиннее или короче. Новое время должно находиться между предыдущим и следующим срывом.\n• Удалить срыв. Предыдущая и эта попытка объединятся в одну. Потраченные деньги и время, указанные для этого срыва, также удалятся.\n• Для первой попытки: изменить время начала отслеживания.\n\nВозобновление после нажатия «Остановить» не является срывом, поэтому изменить его здесь нельзя.\n\nКнопка + добавляет забытый срыв: попытка, на которую он приходится, разделится на две.\n\nКнопка песочных часов вычисляет среднюю длительность выбранных вами попыток.</string>
+    <string name="info_milestones">Вехи — это цели, например «7 дней» или «3 месяца». Шкала показывает, насколько вы близки к цели, а дата — когда вы её достигнете.\n\nМесяцы и годы рассчитываются по календарю — точно так же, как в счётчике.</string>
+    <string name="info_daily_notes">Ежедневная отметка: как вы себя чувствуете (от «очень плохо» до «очень хорошо») и заметка о том, как прошёл день, что помогло или что было трудным. За каждый день создаётся одна отметка; достаточно указать только настроение или только заметку.\n\nВверху показана сегодняшняя отметка, ваше среднее настроение за последние 7 дней и сколько дней подряд вы отмечались. Нажмите + или «Отметиться сейчас», чтобы отметиться, значок карандаша — чтобы изменить день, или значок корзины — чтобы удалить.\n\nЕсли это включено в настройках, приложение предлагает написать заметку после срыва. При желании в настройках можно включить ежедневное напоминание.</string>
+    <string name="info_summary">Сводка показывает вашу текущую попытку со шкалой прогресса для каждой единицы времени.\n\nКаждая шкала показывает, какая часть следующей единицы уже пройдена — например, какая доля текущего дня или месяца уже позади.</string>
+    <string name="info_create">Дайте записи название и укажите, с какого момента вы воздерживаетесь. Можно указать дату в прошлом или в будущем, если вы хотите начать позже.\n\nПриоритет определяет порядок карточек на главном экране.</string>
+    <string name="info_diagnostics">Когда функция включена, приложение сохраняет на этом устройстве анонимные технические данные:\n\n• сколько времени занимает запуск приложения и каждого экрана\n• сколько времени занимает загрузка и сохранение и сколько всего записей\n• плавно ли обновляется счётчик\n• сбои (только тип ошибки и место в коде)\n\nНикогда не записываются: названия ваших записей, заметки, суммы, даты срывов и любые данные, позволяющие опознать вас или ваш телефон.\n\nЖурнал хранится на вашем телефоне (макс. 256 КБ). Он покидает телефон, только если вы сами его экспортируете и кому-нибудь отправите.</string>
+    <!-- ===== Sobriety Neo 11: сбережения, параметры отображения, статистика, стандартные вехи ===== -->
+    <string name="saving_category_time">Время</string>
+    <string name="saving_hours_hint">Часы</string>
+    <string name="saving_name_optional">Название (необязательно)</string>
+    <string name="savings_list">Сбережения</string>
+    <string name="add">Добавить</string>
+    <string name="reset_to_standard">Сбросить</string>
+    <string name="unit_minute">Минуты</string>
+    <string name="unit_second">Секунды</string>
+    <plurals name="years_plain">
+        <item quantity="one">%d год</item>
+        <item quantity="few">%d года</item>
+        <item quantity="many">%d лет</item>
+        <item quantity="other">%d лет</item>
+    </plurals>
+    <plurals name="months_plain">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяцев</item>
+    </plurals>
+    <plurals name="weeks_plain">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недель</item>
+    </plurals>
+    <plurals name="days_plain">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дней</item>
+    </plurals>
+    <plurals name="hours_plain">
+        <item quantity="one">%d час</item>
+        <item quantity="few">%d часа</item>
+        <item quantity="many">%d часов</item>
+        <item quantity="other">%d часов</item>
+    </plurals>
+    <plurals name="minutes_plain">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+    <plurals name="seconds_plain">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
+    <!-- Подпись под числом в кольце карточки: «1 день» / «45 дней» -->
+    <plurals name="days_label">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дней</item>
+    </plurals>
+    <string name="less_than">меньше, чем %s</string>
+    <string name="next_milestone_countdown">До следующей вехи (%1$s): %2$s</string>
+
+    <string name="display_options">Параметры отображения</string>
+    <string name="display_options_for">Параметры отображения: %s</string>
+    <string name="display_mode">Показывать на карточке</string>
+    <string name="mode_counter">Счётчик (время с последнего срыва)</string>
+    <string name="mode_milestone">Обратный отсчёт до следующей вехи</string>
+    <string name="mode_both">Оба варианта</string>
+    <string name="display_max_units">Количество единиц</string>
+    <string name="max_units_all">Все</string>
+    <string name="display_smallest_unit">Наименьшая единица</string>
+    <string name="display_largest_unit">Наибольшая единица</string>
+    <string name="largest_unit_years">Годы (обычный календарный счётчик)</string>
+    <string name="display_preview">Предпросмотр: %s</string>
+    <string name="info_display_options">Эти параметры меняют только внешний вид отображения времени. Само время всегда отсчитывается с точностью до секунды.\n\n• Показывать на карточке: счётчик с последнего срыва, обратный отсчёт до следующей вехи или оба варианта. Если вех не осталось, показывается счётчик.\n• Количество единиц: сколько единиц времени отображать, начиная с самой крупной достигнутой. «1» покажет только «2 года» или «5 часов» в первый день.\n• Наибольшая единица: всё, что выше неё, пересчитывается в эту единицу. «Дни» покажет «45 дней» вместо «1 месяц, 2 недели и 1 день», «Недели» — «6 недель и 3 дня», «Часы» — «1083 часа». Дни считаются по календарю, как в обычном счётчике.\n• Наименьшая единица: скрывает всё, что меньше неё — например, «Минуты» скроет секунды. Если выбрать «Дни» и как наибольшую, и как наименьшую единицу, отобразится просто «45 дней».\n\nПример: количество единиц 2 и наименьшая единица «Минуты» покажут «5 часов и 30 минут» в первый день и «3 дня и 4 часа» позже.</string>
+    <string name="visible_buttons">Кнопки на карточке</string>
+    <string name="tabs_for_tracker">Показывать в фильтрах</string>
+
+    <string name="statistics">Статистика</string>
+    <string name="statistics_empty">Добавьте запись, чтобы увидеть статистику.</string>
+    <string name="statistics_relapses_per_month">Срывы по месяцам</string>
+    <!-- Экран статистики: выбор и карточки ключевых показателей -->
+    <string name="statistics_all">Все</string>
+    <string name="statistics_entries">Записи</string>
+    <string name="statistics_current_streak">Текущая серия</string>
+    <string name="statistics_longest_streak">Самая длинная серия</string>
+    <string name="statistics_relapses_total">Всего срывов</string>
+    <string name="statistics_relapses_30_days">Срывов за 30 дней</string>
+    <string name="statistics_clean_total">Всего без срывов</string>
+    <string name="statistics_stopped">Остановлено</string>
+    <string name="statistics_not_started">Не начато</string>
+    <!-- Короткие единицы экрана статистики («3 мес 2 нед»). Секунды там не показываются. -->
+    <string name="duration_short_years">%d г</string>
+    <string name="duration_short_months">%d мес</string>
+    <string name="duration_short_weeks">%d нед</string>
+    <string name="duration_short_days">%d д</string>
+    <string name="duration_short_hours">%d ч</string>
+    <string name="duration_short_minutes">%d мин</string>
+    <string name="duration_short_seconds">%d с</string>
+    <string name="duration_short_less_than_minute">&lt; 1 мин</string>
+    <!-- Переключатель графика; короткий, чтобы оба варианта помещались рядом на маленьком экране. -->
+    <string name="statistics_toggle_months">По месяцам</string>
+    <string name="statistics_toggle_attempts">Попытки</string>
+    <string name="statistics_caption_months">Число срывов в каждом из последних 12 месяцев, самые новые справа.</string>
+    <string name="statistics_caption_attempts">Дни без срывов в каждой попытке, самые новые справа (показываются последние, не более %d).</string>
+    <!-- Подпись под графиком попыток: «Средняя длительность завершённых попыток: 3 нед 2 д» -->
+    <string name="statistics_average_attempt">Средняя длительность завершённых попыток: %s</string>
+    <string name="statistics_no_relapses">Срывов пока нет. Графики появятся после первого срыва.</string>
+    <string name="statistics_no_relapses_all">Пока нет срывов ни по одной записи. График появится после первого срыва.</string>
+    <string name="info_statistics">Выберите вверху, что вы хотите видеть: «Все» или одну запись. Ваш выбор запоминается.\n\n• Плитки показывают основные показатели. Время сокращается до двух самых крупных единиц, например «3 мес 2 нед» (3 месяца и 2 недели).\n• «Текущая серия» — это время с последнего срыва, «Самая длинная серия» — ваша самая долгая попытка к этому моменту, «Всего без срывов» — все попытки вместе.\n• Для одной записи график можно переключить между срывами по месяцам (последние 12 месяцев) и длительностью попыток в днях. Под графиком попыток показано среднее по завершённым попыткам.\n• Графики появляются только после первого срыва — до этого нечего сравнивать.\n\nЕдиницы: г = годы, мес = месяцы, нед = недели, д = дни, ч = часы, мин = минуты.\n\nВсё рассчитывается на вашем телефоне по сохранённому времени.</string>
+
+    <string name="default_milestones">Стандартные вехи</string>
+    <string name="default_milestones_summary">Новые записи получают набор вех. Вы можете удалить их из записи в любой момент.</string>
+    <string name="edit_default_milestones">Изменить стандартные вехи</string>
+    <string name="apply_default_milestones">Добавить к существующим записям</string>
+    <string name="apply_default_milestones_summary">Добавляет стандартные вехи ко всем записям, у которых их ещё нет</string>
+    <string name="apply_default_milestones_confirm">Добавить стандартные вехи ко всем существующим записям? Уже имеющиеся вехи сохранятся.</string>
+    <string name="apply_default_milestones_done">Обновлено записей: %d</string>
+
+    <!-- ===== Sobriety Neo 11: новый интерфейс ===== -->
+    <string name="amoled_black">Глубокий чёрный (AMOLED)</string>
+    <string name="amoled_black_summary">Чисто чёрный фон в тёмной теме. Экономит заряд на экранах OLED.</string>
+    <string name="layout">Разметка</string>
+    <string name="manage_tabs">Управление фильтрами</string>
+    <string name="manage_tabs_summary">Добавляйте, переименовывайте, сортируйте и наполняйте фильтры счётчиков</string>
+    <string name="show_all_tab">Показывать фильтр «Все»</string>
+    <string name="show_all_tab_summary">Фильтр «Все» отображает все записи</string>
+    <string name="card_sort">Сортировка карточек</string>
+    <string name="sort_priority">Приоритет</string>
+    <string name="sort_streak_desc">Сначала самая длинная серия</string>
+    <string name="sort_streak_asc">Сначала самая короткая серия</string>
+    <string name="sort_name">Название</string>
+    <string name="prompt_neo">Нажмите «Добавить», чтобы начать отслеживать то, от чего вы хотите отказаться.</string>
+    <string name="add_tracker">Добавить</string>
+    <string name="tab_all">Все</string>
+    <string name="tab_default_high">Высокий приоритет</string>
+    <string name="tab_empty">В этом фильтре пока нет записей.\nНажмите кнопку ⚙ на карточке (или удерживайте карточку), чтобы добавить её, или измените фильтр в разделе «Управление фильтрами».</string>
+    <string name="priority_dot">● %s</string>
+    <string name="tabs_empty">Фильтров пока нет. Нажмите «Добавить фильтр».</string>
+    <string name="add_tab">Добавить фильтр</string>
+    <string name="edit_tab">Изменить фильтр</string>
+    <string name="tab_name">Название фильтра</string>
+    <string name="tab_rule">Заполнять автоматически</string>
+    <string name="tab_members">Добавить вручную</string>
+    <string name="tab_description">%1$s · добавлено вручную: %2$d</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+    <string name="delete_tab_confirm">Удалить фильтр «%s»? Записи внутри него не будут удалены.</string>
+    <string name="rule_none">Только вручную</string>
+    <string name="rule_high">Автоматически: высокий приоритет</string>
+    <string name="rule_medium">Автоматически: средний приоритет</string>
+    <string name="rule_low">Автоматически: низкий приоритет</string>
+    <string name="rule_ongoing">Автоматически: активные</string>
+    <string name="rule_stopped">Автоматически: остановленные</string>
+    <string name="info_main_neo">Главный экран состоит из разделов. Переключайтесь между ними свайпами влево и вправо или значками внизу: счётчики, ежедневная отметка, помощь сейчас, журнал тяги и прогресс (статистика и награды). Ненужные разделы можно отключить в разделе Настройки → Функции.\n\nСчётчики: каждая карточка — это то, от чего вы хотите отказаться.\n• Кольцо заполняется по мере приближения к следующей вехе. Число внутри — количество полных дней.\n• Под названием показан счётчик (или обратный отсчёт до следующей вехи) и ваши сбережения.\n• Нажмите на карточку для подробной сводки. Нажмите на приоритет, чтобы изменить его.\n• Кнопка «Срыв» записывает срыв; при желании можно указать потраченные деньги и время.\n• ⚙ (или удержание карточки) открывает параметры отображения: счётчик или обратный отсчёт, точность времени, видимые кнопки и фильтры, в которых появляется запись.\n• Остальные кнопки открывают хронологию, ежедневную отметку, сбережения и вехи, останавливают отслеживание или удаляют запись.\n\nПереключатель над карточками выбирает фильтр (все записи или ваши фильтры — см. «Управление фильтрами» в меню).\n\nВ фоне ничего не работает: время вычисляется по сохранённым меткам времени.</string>
+    <string name="info_tabs">Фильтры определяют, какие записи показываются в счётчиках. Выберите фильтр с помощью переключателя над карточками.\n\n• Заполнять автоматически: фильтр показывает каждую подходящую запись, например все записи с высоким приоритетом. Новые записи появляются сами.\n• Добавить вручную: отметьте записи, которые всегда должны быть в этом фильтре. Это также можно сделать в параметрах отображения карточки.\n\nОба способа можно сочетать. Стрелки меняют порядок. Фильтр «Все» можно скрыть в настройках.</string>
+
+    <!-- Пояснение настроек (HTML, показывается по кнопке «i» на экране настроек) -->
+    <string name="info_settings_html"><![CDATA[<b><u>Функции</u></b><br>
+Отключите части приложения, которые вам не нужны: сбережения, вехи, ежедневную отметку, помощь сейчас, журнал тяги, статистику и награды. Отключённая часть исчезает с карточек, из меню и разделов, а её уведомления перестают приходить. <b>Ничего не удаляется:</b> включите её снова, и всё вернётся на место.<br><br>
+<b><u>Оформление</u></b><br>
+<b>Тема:</b> светлая, тёмная или как в системе.<br>
+<b>Material You:</b> использует цвета ваших обоев (Android 12 и новее).<br>
+<b>Глубокий чёрный (AMOLED):</b> чисто чёрный фон в тёмной теме (только в новом интерфейсе). Экономит заряд на экранах OLED.<br>
+<b>Язык:</b> на Android 13 и новее можно выбрать язык отдельно для этого приложения в настройках Android (Приложения → Sobriety Neo → Язык). Пока переведена только часть текстов.<br><br>
+<b><u>Разметка</u></b> (только в новом интерфейсе)<br>
+<b>Управление фильтрами:</b> добавляйте, переименовывайте, сортируйте и удаляйте фильтры счётчиков, а также выбирайте способ их заполнения.<br>
+<b>Показывать фильтр «Все»:</b> фильтр со всеми записями. Отключите, если хотите видеть только собственные фильтры.<br>
+<b>Сортировка карточек:</b> порядок карточек внутри фильтра — по приоритету, самой длинной или короткой серии либо по названию.<br><br>
+<b><u>Основные</u></b><br>
+<b>Руководства:</b> короткие обзоры возможностей приложения по отдельным темам. Они открываются один раз при первом запуске и всегда доступны здесь.<br>
+<b>Формат даты:</b> как отображаются даты во всём приложении.<br>
+<b>Заметка после срыва:</b> после записи срыва (или остановки) приложение предлагает написать заметку за сегодня.<br>
+<b>Число срывов:</b> сколько последних завершённых попыток учитывается в строке «Среднее за последние попытки» на карточках. 0 скрывает это среднее.<br><br>
+<b><u>Хронология</u></b><br>
+<b>Альтернативный вид хронологии:</b> отображает попытки в виде вертикальной линии с точками вместо списка карточек.<br><br>
+<b><u>Ежедневные заметки</u></b><br>
+<b>Порядок сортировки:</b> сначала старые или сначала новые заметки.<br><br>
+<b><u>Вехи</u></b><br>
+<b>Порядок сортировки:</b> сначала короткие или сначала длинные вехи.<br>
+<b>Скрывать достигнутые вехи:</b> уже достигнутые вехи больше не показываются в списке.<br>
+<b>Стандартные вехи:</b> новые записи автоматически получают набор вех (1 день, 1 неделя, 1, 3 и 6 месяцев, 1, 2 и 5 лет). Включено по умолчанию; их можно удалить из записи в любой момент.<br>
+<b>Изменить стандартные вехи:</b> удалите вехи из набора, добавьте свои или сбросьте к стандартному набору.<br>
+<b>Добавить к существующим записям:</b> добавляет набор ко всем уже существующим записям.<br><br><b><u>Помощь сейчас</u></b><br>
+<b>Вибрация при дыхании:</b> добавляет мягкую вибрацию во время дыхательного упражнения на экране «Помощь сейчас», которая нарастает на вдохе, затихает на выдохе и прекращается во время задержки дыхания. Работает только на устройствах с поддержкой плавной регулировки амплитуды или огибающей вибрации и учитывает системную настройку тактильного отклика. Включено по умолчанию.<br><br>
+
+<b><u>Блокировка приложения</u></b><br>
+<b>Блокировать приложение PIN-кодом:</b> приложение запрашивает ваш PIN-код (от 4 до 8 цифр) при открытии. Сам PIN-код никогда не сохраняется — только его защищённый «отпечаток» (хеш с солью). После 5 неверных попыток придётся подождать, и с каждой новой ошибкой пауза увеличивается. Пока блокировка включена, приложение скрыто в списке недавних приложений, а снимки экрана в нём заблокированы. Отключено по умолчанию.<br>
+<b>Разблокировать отпечатком пальца:</b> использует отпечаток пальца или разблокировку по лицу вашего телефона вместо PIN-кода. PIN-код при этом тоже всегда работает.<br>
+<b>Блокировать повторно:</b> сразу при выходе из приложения либо через 1 или 5 минут в фоне.<br>
+<b>Изменить PIN-код:</b> задаёт новый PIN-код.<br>
+<b>Полезно знать:</b> забытый PIN-код невозможно восстановить (поможет только очистка данных приложения в настройках Android, что удалит все записи), поэтому сначала экспортируйте резервную копию. Виджет главного экрана и уведомления о вехах отображаются системой Android вне приложения и не блокируются; они не показывают названия, если вы сами не выбрали их показ.<br><br>
+<b><u>Демонстрация экрана</u></b><br>
+<b>Скрывать при демонстрации экрана:</b> когда вы транслируете или записываете весь экран (например, во время видеозвонка), экраны приложения выглядят пустыми для других. На вашем телефоне при этом всё видно как обычно. На снимки экрана это не влияет (их блокирует блокировка приложения). Android 15 и новее; включено по умолчанию.<br><br>
+<b><u>Уведомления</u></b><br>
+<b>Уведомления о вехах:</b> уведомление, когда запись достигает одной из своих вех, например «1 неделя». Отключено по умолчанию. На Android 13 и новее приложение запрашивает разрешение. На экране блокировки уведомление не показывает название записи. Оно может приходить с задержкой в несколько минут, так как приложение не использует точные будильники (это экономит заряд). После срыва вехи отсчитываются от нового начала.<br>
+<b>Напоминание о ежедневной отметке:</b> одно уведомление в день в выбранное вами время (по умолчанию в 20:00), если вы ещё не отметились для активной записи. Оно никогда не показывает названия, настроение или заметки. Отключено по умолчанию.<br>
+<b>Показывать таймер ожидания в уведомлениях:</b> отображает беззвучное постоянное уведомление с обратным отсчётом (и Live Update на Android 16 и новее), пока на экране «Помощь сейчас» идёт 15-минутный таймер, чтобы вы могли выйти из приложения и всё равно видеть оставшееся время. Используется только нейтральный текст, названия записей никогда не показываются. Включено по умолчанию; на Android 13 и новее требуется разрешение на уведомления.<br><br>
+<b><u>Диагностика</u></b><br>
+<b>Собирать журналы диагностики:</b> записывает анонимные технические данные на этом телефоне для поиска неполадок. Отключено по умолчанию.<br>
+<b>Что собирается?</b> подробно показывает, что именно записывается (а что — нет).<br>
+<b>Экспортировать журналы диагностики:</b> сохраняет журнал в текстовый файл, например чтобы отправить его разработчику.<br>
+<b>Удалить журналы диагностики:</b> удаляет всё, что было записано к этому моменту.<br><br>
+<b><u>Данные</u></b><br>
+<b>Экспорт:</b> сохраняет все записи, заметки, сбережения и вехи в файл. Делайте это регулярно в качестве резервной копии. Файл можно защитить паролем: тогда он шифруется алгоритмом AES-256 (ключ создаётся из пароля с помощью PBKDF2-HMAC-SHA256 и 600 000 итераций, поэтому подбор пароля занимает очень много времени). Без пароля прочитать файл никто не сможет, а забытый пароль восстановить невозможно.<br>
+<b>Импорт:</b> добавляет записи из файла экспорта, например из оригинального приложения Sobriety или резервной копии. Ничего не перезаписывается. Для зашифрованного файла приложение запросит пароль.<br>
+<b>Автоматические резервные копии:</b> отключены по умолчанию. Приложение сохраняет копию ваших данных в выбранную вами папку на этом телефоне (например, «Документы» или на SD-карту), по умолчанию в зашифрованном виде с паролем, который вы задаёте один раз. Приложение хранит только ключ, полученный из пароля и защищённый системным хранилищем ключей телефона, поэтому копии создаются без повторного запроса. Для восстановления используйте «Импорт» и введите пароль.<br>
+<b>Создать резервную копию сейчас:</b> немедленно создаёт резервную копию и показывает, когда была сделана последняя или что пошло не так.<br>
+<b>Как часто:</b> каждый день, каждые 2 или 3 дня либо каждую неделю.<br>
+<b>Только ночью, Начало / Конец ночи:</b> резервные копии создаются только в этом интервале (по умолчанию с 23:00 до 06:00).<br>
+<b>Только во время зарядки, Только при выключенном экране:</b> включено по умолчанию. Когда пора создать резервную копию, приложение регулярно проверяет, выполнены ли эти условия, поэтому это работает, даже если вы ложитесь спать в разное время: первая проверка после выключения экрана в ночном интервале создаст копию.<br>
+<b>Проверять каждые:</b> как часто приложение проверяет условия, когда пора создать копию (от 15 минут до 1 часа). Проверки совсем лёгкие; для экономии заряда Android может немного откладывать их — ночью иногда до часа.<br>
+<b>Хранить последние:</b> более старые резервные копии этого приложения в папке удаляются. Другие файлы в папке никогда не затрагиваются.<br>
+<b>Резервное копирование Android:</b> автоматическое облачное резервное копирование Android включает данные этого приложения, только если они сначала шифруются на вашем телефоне (для этого нужна блокировка экрана), чтобы никто другой не мог их прочитать. Без этого приложение исключается из облачного копирования; прямой перенос со старого телефона на новый при этом работает. Android 8.0 и 8.1 не умеют так шифровать резервные копии, поэтому там приложение никогда не попадает в резервную копию Android — используйте экспорт. PIN-код блокировки приложения никогда не включается в резервные копии.<br><br>
+<b><u>О приложении</u></b><br>
+<b>Версия</b>, <b>Сообщить о проблеме</b> (открывает страницу проблем на GitHub) и <b>Лицензия</b>.
+]]></string>
+</resources>

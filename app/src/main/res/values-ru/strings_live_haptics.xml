@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Тексты постоянного уведомления таймера ожидания (Live Update на Android 16+) и виброотклика
+  при дыхании (Sobriety Neo, функция: live_haptics).
+-->
+<resources>
+    <!-- Постоянное уведомление 15-минутного таймера ожидания (никогда не содержит названий записей) -->
+    <string name="wait_timer_channel_name">Таймер ожидания</string>
+    <string name="wait_timer_channel_description">Беззвучный постоянный таймер, пока вы пережидаете тягу</string>
+    <string name="wait_timer_notification_title">Таймер ожидания</string>
+    <string name="wait_timer_notification_text">Тяга пройдёт. Держитесь.</string>
+
+    <!-- Настройки -->
+    <string name="wait_timer_notification">Показывать таймер ожидания в уведомлениях</string>
+    <string name="wait_timer_notification_summary">Оставлять 15-минутный таймер на виду, когда вы выходите из приложения</string>
+    <string name="breath_vibration">Вибрация при дыхании</string>
+    <string name="breath_vibration_summary">Мягкая вибрация, которая нарастает на вдохе и затихает на выдохе</string>
+
+</resources>

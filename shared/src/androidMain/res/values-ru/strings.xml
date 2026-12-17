@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cant_import_data">Не удалось импортировать данные</string>
+    <string name="cant_export_data">Не удалось экспортировать данные</string>
+    <string name="cache_corrupt">Не удалось прочитать сохранённые данные. Копия повреждённого файла сохранена.</string>
+</resources>

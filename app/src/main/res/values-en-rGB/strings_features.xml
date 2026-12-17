@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- British English: only the strings whose spelling or punctuation differs from US English
+     (values/). Everything else falls back to the US English source. -->
+<resources>
+    <string name="settings_appearance_summary">Theme, colours, filters and order of the cards</string>
+    <string name="settings_help_about_summary">Tutorials, version, licence</string>
+</resources>

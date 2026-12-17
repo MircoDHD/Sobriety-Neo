@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексты переключателей функций (Sobriety Neo, Настройки → Функции), см. utils/Features.kt. -->
+<resources>
+    <string name="features">Функции</string>
+    <string name="feature_savings">Сбережения</string>
+    <string name="feature_savings_summary">Сэкономленные деньги и время, затраты при срыве</string>
+    <string name="feature_milestones">Вехи</string>
+    <string name="feature_milestones_summary">Цели вроде «1 неделя» и уведомления о них</string>
+    <string name="feature_check_in">Ежедневная отметка</string>
+    <string name="feature_check_in_summary">Настроение и заметки по дням, заметка после срыва, напоминание</string>
+    <string name="feature_help_now">Помощь сейчас</string>
+    <string name="feature_help_now_summary">Таймер, дыхание, идеи и ваши причины при сильной тяге</string>
+    <string name="feature_cravings">Журнал тяги</string>
+    <string name="feature_cravings_summary">Записывайте приступы тяги и отслеживайте триггеры</string>
+    <string name="feature_statistics">Статистика</string>
+    <string name="feature_statistics_summary">Графики и показатели ваших попыток</string>
+    <string name="feature_badges">Награды</string>
+    <string name="feature_badges_summary">Поощрения за шаги на вашем пути</string>
+
+    <!-- Выбор записи в разделах нового главного экрана -->
+    <string name="entry_selector">%s ▾</string>
+    <string name="entry_selector_a11y">Запись: %s</string>
+
+    <!-- Разделы нового главного экрана (нижняя панель) -->
+    <string name="section_counters">Счётчики</string>
+    <string name="section_check_in">Отметка</string>
+    <string name="section_help">Помощь</string>
+    <string name="section_cravings">Тяга</string>
+    <string name="section_progress">Прогресс</string>
+    <string name="filter_title">Показать записи</string>
+    <string name="filter_a11y">Фильтр: %s</string>
+    <string name="info_section_progress">Ваш прогресс: статистика и награды.\n\nВыберите «Все» или одну запись вверху. Четыре плитки показывают основные показатели, а график — число срывов по месяцам или, для одной записи, длительность каждой попытки.\n\nНиже находятся награды выбранной записи: уже полученные — с датой получения, остальные — с текущим прогрессом.\n\nСтатистику и награды можно отключить в разделе Настройки → Функции.</string>
+
+    <!-- Группы на главной странице настроек (каждая открывает свою страницу) -->
+    <string name="settings_features_summary">Включайте и отключайте части приложения</string>
+    <string name="settings_appearance_summary">Тема, цвета, фильтры и порядок карточек</string>
+    <string name="settings_entries">Записи и экраны</string>
+    <string name="settings_entries_summary">Формат даты, заметки, хронология, вехи, дыхание</string>
+    <string name="settings_notifications_summary">Вехи, напоминание об отметке, таймер ожидания</string>
+    <string name="settings_privacy">Конфиденциальность и безопасность</string>
+    <string name="settings_privacy_summary">Блокировка приложения, демонстрация экрана, диагностика</string>
+    <string name="settings_data_summary">Экспорт и импорт (резервное копирование)</string>
+    <string name="settings_help_about">О приложении и справка</string>
+    <string name="settings_help_about_summary">Руководства, версия, лицензия</string>
+    <string name="feature_off_hint">Отключено в разделе Настройки → Функции</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- British English: only the strings whose spelling or punctuation differs from US English
+     (values/). Everything else falls back to the US English source. -->
+<resources>
+    <string name="duration_list_last">%1$s and %2$s</string>
+    <string name="license">Licence</string>
+    <string name="info_settings_html"><![CDATA[<b><u>Features</u></b><br>
+Turn off the parts of the app you do not need: savings, milestones, daily check-in, help now, craving log, statistics and badges. A turned-off part disappears from the cards, menus and sections, and its notifications stop. <b>Nothing is deleted:</b> turn it on again and everything is back.<br><br>
+<b><u>Appearance</u></b><br>
+<b>Theme:</b> light, dark, or follow the system setting.<br>
+<b>Material You:</b> uses the colours of your wallpaper (Android 12 and newer).<br>
+<b>True black (AMOLED):</b> pure black backgrounds in dark mode (new look only). Saves battery on OLED screens.<br>
+<b>Language:</b> on Android 13 and newer you can choose the language of this app alone in Android\'s settings (Apps → Sobriety Neo → Language). Only some texts are translated so far.<br><br>
+<b><u>Layout</u></b> (new look only)<br>
+<b>Manage filters:</b> add, rename, sort and delete the filters of the counters, and choose how they are filled.<br>
+<b>Show “All” filter:</b> the filter with every entry. Turn it off if you only want your own filters.<br>
+<b>Sort cards by:</b> order of the cards inside a filter: priority, longest or shortest streak, or name.<br><br>
+<b><u>General</u></b><br>
+<b>Tutorials:</b> short guided tours through the app, one topic at a time. They open once on the first start and can be opened here again at any time.<br>
+<b>Date format:</b> how dates are written everywhere in the app.<br>
+<b>Add note after relapse:</b> after logging a relapse (or stopping), the app offers to write a note for today.<br>
+<b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br><br>
+<b><u>Timeline</u></b><br>
+<b>Use alternative timeline view:</b> shows the attempts as a vertical line with points instead of a list of cards.<br><br>
+<b><u>Daily notes</u></b><br>
+<b>Sort order:</b> oldest or newest note first.<br><br>
+<b><u>Milestones</u></b><br>
+<b>Sort order:</b> shortest or longest milestone first.<br>
+<b>Hide completed milestones:</b> milestones you have reached are no longer listed.<br>
+<b>Default milestones:</b> new entries automatically get a set of milestones (1 day, 1 week, 1, 3 and 6 months, 1, 2 and 5 years). On by default; you can remove them from an entry at any time.<br>
+<b>Edit default milestones:</b> remove milestones from the set, add your own, or reset to the standard set.<br>
+<b>Add to existing entries:</b> adds the set to all entries you already have.<br><br><b><u>Help now</u></b><br>
+<b>Vibrate during breathing:</b> adds a soft vibration during the breathing exercise on the Help now screen that swells as you breathe in and fades as you breathe out, with stillness during the hold phase. Only runs on devices that support gentle amplitude or envelope haptics, and respects your phone\'s touch feedback setting. On by default.<br><br>
+
+<b><u>App lock</u></b><br>
+<b>Lock the app with a PIN:</b> the app asks for your PIN (4 to 8 digits) when it is opened. The PIN itself is never stored, only a protected fingerprint of it (a salted hash). After 5 wrong tries you have to wait, longer after each further mistake. While the lock is on, the app is hidden in the list of recent apps and screenshots of it are blocked. Off by default.<br>
+<b>Unlock with fingerprint:</b> uses the fingerprint or face unlock of your phone instead of the PIN. The PIN always works too.<br>
+<b>Lock again after:</b> right away when you leave the app, or after 1 or 5 minutes in the background.<br>
+<b>Change PIN:</b> sets a new PIN.<br>
+<b>Good to know:</b> a forgotten PIN can not be recovered (only clearing the app data in Android\'s settings helps, which deletes all entries), so export a backup first. The home screen widget and the milestone notifications are shown by Android outside the app and are not locked; they do not show names unless you chose so.<br><br>
+<b><u>Screen sharing</u></b><br>
+<b>Hide while sharing the screen:</b> when you share or record your whole screen, for example in a video call, the app\'s screens appear blank to the others. You still see everything normally on your phone. Screenshots are not affected (the app lock blocks those). Android 15 and newer; on by default.<br><br>
+<b><u>Notifications</u></b><br>
+<b>Milestone notifications:</b> a notification when an entry reaches one of its milestones, for example “1 week”. Off by default. On Android 13 and newer the app asks for permission. On the lock screen the notification does not show the name of the entry. It can arrive a few minutes late, because the app uses no exact alarms (saves battery). After a relapse the milestones count from the new start.<br>
+<b>Daily check-in reminder:</b> one notification a day at the time you choose (8 pm by default) if you have not checked in yet for a running entry. It never shows names, moods or notes. Off by default.<br>
+<b>Show the wait timer in notifications:</b> shows a silent ongoing countdown notification (and Live Update on Android 16 and newer) while the 15-minute timer on the Help now screen is running, so you can leave the app and still see how much time is left. It uses neutral text only and never shows entry names. On by default; requires notification permission on Android 13 and newer.<br><br>
+<b><u>Diagnostics</u></b><br>
+<b>Collect diagnostic logs:</b> records anonymous technical data on this phone to find problems. Off by default.<br>
+<b>What is collected?:</b> shows exactly what is (and is not) recorded.<br>
+<b>Export diagnostic logs:</b> saves the log as a text file, for example to send it to the developer.<br>
+<b>Delete diagnostic logs:</b> removes everything recorded so far.<br><br>
+<b><u>Data</u></b><br>
+<b>Export:</b> saves all entries, notes, savings and milestones to a file. Do this regularly as a backup. You can protect the file with a password: it is then encrypted with AES-256 (the key is made from your password with PBKDF2-HMAC-SHA256 and 600,000 rounds, so guessing passwords is very slow). Without the password nobody can read the file, and a forgotten password can not be recovered.<br>
+<b>Import:</b> adds the entries of an export file, for example from the original Sobriety app or a backup. Nothing is overwritten. For an encrypted file the app asks for its password.<br>
+<b>Automatic backups:</b> off by default. The app saves a copy of your data into a folder you choose on this phone (for example Documents or an SD card), by default encrypted with a password you set once. The app keeps only a key made from the password, locked in this phone\'s secure key store, so backups run without asking. To restore, use Import and enter the password.<br>
+<b>Back up now:</b> makes a backup right away and shows when the last one was made or what went wrong.<br>
+<b>How often:</b> every day, every 2 or 3 days, or every week.<br>
+<b>Only at night, Night starts / ends:</b> backups only happen between these two times (default 23:00 to 06:00).<br>
+<b>Only while charging, Only while the screen is off:</b> on by default. While a backup is due, the app checks regularly whether these conditions are met, so it also works when you go to sleep at a different time each night: the first check after your screen turned off in the night window makes the backup.<br>
+<b>Check every:</b> how often the app checks the conditions while a backup is due (15 minutes to 1 hour). The checks are tiny; to save battery, Android may delay a check a little, at night sometimes by up to an hour.<br>
+<b>Keep the newest:</b> older backups of this app in the folder are deleted. Other files there are never touched.<br>
+<b>Android backup:</b> Android\'s automatic cloud backup only includes this app\'s data if it is encrypted on your phone first (this needs a screen lock), so nobody else can read it. Without that, the app is left out of the cloud backup; moving to a new phone directly from the old one still works. Android 8.0 and 8.1 can not encrypt backups this way, so there the app is never part of Android\'s backup; use the export instead. The PIN of the app lock is never backed up.<br><br>
+<b><u>About</u></b><br>
+<b>Version</b>, <b>Report an issue</b> (opens the issue page on GitHub) and <b>Licence</b>.
+]]></string>
+</resources>

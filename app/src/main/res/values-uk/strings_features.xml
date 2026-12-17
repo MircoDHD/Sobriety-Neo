@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексти перемикачів функцій (Sobriety Neo, Налаштування → Функції), див. utils/Features.kt. -->
+<resources>
+    <string name="features">Функції</string>
+    <string name="feature_savings">Заощадження</string>
+    <string name="feature_savings_summary">Заощаджені гроші й час, витрати під час зриву</string>
+    <string name="feature_milestones">Віхи</string>
+    <string name="feature_milestones_summary">Цілі на кшталт «1 тиждень» і сповіщення про них</string>
+    <string name="feature_check_in">Щоденна відмітка</string>
+    <string name="feature_check_in_summary">Настрій і щоденні нотатки, нотатка після зриву, нагадування</string>
+    <string name="feature_help_now">Допомога зараз</string>
+    <string name="feature_help_now_summary">Таймер, дихання, ідеї та ваші причини на випадок сильної тяги</string>
+    <string name="feature_cravings">Журнал тяги</string>
+    <string name="feature_cravings_summary">Записуйте тягу та відстежуйте свої тригери</string>
+    <string name="feature_statistics">Статистика</string>
+    <string name="feature_statistics_summary">Графіки та показники ваших спроб</string>
+    <string name="feature_badges">Відзнаки</string>
+    <string name="feature_badges_summary">Нагороди за кроки на вашому шляху</string>
+
+    <!-- Вибір запису в розділах нового головного екрана -->
+    <string name="entry_selector">%s ▾</string>
+    <string name="entry_selector_a11y">Запис: %s</string>
+
+    <!-- Розділи нового головного екрана (нижня панель) -->
+    <string name="section_counters">Лічильники</string>
+    <string name="section_check_in">Відмітка</string>
+    <string name="section_help">Допомога</string>
+    <string name="section_cravings">Тяга</string>
+    <string name="section_progress">Прогрес</string>
+    <string name="filter_title">Показати записи</string>
+    <string name="filter_a11y">Фільтр: %s</string>
+    <string name="info_section_progress">Ваш прогрес: статистика та відзнаки.\n\nУгорі виберіть «Усі» або один запис. Чотири плитки показують ключові показники, а графік — ваші зриви за місяцями або, для окремого запису, тривалість кожної спроби.\n\nНижче розташовані відзнаки вибраного запису: отримані — з датою, інші — з поточним прогресом.\n\nСтатистику й відзнаки можна вимкнути в меню Налаштування → Функції.</string>
+
+    <!-- Групи на головній сторінці налаштувань (кожна відкриває власну сторінку) -->
+    <string name="settings_features_summary">Вмикайте або вимикайте частини застосунку</string>
+    <string name="settings_appearance_summary">Тема, кольори, фільтри та порядок карток</string>
+    <string name="settings_entries">Записи та екрани</string>
+    <string name="settings_entries_summary">Формат дати, нотатки, хронологія, віхи, дихання</string>
+    <string name="settings_notifications_summary">Віхи, нагадування про відмітку, таймер очікування</string>
+    <string name="settings_privacy">Приватність і безпека</string>
+    <string name="settings_privacy_summary">Блокування застосунку, демонстрація екрана, діагностика</string>
+    <string name="settings_data_summary">Експорт та імпорт (резервна копія)</string>
+    <string name="settings_help_about">Довідка та інформація</string>
+    <string name="settings_help_about_summary">Посібники, версія, ліцензія</string>
+    <string name="feature_off_hint">Вимкнено в меню Налаштування → Функції</string>
+</resources>

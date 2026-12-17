@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексты экрана наград (Sobriety Neo), см. activities/Badges.kt и shared/Badges.kt. -->
+<resources>
+    <string name="badges">Награды</string>
+    <string name="badges_count">Получено наград: %1$d из %2$d</string>
+    <string name="badge_earned_on">Получена %s</string>
+    <string name="badge_earned">Получена</string>
+    <string name="badges_choose_entry">Награды: выберите запись выше, чтобы посмотреть её награды.</string>
+    <string name="badge_progress">Выполнено: %d%%</string>
+
+    <string name="badge_first_day">Первый день</string>
+    <string name="badge_first_day_text">Продержитесь 1 день подряд.</string>
+    <string name="badge_one_week">Одна неделя</string>
+    <string name="badge_one_week_text">Продержитесь 1 неделю подряд.</string>
+    <string name="badge_one_month">Один месяц</string>
+    <string name="badge_one_month_text">Продержитесь 1 месяц подряд.</string>
+    <string name="badge_three_months">Три месяца</string>
+    <string name="badge_three_months_text">Продержитесь 3 месяца подряд.</string>
+    <string name="badge_six_months">Полгода</string>
+    <string name="badge_six_months_text">Продержитесь 6 месяцев подряд.</string>
+    <string name="badge_one_year">Один год</string>
+    <string name="badge_one_year_text">Продержитесь 1 год подряд.</string>
+    <string name="badge_two_years">Два года</string>
+    <string name="badge_two_years_text">Продержитесь 2 года подряд.</string>
+    <string name="badge_five_years">Пять лет</string>
+    <string name="badge_five_years_text">Продержитесь 5 лет подряд.</string>
+    <string name="badge_personal_best">Личный рекорд</string>
+    <string name="badge_personal_best_text">Превзойдите свою самую длинную прошлую попытку (и продержитесь не менее 1 дня).</string>
+    <string name="badge_comeback">Возвращение</string>
+    <string name="badge_comeback_text">Снова продержитесь 1 неделю после срыва или перезапуска.</string>
+    <string name="badge_first_craving">Внимательность</string>
+    <string name="badge_first_craving_text">Запишите первый приступ тяги.</string>
+    <string name="badge_ten_cravings">Поиск закономерностей</string>
+    <string name="badge_ten_cravings_text">Запишите 10 приступов тяги.</string>
+    <string name="badge_reasons">Осознанная цель</string>
+    <string name="badge_reasons_text">Запишите свои причины для отказа.</string>
+    <string name="badge_seven_notes">Дневник</string>
+    <string name="badge_seven_notes_text">Отметьтесь в 7 разных дней (настроение или заметка).</string>
+
+    <string name="info_badges">Награды отмечают шаги на вашем пути. Они рассчитываются на основе ваших данных при каждом открытии этого экрана — ничего лишнего не сохраняется.\n\nНаграды за время учитывают вашу самую длинную серию на данный момент, включая прошлые попытки, поэтому срыв никогда не отнимает уже полученную награду. «Личный рекорд» и «Возвращение» предназначены для попыток после первой. Остальные награды выдаются за использование полезных инструментов: ведение журнала тяги, запись ваших причин и ежедневную отметку.\n\nЕсли вы измените историю, награды автоматически обновятся по новым данным.</string>
+</resources>

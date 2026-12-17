@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Приклади текстів попереднього перегляду для віджетів Material You на головному екрані (Sobriety Neo). -->
+<resources>
+    <string name="widget_preview_label">Ваш запис</string>
+    <string name="widget_preview_next">Далі: 1 місяць</string>
+</resources>

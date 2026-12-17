@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тексти екрана відзнак (Sobriety Neo), див. activities/Badges.kt і shared/Badges.kt. -->
+<resources>
+    <string name="badges">Відзнаки</string>
+    <string name="badges_count">Отримано відзнак: %1$d з %2$d</string>
+    <string name="badge_earned_on">Отримано %s</string>
+    <string name="badge_earned">Отримано</string>
+    <string name="badges_choose_entry">Відзнаки: виберіть запис угорі, щоб переглянути його відзнаки.</string>
+    <string name="badge_progress">Виконано %d%%</string>
+
+    <string name="badge_first_day">Перший день</string>
+    <string name="badge_first_day_text">Протримайтеся 1 день поспіль.</string>
+    <string name="badge_one_week">Один тиждень</string>
+    <string name="badge_one_week_text">Протримайтеся 1 тиждень поспіль.</string>
+    <string name="badge_one_month">Один місяць</string>
+    <string name="badge_one_month_text">Протримайтеся 1 місяць поспіль.</string>
+    <string name="badge_three_months">Три місяці</string>
+    <string name="badge_three_months_text">Протримайтеся 3 місяці поспіль.</string>
+    <string name="badge_six_months">Пів року</string>
+    <string name="badge_six_months_text">Протримайтеся 6 місяців поспіль.</string>
+    <string name="badge_one_year">Один рік</string>
+    <string name="badge_one_year_text">Протримайтеся 1 рік поспіль.</string>
+    <string name="badge_two_years">Два роки</string>
+    <string name="badge_two_years_text">Протримайтеся 2 роки поспіль.</string>
+    <string name="badge_five_years">П’ять років</string>
+    <string name="badge_five_years_text">Протримайтеся 5 років поспіль.</string>
+    <string name="badge_personal_best">Особистий рекорд</string>
+    <string name="badge_personal_best_text">Перевершіть свою найдовшу попередню спробу (тривалість — щонайменше 1 день).</string>
+    <string name="badge_comeback">Повернення</string>
+    <string name="badge_comeback_text">Знову протримайтеся 1 тиждень після зриву або перезапуску.</string>
+    <string name="badge_first_craving">Уважність до себе</string>
+    <string name="badge_first_craving_text">Запишіть свою першу тягу.</string>
+    <string name="badge_ten_cravings">Пошук закономірностей</string>
+    <string name="badge_ten_cravings_text">Запишіть 10 випадків тяги.</string>
+    <string name="badge_reasons">Знати своє «чому»</string>
+    <string name="badge_reasons_text">Запишіть свої причини відмови.</string>
+    <string name="badge_seven_notes">Щоденник</string>
+    <string name="badge_seven_notes_text">Зробіть відмітки за 7 різних днів (настрій або нотатка).</string>
+
+    <string name="info_badges">Відзнаки винагороджують за кроки на вашому шляху. Вони обчислюються з ваших даних щоразу під час відкриття цього екрана — нічого зайвого не зберігається.\n\nЧасові відзнаки враховують вашу найдовшу серію за весь час, зокрема й попередні спроби, тому зрив ніколи не забирає отриману відзнаку. «Особистий рекорд» і «Повернення» призначені для спроб після першої. Інші відзнаки надаються за користування корисними інструментами: журналом тяги, списком причин і щоденною відміткою.\n\nЯкщо ви зміните історію, відзнаки оновляться відповідно до нових даних.</string>
+</resources>

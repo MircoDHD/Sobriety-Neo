@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Тексти для постійного сповіщення таймера очікування (Live Update на Android 16+) і вібрації
+  під час дихання (Sobriety Neo, функція: live_haptics).
+-->
+<resources>
+    <!-- Постійне сповіщення 15-хвилинного таймера очікування (ніколи не містить назв записів) -->
+    <string name="wait_timer_channel_name">Таймер очікування</string>
+    <string name="wait_timer_channel_description">Тихий постійний таймер на час перечікування тяги</string>
+    <string name="wait_timer_notification_title">Таймер очікування</string>
+    <string name="wait_timer_notification_text">Тяга мине. Тримайтеся.</string>
+
+    <!-- Налаштування -->
+    <string name="wait_timer_notification">Показувати таймер очікування у сповіщеннях</string>
+    <string name="wait_timer_notification_summary">Залишати 15-хвилинний таймер видимим після виходу із застосунку</string>
+    <string name="breath_vibration">Вібрація під час дихання</string>
+    <string name="breath_vibration_summary">М’яка вібрація, що посилюється на вдиху й слабшає на видиху</string>
+
+</resources>

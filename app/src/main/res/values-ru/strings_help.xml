@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Тексты экрана «Помощь сейчас», журнала тяги и личных причин (Sobriety Neo).
+-->
+<resources>
+    <!-- Экран «Помощь сейчас» -->
+    <string name="help_now">Помощь сейчас</string>
+    <string name="help_now_intro_title">Это пройдёт</string>
+    <string name="help_now_intro">Тяга нарастает, достигает пика и снова стихает — часто за считанные минуты. Вам не обязательно ей поддаваться. Попробуйте что-нибудь из списка ниже.</string>
+    <string name="help_wait_title">Подождите 15 минут</string>
+    <string name="help_wait_text">Отложите решение на 15 минут. За это время большинство приступов тяги ослабевает.</string>
+    <string name="help_wait_start">Запустить на 15 минут</string>
+    <string name="help_wait_stop">Остановить таймер</string>
+    <string name="help_wait_left">Осталось %s</string>
+    <string name="help_wait_done">15 минут прошло. Насколько сильна тяга сейчас? При необходимости можно запустить таймер ещё раз.</string>
+    <string name="help_breathe_title">Дышите медленно</string>
+    <string name="help_breathe_text">Вдох — 4 секунды, задержка — 4, выдох — 6. Следуйте за кругом в течение нескольких минут.</string>
+    <string name="help_breathe_start">Начать упражнение</string>
+    <string name="help_breathe_stop">Стоп</string>
+    <string name="help_breathe_in">Вдох</string>
+    <string name="help_breathe_hold">Задержка</string>
+    <string name="help_breathe_out">Выдох</string>
+    <string name="help_breathe_ready">Начинайте, когда будете готовы</string>
+    <string name="help_reasons_title">Ваши причины</string>
+    <string name="help_reasons_empty">Вы ещё не записали ни одной причины. Запишите, почему вы хотите отказаться: в трудный момент может помочь перечитать собственные причины.</string>
+    <string name="help_reasons_edit">Изменить причины</string>
+    <string name="help_reasons_dialog_title">Причины для «%s»</string>
+    <string name="help_reasons_shortened">Сохранено. Ограничение: причин — до %1$d, символов в каждой — до %2$d.</string>
+    <string name="help_reasons_label">По одной причине на строку</string>
+    <string name="help_reasons_hint">Например: «Хочу свободно дышать, когда поднимаюсь по лестнице»</string>
+    <string name="help_ideas_title">Отвлекитесь на что-то другое</string>
+    <string name="help_ideas_another">Другая идея</string>
+    <string name="help_craving_title">Запишите это</string>
+    <string name="help_craving_text">Запись о тяге помогает увидеть её триггеры и даёт порыву несколько минут, чтобы пройти.</string>
+    <string name="help_emergency">Если вы находитесь в опасности или думаете о том, чтобы причинить себе вред, немедленно позвоните по местному номеру экстренных служб.</string>
+    <string name="help_choose_entry">Выберите запись</string>
+    <string name="help_no_entries">Сначала добавьте запись.</string>
+    <string name="help_only_craving">Просто тяга? Получить помощь сейчас</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Прогуляйтесь, пусть даже просто вокруг дома.</item>
+        <item>Медленно выпейте большой стакан холодной воды.</item>
+        <item>Позвоните или напишите близкому человеку. Говорить о тяге не обязательно.</item>
+        <item>Примите душ или умойтесь холодной водой.</item>
+        <item>Сделайте 20 приседаний или отжиманий либо разомнитесь пять минут.</item>
+        <item>Съешьте что-нибудь небольшое и полезное — например, фрукт или горсть орехов.</item>
+        <item>Послушайте одну любимую песню, полностью сосредоточившись на ней.</item>
+        <item>Наведите порядок в одном небольшом месте: в ящике, на столе или в сумке.</item>
+        <item>Перейдите в другую комнату или выйдите на улицу. Смена обстановки помогает перебить порыв.</item>
+        <item>Опишите в трёх предложениях, что вы чувствуете прямо сейчас.</item>
+        <item>Назовите пять вещей, которые вы видите, четыре, которые слышите, и три, к которым можете прикоснуться.</item>
+        <item>Почистите зубы или пожуйте жвачку.</item>
+        <item>Сыграйте в короткую игру или решите головоломку на бумаге.</item>
+        <item>Медленно перечитайте свои причины.</item>
+        <item>Запланируйте что-нибудь приятное на завтра и запишите это.</item>
+    </string-array>
+
+    <!-- Журнал тяги -->
+    <string name="cravings">Журнал тяги</string>
+    <string name="craving_log_this">Записать тягу</string>
+    <string name="craving_dialog_title">Тяга к «%s»</string>
+    <string name="craving_when">Когда?</string>
+    <string name="craving_time_now">Сейчас</string>
+    <string name="craving_pick_date">Когда возникла тяга?</string>
+    <string name="craving_pick_time">В какое время?</string>
+    <string name="craving_in_future">Этот момент ещё не наступил.</string>
+    <string name="craving_intensity">Сила тяги: %1$d из %2$d</string>
+    <string name="craving_trigger">Что стало триггером? (необязательно)</string>
+    <string name="craving_trigger_hint">Например, стресс</string>
+    <string name="craving_note">Заметка (необязательно)</string>
+    <string name="craving_saved">Тяга записана. Здорово, что вы сделали паузу.</string>
+    <string name="craving_delete_confirm">Удалить эту запись о тяге?</string>
+    <string name="craving_empty">Приступы тяги ещё не записаны. Нажмите +, когда почувствуете порыв.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Всего: %1$d · за 7 дней: %2$d</string>
+    <string name="craving_summary_average">Средняя сила: %1$s из %2$d</string>
+    <string name="craving_summary_triggers">Самые частые триггеры: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Стресс</item>
+        <item>Скука</item>
+        <item>Одиночество</item>
+        <item>Усталость</item>
+        <item>Злость</item>
+        <item>Грусть</item>
+        <item>Праздник</item>
+        <item>Определённые люди</item>
+        <item>Определённое место</item>
+        <item>Привычка, время суток</item>
+    </string-array>
+
+    <!-- Пояснения за кнопками «i» -->
+    <string name="info_help_now">Открывайте этот экран, когда тяга становится сильной.\n\nЗдесь есть 15-минутный таймер, чтобы отложить решение, упражнение на медленное дыхание, ваши личные причины для отказа, идеи для переключения внимания и быстрый способ записать тягу.\n\nЭкран можно открыть через значок сердца на верхней панели главного экрана, из сводки по записи или из окна срыва.\n\nПока идёт 15-минутный таймер, беззвучное уведомление с нейтральным текстом может оставлять обратный отсчёт на виду, если вы выходите из приложения (в виде Live Update на Android 16 и новее). Дыхательное упражнение также может сопровождаться мягкой вибрацией на вдохе и выдохе. Обе функции можно отключить в настройках.\n\nЭтот экран не заменяет профессиональную помощь. Если вы находитесь в опасности, позвоните по местному номеру экстренных служб.</string>
+    <string name="info_cravings">Журнал тяги содержит все приступы тяги, которые вы внесли для этой записи: когда они возникли, насколько сильными были (от 1 до 10), что стало триггером, а также заметку.\n\nВверху указаны общее число приступов тяги и их число за последние 7 дней, средняя сила и ваши самые частые триггеры. Знание своих триггеров помогает избегать их или заранее к ним подготовиться.\n\nТяга — это не срыв; её запись не влияет на ваш счётчик. Нажмите на приступ тяги, чтобы удалить его. Данные о тяге включаются в экспорт.</string>
+</resources>

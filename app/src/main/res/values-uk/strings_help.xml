@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Тексти екрана «Допомога зараз», журналу тяги та особистих причин (Sobriety Neo).
+-->
+<resources>
+    <!-- Екран «Допомога зараз» -->
+    <string name="help_now">Допомога зараз</string>
+    <string name="help_now_intro_title">Це мине</string>
+    <string name="help_now_intro">Тяга наростає, досягає піку й знову слабшає — часто за кілька хвилин. Вам не обов’язково їй піддаватися. Спробуйте один із варіантів нижче.</string>
+    <string name="help_wait_title">Почекайте 15 хвилин</string>
+    <string name="help_wait_text">Відкладіть рішення на 15 хвилин. За цей час більшість нападів тяги слабшає.</string>
+    <string name="help_wait_start">Запустити таймер на 15 хв</string>
+    <string name="help_wait_stop">Зупинити таймер</string>
+    <string name="help_wait_left">Залишилося: %s</string>
+    <string name="help_wait_done">15 хвилин минуло. Наскільки сильна тяга зараз? За потреби можна запустити таймер знову.</string>
+    <string name="help_breathe_title">Дихайте повільно</string>
+    <string name="help_breathe_text">Вдихайте протягом 4 секунд, затримайте дихання на 4 секунди й видихайте протягом 6 секунд. Стежте за колом кілька хвилин.</string>
+    <string name="help_breathe_start">Почати вправу</string>
+    <string name="help_breathe_stop">Зупинити</string>
+    <string name="help_breathe_in">Вдих</string>
+    <string name="help_breathe_hold">Затримка</string>
+    <string name="help_breathe_out">Видих</string>
+    <string name="help_breathe_ready">Починайте, коли будете готові</string>
+    <string name="help_reasons_title">Ваші причини</string>
+    <string name="help_reasons_empty">Ви ще не записали жодної причини. Запишіть, чому хочете відмовитися: читання власних причин у складну мить може допомогти.</string>
+    <string name="help_reasons_edit">Редагувати причини</string>
+    <string name="help_reasons_dialog_title">Причини для «%s»</string>
+    <string name="help_reasons_shortened">Збережено. Зберігаються лише до %1$d причин, кожна — до %2$d символів.</string>
+    <string name="help_reasons_label">По одній причині в рядку</string>
+    <string name="help_reasons_hint">Наприклад: «Хочу вільно дихати, піднімаючись сходами»</string>
+    <string name="help_ideas_title">Займіться чимось іншим</string>
+    <string name="help_ideas_another">Інша ідея</string>
+    <string name="help_craving_title">Запишіть це</string>
+    <string name="help_craving_text">Запис тяги допомагає побачити, що її викликає, і дає потягові кілька хвилин, щоб минути.</string>
+    <string name="help_emergency">Якщо ви в небезпеці або думаєте про те, щоб завдати собі шкоди, негайно зателефонуйте за місцевим номером екстреної допомоги.</string>
+    <string name="help_choose_entry">Виберіть запис</string>
+    <string name="help_no_entries">Спочатку додайте запис.</string>
+    <string name="help_only_craving">Лише тяга? Отримайте допомогу зараз</string>
+
+    <string-array name="help_distraction_ideas">
+        <item>Вийдіть на прогулянку, хоча б навколо кварталу.</item>
+        <item>Повільно випийте велику склянку холодної води.</item>
+        <item>Зателефонуйте або напишіть комусь, із ким вам приємно спілкуватися. Про тягу говорити не обов’язково.</item>
+        <item>Прийміть душ або вмийтеся холодною водою.</item>
+        <item>Зробіть 20 присідань чи відтискань або п’ятихвилинну розтяжку.</item>
+        <item>З’їжте щось невелике й корисне, наприклад фрукти або горіхи.</item>
+        <item>Послухайте улюблену пісню, зосередивши на ній усю увагу.</item>
+        <item>Приберіть одне невелике місце: шухляду, робочий стіл або сумку.</item>
+        <item>Перейдіть в іншу кімнату або вийдіть на вулицю. Нове місце може перебити потяг.</item>
+        <item>Опишіть трьома реченнями, що ви зараз відчуваєте.</item>
+        <item>Назвіть п’ять речей, які ви бачите, чотири, які чуєте, і три, яких можете торкнутися.</item>
+        <item>Почистьте зуби або пожуйте жуйку.</item>
+        <item>Зіграйте в коротку гру або розв’яжіть головоломку на папері.</item>
+        <item>Повільно перечитайте свої причини.</item>
+        <item>Заплануйте щось приємне на завтра й запишіть це.</item>
+    </string-array>
+
+    <!-- Журнал тяги -->
+    <string name="cravings">Журнал тяги</string>
+    <string name="craving_log_this">Записати тягу</string>
+    <string name="craving_dialog_title">Тяга до «%s»</string>
+    <string name="craving_when">Коли?</string>
+    <string name="craving_time_now">Зараз</string>
+    <string name="craving_pick_date">Коли виникла тяга?</string>
+    <string name="craving_pick_time">О котрій годині?</string>
+    <string name="craving_in_future">Цей момент у майбутньому.</string>
+    <string name="craving_intensity">Наскільки сильна? %1$d з %2$d</string>
+    <string name="craving_trigger">Що стало тригером? (необов’язково)</string>
+    <string name="craving_trigger_hint">Наприклад, стрес</string>
+    <string name="craving_note">Нотатка (необов’язково)</string>
+    <string name="craving_saved">Тягу записано. Добре, що ви зробили паузу.</string>
+    <string name="craving_delete_confirm">Видалити цей запис про тягу?</string>
+    <string name="craving_empty">Записів про тягу ще немає. Натисніть +, коли відчуєте потяг.</string>
+    <string name="craving_intensity_short">%1$d/%2$d</string>
+    <string name="craving_summary_counts">Усього: %1$d · за останні 7 днів: %2$d</string>
+    <string name="craving_summary_average">Середня сила: %1$s з %2$d</string>
+    <string name="craving_summary_triggers">Найчастіші тригери: %s</string>
+    <string name="craving_trigger_count">%1$s (%2$d)</string>
+
+    <string-array name="craving_trigger_suggestions">
+        <item>Стрес</item>
+        <item>Нудьга</item>
+        <item>Самотність</item>
+        <item>Втома</item>
+        <item>Злість</item>
+        <item>Сум</item>
+        <item>Святкування</item>
+        <item>Певні люди</item>
+        <item>Певне місце</item>
+        <item>Звичка, час доби</item>
+    </string-array>
+
+    <!-- Пояснення під кнопками «i» -->
+    <string name="info_help_now">Відкривайте цей екран, коли тяга стає сильною.\n\nТут є 15-хвилинний таймер, щоб відкласти рішення, вправа на повільне дихання, ваші власні причини відмови, ідеї, чим відволіктися, і швидкий спосіб записати тягу.\n\nЙого можна відкрити через значок серця у верхній панелі головного екрана, зі зведення запису або з вікна зриву.\n\nПоки триває 15-хвилинний таймер, тихе сповіщення з нейтральним текстом може показувати зворотний відлік, навіть якщо ви вийдете із застосунку (як Live Update на Android 16 і новіших версіях). Дихальна вправа також може супроводжуватися м’якою вібрацією на вдиху й видиху. Обидві функції можна вимкнути в налаштуваннях.\n\nЦей екран не замінює професійної допомоги. Якщо ви в небезпеці, зателефонуйте за місцевим номером екстреної допомоги.</string>
+    <string name="info_cravings">У журналі тяги зібрано всі випадки потягу, які ви занотували для цього запису: коли це сталося, наскільки сильною була тяга (від 1 до 10), що стало тригером і нотатка.\n\nУгорі показано, скільки разів ви записали тягу загалом і за останні 7 днів, середню силу та найчастіші тригери. Знання власних тригерів допомагає уникати їх або заздалегідь готуватися до них.\n\nТяга — це не зрив; її запис не змінює ваш лічильник. Натисніть запис про тягу, щоб видалити його. Записи про тягу входять до експорту.</string>
+</resources>

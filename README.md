@@ -116,7 +116,7 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
   relapse and whether it helped, so you can recognize the patterns that lead up to a relapse.
 
 **Coming sometime**
-- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian, English (US and UK), with a language setting in the app
+- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian, English (US and UK), Neo follows the phone's language (Android 13+: per-app language in Android's settings), Classic has its own language list
 
 **Ideas for later**
 - Personal challenges, for example "30 days"

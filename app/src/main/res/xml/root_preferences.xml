@@ -85,6 +85,14 @@
                 app:useSimpleSummaryProvider="true"
                 app:iconSpaceReserved="false" />
 
+            <!-- Android 13+ only: opens Android's own per-app language setting (same choice). -->
+            <Preference
+                app:key="app_language_system"
+                app:title="@string/language_android_settings"
+                app:summary="@string/language_android_settings_summary"
+                app:isPreferenceVisible="false"
+                app:iconSpaceReserved="false" />
+
             <ListPreference
                 app:key="theme"
                 app:title="@string/theme"

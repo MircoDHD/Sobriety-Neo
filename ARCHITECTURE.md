@@ -148,9 +148,10 @@ is stored per widget id in the preferences (`WidgetSettings`, keys `widget_<id>_
 
 Source strings are US English (`res/resources.properties`: `unqualifiedResLocale=en-US`); translations in
 `values-de`, `-es`, `-pl`, `-uk`, `-ru` and `values-en-rGB` (only what differs). `generateLocaleConfig` builds
-Android's per-app language list from the folders. The in-app picker (`Settings.setUpLanguage`, keys
-`app_language_*` in `arrays.xml`) uses `AppCompatDelegate.setApplicationLocales`; on Android 12 and older AppCompat
-stores the choice (`AppLocalesMetadataHolderService`, autoStoreLocales). Durations are joined with
+Android's per-app language list from the folders. `Settings.setUpLanguage`: Neo hides the
+list and shows `app_language_system` (opens `ACTION_APP_LOCALE_SETTINGS` on API 33+, a hint on API 31-32); Classic shows
+the list (`app_language_*` in `arrays.xml`) via `AppCompatDelegate.setApplicationLocales`, stored by AppCompat on old
+versions (`AppLocalesMetadataHolderService`, autoStoreLocales). Durations are joined with
 `joinDurationParts()` (`duration_list_*` strings). Rules, glossary and checker: `docs/TRANSLATING.md`,
 `scripts/check_translations.py`.
 

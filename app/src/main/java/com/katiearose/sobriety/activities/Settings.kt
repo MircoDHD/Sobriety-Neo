@@ -393,26 +393,53 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
         }
 
         /**
-         * Language of this app, independent of the phone's language. Android 13+ also offers this
-         * in its own settings (both stay in sync); on older versions this is the only way. AppCompat
-         * stores the choice (AppLocalesMetadataHolderService in the manifest) and recreates the screens.
+         * Language of the app (owner's decision):
+         * - **Sobriety Neo** has no own language list. It follows the phone's language; on Android 13+
+         *   the entry opens Android's per-app language setting, on Android 12 it only explains that.
+         * - **Sobriety Neo Classic** has its own list (it also runs on Android 8 to 12, which have no
+         *   per-app language), using AppCompat's per-app locales (AppLocalesMetadataHolderService in
+         *   the manifest stores the choice on old versions; on 13+ it stays in sync with Android).
          */
         private fun setUpLanguage() {
-            val pref = findPreference<ListPreference>("app_language") ?: return
+            val picker = findPreference<ListPreference>("app_language") ?: return
+            val system = findPreference<Preference>("app_language_system") ?: return
+            if (BuildConfig.NEW_UI) {
+                picker.isVisible = false
+                system.isVisible = true
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                    system.setOnPreferenceClickListener {
+                        try {
+                            startActivity(
+                                Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS)
+                                    .setData(Uri.fromParts("package", requireContext().packageName, null))
+                            )
+                        } catch (e: android.content.ActivityNotFoundException) {
+                            Toast.makeText(requireContext(), R.string.language_follows_system, Toast.LENGTH_LONG).show()
+                        }
+                        true
+                    }
+                } else {
+                    // Android 12: no per-app language yet, only the phone's language.
+                    system.summary = getString(R.string.language_follows_system)
+                    system.isSelectable = false
+                }
+                return
+            }
+            system.isVisible = false
             // The system picker (Android 13+) may store a region ("de-DE"): match the language then.
-            val values = pref.entryValues.map { it.toString() }
+            val values = picker.entryValues.map { it.toString() }
             val tag = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore(',')
-            pref.value = when {
+            picker.value = when {
                 tag in values -> tag
                 tag.substringBefore('-') in values -> tag.substringBefore('-')
                 else -> ""
             }
-            pref.setOnPreferenceChangeListener { _, newValue ->
-                val tag = newValue as String
-                DiagnosticsLog.event("app_language", "tag" to tag.ifEmpty { "system" })
+            picker.setOnPreferenceChangeListener { _, newValue ->
+                val newTag = newValue as String
+                DiagnosticsLog.event("app_language", "tag" to newTag.ifEmpty { "system" })
                 androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
-                    if (tag.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList()
-                    else androidx.core.os.LocaleListCompat.forLanguageTags(tag)
+                    if (newTag.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList()
+                    else androidx.core.os.LocaleListCompat.forLanguageTags(newTag)
                 )
                 true
             }

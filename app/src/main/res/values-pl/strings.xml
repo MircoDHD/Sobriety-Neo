@@ -389,7 +389,7 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Motyw:</b> jasny, ciemny lub zgodny z ustawieniem systemu.<br>
 <b>Material You:</b> używa kolorów twojej tapety (Android 12 i nowszy).<br>
 <b>Czysta czerń (AMOLED):</b> całkowicie czarne tło w trybie ciemnym (tylko w nowym wyglądzie). Oszczędza baterię na ekranach OLED.<br>
-<b>Język:</b> język tej aplikacji, niezależny od języka telefonu: angielski (USA lub Wielka Brytania), niemiecki, hiszpański, polski, ukraiński lub rosyjski. „Domyślny systemu” oznacza język telefonu. Na Androidzie 13 i nowszym ten sam wybór jest też w ustawieniach Androida (Aplikacje → Sobriety Neo → Język).<br><br>
+<b>Język:</b> dostępne są angielski (USA lub Wielka Brytania), niemiecki, hiszpański, polski, ukraiński i rosyjski. Sobriety Neo używa języka telefonu; na Androidzie 13 i nowszym możesz wybrać inny tylko dla tej aplikacji w ustawieniach Androida (otwiera je pozycja „Język w ustawieniach Androida”). Sobriety Neo Classic ma tutaj własną listę języków, także na starszych wersjach Androida.<br><br>
 <b><u>Układ</u></b> (tylko w nowym wyglądzie)<br>
 <b>Zarządzaj filtrami:</b> dodawaj, zmieniaj nazwy, sortuj i usuwaj filtry liczników oraz wybieraj, jak są wypełniane.<br>
 <b>Pokazuj filtr „Wszystkie”:</b> filtr ze wszystkimi wpisami. Wyłącz go, jeśli chcesz używać tylko własnych filtrów.<br>
@@ -444,4 +444,7 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 ]]></string>
     <string name="language">Język</string>
     <string name="language_system">Domyślny systemu</string>
+    <string name="language_android_settings">Język w ustawieniach Androida</string>
+    <string name="language_android_settings_summary">Otwiera ten sam wybór w ustawieniach Androida</string>
+    <string name="language_follows_system">Aplikacja używa języka telefonu. Osobny język tylko dla tej aplikacji można wybrać od Androida 13.</string>
 </resources>

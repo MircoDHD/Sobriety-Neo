@@ -391,7 +391,7 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Design:</b> hell, dunkel oder wie in den Systemeinstellungen.<br>
 <b>Material You:</b> verwendet die Farben deines Hintergrunds (ab Android 12).<br>
 <b>Echtes Schwarz (AMOLED):</b> rein schwarze Hintergründe im dunklen Design (nur neue Oberfläche). Spart Akku bei OLED-Displays.<br>
-<b>Sprache:</b> die Sprache dieser App, unabhängig von der Sprache des Handys: Englisch (USA oder Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch oder Russisch. „Systemstandard“ folgt dem Handy. Ab Android 13 findest du dieselbe Auswahl auch in den Android-Einstellungen (Apps → Sobriety Neo → Sprache).<br><br>
+<b>Sprache:</b> verfügbar auf Englisch (USA oder Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch und Russisch. Sobriety Neo nutzt die Sprache des Handys; ab Android 13 kannst du in den Android-Einstellungen eine andere nur für diese App wählen (der Eintrag „Sprache in den Android-Einstellungen“ öffnet sie). Sobriety Neo Classic hat hier eine eigene Sprachauswahl, auch auf älteren Android-Versionen.<br><br>
 <b><u>Anordnung</u></b> (nur neue Oberfläche)<br>
 <b>Filter verwalten:</b> Filter für die Zähler hinzufügen, umbenennen, sortieren und löschen und festlegen, wie sie befüllt werden.<br>
 <b>Filter „Alle“ anzeigen:</b> der Filter mit allen Einträgen. Schalte ihn aus, wenn du nur deine eigenen Filter möchtest.<br>
@@ -446,4 +446,7 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 ]]></string>
     <string name="language">Sprache</string>
     <string name="language_system">Systemstandard</string>
+    <string name="language_android_settings">Sprache in den Android-Einstellungen</string>
+    <string name="language_android_settings_summary">Öffnet dieselbe Auswahl in den Einstellungen von Android</string>
+    <string name="language_follows_system">Die App nutzt die Sprache des Handys. Eine eigene Sprache nur für diese App ist ab Android 13 möglich.</string>
 </resources>

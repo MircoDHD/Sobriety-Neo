@@ -392,7 +392,7 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Theme:</b> light, dark, or follow the system setting.<br>
 <b>Material You:</b> uses the colors of your wallpaper (Android 12 and newer).<br>
 <b>True black (AMOLED):</b> pure black backgrounds in dark mode (new look only). Saves battery on OLED screens.<br>
-<b>Language:</b> the language of this app, independent of the phone\'s language: English (US or UK), German, Spanish, Polish, Ukrainian or Russian. “System default” follows the phone. On Android 13 and newer the same choice is also in Android\'s settings (Apps → Sobriety Neo → Language).<br><br>
+<b>Language:</b> available in English (US or UK), German, Spanish, Polish, Ukrainian and Russian. Sobriety Neo uses the phone\'s language; on Android 13 and newer you can choose a different one for this app alone in Android\'s settings (the entry “Language in Android settings” opens it). Sobriety Neo Classic has its own language list here, also on older Android versions.<br><br>
 <b><u>Layout</u></b> (new look only)<br>
 <b>Manage filters:</b> add, rename, sort and delete the filters of the counters, and choose how they are filled.<br>
 <b>Show “All” filter:</b> the filter with every entry. Turn it off if you only want your own filters.<br>
@@ -447,4 +447,7 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 ]]></string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
+    <string name="language_android_settings">Language in Android settings</string>
+    <string name="language_android_settings_summary">Opens the same choice in Android\'s own settings</string>
+    <string name="language_follows_system">The app uses the phone\'s language. A separate language for this app is possible from Android 13 on.</string>
 </resources>

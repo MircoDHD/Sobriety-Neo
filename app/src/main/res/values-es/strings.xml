@@ -387,7 +387,7 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b>Tema:</b> claro, oscuro o según el ajuste del sistema.<br>
 <b>Material You:</b> usa los colores de tu fondo de pantalla (Android 12 y versiones posteriores).<br>
 <b>Negro puro (AMOLED):</b> fondos completamente negros en el modo oscuro (solo con el aspecto nuevo). Ahorra batería en pantallas OLED.<br>
-<b>Idioma:</b> el idioma de esta app, independiente del idioma del teléfono: inglés (EE. UU. o Reino Unido), alemán, español, polaco, ucraniano o ruso. «Predeterminado del sistema» sigue el idioma del teléfono. En Android 13 y versiones posteriores, la misma opción también está en los ajustes de Android (Aplicaciones → Sobriety Neo → Idioma).<br><br>
+<b>Idioma:</b> disponible en inglés (EE. UU. o Reino Unido), alemán, español, polaco, ucraniano y ruso. Sobriety Neo usa el idioma del teléfono; en Android 13 y versiones posteriores puedes elegir otro solo para esta app en los ajustes de Android (la opción «Idioma en los ajustes de Android» los abre). Sobriety Neo Classic tiene aquí su propia lista de idiomas, también en versiones anteriores de Android.<br><br>
 <b><u>Diseño</u></b> (solo con el aspecto nuevo)<br>
 <b>Gestionar filtros:</b> añade, cambia de nombre, ordena y elimina los filtros de los contadores, y elige cómo se completan.<br>
 <b>Mostrar el filtro «Todas»:</b> el filtro con todas las entradas. Desactívalo si solo quieres tus propios filtros.<br>
@@ -442,4 +442,7 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 ]]></string>
     <string name="language">Idioma</string>
     <string name="language_system">Predeterminado del sistema</string>
+    <string name="language_android_settings">Idioma en los ajustes de Android</string>
+    <string name="language_android_settings_summary">Abre la misma opción en los ajustes de Android</string>
+    <string name="language_follows_system">La app usa el idioma del teléfono. Elegir un idioma solo para esta app es posible desde Android 13.</string>
 </resources>

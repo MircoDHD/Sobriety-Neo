@@ -17,7 +17,6 @@
     <string name="create">Oluştur</string>
     <string name="error_empty_name">İsim alanı boş</string>
     <string name="error_duplicate_entry">Yinelenen girişler oluşturulamıyor</string>
-    <string name="and">Ve</string>
     <string name="recent_avg">Son ortalama: %s</string>
     <string name="delete">Sil</string>
     <string name="delete_confirm">Girişi gerçekten silmek istiyor musunuz? \"%s\"?\nBu işlem geri alınamaz.</string>

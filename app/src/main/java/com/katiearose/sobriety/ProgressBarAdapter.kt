@@ -67,13 +67,13 @@ class ProgressBarAdapter(
         val bar = currentList[position]
         holder.timeUnitProgress.progress = bar.second
         holder.timeUnit.text = when (bar.third) {
-            DateTimeUnit.SECOND ->  context.resources.getQuantityString(R.plurals.seconds, bar.first, bar.first)
-            DateTimeUnit.MINUTE -> context.resources.getQuantityString(R.plurals.minutes, bar.first, bar.first)
-            DateTimeUnit.HOUR -> context.resources.getQuantityString(R.plurals.hours, bar.first, bar.first)
-            DateTimeUnit.DAY -> context.resources.getQuantityString(R.plurals.days, bar.first, bar.first)
-            DateTimeUnit.MONTH -> context.resources.getQuantityString(R.plurals.months, bar.first, bar.first)
-            DateTimeUnit.YEAR -> context.resources.getQuantityString(R.plurals.years, bar.first, bar.first)
-            else -> "Unsupported"
+            DateTimeUnit.SECOND ->  context.resources.getQuantityString(R.plurals.seconds_plain, bar.first, bar.first)
+            DateTimeUnit.MINUTE -> context.resources.getQuantityString(R.plurals.minutes_plain, bar.first, bar.first)
+            DateTimeUnit.HOUR -> context.resources.getQuantityString(R.plurals.hours_plain, bar.first, bar.first)
+            DateTimeUnit.DAY -> context.resources.getQuantityString(R.plurals.days_plain, bar.first, bar.first)
+            DateTimeUnit.MONTH -> context.resources.getQuantityString(R.plurals.months_plain, bar.first, bar.first)
+            DateTimeUnit.YEAR -> context.resources.getQuantityString(R.plurals.years_plain, bar.first, bar.first)
+            else -> bar.first.toString()
         }
     }
 

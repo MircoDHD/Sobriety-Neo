@@ -62,19 +62,17 @@ fun Context.convertSecondsToString(given: Long): String {
     val mo = (time % YEAR) / MONTH
     time -= mo * MONTH
     val y = time / YEAR
-    val stringBuilder = StringBuilder()
-    if (y != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.years, y.toInt(), y)).append(" ")
-    if (mo != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.months, mo.toInt(), mo)).append(" ")
-    if (w != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.weeks, w.toInt(), w)).append(" ")
-    if (d != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.days, d.toInt(), d)).append(" ")
-    if (h != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.hours, h.toInt(), h)).append(" ")
-    if (m != 0L) stringBuilder.append(resources.getQuantityString(R.plurals.minutes, m.toInt(), m)).append(" ")
-    // "and" is only inserted when there is something before the seconds.
-    if (!(y == 0L && mo == 0L && w == 0L && d == 0L && h == 0L && m == 0L)) stringBuilder.append(
-        getString(R.string.and)
-    ).append(" ")
-    stringBuilder.append(resources.getQuantityString(R.plurals.seconds, s.toInt(), s))
-    return stringBuilder.toString()
+    // Units that are zero are left out; the seconds are always shown.
+    val parts = buildList {
+        if (y != 0L) add(resources.getQuantityString(R.plurals.years_plain, y.toInt(), y.toInt()))
+        if (mo != 0L) add(resources.getQuantityString(R.plurals.months_plain, mo.toInt(), mo.toInt()))
+        if (w != 0L) add(resources.getQuantityString(R.plurals.weeks_plain, w.toInt(), w.toInt()))
+        if (d != 0L) add(resources.getQuantityString(R.plurals.days_plain, d.toInt(), d.toInt()))
+        if (h != 0L) add(resources.getQuantityString(R.plurals.hours_plain, h.toInt(), h.toInt()))
+        if (m != 0L) add(resources.getQuantityString(R.plurals.minutes_plain, m.toInt(), m.toInt()))
+        add(resources.getQuantityString(R.plurals.seconds_plain, s.toInt(), s.toInt()))
+    }
+    return joinDurationParts(parts)
 }
 
 /**
@@ -100,18 +98,32 @@ fun Context.convertRangeToString(start: Long, end: Long = System.currentTimeMill
     val s = elapsed.seconds
 
     // Units that are zero are left out ("3 days and 5 seconds" instead of "0 months 3 days ...").
-    val stringBuilder = StringBuilder()
-    if (y != 0) stringBuilder.append(resources.getQuantityString(R.plurals.years, y, y)).append(" ")
-    if (mo != 0) stringBuilder.append(resources.getQuantityString(R.plurals.months, mo, mo)).append(" ")
-    if (w != 0) stringBuilder.append(resources.getQuantityString(R.plurals.weeks, w, w)).append(" ")
-    if (d != 0) stringBuilder.append(resources.getQuantityString(R.plurals.days, d, d)).append(" ")
-    if (h != 0) stringBuilder.append(resources.getQuantityString(R.plurals.hours, h, h)).append(" ")
-    if (m != 0) stringBuilder.append(resources.getQuantityString(R.plurals.minutes, m, m)).append(" ")
-    if (!(y == 0 && mo == 0 && w == 0 && d == 0 && h == 0 && m == 0)) stringBuilder.append(
-        getString(R.string.and)
-    ).append(" ")
-    stringBuilder.append(resources.getQuantityString(R.plurals.seconds, s, s))
-    return stringBuilder.toString()
+    val parts = buildList {
+        if (y != 0) add(resources.getQuantityString(R.plurals.years_plain, y, y))
+        if (mo != 0) add(resources.getQuantityString(R.plurals.months_plain, mo, mo))
+        if (w != 0) add(resources.getQuantityString(R.plurals.weeks_plain, w, w))
+        if (d != 0) add(resources.getQuantityString(R.plurals.days_plain, d, d))
+        if (h != 0) add(resources.getQuantityString(R.plurals.hours_plain, h, h))
+        if (m != 0) add(resources.getQuantityString(R.plurals.minutes_plain, m, m))
+        add(resources.getQuantityString(R.plurals.seconds_plain, s, s))
+    }
+    return joinDurationParts(parts)
+}
+
+/**
+ * Joins the parts of a duration the way the app's language writes lists: "3 days and 5 seconds",
+ * "2 weeks, 6 days, and 12 seconds" (US English), "2 Wochen, 6 Tage und 12 Sekunden" (German).
+ * The punctuation lives in the string resources, so every translation decides it (for example
+ * no comma before "and" in British English, Polish or Russian).
+ */
+fun Context.joinDurationParts(parts: List<String>): String = when (parts.size) {
+    0 -> ""
+    1 -> parts[0]
+    2 -> getString(R.string.duration_list_two, parts[0], parts[1])
+    else -> {
+        val head = parts.dropLast(1).reduce { acc, part -> getString(R.string.duration_list_middle, acc, part) }
+        getString(R.string.duration_list_last, head, parts.last())
+    }
 }
 
 /**

@@ -19,35 +19,11 @@
     <string name="create">Create</string>
     <string name="error_empty_name">Name is empty</string>
     <string name="error_duplicate_entry">Can\'t create duplicate entries</string>
-    <plurals name="years">
-        <item quantity="one">%d year,</item>
-        <item quantity="other">%d years,</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d month,</item>
-        <item quantity="other">%d months,</item>
-    </plurals>
-    <plurals name="weeks">
-        <item quantity="one">%d week,</item>
-        <item quantity="other">%d weeks,</item>
-    </plurals>
-    <plurals name="days">
-        <item quantity="one">%d day,</item>
-        <item quantity="other">%d days,</item>
-    </plurals>
-    <plurals name="hours">
-        <item quantity="one">%d hour,</item>
-        <item quantity="other">%d hours,</item>
-    </plurals>
-    <plurals name="minutes">
-        <item quantity="one">%d minute,</item>
-        <item quantity="other">%d minutes,</item>
-    </plurals>
-    <string name="and">and</string>
-    <plurals name="seconds">
-        <item quantity="one">%d second</item>
-        <item quantity="other">%d seconds</item>
-    </plurals>
+    <!-- How the parts of a duration are joined: "3 days and 5 seconds" (two parts), "2 weeks, 6
+         days, and 12 seconds" (more parts; %1$s is everything before the last part). -->
+    <string name="duration_list_two">%1$s and %2$s</string>
+    <string name="duration_list_middle">%1$s, %2$s</string>
+    <string name="duration_list_last">%1$s, and %2$s</string>
     <string name="recent_avg">Recent Average: %s</string>
     <string name="delete">Delete</string>
     <string name="delete_confirm">Do you really want to delete entry \"%s\"?\nThis action cannot be undone.</string>

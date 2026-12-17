@@ -33,7 +33,7 @@
 
     <!-- Groups of the settings main page (each opens its own page) -->
     <string name="settings_features_summary">Turn parts of the app on or off</string>
-    <string name="settings_appearance_summary">Theme, colours, filters and order of the cards</string>
+    <string name="settings_appearance_summary">Theme, colors, filters and order of the cards</string>
     <string name="settings_entries">Entries and screens</string>
     <string name="settings_entries_summary">Date format, notes, timeline, milestones, breathing</string>
     <string name="settings_notifications_summary">Milestones, check-in reminder, wait timer</string>
@@ -41,6 +41,6 @@
     <string name="settings_privacy_summary">App lock, screen sharing, diagnostics</string>
     <string name="settings_data_summary">Export and import (backup)</string>
     <string name="settings_help_about">Help and about</string>
-    <string name="settings_help_about_summary">Tutorials, version, licence</string>
+    <string name="settings_help_about_summary">Tutorials, version, license</string>
     <string name="feature_off_hint">Turned off in Settings → Features</string>
 </resources>

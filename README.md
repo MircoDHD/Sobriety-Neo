@@ -106,8 +106,13 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
 **Coming next**
 - ✅ Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
   derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
-- ✅ Automatic local backups: at night, while charging and with the screen off (all adjustable),
-  encrypted with your password
+- ⏳ Automatic local backups: at night, while charging and with the screen off (all adjustable),
+  encrypted with your password. Included in the v12.1.0-beta.1 pre-release, **not yet tested on a
+  real phone**
+- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian and English (US and UK).
+  Sobriety Neo uses the phone's language; on Android 13 and newer you can pick another one for the
+  app alone in Android's settings (Settings → Appearance → "Language in Android settings" opens
+  it). Sobriety Neo Classic has its own language list in Settings → Appearance → Language
 
 **Coming soon**
 - **Healthy habits that work for you.** Log healthy habits (for example jogging, meditation, a cold
@@ -116,7 +121,7 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
   relapse and whether it helped, so you can recognize the patterns that lead up to a relapse.
 
 **Coming sometime**
-- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian, English (US and UK), Neo follows the phone's language (Android 13+: per-app language in Android's settings), Classic has its own language list
+- More translations
 
 **Ideas for later**
 - Personal challenges, for example "30 days"

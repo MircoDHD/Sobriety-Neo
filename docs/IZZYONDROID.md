@@ -4,6 +4,9 @@ Notes and a step-by-step guide for listing Sobriety Neo in the
 [IzzyOnDroid](https://izzyondroid.org) F-Droid repository. Written for humans and AI assistants.
 Researched on 2026-12-17. Rules change, so check the linked pages again before acting.
 
+**Status: dropped (2026-12-17).** Because of the AI policy below, the owner decided not to apply to
+IzzyOnDroid. The notes stay for reference; the metadata and build work also applies to F-Droid.
+
 > [!WARNING]
 > **Blocker: IzzyOnDroid's AI policy.** The
 > [App Inclusion Policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/) has an

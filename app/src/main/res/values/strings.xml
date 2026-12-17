@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Sobriety Neo</string>
-    <string name="app_issue_url">https://github.com/MircoDHD/Sobriety-Neo/issues</string>
-    <string name="app_license">GPL v3.0</string>
+    <string name="app_name" translatable="false">Sobriety Neo</string>
+    <string name="app_issue_url" translatable="false">https://github.com/MircoDHD/Sobriety-Neo/issues</string>
+    <string name="app_license" translatable="false">GPL v3.0</string>
     <string name="prompt">To add an addiction to the tracker, press the \"+\" button in the bottom right corner.</string>
     <string name="add_new_addiction">Add new addiction</string>
     <string name="addiction_name">Addiction name</string>
@@ -230,7 +230,7 @@
     <string name="widget_wide_description">Days, label and progress in one row</string>
     <string name="widget_cover_name">Streak (cover screen)</string>
     <string name="widget_cover_description">Large and high-contrast, for the outer screen of flip phones</string>
-    <string name="widget_preview_days">12</string>
+    <string name="widget_preview_days" translatable="false">12</string>
     <string name="widget_preview_unit">days</string>
     <string name="widget_configure_title">Home screen widget</string>
     <string name="widget_choose_entry">Which entry should the widget show?</string>

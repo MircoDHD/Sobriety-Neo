@@ -158,7 +158,7 @@
     <!-- ===== Sobriety Neo: relapse at a chosen moment, editing the history ===== -->
     <string name="relapse_when">Kiedy to się stało?</string>
     <string name="relapse_time_now">Teraz</string>
-    <string name="relapse_time_use_now">Ustaw bieżący czas</string>
+    <string name="relapse_time_use_now">Ustaw teraz</string>
     <string name="pick_relapse_date">Data nawrotu</string>
     <string name="pick_relapse_time">Godzina nawrotu</string>
     <string name="pick_start_date">Data rozpoczęcia śledzenia</string>
@@ -236,7 +236,7 @@
     <string name="widget_add">Dodaj widżet</string>
     <string name="widget_entry_missing">Nie znaleziono wpisu</string>
     <string name="widget_stopped">zatrzymano</string>
-    <string name="widget_not_started">jeszcze nie rozpoczęto</string>
+    <string name="widget_not_started">nie rozpoczęto</string>
     <string name="widget_next">Następny: %s</string>
     <string name="info_widget">Widżet pokazuje na ekranie głównym dni obecnej serii jednego wpisu. Dotknij go, aby otworzyć aplikację.
 
@@ -276,19 +276,19 @@ Dostępnych jest kilka rozmiarów: „Seria” (2×2) z paskiem i następnym kam
     <string name="saving_name_optional">Nazwa (opcjonalnie)</string>
     <string name="savings_list">Oszczędności</string>
     <string name="add">Dodaj</string>
-    <string name="reset_to_standard">Przywróć domyślne</string>
+    <string name="reset_to_standard">Resetuj</string>
     <string name="unit_minute">Minuty</string>
     <string name="unit_second">Sekundy</string>
-    <!-- Polish: one = 1, few = 2–4, 22–24, …, many = 0, 5–21, 25–31, …; other (fractions) uses the "many" form. -->
-    <plurals name="years_plain"><item quantity="one">%d rok</item><item quantity="few">%d lata</item><item quantity="many">%d lat</item><item quantity="other">%d lat</item></plurals>
-    <plurals name="months_plain"><item quantity="one">%d miesiąc</item><item quantity="few">%d miesiące</item><item quantity="many">%d miesięcy</item><item quantity="other">%d miesięcy</item></plurals>
-    <plurals name="weeks_plain"><item quantity="one">%d tydzień</item><item quantity="few">%d tygodnie</item><item quantity="many">%d tygodni</item><item quantity="other">%d tygodni</item></plurals>
-    <plurals name="days_plain"><item quantity="one">%d dzień</item><item quantity="few">%d dni</item><item quantity="many">%d dni</item><item quantity="other">%d dni</item></plurals>
-    <plurals name="hours_plain"><item quantity="one">%d godzina</item><item quantity="few">%d godziny</item><item quantity="many">%d godzin</item><item quantity="other">%d godzin</item></plurals>
-    <plurals name="minutes_plain"><item quantity="one">%d minuta</item><item quantity="few">%d minuty</item><item quantity="many">%d minut</item><item quantity="other">%d minut</item></plurals>
-    <plurals name="seconds_plain"><item quantity="one">%d sekunda</item><item quantity="few">%d sekundy</item><item quantity="many">%d sekund</item><item quantity="other">%d sekund</item></plurals>
+    <!-- Polish: one = 1, few = 2–4, 22–24, …, many = 0, 5–21, 25–31, …; other = fractions (e.g. "1,5 dnia", genitive singular). -->
+    <plurals name="years_plain"><item quantity="one">%d rok</item><item quantity="few">%d lata</item><item quantity="many">%d lat</item><item quantity="other">%d roku</item></plurals>
+    <plurals name="months_plain"><item quantity="one">%d miesiąc</item><item quantity="few">%d miesiące</item><item quantity="many">%d miesięcy</item><item quantity="other">%d miesiąca</item></plurals>
+    <plurals name="weeks_plain"><item quantity="one">%d tydzień</item><item quantity="few">%d tygodnie</item><item quantity="many">%d tygodni</item><item quantity="other">%d tygodnia</item></plurals>
+    <plurals name="days_plain"><item quantity="one">%d dzień</item><item quantity="few">%d dni</item><item quantity="many">%d dni</item><item quantity="other">%d dnia</item></plurals>
+    <plurals name="hours_plain"><item quantity="one">%d godzina</item><item quantity="few">%d godziny</item><item quantity="many">%d godzin</item><item quantity="other">%d godziny</item></plurals>
+    <plurals name="minutes_plain"><item quantity="one">%d minuta</item><item quantity="few">%d minuty</item><item quantity="many">%d minut</item><item quantity="other">%d minuty</item></plurals>
+    <plurals name="seconds_plain"><item quantity="one">%d sekunda</item><item quantity="few">%d sekundy</item><item quantity="many">%d sekund</item><item quantity="other">%d sekundy</item></plurals>
     <!-- Label below the number in the ring of a card: "1 dzień" / "45 dni" -->
-    <plurals name="days_label"><item quantity="one">dzień</item><item quantity="few">dni</item><item quantity="many">dni</item><item quantity="other">dni</item></plurals>
+    <plurals name="days_label"><item quantity="one">dzień</item><item quantity="few">dni</item><item quantity="many">dni</item><item quantity="other">dnia</item></plurals>
     <string name="less_than">mniej niż %s</string>
     <!-- Colon instead of "za" so the duration can stay in the nominative ("1 godzina"). -->
     <string name="next_milestone_countdown">Do następnego kamienia milowego (%1$s): %2$s</string>

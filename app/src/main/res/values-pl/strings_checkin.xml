@@ -18,7 +18,7 @@
     <string name="check_in_question_with_mood">Jak się dziś czujesz? %s</string>
     <string name="check_in_question_open">Jak się dziś czujesz?</string>
     <string name="check_in_saved">Zapisano na dziś.</string>
-    <string name="info_section_check_in">Twój codzienny check-in dla każdego wpisu: dotknij buźki, aby od razu zapisać dzisiejszy nastrój, a dotknij jej ponownie, aby go usunąć.\n\n„Napisz notatkę” dodaje notatkę na dziś, a „Wszystkie dni” pokazuje wszystkie check-iny danego wpisu razem z notatkami.\n\nPod buźkami widzisz liczbę check-inów z rzędu i swój średni nastrój z ostatnich 7 dni. Opcjonalne codzienne przypomnienie możesz włączyć w ustawieniach.</string>
+    <string name="info_section_check_in">Twój codzienny check-in dla każdego wpisu: dotknij buźki, aby od razu zapisać dzisiejszy nastrój; dotknij jej ponownie, aby go usunąć.\n\n„Napisz notatkę” dodaje notatkę na dziś, a „Wszystkie dni” pokazuje wszystkie check-iny danego wpisu razem z notatkami.\n\nPod buźkami widzisz liczbę check-inów z rzędu i swój średni nastrój z ostatnich 7 dni. Opcjonalne codzienne przypomnienie możesz włączyć w ustawieniach.</string>
 
     <!-- Reminder (Settings → Notifications) -->
     <string name="check_in_reminder">Przypomnienie o codziennym check-inie</string>

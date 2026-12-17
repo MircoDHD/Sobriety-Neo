@@ -47,7 +47,7 @@
         <item>Zjedz coś małego i zdrowego, na przykład owoc lub orzechy.</item>
         <item>Posłuchaj z pełną uwagą jednej piosenki, którą uwielbiasz.</item>
         <item>Uporządkuj jedno małe miejsce: szufladę, biurko, torbę.</item>
-        <item>Przejdź do innego pokoju albo wyjdź na zewnątrz. Nowe miejsce może przerwać głód.</item>
+        <item>Przejdź do innego pokoju albo wyjdź na zewnątrz. Nowe miejsce może przerwać falę głodu.</item>
         <item>Opisz w trzech zdaniach, jak się teraz czujesz.</item>
         <item>Wymień pięć rzeczy, które widzisz, cztery, które słyszysz, i trzy, których możesz dotknąć.</item>
         <item>Umyj zęby albo żuj gumę.</item>
@@ -92,6 +92,6 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Otwórz ten ekran, gdy głód staje się silny.\n\nZnajdziesz tu 15-minutowy minutnik, który pozwala odłożyć decyzję, ćwiczenie powolnego oddychania, twoje własne powody, dla których chcesz rzucić, pomysły na zajęcie się czymś innym oraz szybki sposób na zapisanie głodu.\n\nMożesz go otworzyć ikoną serca na górnym pasku ekranu głównego, z podsumowania wpisu oraz z okna zapisu nawrotu.\n\nGdy działa 15-minutowy minutnik, ciche powiadomienie z neutralnym tekstem może pokazywać odliczanie po wyjściu z aplikacji (na Androidzie 16 i nowszym jako aktualizacja na żywo). Ćwiczenie oddechowe może cię też prowadzić delikatną wibracją podczas wdechu i wydechu. Obie funkcje można wyłączyć w ustawieniach.\n\nTen ekran nie zastępuje profesjonalnej pomocy. Jeśli grozi ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.</string>
+    <string name="info_help_now">Otwórz ten ekran, gdy głód staje się silny.\n\nZnajdziesz tu 15-minutowy minutnik, który pozwala odłożyć decyzję, ćwiczenie powolnego oddychania, swoje własne powody, dla których chcesz rzucić, pomysły na zajęcie się czymś innym oraz szybki sposób na zapisanie głodu.\n\nMożesz go otworzyć ikoną serca na górnym pasku ekranu głównego, z podsumowania wpisu oraz z okna zapisu nawrotu.\n\nGdy działa 15-minutowy minutnik, ciche powiadomienie z neutralnym tekstem może pokazywać odliczanie po wyjściu z aplikacji (na Androidzie 16 i nowszym jako aktualizacja na żywo). Ćwiczenie oddechowe może cię też prowadzić delikatną wibracją podczas wdechu i wydechu. Obie funkcje można wyłączyć w ustawieniach.\n\nTen ekran nie zastępuje profesjonalnej pomocy. Jeśli grozi ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.</string>
     <string name="info_cravings">Dziennik głodu pokazuje epizody głodu zapisane dla tego wpisu: kiedy wystąpiły, jak były silne (od 1 do 10) i co je wywołało, a także notatki.\n\nU góry widzisz, ile epizodów głodu zapisano łącznie i w ciągu ostatnich 7 dni, średnią siłę oraz najczęstsze wyzwalacze. Znajomość wyzwalaczy pomaga ich unikać albo się na nie przygotować.\n\nGłód to nie nawrót – jego zapisanie nie zmienia licznika. Dotknij epizodu, aby go usunąć. Epizody głodu są częścią eksportu.</string>
 </resources>

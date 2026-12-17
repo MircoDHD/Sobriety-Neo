@@ -19,14 +19,14 @@
     <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
 
     <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
-    <string name="info_tutorial">Te krótkie samouczki objaśniają każdą część aplikacji na kilku szybkich kartach.\n\n• Dotknij dowolnego tematu, aby przeczytać go we własnym tempie. Przesuwaj palcem w lewo i w prawo albo używaj przycisków Dalej i Wstecz.\n• Ukończone tematy są oznaczane ptaszkiem, więc widzisz, co już zostało przeczytane, a każdy temat możesz otworzyć ponownie, kiedy tylko zechcesz.\n• Każdy ekran aplikacji ma też u góry własny przycisk (i) z objaśnieniem dokładnie tam, gdzie go potrzebujesz.</string>
+    <string name="info_tutorial">Te krótkie samouczki objaśniają każdą część aplikacji na kilku szybkich kartach.\n\n• Dotknij dowolnego tematu, aby przeczytać go we własnym tempie. Przesuwaj palcem w lewo i w prawo albo używaj przycisków Dalej i Wstecz.\n• Ukończone tematy są oznaczane znacznikiem wyboru, więc widzisz, co już zostało przeczytane, a każdy temat możesz otworzyć ponownie, kiedy tylko zechcesz.\n• Każdy ekran aplikacji ma też u góry własny przycisk (i) z objaśnieniem dokładnie tam, gdzie go potrzebujesz.</string>
 
     <!-- Topic a: Getting started -->
     <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
     <string name="tutorial_topic_help_title">Trudne chwile</string>
     <string name="tutorial_topic_help_summary">Szybka pomoc, dziennik głodu, codzienny check-in, twoje powody i odznaki.</string>
     <string name="tutorial_help_p1_title">Szybka pomoc</string>
-    <string name="tutorial_help_p1_body">Gdy głód staje się silny, otwórz ekran „Szybka pomoc”: serce na dole ekranu głównego (w klasycznym wyglądzie: u góry). Znajdziesz tam 15-minutowy minutnik, ćwiczenie powolnego oddychania, twoje własne powody i pomysły na zajęcie się czymś innym. Prowadzi tam też link z okna zapisu nawrotu.</string>
+    <string name="tutorial_help_p1_body">Gdy głód staje się silny, otwórz ekran „Szybka pomoc”: serce na dole ekranu głównego (w klasycznym wyglądzie: u góry). Znajdziesz tam 15-minutowy minutnik, ćwiczenie powolnego oddychania, swoje własne powody i pomysły na zajęcie się czymś innym. Prowadzi tam też link z okna zapisu nawrotu.</string>
     <string name="tutorial_help_p2_title">Dziennik głodu i powody</string>
     <string name="tutorial_help_p2_body">Zapisuj, kiedy pojawił się głód, jak był silny i co go wywołało. Z czasem zobaczysz swoje najczęstsze wyzwalacze. W podsumowaniu wpisu (dotknij jego karty) menu u góry otwiera dziennik głodu i pozwala spisać twoje powody. Przycisk notatek przy wpisie otwiera codzienny check-in: twój nastrój i krótką notatkę, z opcjonalnym codziennym przypomnieniem.</string>
     <string name="tutorial_help_p3_title">Odznaki</string>
@@ -39,7 +39,7 @@
     <string name="tutorial_start_p2_title">Licznik zgodny z kalendarzem</string>
     <string name="tutorial_start_p2_body">Licznik pokazuje, ile czasu minęło bez nawrotu, a miesiące i lata liczy według prawdziwego kalendarza w twojej strefie czasowej. Nic nie działa w tle: czas jest obliczany na podstawie zapisanych znaczników czasu, a dotknięcie karty otwiera szczegółowe podsumowanie.</string>
     <string name="tutorial_start_p3_title">Zapisywanie nawrotu</string>
-    <string name="tutorial_start_p3_body">Jeśli dojdzie do nawrotu, dotknij przycisku Nawrót na karcie, aby zakończyć obecną próbę i rozpocząć nową serię. Wcześniejsze próby pozostają w historii, a aplikacja może opcjonalnie zaproponować zapisanie notatki dnia.</string>
+    <string name="tutorial_start_p3_body">Jeśli dojdzie do nawrotu, dotknij przycisku Nawrót na karcie, aby zakończyć obecną próbę i rozpocząć nową serię. Wcześniejsze próby pozostają w historii, a aplikacja może opcjonalnie zaproponować zapisanie codziennej notatki.</string>
     <string name="tutorial_start_p4_title">Pomoc na każdym ekranie</string>
     <string name="tutorial_start_p4_body">Każdy ekran – i kilka okien dialogowych – ma na górnym pasku przycisk (i). Dotknij go w dowolnej chwili, aby przeczytać krótkie wyjaśnienie, jak działa dany ekran lub opcja.</string>
 

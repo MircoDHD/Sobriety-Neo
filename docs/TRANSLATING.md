@@ -36,8 +36,8 @@ sizes and unescaped apostrophes. "Same as English" is only a note (some words ar
 - Arrays (`<string-array>`) keep the same number of items in the same order.
 - Plurals (`<plurals>`) need the quantities of the language: German, English: `one`, `other`;
   Spanish: `one`, `many`, `other` (`many` = millions, use the same text as `other`); Polish,
-  Ukrainian, Russian: `one`, `few`, `many`, `other` (`other` is for fractions; use the genitive
-  plural / the form for 5 as a safe default). Units in the duration plurals have no punctuation;
+  Ukrainian, Russian: `one`, `few`, `many`, `other` (`other` is the form for fractions, e.g.
+  "1,5 дня", "1,5 dnia"). Units in the duration plurals have no punctuation;
   lists of durations are built with `duration_list_two / _middle / _last`, which hold the
   language's own punctuation ("2 Tage und 5 Sekunden", no comma before "und").
 - Arrows (→), the ⓘ symbol and emoji stay as they are.

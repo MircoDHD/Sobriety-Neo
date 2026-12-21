@@ -32,7 +32,7 @@ Abgeschlossen in v11.1.0. Alles, was unter
 | ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | ✅ App-Sperre mit PIN oder Fingerabdruck |
 
 ## Stufe 5: Weitere Funktionen
-Abgeschlossen in v12.0.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+Abgeschlossen in v12.0.0 (siehe die [Versionsgeschichte](RELEASE-HISTORY.de.md#v1200-hilfe-in-schweren-momenten-täglicher-check-in-verlangen-protokoll-und-ein-neuer-hauptbildschirm)).
 
 **Geplant**
 - ✅ Abzeichen für Erreichtes
@@ -47,3 +47,21 @@ Abgeschlossen in v12.0.0 (siehe die [README](../README.de.md#neuerungen-und-fehl
 - ✅ Gebaut für Android 17: Edge-to-Edge, vorausschauende Zurück-Geste, große Bildschirme (Tablets, Foldables)
 - ✅ Warte-Timer als Live-Update, spürbares Atmen, Widgets in Material-You-Farben
 - ✅ Datenschutz: die App beim Teilen des Bildschirms ausblenden, Sicherungen nur verschlüsselt
+
+## Stufe 5.1: Noch mehr Funktionen
+Abgeschlossen in v12.1.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+
+**Geplant**
+- ✅ Passwortgeschützter Export: die Sicherungsdatei, verschlüsselt mit deinem eigenen Passwort
+  (AES-256-GCM, Schlüssel abgeleitet mit PBKDF2-HMAC-SHA256), damit sie privat bleibt, egal wo du sie
+  aufbewahrst
+- ✅ Automatische lokale Sicherungen: nachts, beim Laden und bei ausgeschaltetem Bildschirm (alles
+  einstellbar), verschlüsselt mit deinem Passwort
+- ✅ Übersetzungen: Deutsch, Spanisch, Polnisch, Ukrainisch, Russisch und Englisch (US und UK).
+  Sobriety Neo nutzt die Sprache des Smartphones; ab Android 13 kannst du in den Android-Einstellungen
+  eine andere Sprache nur für die App wählen (Einstellungen → Darstellung → „Sprache in den
+  Android-Einstellungen“ öffnet sie). Sobriety Neo Classic hat eine eigene Sprachliste unter
+  Einstellungen → Darstellung → Sprache
+
+**Außerdem umgesetzt**
+- ✅ Die Bereiche wechseln beim Scrollen nach oben oder unten nicht mehr versehentlich (Sobriety Neo)

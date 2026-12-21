@@ -31,7 +31,7 @@ Done in v11.1.0. Everything listed under
 | ![6](https://img.shields.io/badge/6-f1c40f?style=flat-square) | ✅ App lock with PIN or fingerprint |
 
 ## Stage 5: More features
-Done in v12.0.0 (see the [README](../README.md#whats-new-and-fixed)).
+Done in v12.0.0 (see the [release history](RELEASE-HISTORY.md#v1200-help-in-hard-moments-daily-check-in-craving-log-and-a-new-main-screen)).
 
 **Planned**
 - ✅ Achievement badges
@@ -46,3 +46,19 @@ Done in v12.0.0 (see the [README](../README.md#whats-new-and-fixed)).
 - ✅ Built for Android 17: edge-to-edge, predictive back, large screens (tablets, foldables)
 - ✅ Wait timer as a Live Update, breathing you can feel, widgets in Material You colours
 - ✅ Privacy: hide the app while sharing the screen, backups only when encrypted
+
+## Stage 5.1: Even more features
+Done in v12.1.0 (see the [README](../README.md#whats-new-and-fixed)).
+
+**Planned**
+- ✅ Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
+  derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
+- ✅ Automatic local backups: at night, while charging and with the screen off (all adjustable),
+  encrypted with your password
+- ✅ Translations: German, Spanish, Polish, Ukrainian, Russian and English (US and UK).
+  Sobriety Neo uses the phone's language; on Android 13 and newer you can pick another one for the
+  app alone in Android's settings (Settings → Appearance → "Language in Android settings" opens
+  it). Sobriety Neo Classic has its own language list in Settings → Appearance → Language
+
+**Also done**
+- ✅ Sections no longer switch by accident while scrolling up or down (Sobriety Neo)

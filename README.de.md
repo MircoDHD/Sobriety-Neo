@@ -129,20 +129,9 @@ Abgeschlossene Stufen (Details in [docs/ROADMAP.md](docs/ROADMAP.de.md)):
 - ✅ [Stufe 3: Anzeigeoptionen, Statistik und ein neues Aussehen](docs/ROADMAP.de.md#stufe-3-anzeigeoptionen-statistik-und-ein-neues-aussehen) (v11.0.0)
 - ✅ [Stufe 4: Rückfälle zu jedem Zeitpunkt, Widgets, Anleitungen, Benachrichtigungen, App-Sperre](docs/ROADMAP.de.md#stufe-4-rückfälle-zu-jedem-zeitpunkt-widgets-anleitungen-benachrichtigungen-app-sperre) (v11.1.0)
 - ✅ [Stufe 5: Weitere Funktionen](docs/ROADMAP.de.md#stufe-5-weitere-funktionen) (v12.0.0)
+- ✅ [Stufe 5.1: Noch mehr Funktionen](docs/ROADMAP.de.md#stufe-51-noch-mehr-funktionen) (v12.1.0)
 
-### Stufe 5.1: Noch mehr Funktionen
-
-**Als Nächstes**
-- ✅ Passwortgeschützter Export: die Sicherungsdatei, verschlüsselt mit deinem eigenen Passwort
-  (AES-256-GCM, Schlüssel abgeleitet mit PBKDF2-HMAC-SHA256), damit sie privat bleibt, egal wo du sie
-  aufbewahrst
-- ✅ Automatische lokale Sicherungen: nachts, beim Laden und bei ausgeschaltetem Bildschirm (alles
-  einstellbar), verschlüsselt mit deinem Passwort
-- ✅ Übersetzungen: Deutsch, Spanisch, Polnisch, Ukrainisch, Russisch und Englisch (US und UK).
-  Sobriety Neo nutzt die Sprache des Smartphones; ab Android 13 kannst du in den Android-Einstellungen
-  eine andere Sprache nur für die App wählen (Einstellungen → Darstellung → „Sprache in den
-  Android-Einstellungen“ öffnet sie). Sobriety Neo Classic hat eine eigene Sprachliste unter
-  Einstellungen → Darstellung → Sprache
+### Was als Nächstes kommt
 
 **Bald**
 - **Gesunde Gewohnheiten, die dir helfen.** Erfasse gesunde Gewohnheiten (zum Beispiel Joggen,

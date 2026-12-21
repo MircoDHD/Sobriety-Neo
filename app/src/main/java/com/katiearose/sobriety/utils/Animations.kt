@@ -65,6 +65,20 @@ private const val HIGHLIGHT_TINT_RATIO = 0.25f
  */
 fun Context.animationsEnabled(): Boolean = ValueAnimator.areAnimatorsEnabled()
 
+/** Key of the setting Appearance → Animation speed ("short", "medium" or "long"). */
+const val PREF_ANIMATION_SPEED = "animation_speed"
+
+/**
+ * Factor for the durations of the animations that follow the setting Appearance → Animation
+ * speed (the growing chart bars and the gliding bottom bar highlight): short 2/3, medium 1
+ * (default), long 4/3. Android's own animation scale still applies on top of it.
+ */
+fun Context.animationSpeedFactor(): Float = when (getSharedPref().getString(PREF_ANIMATION_SPEED, "medium")) {
+    "short" -> 2f / 3f
+    "long" -> 4f / 3f
+    else -> 1f
+}
+
 /**
  * Subtle section transition for the main [ViewPager2]: the incoming page softens in along a
  * gentle quadratic curve from 0.965 to 1.0 with slight opposing parallax. Resets immediately

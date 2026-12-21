@@ -143,7 +143,9 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
   eigene Markierung wird durchsichtig): Sie gleitet zum angetippten Eintrag und folgt beim Wischen
   zwischen den Seiten dem Finger (`Main` gibt ihr die Position des Pagers).
 - `views/BarChartView.kt` zeichnet das Statistik-Diagramm; `setData(..., animate = true)` lässt die
-  Balken nacheinander von unten hochwachsen (beim Wechsel des Diagramms oder des Eintrags).
+  Balken nacheinander von unten hochwachsen (beim Wechsel des Diagramms oder des Eintrags). Beide
+  Dauern folgen der Einstellung Darstellung → Animationsgeschwindigkeit
+  (`Context.animationSpeedFactor()` in `utils/Animations.kt`).
 - Große Bildschirme: `CountersFragment` wechselt zu einem `GridLayoutManager` mit
   `R.integer.counter_columns` (1 / 2 ab `w600dp` / 3 ab `w1240dp`, `src/neo/res`); andere Bereiche und
   Bildschirme begrenzen ihren Inhalt auf `@dimen/max_content_width` (keine Begrenzung unter `w840dp`,

@@ -347,6 +347,10 @@
     <!-- ===== Sobriety Neo 11: new UI ===== -->
     <string name="amoled_black">Czysta czerń (AMOLED)</string>
     <string name="amoled_black_summary">Całkowicie czarne tło w trybie ciemnym. Oszczędza baterię na ekranach OLED.</string>
+    <string name="animation_speed">Szybkość animacji</string>
+    <string name="animation_speed_short">Krótka</string>
+    <string name="animation_speed_medium">Średnia</string>
+    <string name="animation_speed_long">Długa</string>
     <string name="layout">Układ</string>
     <string name="manage_tabs">Zarządzaj filtrami</string>
     <string name="manage_tabs_summary">Dodawaj, zmieniaj nazwy, sortuj i wypełniaj filtry liczników</string>
@@ -389,6 +393,7 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Motyw:</b> jasny, ciemny lub zgodny z ustawieniem systemu.<br>
 <b>Material You:</b> używa kolorów twojej tapety (Android 12 i nowszy).<br>
 <b>Czysta czerń (AMOLED):</b> całkowicie czarne tło w trybie ciemnym (tylko w nowym wyglądzie). Oszczędza baterię na ekranach OLED.<br>
+<b>Szybkość animacji:</b> krótka, średnia (domyślnie) lub długa: jak szybko rosną słupki na wykresie postępów i przesuwa się wyróżnienie na dolnym pasku (tylko w nowym wyglądzie). Gdy animacje są wyłączone w Androidzie, aplikacja niczego nie animuje.<br>
 <b>Język:</b> dostępne są angielski (USA lub Wielka Brytania), niemiecki, hiszpański, polski, ukraiński i rosyjski. Sobriety Neo używa języka telefonu; na Androidzie 13 i nowszym możesz wybrać inny tylko dla tej aplikacji w ustawieniach Androida (otwiera je pozycja „Język w ustawieniach Androida”). Sobriety Neo Classic ma tutaj własną listę języków, także na starszych wersjach Androida.<br><br>
 <b><u>Układ</u></b> (tylko w nowym wyglądzie)<br>
 <b>Zarządzaj filtrami:</b> dodawaj, zmieniaj nazwy, sortuj i usuwaj filtry liczników oraz wybieraj, jak są wypełniane.<br>

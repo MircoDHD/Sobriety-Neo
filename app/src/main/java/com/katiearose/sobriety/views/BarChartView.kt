@@ -13,6 +13,7 @@ import android.view.View
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import com.google.android.material.color.MaterialColors
+import com.katiearose.sobriety.utils.animationSpeedFactor
 import kotlin.math.max
 import kotlin.math.min
 
@@ -25,7 +26,8 @@ import kotlin.math.min
  *
  * `setData(..., animate = true)` lets the bars grow from the bottom one after another (left to
  * right, a short delay between them, a small overshoot at the top); each value fades in once its
- * bar is mostly up. Used when the user switches the chart or the tracker. With animations turned
+ * bar is mostly up. Used when the user switches the chart or the tracker. The whole wave takes at
+ * most 0.5 / 0.75 / 1 s (setting Animation speed: short / medium / long). With animations turned
  * off in Android the bars appear at once.
  */
 class BarChartView @JvmOverloads constructor(
@@ -64,6 +66,9 @@ class BarChartView @JvmOverloads constructor(
     /** Delay between two neighbouring bars in the running animation. */
     private var staggerMs = 0f
 
+    /** Growth time of one bar in the running animation (depends on the speed setting). */
+    private var growMs = GROW_MS
+
     private val growInterpolator = OvershootInterpolator(GROW_OVERSHOOT)
 
     /**
@@ -81,11 +86,14 @@ class BarChartView @JvmOverloads constructor(
 
     /**
      * Starts the grow animation for [count] bars. The whole wave is kept short: with many bars
-     * the delay between two bars gets smaller (at most [MAX_STAGGER_TOTAL_MS] in total).
+     * the delay between two bars gets smaller (at most [MAX_STAGGER_TOTAL_MS] in total). All
+     * times are multiplied with the speed setting ([animationSpeedFactor]).
      */
     private fun startGrow(count: Int) {
-        staggerMs = if (count > 1) min(STAGGER_MS, MAX_STAGGER_TOTAL_MS / (count - 1)) else 0f
-        val total = GROW_MS + staggerMs * (count - 1)
+        val factor = context.animationSpeedFactor()
+        growMs = GROW_MS * factor
+        staggerMs = if (count > 1) min(STAGGER_MS, MAX_STAGGER_TOTAL_MS / (count - 1)) * factor else 0f
+        val total = growMs + staggerMs * (count - 1)
         elapsedMs = 0f
         animator = ValueAnimator.ofFloat(0f, total).apply {
             duration = total.toLong()
@@ -111,7 +119,7 @@ class BarChartView @JvmOverloads constructor(
     /** How far bar [index] is in its own part of the animation, 0..1 (1 = done or no animation). */
     private fun barTime(index: Int): Float {
         val elapsed = elapsedMs ?: return 1f
-        return ((elapsed - index * staggerMs) / GROW_MS).coerceIn(0f, 1f)
+        return ((elapsed - index * staggerMs) / growMs).coerceIn(0f, 1f)
     }
 
     override fun onDetachedFromWindow() {
@@ -158,14 +166,17 @@ class BarChartView @JvmOverloads constructor(
     }
 
     private companion object {
-        /** How long one bar takes to grow. */
-        const val GROW_MS = 420f
+        /** How long one bar takes to grow (speed "medium"). */
+        const val GROW_MS = 320f
 
-        /** Delay between two neighbouring bars ("one after another"). */
-        const val STAGGER_MS = 45f
+        /** Delay between two neighbouring bars ("one after another", speed "medium"). */
+        const val STAGGER_MS = 40f
 
-        /** Upper limit for the sum of all delays, so 15 bars do not take much longer than 5. */
-        const val MAX_STAGGER_TOTAL_MS = 400f
+        /**
+         * Upper limit for the sum of all delays (speed "medium"), so the whole wave never takes
+         * longer than GROW_MS + this = 0.75 s, also with 12 or 15 bars.
+         */
+        const val MAX_STAGGER_TOTAL_MS = 430f
 
         /** A small overshoot (about 2 %) at the top, so the bars settle softly. */
         const val GROW_OVERSHOOT = 0.8f

@@ -117,6 +117,16 @@
                 app:defaultValue="false"
                 app:iconSpaceReserved="false"/>
 
+            <!-- How long the chart bars and the bottom bar highlight take (both variants). -->
+            <ListPreference
+                app:key="animation_speed"
+                app:title="@string/animation_speed"
+                app:entries="@array/animation_speed_entries"
+                app:entryValues="@array/animation_speed_values"
+                app:defaultValue="medium"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false"/>
+
         </PreferenceCategory>
 
         <!-- Sobriety Neo, new UI only: tabs and order of the cards -->

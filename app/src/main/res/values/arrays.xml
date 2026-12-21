@@ -108,6 +108,17 @@
         <item>60</item>
         <item>300</item>
     </string-array>
+    <!-- Settings → Appearance → Animation speed (see Context.animationSpeedFactor). -->
+    <string-array name="animation_speed_entries">
+        <item>@string/animation_speed_short</item>
+        <item>@string/animation_speed_medium</item>
+        <item>@string/animation_speed_long</item>
+    </string-array>
+    <string-array name="animation_speed_values" translatable="false">
+        <item>short</item>
+        <item>medium</item>
+        <item>long</item>
+    </string-array>
     <string-array name="card_sort_entries">
         <item>@string/sort_priority</item>
         <item>@string/sort_streak_desc</item>

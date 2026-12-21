@@ -16,6 +16,7 @@ import androidx.core.graphics.drawable.toDrawable
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
+import com.katiearose.sobriety.utils.animationSpeedFactor
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -33,7 +34,8 @@ import kotlin.math.roundToInt
  * last layer of the bar's background, i.e. behind the icons. The bar's own background (the
  * rounded "pill" bar with its contour) is kept and drawn first.
  *
- * With animations turned off in Android, [animateTo] jumps straight to the target.
+ * The glide follows the setting Appearance → Animation speed. With animations turned off in
+ * Android, [animateTo] jumps straight to the target.
  */
 class SlidingNavIndicator(private val nav: BottomNavigationView) {
 
@@ -82,7 +84,7 @@ class SlidingNavIndicator(private val nav: BottomNavigationView) {
             return
         }
         animator = ValueAnimator.ofFloat(position, target).apply {
-            duration = GLIDE_MS
+            duration = (GLIDE_MS * nav.context.animationSpeedFactor()).toLong()
             interpolator = OvershootInterpolator(GLIDE_OVERSHOOT)
             addUpdateListener {
                 position = it.animatedValue as Float
@@ -170,7 +172,7 @@ class SlidingNavIndicator(private val nav: BottomNavigationView) {
     }
 
     private companion object {
-        /** Length of a tap-started glide. */
+        /** Length of a tap-started glide (speed "medium"; 200 / 400 ms for short / long). */
         const val GLIDE_MS = 300L
 
         /** How far the pill swings past the target before it settles (a few percent). */

@@ -12,7 +12,9 @@ Neueste Einträge zuerst.
 - **Flüssigere Bewegungen:** Die Markierung in der unteren Leiste gleitet jetzt zum angetippten
   Bereich und folgt beim Wischen zwischen den Bereichen dem Finger. Im Fortschritt wachsen die Balken
   des Diagramms nacheinander von unten hoch, wenn du zwischen „Pro Monat“ und „Versuche“ wechselst
-  oder einen anderen Eintrag wählst. Aus, wenn die Animationen in Android ausgeschaltet sind.
+  oder einen anderen Eintrag wählst. Die neue Einstellung Darstellung → Animationsgeschwindigkeit
+  (kurz, mittel, lang) legt fest, wie schnell beides geht. Aus, wenn die Animationen in Android
+  ausgeschaltet sind.
 - **Store-Eintrag:** neue Store-Texte und Screenshots von Sobriety Neo auf Englisch und Deutsch
   (fastlane `en-US`, `de-DE`); die veralteten türkischen Texte der Original-App wurden entfernt. Die
   README zeigt die Screenshots.

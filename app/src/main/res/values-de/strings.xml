@@ -349,6 +349,10 @@
     <!-- ===== Sobriety Neo 11: new UI ===== -->
     <string name="amoled_black">Echtes Schwarz (AMOLED)</string>
     <string name="amoled_black_summary">Rein schwarze Hintergründe im dunklen Design. Spart Akku bei OLED-Displays.</string>
+    <string name="animation_speed">Animationsgeschwindigkeit</string>
+    <string name="animation_speed_short">Kurz</string>
+    <string name="animation_speed_medium">Mittel</string>
+    <string name="animation_speed_long">Lang</string>
     <string name="layout">Anordnung</string>
     <string name="manage_tabs">Filter verwalten</string>
     <string name="manage_tabs_summary">Filter für die Zähler hinzufügen, umbenennen, sortieren und befüllen</string>
@@ -391,6 +395,7 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Design:</b> hell, dunkel oder wie in den Systemeinstellungen.<br>
 <b>Material You:</b> verwendet die Farben deines Hintergrunds (ab Android 12).<br>
 <b>Echtes Schwarz (AMOLED):</b> rein schwarze Hintergründe im dunklen Design (nur neue Oberfläche). Spart Akku bei OLED-Displays.<br>
+<b>Animationsgeschwindigkeit:</b> kurz, mittel (Standard) oder lang: wie schnell die Balken im Fortschritts-Diagramm hochwachsen und die Markierung der unteren Leiste (nur neue Oberfläche) gleitet. Sind die Animationen in Android ausgeschaltet, bewegt sich in der App nichts.<br>
 <b>Sprache:</b> verfügbar auf Englisch (USA oder Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch und Russisch. Sobriety Neo nutzt die Sprache des Handys; ab Android 13 kannst du in den Android-Einstellungen eine andere nur für diese App wählen (der Eintrag „Sprache in den Android-Einstellungen“ öffnet sie). Sobriety Neo Classic hat hier eine eigene Sprachauswahl, auch auf älteren Android-Versionen.<br><br>
 <b><u>Anordnung</u></b> (nur neue Oberfläche)<br>
 <b>Filter verwalten:</b> Filter für die Zähler hinzufügen, umbenennen, sortieren und löschen und festlegen, wie sie befüllt werden.<br>

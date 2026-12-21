@@ -11,8 +11,9 @@ Newest entries first.
 ### Changed
 - **Smoother motion:** the highlight in the bottom bar now glides to the tapped section and follows
   the finger while swiping between sections. In Progress, the bars of the chart grow from the bottom
-  one after another when you switch between "Per month" and "Attempts" or pick another entry. Turned
-  off together with Android's animations.
+  one after another when you switch between "Per month" and "Attempts" or pick another entry. New
+  setting Appearance → Animation speed (short, medium, long) sets how quickly both happen. Turned off
+  together with Android's animations.
 - **Store listing:** new store texts and screenshots of Sobriety Neo in English and German
   (fastlane `en-US`, `de-DE`); the outdated Turkish texts of the original app were removed. The
   README shows the screenshots.

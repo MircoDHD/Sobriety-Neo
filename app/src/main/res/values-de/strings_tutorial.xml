@@ -19,17 +19,17 @@
     <string name="tutorial_topic_a11y_pending">%1$s. %2$s</string>
 
     <!-- Explanation shown by the (i) button in the top bar of the Tutorial screen. -->
-    <string name="info_tutorial">Diese kurzen Anleitungen erklären jeden Teil der App in ein paar kompakten Karten.\n\n• Tippe auf ein Thema, um es in deinem eigenen Tempo zu lesen. Wische nach links und rechts oder nutze „Weiter“ und „Zurück“.\n• Abgeschlossene Themen bekommen ein Häkchen, damit du siehst, was du schon gelesen hast. Du kannst jedes Thema jederzeit wieder öffnen.\n• Jeder Bildschirm der App hat außerdem oben eine eigene (i)-Schaltfläche mit einer Erklärung genau dort, wo du sie brauchst.</string>
+    <string name="info_tutorial">Diese kurzen Anleitungen erklären jeden Teil der App in ein paar kompakten Karten.\n\n• Tippe auf ein Thema, um es in deinem eigenen Tempo zu lesen. Wische nach links und rechts oder nutze „Weiter“ und „Zurück“.\n• Abgeschlossene Themen bekommen ein Häkchen, damit du siehst, was du schon gelesen hast. Du kannst jedes Thema jederzeit wieder öffnen.\n• Jeder Bildschirm der App hat außerdem oben einen eigenen (i)-Button mit einer Erklärung genau dort, wo du sie brauchst.</string>
 
     <!-- Topic: hard moments (Help now, craving log, reasons, badges) -->
     <string name="tutorial_topic_help_title">Schwere Momente</string>
-    <string name="tutorial_topic_help_summary">Soforthilfe, Verlangen-Protokoll, täglicher Check-in, deine Gründe und Abzeichen.</string>
+    <string name="tutorial_topic_help_summary">Soforthilfe, Craving-Protokoll, täglicher Check-in, deine Gründe und Abzeichen.</string>
     <string name="tutorial_help_p1_title">Soforthilfe</string>
-    <string name="tutorial_help_p1_body">Wenn das Verlangen stark wird, öffne die Soforthilfe: das Herz unten auf dem Hauptbildschirm (in der klassischen Oberfläche: oben). Dort findest du einen 15-Minuten-Timer, eine langsame Atemübung, deine eigenen Gründe und Ideen für etwas anderes. Auch der Rückfall-Dialog führt dorthin.</string>
-    <string name="tutorial_help_p2_title">Verlangen-Protokoll und Gründe</string>
-    <string name="tutorial_help_p2_body">Schreib auf, wann ein Drang kam, wie stark er war und was ihn ausgelöst hat. Mit der Zeit erkennst du deine häufigsten Auslöser. In der Übersicht eines Eintrags (tippe auf seine Karte) öffnest du über das Menü oben das Verlangen-Protokoll und kannst deine Gründe aufschreiben. Die Notizen-Schaltfläche eines Eintrags öffnet den täglichen Check-in: deine Stimmung und eine kurze Notiz, mit optionaler täglicher Erinnerung.</string>
+    <string name="tutorial_help_p1_body">Wenn ein Craving stark wird, öffne die Soforthilfe: das Herz unten auf dem Hauptbildschirm (in der klassischen Oberfläche: oben). Dort findest du einen 15-Minuten-Timer, eine langsame Atemübung, deine eigenen Gründe und Ideen für etwas anderes. Auch der Rückfall-Dialog führt dorthin.</string>
+    <string name="tutorial_help_p2_title">Craving-Protokoll und Gründe</string>
+    <string name="tutorial_help_p2_body">Schreib auf, wann ein Drang kam, wie stark er war und was ihn ausgelöst hat. Mit der Zeit erkennst du deine häufigsten Auslöser. In der Übersicht eines Eintrags (tippe auf seine Karte) öffnest du über das Menü oben das Craving-Protokoll und kannst deine Gründe aufschreiben. „Tagebuch“ bei einem Eintrag öffnet den täglichen Check-in: deine Stimmung und eine kurze Notiz, auf Wunsch mit täglicher Erinnerung.</string>
     <string name="tutorial_help_p3_title">Abzeichen</string>
-    <string name="tutorial_help_p3_body">Abzeichen belohnen Schritte auf deinem Weg: deine längsten Serien, einen Neuanfang nach einem Rückfall und die Nutzung der hilfreichen Werkzeuge. Ein Rückfall nimmt dir nie ein Abzeichen weg. Du öffnest sie über das Menü in der Übersicht eines Eintrags.</string>
+    <string name="tutorial_help_p3_body">Abzeichen belohnen Schritte auf deinem Weg: deine längsten Streaks, ein Comeback nach einem Rückfall und die Nutzung der hilfreichen Tools. Ein Rückfall nimmt dir nie ein Abzeichen weg. Du öffnest sie über das Menü in der Übersicht eines Eintrags.</string>
 
     <!-- Topic a: Getting started -->
     <string name="tutorial_topic_start_title">Erste Schritte</string>
@@ -37,29 +37,29 @@
     <string name="tutorial_start_p1_title">Dein erster Eintrag</string>
     <string name="tutorial_start_p1_body">Tippe auf dem Hauptbildschirm auf +, um etwas hinzuzufügen, worauf du verzichten möchtest. Gib ihm einen Namen, wähle, wann du aufgehört hast (oder ein Datum in der Zukunft, um später zu beginnen), und lege eine Priorität fest.</string>
     <string name="tutorial_start_p2_title">Kalendergenauer Zähler</string>
-    <string name="tutorial_start_p2_body">Der Zähler misst, wie lange du schon rückfallfrei bist, und nutzt für Monate und Jahre den echten Kalender in deiner Zeitzone. Im Hintergrund läuft nichts: Die Zeit wird aus deinen gespeicherten Zeitstempeln berechnet. Tippen auf eine Karte öffnet eine ausführliche Übersicht.</string>
-    <string name="tutorial_start_p3_title">Einen Rückfall erfassen</string>
-    <string name="tutorial_start_p3_body">Wenn es zu einem Rückfall kommt, tippe auf der Karte auf „Rückfall“, um den aktuellen Versuch zu beenden und eine neue Serie zu beginnen. Frühere Versuche bleiben in deinem Verlauf erhalten, und die App kann dir anbieten, eine Tagesnotiz zu speichern.</string>
+    <string name="tutorial_start_p2_body">Der Zähler misst, wie lange du schon clean bist, und nutzt für Monate und Jahre den echten Kalender in deiner Zeitzone. Im Hintergrund läuft nichts: Die Zeit wird aus deinen gespeicherten Zeitstempeln berechnet. Tippen auf eine Karte öffnet eine ausführliche Übersicht.</string>
+    <string name="tutorial_start_p3_title">Einen Rückfall eintragen</string>
+    <string name="tutorial_start_p3_body">Wenn es zu einem Rückfall kommt, tippe auf der Karte auf „Rückfall“, um den aktuellen Versuch zu beenden und einen neuen Streak zu starten. Frühere Versuche bleiben in deinem Verlauf erhalten, und die App kann dir anbieten, eine Notiz im Tagebuch zu speichern.</string>
     <string name="tutorial_start_p4_title">Hilfe auf jedem Bildschirm</string>
-    <string name="tutorial_start_p4_body">Jeder Bildschirm und einige Dialoge haben oben eine (i)-Schaltfläche. Tippe jederzeit darauf, um kurz zu erfahren, wie dieser Bildschirm oder diese Option funktioniert.</string>
+    <string name="tutorial_start_p4_body">Jeder Bildschirm und einige Dialoge haben oben einen (i)-Button. Tippe jederzeit darauf, um kurz zu erfahren, wie dieser Bildschirm oder diese Option funktioniert.</string>
 
     <!-- Topic b: Your history -->
     <string name="tutorial_topic_history_title">Dein Verlauf</string>
     <string name="tutorial_topic_history_summary">Versuche im Verlauf ansehen und bearbeiten und die Statistik prüfen.</string>
     <string name="tutorial_history_p1_title">Verlauf der Versuche</string>
-    <string name="tutorial_history_p1_body">Der Verlauf listet jeden Versuch mit Beginn, Ende und Dauer auf. Tippe auf einen Versuch, um Datum und Uhrzeit eines Rückfalls zu ändern oder einen versehentlich erfassten Rückfall zu löschen.</string>
+    <string name="tutorial_history_p1_body">Der Verlauf listet jeden Versuch mit Beginn, Ende und Dauer auf. Tippe auf einen Versuch, um Datum und Uhrzeit eines Rückfalls zu ändern oder einen versehentlich eingetragenen Rückfall zu löschen.</string>
     <string name="tutorial_history_p2_title">Vergangene und vergessene Rückfälle</string>
-    <string name="tutorial_history_p2_body">Wenn du einen Rückfall über eine Karte erfasst, kannst du im Rückfall-Dialog ein anderes Datum und eine andere Uhrzeit wählen, falls er früher passiert ist. Im Verlauf kannst du jederzeit über + einen vergessenen Rückfall hinzufügen.</string>
+    <string name="tutorial_history_p2_body">Wenn du einen Rückfall über eine Karte einträgst, kannst du im Rückfall-Dialog ein anderes Datum und eine andere Uhrzeit wählen, falls er früher passiert ist. Im Verlauf kannst du jederzeit über + einen vergessenen Rückfall hinzufügen.</string>
     <string name="tutorial_history_p3_title">Statistik und Diagramme</string>
-    <string name="tutorial_history_p3_body">Öffne deine Statistik über „Fortschritt“ unten auf dem Hauptbildschirm (in der klassischen Oberfläche: über das Balkendiagramm-Symbol oben). Vergleiche deine aktuelle Serie, deine längste Serie, die gesamte rückfallfreie Zeit sowie Diagramme pro Monat oder pro Versuch – für einen Eintrag oder für alle Einträge zusammen.</string>
+    <string name="tutorial_history_p3_body">Öffne deine Statistik über „Fortschritt“ unten auf dem Hauptbildschirm (in der klassischen Oberfläche: über das Balkendiagramm-Symbol oben). Vergleiche deinen aktuellen Streak, deinen längsten Streak, die gesamte Clean-Zeit sowie Diagramme pro Monat oder pro Versuch – für einen Eintrag oder für alle Einträge zusammen.</string>
 
     <!-- Topic c: Savings -->
     <string name="tutorial_topic_savings_title">Ersparnisse</string>
-    <string name="tutorial_topic_savings_summary">Gespartes Geld, gesparte Zeit und eigene Ersparnisse erfassen, während du rückfallfrei bleibst.</string>
+    <string name="tutorial_topic_savings_summary">Gespartes Geld, gesparte Zeit und eigene Ersparnisse im Blick behalten, während du clean bleibst.</string>
     <string name="tutorial_savings_p1_title">Geld, Zeit und mehr</string>
-    <string name="tutorial_savings_p1_body">Öffne bei einem Eintrag „Ersparnisse“, um festzuhalten, was du früher pro Tag, Woche oder Monat aufgewendet hast. Erfasse Geld in deiner Währung, Zeit in Stunden oder alles andere, was sich zählen lässt – mit Summen für alle Versuche, für diesen Monat und für deine aktuelle Serie.</string>
+    <string name="tutorial_savings_p1_body">Öffne bei einem Eintrag „Ersparnisse“, um festzuhalten, was dich das früher pro Tag, Woche oder Monat gekostet hat. Du kannst Geld in deiner Währung eintragen, Zeit in Stunden oder alles andere, was sich zählen lässt – mit Summen für alle Versuche, für diesen Monat und für deinen aktuellen Streak.</string>
     <string name="tutorial_savings_p2_title">Kosten eines Rückfalls</string>
-    <string name="tutorial_savings_p2_body">Wenn du einen Rückfall erfasst, kannst du optional das dabei ausgegebene Geld und die aufgewendete Zeit eintragen. Diese Werte werden von deinen gesamten und monatlichen Ersparnissen abgezogen, damit deine Summen ehrlich bleiben.</string>
+    <string name="tutorial_savings_p2_body">Wenn du einen Rückfall einträgst, kannst du optional das dabei ausgegebene Geld und die verbrachte Zeit eintragen. Diese Werte werden von deinen gesamten und monatlichen Ersparnissen abgezogen, damit deine Summen ehrlich bleiben.</string>
 
     <!-- Topic d: Milestones -->
     <string name="tutorial_topic_milestones_title">Meilensteine</string>
@@ -72,11 +72,11 @@
 
     <!-- Topic e: Looks and filters (Neo) / Display options (Classic) -->
     <string name="tutorial_topic_looks_title_neo">Aussehen und Filter</string>
-    <string name="tutorial_topic_looks_summary_neo">Anzeigeoptionen, Schaltflächen der Karten, Bereiche, Filter und Sortierung anpassen.</string>
+    <string name="tutorial_topic_looks_summary_neo">Anzeigeoptionen, Buttons der Karten, Bereiche, Filter und Sortierung anpassen.</string>
     <string name="tutorial_looks_p1_title_neo">Anzeigeoptionen je Eintrag</string>
     <string name="tutorial_looks_p1_body_neo">Tippe auf einer Karte auf das Regler-Symbol (oder halte die Karte gedrückt), um ihre Anzeigeoptionen zu öffnen. Wähle zwischen dem laufenden Zähler, einem Countdown bis zum nächsten Meilenstein oder beidem und lege fest, wie viele Zeiteinheiten angezeigt werden.</string>
-    <string name="tutorial_looks_p2_title_neo">Schaltflächen ausblenden</string>
-    <string name="tutorial_looks_p2_body_neo">Im selben Dialog kannst du Schaltflächen abwählen, die du nicht brauchst, damit deine Karten aufgeräumt bleiben. Die Anzeigeoptionen und die Schaltfläche „Rückfall“ bleiben immer erreichbar, sodass du ausgeblendete Schaltflächen jederzeit wieder einblenden kannst.</string>
+    <string name="tutorial_looks_p2_title_neo">Buttons ausblenden</string>
+    <string name="tutorial_looks_p2_body_neo">Im selben Dialog kannst du Buttons abwählen, die du nicht brauchst, damit deine Karten aufgeräumt bleiben. Die Anzeigeoptionen und der Button „Rückfall“ bleiben immer erreichbar, sodass du ausgeblendete Buttons jederzeit wieder einblenden kannst.</string>
     <string name="tutorial_looks_p3_title_neo">Bereiche, Filter und Sortierung</string>
     <string name="tutorial_looks_p3_body_neo">Wische nach links und rechts oder tippe unten auf die Symbole, um zwischen den Bereichen zu wechseln; Bereiche, die du nicht brauchst, schaltest du unter Einstellungen → Funktionen aus. Über den Karten wählst du einen Filter; unter „Filter verwalten“ gruppierst du Einträge automatisch nach Priorität oder Status, von Hand oder kombinierst beides. In den Einstellungen kannst du außerdem die Sortierung der Karten ändern und das Design wechseln, auch zu echtem Schwarz (AMOLED).</string>
 
@@ -88,26 +88,26 @@
     <string name="tutorial_looks_p2_body_classic">Lege fest, wie viele Einheiten gleichzeitig erscheinen, und wähle die kleinste sichtbare Einheit, etwa um die Sekunden für eine ruhigere Anzeige auszublenden. Gezählt wird trotzdem sekundengenau, und in den Einstellungen kannst du zwischen hellem, dunklem und Material-You-Design wechseln.</string>
 
     <!-- Topic f: Privacy and backup -->
-    <string name="tutorial_topic_privacy_title">Datenschutz und Sicherung</string>
-    <string name="tutorial_topic_privacy_summary">Von Grund auf offline, mit lokalem Export und optionaler Diagnose.</string>
-    <string name="tutorial_privacy_p1_title">Bleibt auf deinem Smartphone</string>
+    <string name="tutorial_topic_privacy_title">Datenschutz und Backup</string>
+    <string name="tutorial_topic_privacy_summary">Komplett offline, mit lokalem Export und optionaler Diagnose.</string>
+    <string name="tutorial_privacy_p1_title">Bleibt auf deinem Handy</string>
     <string name="tutorial_privacy_p1_body">Alles, was du eingibst, bleibt lokal auf deinem Gerät. Es gibt keine Konten, keine Internetberechtigung, keine Werbung und keine Tracker zur Nutzungsanalyse.</string>
-    <string name="tutorial_privacy_p2_title">Sicherungen exportieren und importieren</string>
-    <string name="tutorial_privacy_p2_body">Unter Einstellungen → Daten exportierst du alle Einträge, Notizen, Ersparnisse und Meilensteine in eine Sicherungsdatei. Exportiere regelmäßig und vor einem Smartphone-Wechsel. Mit „Importieren“ kannst du jederzeit Einträge aus einer Sicherung hinzufügen, ohne vorhandene zu überschreiben.</string>
+    <string name="tutorial_privacy_p2_title">Backups exportieren und importieren</string>
+    <string name="tutorial_privacy_p2_body">Unter Einstellungen → Daten exportierst du alle Einträge, Notizen, Ersparnisse und Meilensteine in eine Backup-Datei. Exportiere regelmäßig und vor einem Handywechsel. Mit „Importieren“ kannst du jederzeit Einträge aus einem Backup hinzufügen, ohne vorhandene zu überschreiben.</string>
     <string name="tutorial_privacy_p3_title">Optionales Diagnoseprotokoll</string>
-    <string name="tutorial_privacy_p3_body">Das Diagnoseprotokoll in den Einstellungen ist standardmäßig aus und vollständig anonym. Ist es eingeschaltet, zeichnet es nur technische Zeitmessungen und Absturzstellen lokal auf – nie Namen, Notizen, Beträge oder Zeitpunkte von Rückfällen – und verlässt das Smartphone nur, wenn du es selbst exportierst.</string>
+    <string name="tutorial_privacy_p3_body">Das Diagnoseprotokoll in den Einstellungen ist standardmäßig aus und vollständig anonym. Ist es eingeschaltet, zeichnet es nur technische Zeitmessungen und Absturzstellen lokal auf – nie Namen, Notizen, Beträge oder Zeitpunkte von Rückfällen – und verlässt das Handy nur, wenn du es selbst exportierst.</string>
 
     <!-- Added with later features (milestone notifications, streak style, widget). -->
     <string name="tutorial_milestones_p3_title">Benachrichtigt werden</string>
     <string name="tutorial_milestones_p3_body">Schalte Einstellungen → Benachrichtigungen → Meilenstein-Benachrichtigungen ein, um eine kurze Nachricht zu erhalten, wenn ein Eintrag einen Meilenstein erreicht. Auf dem Sperrbildschirm steht nur, dass du einen Meilenstein erreicht hast, ohne Namen.</string>
     <string name="tutorial_looks_style_title">Tage, Wochen oder Stunden</string>
-    <string name="tutorial_looks_style_body">In den Anzeigeoptionen ändert „Größte angezeigte Einheit“, wie deine Serie gezählt wird: zum Beispiel „45 Tage“, „6 Wochen 3 Tage“ oder „1083 Stunden“ statt Monaten und Wochen.</string>
+    <string name="tutorial_looks_style_body">In den Anzeigeoptionen ändert „Größte angezeigte Einheit“, wie dein Streak gezählt wird: zum Beispiel „45 Tage“, „6 Wochen 3 Tage“ oder „1083 Stunden“ statt Monaten und Wochen.</string>
     <string name="tutorial_topic_widget_title">Widget für den Startbildschirm</string>
-    <string name="tutorial_topic_widget_summary">Deine Serie auf dem Startbildschirm, in verschiedenen Größen.</string>
+    <string name="tutorial_topic_widget_summary">Dein Streak auf dem Startbildschirm, in verschiedenen Größen.</string>
     <string name="tutorial_widget_p1_title">Widget hinzufügen</string>
     <string name="tutorial_widget_p1_body">Halte eine freie Stelle auf deinem Startbildschirm gedrückt, wähle „Widgets“ und suche nach Sobriety Neo. Wähle eine Größe und dann den Eintrag, den es anzeigen soll.</string>
     <string name="tutorial_widget_p2_title">Standardmäßig privat</string>
     <string name="tutorial_widget_p2_body">Alle, die deinen Startbildschirm sehen, sehen auch das Widget. Es zeigt nur dann einen Namen, wenn du das möchtest; du kannst ihm auch eine Beschriftung geben, die nur du verstehst.</string>
     <string name="tutorial_privacy_lock_title">App sperren</string>
-    <string name="tutorial_privacy_lock_body">Einstellungen → App-Sperre fragt beim Öffnen der App nach einer PIN (oder deinem Fingerabdruck) und blendet die App in der Liste der zuletzt verwendeten Apps aus. Exportiere vorher eine Sicherung: Eine vergessene PIN lässt sich nicht wiederherstellen.</string>
+    <string name="tutorial_privacy_lock_body">Einstellungen → App-Sperre fragt beim Öffnen der App nach einer PIN (oder deinem Fingerabdruck) und blendet die App in der Liste der zuletzt verwendeten Apps aus. Mach vorher ein Backup: Eine vergessene PIN lässt sich nicht wiederherstellen.</string>
 </resources>

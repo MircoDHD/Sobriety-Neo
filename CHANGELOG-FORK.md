@@ -13,8 +13,14 @@ Newest entries first.
   better after quitting, changing every 15 seconds (or with "Next fact"). Pick what you want to
   quit from 14 topics (smoking and vaping, alcohol, cannabis, MDMA, amphetamine, crystal meth,
   cocaine, opioids, gambling, pornography, video games, social media, sugar, caffeine); general
-  facts are always included. Every fact names its source (WHO, NHS, NIDA, studies in PubMed, …).
+  facts are included too (switch in the settings). Many facts are concrete milestones: what
+  recovers after how long (for example nicotine receptors after 6 to 12 weeks, the brain's outer
+  layer within months without alcohol, dopamine transporters after about a year without meth);
+  community claims such as the "90-day reboot" are clearly marked as such. Every fact names its
+  source (WHO, NHS, NIDA, studies in PubMed, …).
   The facts were researched and each source was checked; the wording stays careful.
+- **More natural German:** all German texts were reworded to sound like everyday German instead
+  of word-for-word translations (for example "Tagebuch", "Craving", "clean", "Backup").
 - **Tidier counter cards:** the savings now sit in their own band under the time (saved in total,
   large, and saved in this streak), and the row of small symbols is replaced by "More", a menu
   with all actions and their names. One action can be put on the card as quick access next to

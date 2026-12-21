@@ -22,17 +22,27 @@
         <item>Rok po rzuceniu twoje ryzyko chorób serca jest mniej więcej o połowę mniejsze niż u osoby, która nadal pali.</item>
         <item>Dziesięć lat po rzuceniu twoje ryzyko raka płuc jest mniej więcej o połowę mniejsze niż u osoby palącej.</item>
         <item>Rzucenie palenia wydłuża życie w każdym wieku: około 10 lat, jeśli przestaniesz w wieku około 30 lat, i wciąż około 3 lat w wieku około 60 lat.</item>
+        <item>W małym badaniu obrazowym mózgu dodatkowe receptory nikotynowe, których przybywa przez palenie, wróciły do poziomu jak u osób niepalących po 6–12 tygodniach.</item>
+        <item>W ciągu kilku miesięcy od rzucenia palenia malutkie włoski w twoich drogach oddechowych zaczynają skuteczniej usuwać śluz i zanieczyszczenia z płuc.</item>
+        <item>W małym badaniu przebarwienia i zaczerwienienie skóry zmniejszyły się już po 4 tygodniach od rzucenia palenia.</item>
+        <item>W małym badaniu wśród nałogowych palaczy liczba plemników i objętość nasienia wzrosły po około 3 miesiącach od rzucenia palenia.</item>
+        <item>15 lat po rzuceniu palenia twoje ryzyko chorób serca jest mniej więcej takie samo jak u osoby, która nigdy nie paliła.</item>
     </string-array>
     <string-array name="help_facts_alcohol">
         <item>W jednym z badań osoby, które przestały pić na miesiąc, miały niższe ciśnienie krwi i lepiej regulowały poziom cukru we krwi.</item>
         <item>Po miesiącu bez alkoholu 7 na 10 osób w pewnej ankiecie spało lepiej, a dwie trzecie miało więcej energii.</item>
-        <item>W tej samej ankiecie prawie 9 na 10 osób zaoszczędziło pieniądze, a 8 na 10 czuło większą kontrolę nad swoim piciem.</item>
+        <item>W ankiecie po miesiącu bez alkoholu prawie 9 na 10 osób zaoszczędziło pieniądze, a 8 na 10 czuło większą kontrolę nad swoim piciem.</item>
         <item>Miesiąc bez alkoholu pomaga też na dłużej: sześć miesięcy później ludzie pili mniej i łatwiej było im mówić nie.</item>
         <item>Stłuszczenie wątroby wywołane przez alkohol zwykle może się cofnąć, jeśli przestaniesz pić odpowiednio wcześnie.</item>
         <item>Pamięć, koncentracja i umiejętność rozwiązywania problemów wracają z czasem: większość trudności z myśleniem ustępuje w ciągu około roku trzeźwości.</item>
         <item>Badania obrazowe mózgu pokazują, że zaczyna się on regenerować w ciągu kilku tygodni od odstawienia alkoholu i regeneruje się dalej przez kolejne miesiące.</item>
         <item>Rezygnacja z alkoholu z biegiem lat obniża ryzyko raka jamy ustnej i gardła. Nigdy nie jest za późno.</item>
         <item>Jeśli bez alkoholu odczuwasz drżenie albo pocisz się, nagłe odstawienie może być niebezpieczne. Lekarz może pomóc ci przestać bezpiecznie.</item>
+        <item>Już po 2 tygodniach bez alkoholu skany mózgu pokazały, że istota szara zaczyna się odbudowywać w kilku obszarach.</item>
+        <item>W jednym badaniu „nieszczelne jelito” spowodowane intensywnym piciem wróciło do normy po 3 tygodniach bez alkoholu.</item>
+        <item>Sen często trochę się poprawia w pierwszym miesiącu bez alkoholu. Pełna regeneracja może potrwać dłużej, więc okaż sobie cierpliwość.</item>
+        <item>W jednym badaniu sztywność wątroby wyraźnie spadła po 4 tygodniach bez alkoholu, a po 6 miesiącach większość osób miała wyniki w normie.</item>
+        <item>Bez alkoholu zewnętrzna warstwa mózgu znów się pogrubia: najszybciej w pierwszym miesiącu, a po około 7 miesiącach w większości obszarów dorównuje poziomowi osób bez problemów z alkoholem.</item>
     </string-array>
     <string-array name="help_facts_cannabis">
         <item>Po około 4 tygodniach od odstawienia receptory kannabinoidowe w mózgu wracają do normy u osób, które regularnie używały konopi.</item>
@@ -43,6 +53,9 @@
         <item>Po odstawieniu palonych konopi dolegliwości takie jak poranny kaszel, flegma czy świszczący oddech często ustępują.</item>
         <item>W 12-tygodniowym badaniu ograniczenie konopi szło w parze z mniejszym nasileniem lęku i depresji oraz lepszym snem.</item>
         <item>Jeśli konopie powodowały u ciebie nawracające wymioty (CHS), całkowite odstawienie zwykle sprawia, że one ustępują.</item>
+        <item>W małym badaniu receptory kannabinoidowe w mózgu zaczęły się regenerować już w ciągu 2 dni bez konopi.</item>
+        <item>W małym badaniu rozdrażnienie i lęk po odstawieniu były najsilniejsze przez pierwsze 3 dni, a apetyt zaczął wracać od 4. dnia.</item>
+        <item>Przegląd 13 badań nie wykazał trwałego wpływu na ogólne zdolności myślenia po co najmniej 25 dniach bez konopi.</item>
     </string-array>
     <string-array name="help_facts_mdma">
         <item>Zjazd mija: po przyjęciu MDMA większość osób czuje się lepiej w ciągu 2 do 3 dni.</item>
@@ -51,6 +64,8 @@
         <item>W małym badaniu osoby, które przez rok nie brały MDMA, odczuwały mniej wrogości i poczucia winy.</item>
         <item>Bez tabletek z ulicy nie ryzykujesz już nieznanych domieszek, takich jak ketamina czy inne stymulanty.</item>
         <item>Rezygnacja z MDMA kończy z zaciskaniem szczęki i suchością w ustach, co chroni twoje zęby i szczękę.</item>
+        <item>W jednym badaniu u osób, które nie brały MDMA przez co najmniej 5 miesięcy, skany mózgu pokazały pierwsze oznaki regeneracji układu serotoninowego.</item>
+        <item>Małe badanie obrazowe mózgu sugeruje, że głębsze części układu serotoninowego mogą się zregenerować w ciągu kilku miesięcy bez MDMA.</item>
     </string-array>
     <string-array name="help_facts_amphetamine">
         <item>Twój organizm od razu zaczyna usuwać amfetaminę: mniej więcej połowa znika co 10 do 13 godzin.</item>
@@ -69,6 +84,9 @@
         <item>Po roku lub dłużej bez metamfetaminy układ dopaminowy w mózgu częściowo się regeneruje, a pamięć się poprawia.</item>
         <item>Po około roku bez metamfetaminy sprawność myślenia i samopoczucie emocjonalne średnio dorównują osobom, które nigdy jej nie używały.</item>
         <item>Przy niewydolności serca wywołanej metamfetaminą u około 1 na 3 osób prawidłowa praca serca wracała w ciągu 6 tygodni leczenia.</item>
+        <item>W małym badaniu obrazowym mózgu poziom transporterów dopaminy wzrósł o około 16–19% po około 14 miesiącach bez metamfetaminy.</item>
+        <item>W małym badaniu aktywność w ważnym obszarze przekaźnikowym mózgu (wzgórzu) wróciła do normy po 12–17 miesiącach bez metamfetaminy, wraz z poprawą sprawności ruchowej i pamięci.</item>
+        <item>Metamfetamina wysusza usta: w małym badaniu wydzielanie śliny było wyraźnie większe po miesiącu bez niej.</item>
     </string-array>
     <string-array name="help_facts_cocaine">
         <item>Kokaina szybko opuszcza krew: około połowa znika co mniej więcej godzinę.</item>
@@ -78,6 +96,8 @@
         <item>Po roku bez kokainy sprawność myślenia była podobna jak u osób, które jej nie używają.</item>
         <item>Większość osób leczonych z uzależnienia od kokainy w Wielkiej Brytanii osiąga dobre wyniki i pozostaje wolna od narkotyków.</item>
         <item>Jeśli nadal pojawia się głód lub obniżony nastrój, z czasem stopniowo słabną przez kolejne miesiące.</item>
+        <item>W małym badaniu zmiany rytmu serca wywołane kokainą zaczęły wracać do normy w pierwszym tygodniu bez niej.</item>
+        <item>W badaniu na małpach receptory dopaminowe, których poziom obniżyła kokaina, regenerowały się w różnym tempie: u części w ciągu kilku miesięcy, u innych trwało to do roku.</item>
     </string-array>
     <string-array name="help_facts_opioids">
         <item>Ostre objawy odstawienia heroiny zwykle słabną w ciągu 4 do 10 dni, a metadonu w ciągu 10 do 20 dni.</item>
@@ -88,6 +108,9 @@
         <item>W długoterminowym badaniu problemy hormonalne występowały znacznie rzadziej u osób, które odstawiły opioidy.</item>
         <item>Leczenie metadonem lub buprenorfiną wiąże się ze znacznie mniejszą liczbą zgonów z wielu przyczyn.</item>
         <item>Po przerwie twój organizm toleruje znacznie mniej, więc dawna dawka może być śmiertelna. Lekarz może pomóc ci przestać bezpiecznie.</item>
+        <item>Fizyczne objawy odstawienia heroiny zwykle osiągają szczyt po 2–3 dniach, a skurcze i biegunka łagodnieją po około tygodniu.</item>
+        <item>W jednym badaniu, gdy mężczyźni stopniowo odstawiali leki przeciwbólowe na receptę, ich poziom testosteronu wyraźnie wzrósł w pierwszym miesiącu.</item>
+        <item>W rocznym badaniu poziom transporterów dopaminy w mózgu mocno wzrósł u osób utrzymujących abstynencję od heroiny, choć nie wszędzie wrócił jeszcze do normy.</item>
     </string-array>
     <string-array name="help_facts_gambling">
         <item>U około 1 na 3 osób, które miały kiedyś problem z hazardem, rok później problem już nie występował, nawet bez leczenia.</item>
@@ -97,6 +120,9 @@
         <item>Nawet 1 do 3 krótkich spotkań ze specjalistą może pomóc ograniczyć hazard.</item>
         <item>Poczucie, że jest się u siebie w grupie wsparcia, takiej jak Anonimowi Hazardziści, wiąże się z rzadszą chęcią gry.</item>
         <item>Po internetowym programie terapii poznawczo-behawioralnej (CBT) wiele osób odczuwa mniej lęku i depresji, a zmiana może utrzymywać się latami.</item>
+        <item>Lekarze nazywają 3 miesiące bez problemów z hazardem „wczesną remisją”, a 12 miesięcy „utrwaloną remisją”. To realne kamienie milowe, do których warto dążyć.</item>
+        <item>W badaniu wśród osób, które skorzystały z samowykluczenia, chęć gry malała w kolejnych miesiącach.</item>
+        <item>W szwajcarskim badaniu osoby wykluczone z kasyn czuły się lepiej psychicznie i były bardziej zadowolone ze swoich finansów w ciągu kolejnego roku.</item>
     </string-array>
     <string-array name="help_facts_pornography">
         <item>W 5-letnim badaniu u większości osób zmagających się z nadmiernymi zachowaniami seksualnymi problem z czasem słabł.</item>
@@ -105,6 +131,10 @@
         <item>Terapia, taka jak CBT, wyraźnie zmniejsza problemowe korzystanie z pornografii i może poprawić nastrój oraz jakość życia.</item>
         <item>Niektóre osoby, które przestają, zgłaszają lepszy nastrój, motywację i relacje, choć potrzeba jeszcze więcej badań.</item>
         <item>Po 3 tygodniach bez pornografii uczestnicy jednego z badań częściej wybierali większą nagrodę później zamiast szybkiej od razu.</item>
+        <item>W 104 dziennikach „reboot” z forum internetowego wielu mężczyzn pisało, że rzucanie było na początku trudne, ale jeśli nie odpuszczali, dawało satysfakcję. To osobiste relacje, a nie dowód.</item>
+        <item>Około jednej trzeciej tych dzienników opisywało fazę obniżonego popędu seksualnego („flatline”) w trakcie rzucania. Jeśli tak się stanie, nie jesteś jedyną osobą, która przez to przechodzi.</item>
+        <item>„90-dniowy reboot” to cel ze społeczności internetowych, a nie zasada medyczna. Każdy dzień bez pornografii się liczy, niezależnie od tego, ile to trwa.</item>
+        <item>W małych eksperymentach 2–3 tygodnie bez pornografii szły w parze z większym zaangażowaniem wobec partnera lub partnerki.</item>
     </string-array>
     <string-array name="help_facts_gaming">
         <item>W jednym z badań chęć grania spadła najbardziej w ciągu pierwszych 24 godzin po przerwaniu gry.</item>
@@ -114,6 +144,8 @@
         <item>Krótki program grupowy pomógł nastolatkom grać mniej oraz odczuwać mniej depresji i lęku rok później.</item>
         <item>Osoby, które poradziły sobie z problemowym graniem, później słabiej reagowały na bodźce związane z grami.</item>
         <item>Większa aktywność fizyczna wiąże się z mniejszym lękiem społecznym i lepszym snem u osób, które bardzo dużo grają.</item>
+        <item>W badaniu z grupą kontrolną 2-tygodniowa przerwa od grania zmniejszyła stres i lęk, a te korzyści utrzymywały się jeszcze po 3 miesiącach.</item>
+        <item>Po 15-tygodniowym programie terapii około 7 na 10 mężczyzn nie miało już uzależnienia od gier ani internetu, w porównaniu z około 1 na 4 bez terapii.</item>
     </string-array>
     <string-array name="help_facts_social_media">
         <item>W jednym badaniu 1-tygodniowa przerwa od mediów społecznościowych poprawiła samopoczucie oraz zmniejszyła lęk i depresję.</item>
@@ -124,6 +156,8 @@
         <item>Młode kobiety, które zrobiły sobie tydzień przerwy od mediów społecznościowych, lepiej czuły się ze sobą i swoim ciałem.</item>
         <item>Proste ustawienia, takie jak tryb skali szarości i wyciszone powiadomienia, pomagały lepiej spać i rzadziej korzystać z telefonu.</item>
         <item>Jak wykazał przegląd 10 badań, ograniczenie może pomóc tak samo jak całkowita rezygnacja.</item>
+        <item>W jednym badaniu zablokowanie internetu mobilnego w telefonie na 2 tygodnie poprawiło uwagę, zdrowie psychiczne lub samopoczucie u 9 na 10 osób.</item>
+        <item>Dezaktywacja Facebooka na 4 tygodnie sprawiła, że ludzie byli średnio szczęśliwsi, a potem też rzadziej z niego korzystali.</item>
     </string-array>
     <string-array name="help_facts_sugar">
         <item>Twój smak się dostosowuje: po 3 miesiącach z mniejszą ilością cukru ludzie odbierali słodkie jedzenie jako wyraźnie słodsze.</item>
@@ -132,13 +166,18 @@
         <item>Jedzenie mniejszej ilości cukru przez 8 tygodni lub dłużej wiąże się z niższym ciśnieniem krwi.</item>
         <item>Mniej słodzonych napojów oznacza niższe ryzyko cukrzycy typu 2, nadciśnienia i chorób serca.</item>
         <item>Utrzymywanie cukrów dodanych poniżej 10% dziennych kalorii obniża ryzyko próchnicy.</item>
+        <item>U nastoletnich chłopców ze stłuszczeniem wątroby 8 tygodni z bardzo małą ilością cukru obniżyło zawartość tłuszczu w wątrobie z 25% do 17%.</item>
+        <item>W małym badaniu wśród dzieci z otyłością już 9 dni z mniejszą ilością cukru poprawiło poziom cukru, insuliny i tłuszczów we krwi.</item>
+        <item>W 30 badaniach jedzenie mniejszej ilości cukru prowadziło średnio do spadku masy ciała o około 0,8 kg.</item>
     </string-array>
     <string-array name="help_facts_caffeine">
         <item>Bóle głowy i zmęczenie po odstawieniu kofeiny zwykle osiągają szczyt po 1 do 2 dniach i mijają w ciągu 2 do 9 dni.</item>
         <item>W 2-tygodniowym badaniu ludzie spali około 36 minut dłużej w dni bez kawy z kofeiną.</item>
-        <item>W tym samym badaniu serce miało mniej dodatkowych skurczów w dni bez kofeiny.</item>
+        <item>W 2-tygodniowym badaniu serce miało mniej dodatkowych skurczów w dni bez kofeiny.</item>
         <item>Kofeina może zaburzać sen nawet wtedy, gdy przyjmiesz ją 6 godzin przed snem, więc odpuszczenie jej w późniejszej części dnia chroni twój sen.</item>
         <item>Duża część pobudzenia, które odczuwa się po kofeinie, to tylko ulga po ustąpieniu objawów jej własnego odstawienia.</item>
         <item>W 6-tygodniowym badaniu ograniczenie kofeiny zmniejszyło problemy ze snem, lęk i refluks.</item>
+        <item>Żeby chronić swój sen, zakończ picie kawy około 9 godzin przed snem, a mocnego napoju przedtreningowego około 13 godzin wcześniej.</item>
+        <item>U myszy dodatkowe receptory kofeinowe w mózgu wróciły do normy w większości obszarów w ciągu około 8 dni bez kofeiny.</item>
     </string-array>
 </resources>

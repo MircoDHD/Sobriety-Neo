@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="prompt">Um etwas hinzuzufügen, worauf du verzichten möchtest, tippe unten rechts auf „+“.</string>
+    <string name="prompt">Tippe unten rechts auf „+“, um etwas hinzuzufügen, wovon du loskommen möchtest.</string>
     <string name="add_new_addiction">Neuen Eintrag hinzufügen</string>
     <string name="addiction_name">Name des Eintrags</string>
     <string name="date">Datum</string>
@@ -23,13 +23,13 @@
     <string name="duration_list_last">%1$s und %2$s</string>
     <string name="recent_avg">Durchschnitt der letzten Versuche: %s</string>
     <string name="delete">Löschen</string>
-    <string name="delete_confirm">Möchtest du den Eintrag „%s“ wirklich löschen?\nDas kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_confirm">Möchtest du den Eintrag „%s“ wirklich löschen?\nDas lässt sich nicht rückgängig machen.</string>
     <string name="relapse">Rückfall</string>
-    <string name="relapse_confirm">Rückfall bei „%s“ erfassen?</string>
+    <string name="relapse_confirm">Rückfall bei „%s“ eintragen?</string>
     <string name="stop">Beenden</string>
-    <string name="stop_confirm">Verzicht auf „%s“ beenden?</string>
+    <string name="stop_confirm">Zählung für „%s“ beenden?</string>
     <string name="stop_notice">Beendet am: %s\nDein Versuch hat %s gedauert</string>
-    <string name="already_stopped">Du hast den Verzicht auf „%s“ bereits beendet.\nTippe auf „Rückfall“, um neu zu beginnen.</string>
+    <string name="already_stopped">Die Zählung für „%s“ ist bereits beendet.\nTippe auf „Rückfall“, um neu zu beginnen.</string>
     <string name="timeline">Verlauf</string>
     <string name="showing_timeline">Verlauf von „%s“</string>
     <string name="attempt">Versuch %d</string>
@@ -56,7 +56,7 @@
     <string name="track_now">Jetzt starten</string>
     <string name="start_tracking_now">Möchtest du die Zählung für „%s“ jetzt starten?</string>
     <string name="misc">Sonstiges</string>
-    <string name="daily_notes">Tagesnotizen</string>
+    <string name="daily_notes">Tagebuch</string>
     <string name="add_note">Notiz hinzufügen</string>
     <string name="note">Notiz</string>
     <string name="note_hint">Notiz eingeben…</string>
@@ -64,21 +64,21 @@
     <string name="save">Speichern</string>
     <string name="expand">Ausklappen</string>
     <string name="collapse">Einklappen</string>
-    <string name="delete_note_confirm">Möchtest du die Notiz vom %s wirklich löschen?\nDas kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_note_confirm">Möchtest du die Notiz vom %s wirklich löschen?\nDas lässt sich nicht rückgängig machen.</string>
     <string name="savings">Ersparnisse</string>
     <string name="time_saved_per_day">Gesparte Zeit pro Tag</string>
     <string name="select_time_saved">Gesparte Zeit auswählen</string>
     <string name="no_set">Nicht festgelegt</string>
     <string name="other_savings">Weitere Ersparnisse</string>
     <string name="add_new_saving">Neue Ersparnis hinzufügen</string>
-    <string name="add_new_saving_hint">Was sparst du durch deinen Verzicht?</string>
+    <string name="add_new_saving_hint">Was sparst du durch den Verzicht?</string>
     <string name="saving_name">Name der Ersparnis</string>
     <string name="amount_saved">Gesparte Menge pro Tag</string>
     <string name="unit">Einheit</string>
     <string name="error_empty_amount">Bitte gib eine Menge ein</string>
     <string name="error_empty_unit">Bitte gib eine Einheit ein</string>
     <string name="other_saved_per_day">Gesparte Menge pro Tag: %.2f %s</string>
-    <string name="delete_saving_confirm">Möchtest du die Ersparnis „%s“ wirklich löschen?\nDas kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_saving_confirm">Möchtest du die Ersparnis „%s“ wirklich löschen?\nDas lässt sich nicht rückgängig machen.</string>
     <string name="milestones">Meilensteine</string>
     <string name="unit_hour">Stunden</string>
     <string name="unit_day">Tage</string>
@@ -87,7 +87,7 @@
     <string name="unit_year">Jahre</string>
     <string name="number">Anzahl</string>
     <string name="completed">Erreicht</string>
-    <string name="delete_milestone_confirm">Möchtest du diesen Meilenstein wirklich löschen?\nDas kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_milestone_confirm">Möchtest du diesen Meilenstein wirklich löschen?\nDas lässt sich nicht rückgängig machen.</string>
     <string name="calc_avg_durations">Durchschnittliche Dauer berechnen</string>
     <string name="only_one_attempt">Es gibt nur einen Versuch</string>
     <!-- Followed by the chosen attempt numbers: "Durchschnitt der Versuche 1, 3: …" -->
@@ -100,10 +100,10 @@
     <string name="use_alt_timeline_view">Alternative Verlaufsansicht</string>
     <string name="general">Allgemein</string>
     <string name="date_format">Datumsformat</string>
-    <string name="add_note_after_relapse">Du hast gerade einen Rückfall erfasst.\nMöchtest du aufschreiben, was heute passiert ist?\nDie Notiz wird unter „Tagesnotizen“ mit dem heutigen Datum gespeichert.</string>
+    <string name="add_note_after_relapse">Du hast gerade einen Rückfall eingetragen.\nMöchtest du aufschreiben, was heute passiert ist?\nDie Notiz wird im „Tagebuch“ mit dem heutigen Datum gespeichert.</string>
     <string name="dont_show_dialog_again">Nicht mehr anzeigen</string>
     <string name="add_note_after_relapse_pref">Notiz nach Rückfall</string>
-    <string name="add_note_after_relapse_pref_summary">Beim Erfassen eines Rückfalls anbieten, eine Notiz für diesen Tag zu schreiben (oder die vorhandene zu bearbeiten)</string>
+    <string name="add_note_after_relapse_pref_summary">Beim Eintragen eines Rückfalls anbieten, eine Notiz für diesen Tag zu schreiben (oder die vorhandene zu bearbeiten)</string>
     <string name="data">Daten</string>
     <string name="data_export">Exportieren</string>
     <string name="data_import">Importieren</string>
@@ -134,20 +134,20 @@
     <string name="saving_rate_line">%1$s %2$s · %3$s</string>
     <string name="savings_totals">Insgesamt gespart</string>
     <string name="savings_totals_empty">Noch nichts zu berechnen. Füge unten eine Ersparnis hinzu oder lege die gesparte Zeit pro Tag fest.</string>
-    <!-- "Geld: 123,40 € (diese Serie: 12,00 € · dieser Monat: 45,10 €)" -->
-    <string name="savings_total_line">%1$s: %2$s (diese Serie: %3$s · dieser Monat: %4$s)</string>
+    <!-- "Geld: 123,40 € (dieser Streak: 12,00 € · dieser Monat: 45,10 €)" -->
+    <string name="savings_total_line">%1$s: %2$s (dieser Streak: %3$s · dieser Monat: %4$s)</string>
     <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
     <string name="savings_total_line_no_streak">%1$s: %2$s (dieser Monat: %3$s)</string>
     <string name="savings_spent_money_line">Bei Rückfällen ausgegeben: %1$s (dieser Monat: %2$s)</string>
-    <string name="savings_spent_time_line">Bei Rückfällen aufgewendete Zeit: %1$s (dieser Monat: %2$s)</string>
+    <string name="savings_spent_time_line">Bei Rückfällen verbrachte Zeit: %1$s (dieser Monat: %2$s)</string>
     <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
-    <string name="card_savings_money">💰 %1$s gespart · %2$s in dieser Serie</string>
-    <string name="card_savings_time">⏱ %1$s gespart · %2$s in dieser Serie</string>
+    <string name="card_savings_money">💰 %1$s gespart · %2$s in diesem Streak</string>
+    <string name="card_savings_time">⏱ %1$s gespart · %2$s in diesem Streak</string>
     <string name="card_savings_money_total">💰 %1$s gespart</string>
     <string name="card_savings_time_total">⏱ %1$s gespart</string>
     <!-- Savings band and actions on a card of the new UI (TrackerCardAdapter, SavingsFormat.kt) -->
     <string name="card_savings_band_saved">%1$s gespart</string>
-    <string name="card_savings_band_streak">%1$s in dieser Serie</string>
+    <string name="card_savings_band_streak">%1$s in diesem Streak</string>
     <string name="card_savings_band_time">%1$s Zeit gespart</string>
     <string name="card_more">Mehr</string>
     <string name="quick_access">Schnellzugriff auf der Karte</string>
@@ -159,9 +159,9 @@
     <string name="relapse_costs_optional">Optional: Was hat es gekostet?</string>
     <string name="relapse_money_spent">Ausgegebenes Geld</string>
     <string name="relapse_money_spent_with_currency">Ausgegebenes Geld (%s)</string>
-    <string name="relapse_hours_spent">Aufgewendete Stunden</string>
-    <string name="relapse_minutes_spent">Aufgewendete Minuten</string>
-    <string name="relapse_log_button">Rückfall erfassen</string>
+    <string name="relapse_hours_spent">Verbrachte Stunden</string>
+    <string name="relapse_minutes_spent">Verbrachte Minuten</string>
+    <string name="relapse_log_button">Rückfall eintragen</string>
 
     <!-- ===== Sobriety Neo: relapse at a chosen moment, editing the history ===== -->
     <string name="relapse_when">Wann ist es passiert?</string>
@@ -171,12 +171,12 @@
     <string name="pick_relapse_time">Uhrzeit des Rückfalls</string>
     <string name="pick_start_date">Startdatum der Zählung</string>
     <string name="pick_start_time">Startzeit der Zählung</string>
-    <string name="relapse_added_to_history">Der Rückfall wurde in deinen Verlauf eingetragen. Deine aktuelle Serie bleibt unverändert.</string>
+    <string name="relapse_added_to_history">Der Rückfall wurde in deinen Verlauf eingetragen. Dein aktueller Streak bleibt unverändert.</string>
     <string name="history_saved">Gespeichert</string>
     <string name="history_error_in_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
     <string name="history_error_before_first_start">Dieser Zeitpunkt liegt vor dem Beginn der Zählung.</string>
     <string name="history_error_in_stopped_time">Zu diesem Zeitpunkt war die Zählung beendet.</string>
-    <string name="history_error_same_time">Zu genau diesem Zeitpunkt ist bereits ein Rückfall oder ein Start erfasst.</string>
+    <string name="history_error_same_time">Zu genau diesem Zeitpunkt ist bereits ein Rückfall oder ein Start eingetragen.</string>
     <string name="history_error_before_previous">Dieser Zeitpunkt liegt vor dem vorherigen Rückfall oder dem Start. Wähle einen späteren Zeitpunkt.</string>
     <string name="history_error_after_next">Dieser Zeitpunkt liegt nach dem nächsten Rückfall oder dem Ende dieses Versuchs. Wähle einen früheren Zeitpunkt.</string>
     <string name="history_error_not_running">Das ist bei einem Eintrag, der noch nicht begonnen hat, nicht möglich.</string>
@@ -186,7 +186,7 @@
     <string name="timeline_delete_relapse">Rückfall löschen</string>
     <string name="timeline_edit_start_time">Beginn der Zählung ändern</string>
     <string name="timeline_delete_relapse_title">Rückfall löschen?</string>
-    <string name="timeline_delete_relapse_message">Der Rückfall vom %1$s wird gelöscht. Versuch %2$d und Versuch %3$d werden zu einem Versuch zusammengefasst. Ausgegebenes Geld und aufgewendete Zeit, die du bei diesem Rückfall eingetragen hast, werden ebenfalls gelöscht.</string>
+    <string name="timeline_delete_relapse_message">Der Rückfall vom %1$s wird gelöscht. Versuch %2$d und Versuch %3$d werden zu einem Versuch zusammengefasst. Ausgegebenes Geld und verbrachte Zeit, die du bei diesem Rückfall eingetragen hast, werden ebenfalls gelöscht.</string>
     <string name="timeline_add_relapse">Vergangenen Rückfall hinzufügen</string>
     <string name="settings_tutorials">Anleitungen</string>
     <string name="notifications">Benachrichtigungen</string>
@@ -194,15 +194,15 @@
     <string name="app_lock_enabled">App mit PIN sperren</string>
     <string name="app_lock_enabled_summary">Fragt beim Öffnen der App nach deiner PIN. Blendet die App außerdem in der Liste der zuletzt verwendeten Apps aus.</string>
     <string name="app_lock_biometric">Mit Fingerabdruck entsperren</string>
-    <string name="app_lock_biometric_summary">Statt der PIN den auf diesem Smartphone eingerichteten Fingerabdruck (oder die Entsperrung per Gesichtserkennung) verwenden</string>
-    <string name="app_lock_biometric_unavailable">Auf diesem Smartphone ist weder ein Fingerabdruck noch eine Entsperrung per Gesichtserkennung eingerichtet</string>
+    <string name="app_lock_biometric_summary">Statt der PIN den auf diesem Handy eingerichteten Fingerabdruck (oder die Gesichtsentsperrung) verwenden</string>
+    <string name="app_lock_biometric_unavailable">Auf diesem Handy ist weder ein Fingerabdruck noch eine Gesichtsentsperrung eingerichtet</string>
     <string name="app_lock_timeout">Erneut sperren nach</string>
-    <string name="app_lock_timeout_immediately">Verlassen der App</string>
+    <string name="app_lock_timeout_immediately">Beim Verlassen der App</string>
     <string name="app_lock_timeout_1min">1 Minute im Hintergrund</string>
     <string name="app_lock_timeout_5min">5 Minuten im Hintergrund</string>
     <string name="app_lock_change_pin">PIN ändern</string>
     <string name="app_lock_set_pin_title">PIN festlegen</string>
-    <string name="app_lock_set_pin_text">4 bis 8 Ziffern. Wichtig: Eine vergessene PIN lässt sich nicht wiederherstellen. Dann hilft nur noch, die App-Daten in den Android-Einstellungen zu löschen – dabei werden alle Einträge gelöscht. Exportiere vorher eine Sicherung (Einstellungen → Daten → Exportieren).</string>
+    <string name="app_lock_set_pin_text">4 bis 8 Ziffern. Wichtig: Eine vergessene PIN lässt sich nicht wiederherstellen. Dann hilft nur noch, die App-Daten in den Android-Einstellungen zu löschen – dabei werden alle Einträge gelöscht. Mach vorher ein Backup (Einstellungen → Daten → Exportieren).</string>
     <string name="app_lock_pin">PIN</string>
     <string name="app_lock_pin_repeat">PIN wiederholen</string>
     <string name="app_lock_pin_too_short">Verwende 4 bis 8 Ziffern</string>
@@ -226,14 +226,14 @@
     <string name="settings_tutorials_summary">Kurze Rundgänge durch die App</string>
 
     <!-- ===== Sobriety Neo: home screen widget ===== -->
-    <string name="widget_name">Serie</string>
-    <string name="widget_description">Zeigt die Tage deiner aktuellen Serie für einen Eintrag</string>
-    <string name="widget_small_name">Serie (klein)</string>
+    <string name="widget_name">Streak</string>
+    <string name="widget_description">Zeigt die Tage deines aktuellen Streaks für einen Eintrag</string>
+    <string name="widget_small_name">Streak (klein)</string>
     <string name="widget_small_description">Nur die Anzahl der Tage, für eine einzelne Zelle</string>
-    <string name="widget_wide_name">Serie (breit)</string>
+    <string name="widget_wide_name">Streak (breit)</string>
     <string name="widget_wide_description">Tage, Beschriftung und Fortschritt in einer Zeile</string>
-    <string name="widget_cover_name">Serie (Außendisplay)</string>
-    <string name="widget_cover_description">Groß und kontrastreich, für das Außendisplay von Klapp-Smartphones</string>
+    <string name="widget_cover_name">Streak (Cover-Display)</string>
+    <string name="widget_cover_description">Groß und kontrastreich, für das Cover-Display von Klapphandys</string>
     <string name="widget_preview_unit">Tage</string>
     <string name="widget_configure_title">Widget für den Startbildschirm</string>
     <string name="widget_choose_entry">Welchen Eintrag soll das Widget anzeigen?</string>
@@ -247,8 +247,8 @@
     <string name="widget_not_started">noch nicht gestartet</string>
     <!-- "Nächster: 1 Monat" (the next milestone) -->
     <string name="widget_next">Nächster: %s</string>
-    <string name="info_widget">Das Widget zeigt die Tage der aktuellen Serie eines Eintrags auf deinem Startbildschirm. Tippe darauf, um die App zu öffnen.\n\nEs wird jedes Mal aktualisiert, wenn die App etwas speichert (einen Rückfall, eine Änderung), und sonst etwa alle 30 Minuten. Das reicht, weil sich die Zahl nur einmal am Tag ändert. Der Balken füllt sich bis zum nächsten Meilenstein.\n\nDatenschutz: Das Widget ist für alle sichtbar, die deinen Startbildschirm sehen, auch während die App gesperrt ist. Standardmäßig zeigt es keinen Namen. Du kannst stattdessen den Namen des Eintrags oder eine eigene Beschriftung anzeigen lassen, zum Beispiel ein Emoji, das nur du verstehst.\n\nEs gibt mehrere Größen: „Serie“ (2×2) mit Balken und nächstem Meilenstein, „Serie (klein)“ (1×1) nur mit der Zahl, „Serie (breit)“ (4×1) mit allem in einer Zeile und „Serie (Außendisplay)“ für das kleine Außendisplay von Klapp-Smartphones: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Android-Einstellungen unter Frontdisplay → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
-    <string name="add_note_after_past_relapse">Möchtest du aufschreiben, was am %s passiert ist?\nDie Notiz wird unter „Tagesnotizen“ mit diesem Datum gespeichert.</string>
+    <string name="info_widget">Das Widget zeigt die Tage des aktuellen Streaks eines Eintrags auf deinem Startbildschirm. Tippe darauf, um die App zu öffnen.\n\nEs wird jedes Mal aktualisiert, wenn die App etwas speichert (einen Rückfall, eine Änderung), und sonst etwa alle 30 Minuten. Das reicht, weil sich die Zahl nur einmal am Tag ändert. Der Balken füllt sich bis zum nächsten Meilenstein.\n\nDatenschutz: Das Widget ist für alle sichtbar, die deinen Startbildschirm sehen, auch während die App gesperrt ist. Standardmäßig zeigt es keinen Namen. Du kannst stattdessen den Namen des Eintrags oder eine eigene Beschriftung anzeigen lassen, zum Beispiel ein Emoji, das nur du verstehst.\n\nEs gibt mehrere Größen: „Streak“ (2×2) mit Balken und nächstem Meilenstein, „Streak (klein)“ (1×1) nur mit der Zahl, „Streak (breit)“ (4×1) mit allem in einer Zeile und „Streak (Cover-Display)“ für das kleine Cover-Display von Klapphandys: große weiße Zahlen auf Schwarz. Auf einem Samsung Galaxy Z Flip findest du es in den Android-Einstellungen unter Cover-Display → Widgets. Ohne Einrichtung zeigt es deinen ersten Eintrag, ohne Namen.\n\nFüge für mehrere Einträge mehrere Widgets hinzu. Um ein Widget zu ändern, entferne es und füge es erneut hinzu (ab Android 12 kannst du es auch gedrückt halten und seine Einstellungen öffnen).</string>
+    <string name="add_note_after_past_relapse">Möchtest du aufschreiben, was am %s passiert ist?\nDie Notiz wird im „Tagebuch“ mit diesem Datum gespeichert.</string>
 
     <!-- ===== Sobriety Neo: diagnostics ===== -->
     <string name="diagnostics">Diagnose</string>
@@ -263,16 +263,16 @@
     <string name="diagnostics_export_failed">Die Diagnosedaten konnten nicht exportiert werden</string>
 
     <!-- ===== Sobriety Neo: explanations behind the "i" buttons ===== -->
-    <string name="info_main">Jede Karte steht für etwas, worauf du verzichten möchtest.\n\n• Der Zähler zeigt, wie lange dein letzter Rückfall her ist. Er wird aus der gespeicherten Zeit berechnet, im Hintergrund läuft also nichts.\n• Tippe auf die Karte, um eine ausführliche Übersicht mit Fortschrittsbalken zu öffnen.\n• Tippe auf die Priorität, um sie zu ändern. Die Karten sind nach Priorität sortiert.\n• ↺ erfasst einen Rückfall (oder startet die Zählung neu).\n• ■ beendet die Zählung. Die Zeit bleibt gespeichert.\n• „Verlauf“ zeigt alle Versuche.\n• … öffnet Tagesnotizen, Ersparnisse, Anzeigeoptionen und Meilensteine.\n• 🗑 löscht den Eintrag endgültig.\n\nAnzeigeoptionen: Wähle, ob die Karte den Zähler, einen Countdown bis zum nächsten Meilenstein oder beides zeigt und wie genau die Zeit angezeigt wird.\n\nÜber das Diagramm-Symbol oben öffnest du deine Statistik.</string>
-    <string name="info_relapse">Wenn du einen Rückfall erfasst, endet der aktuelle Versuch und ein neuer beginnt. Dein bisheriger Verlauf bleibt erhalten.\n\n„Wann ist es passiert?“ steht auf „Jetzt“, solange du keinen anderen Tag und keine andere Uhrzeit wählst. Wählst du einen Zeitpunkt in deinem aktuellen Versuch, beginnt der Zähler ab diesem Zeitpunkt neu. Wählst du einen Zeitpunkt in einem früheren Versuch (zum Beispiel einen Rückfall, den du zu erfassen vergessen hast), wird dieser Versuch zweigeteilt und deine aktuelle Serie bleibt unverändert. Zeitpunkte in der Zukunft, vor deinem Start oder während die Zählung beendet war, sind nicht möglich.\n\nAusgegebenes Geld und aufgewendete Zeit sind optional. Wenn du sie einträgst, werden sie von deinen Ersparnissen abgezogen, damit die Summen ehrlich bleiben. Lass die Felder leer, wenn du das nicht erfassen möchtest.</string>
-    <string name="info_add_saving">Gib ein, was du durch deinen Verzicht sparst.\n\n• Geld: der Betrag und seine Währung. Alle Geldersparnisse werden zusammengezählt und auf dem Hauptbildschirm angezeigt, für diesen Monat und insgesamt.\n• Zeit: Stunden, die du früher damit verbracht hast (1,5 = anderthalb Stunden).\n• Sonstiges: alles, was sich zählen lässt, zum Beispiel Zigaretten oder Getränke.\n\n„Zeitraum“ legt fest, ob die Menge pro Tag, pro Woche oder pro Monat gilt. Die App rechnet sie in einen Tageswert um und multipliziert ihn mit der Zeit, in der du rückfallfrei warst.\n\nDer Name ist bei Geld und Zeit optional. Ohne Namen wird die Kategorie verwendet, z. B. „Geld“.</string>
-    <string name="info_savings">Hier siehst du, was dir dein Verzicht bisher gebracht hat.\n\nDie Summen werden so berechnet: Menge pro Tag × die Zeit, in der du rückfallfrei warst, über alle Versuche zusammen. Geld und Zeit, die du beim Erfassen eines Rückfalls eingetragen hast, werden abgezogen.\n\n„Diese Serie“ zählt nur die Zeit seit deinem letzten Rückfall (die Kosten von Rückfällen werden dort nicht abgezogen, sie gehören zur Zeit davor). „Dieser Monat“ zählt nur den aktuellen Kalendermonat. Die Karten auf dem Hauptbildschirm zeigen die Summe und die aktuelle Serie.\n\nBeispiel: Wenn du früher 8 Stunden pro Woche damit verbracht hast, füge eine Zeitersparnis von 8 Stunden pro Woche hinzu. Dann siehst du, wie viel Zeit du insgesamt und in deiner aktuellen Serie zurückgewonnen hast.\n\nJede Ersparnis hat eine Kategorie: Geld, Zeit oder Sonstiges. Tippe auf +, um eine hinzuzufügen, und auf den Stift, um sie zu ändern.</string>
-    <string name="info_timeline">Der Verlauf listet jeden Versuch auf: wann er begann, wann er endete und wie lange er dauerte.\n\nTippe auf einen Versuch, um ihn zu korrigieren:\n• Den Zeitpunkt des Rückfalls ändern, mit dem er begonnen hat. Der Versuch davor wird dadurch länger oder kürzer. Der neue Zeitpunkt muss zwischen dem vorherigen und dem nächsten Rückfall liegen.\n• Den Rückfall löschen. Der Versuch davor und dieser werden zu einem Versuch zusammengefasst. Ausgegebenes Geld und aufgewendete Zeit, die du bei diesem Rückfall eingetragen hast, werden ebenfalls gelöscht.\n• Beim ersten Versuch: den Beginn der Zählung ändern.\n\nEin Neustart nach „Beenden“ ist kein Rückfall und kann hier nicht geändert werden.\n\nMit + fügst du einen Rückfall hinzu, den du zu erfassen vergessen hast: Der Versuch, in den er fällt, wird zweigeteilt.\n\nDas Sanduhr-Symbol berechnet die durchschnittliche Dauer der Versuche, die du auswählst.</string>
+    <string name="info_main">Jede Karte steht für etwas, wovon du loskommen möchtest.\n\n• Der Zähler zeigt, wie lange dein letzter Rückfall her ist. Er wird aus der gespeicherten Zeit berechnet, im Hintergrund läuft also nichts.\n• Tippe auf die Karte, um eine ausführliche Übersicht mit Fortschrittsbalken zu öffnen.\n• Tippe auf die Priorität, um sie zu ändern. Die Karten sind nach Priorität sortiert.\n• ↺ trägt einen Rückfall ein (oder startet die Zählung neu).\n• ■ beendet die Zählung. Die Zeit bleibt gespeichert.\n• „Verlauf“ zeigt alle Versuche.\n• … öffnet Tagebuch, Ersparnisse, Anzeigeoptionen und Meilensteine.\n• 🗑 löscht den Eintrag endgültig.\n\nAnzeigeoptionen: Wähle, ob die Karte den Zähler, einen Countdown bis zum nächsten Meilenstein oder beides zeigt und wie genau die Zeit angezeigt wird.\n\nÜber das Diagramm-Symbol oben öffnest du deine Statistik.</string>
+    <string name="info_relapse">Wenn du einen Rückfall einträgst, endet der aktuelle Versuch und ein neuer beginnt. Dein bisheriger Verlauf bleibt erhalten.\n\n„Wann ist es passiert?“ steht auf „Jetzt“, solange du keinen anderen Tag und keine andere Uhrzeit wählst. Wählst du einen Zeitpunkt in deinem aktuellen Versuch, beginnt der Zähler ab diesem Zeitpunkt neu. Wählst du einen Zeitpunkt in einem früheren Versuch (zum Beispiel einen Rückfall, den du vergessen hast einzutragen), wird dieser Versuch zweigeteilt und dein aktueller Streak bleibt unverändert. Zeitpunkte in der Zukunft, vor deinem Start oder während die Zählung beendet war, sind nicht möglich.\n\nAusgegebenes Geld und verbrachte Zeit sind optional. Wenn du sie einträgst, werden sie von deinen Ersparnissen abgezogen, damit die Summen ehrlich bleiben. Lass die Felder leer, wenn du das nicht festhalten möchtest.</string>
+    <string name="info_add_saving">Gib ein, was du durch deinen Verzicht sparst.\n\n• Geld: der Betrag und seine Währung. Alle Geldersparnisse werden zusammengezählt und auf dem Hauptbildschirm angezeigt, für diesen Monat und insgesamt.\n• Zeit: Stunden, die du früher damit verbracht hast (1,5 = anderthalb Stunden).\n• Sonstiges: alles, was sich zählen lässt, zum Beispiel Zigaretten oder Getränke.\n\n„Zeitraum“ legt fest, ob die Menge pro Tag, pro Woche oder pro Monat gilt. Die App rechnet sie in einen Tageswert um und multipliziert ihn mit der Zeit, die du clean warst.\n\nDer Name ist bei Geld und Zeit optional. Ohne Namen wird die Kategorie verwendet, z. B. „Geld“.</string>
+    <string name="info_savings">Hier siehst du, was es dir bisher gebracht hat, clean zu bleiben.\n\nDie Summen werden so berechnet: Menge pro Tag × die Zeit, die du clean warst, über alle Versuche zusammen. Geld und Zeit, die du bei einem Rückfall eingetragen hast, werden abgezogen.\n\n„Dieser Streak“ zählt nur die Zeit seit deinem letzten Rückfall (die Kosten von Rückfällen werden dort nicht abgezogen, sie gehören zur Zeit davor). „Dieser Monat“ zählt nur den aktuellen Kalendermonat. Die Karten auf dem Hauptbildschirm zeigen die Summe und den aktuellen Streak.\n\nBeispiel: Wenn du früher 8 Stunden pro Woche damit verbracht hast, füge eine Zeitersparnis von 8 Stunden pro Woche hinzu. Dann siehst du, wie viel Zeit du insgesamt und in deinem aktuellen Streak zurückgewonnen hast.\n\nJede Ersparnis hat eine Kategorie: Geld, Zeit oder Sonstiges. Tippe auf +, um eine hinzuzufügen, und auf den Stift, um sie zu ändern.</string>
+    <string name="info_timeline">Der Verlauf listet jeden Versuch auf: wann er begann, wann er endete und wie lange er dauerte.\n\nTippe auf einen Versuch, um ihn zu korrigieren:\n• Den Zeitpunkt des Rückfalls ändern, mit dem er begonnen hat. Der Versuch davor wird dadurch länger oder kürzer. Der neue Zeitpunkt muss zwischen dem vorherigen und dem nächsten Rückfall liegen.\n• Den Rückfall löschen. Der Versuch davor und dieser werden zu einem Versuch zusammengefasst. Ausgegebenes Geld und verbrachte Zeit, die du bei diesem Rückfall eingetragen hast, werden ebenfalls gelöscht.\n• Beim ersten Versuch: den Beginn der Zählung ändern.\n\nEin Neustart nach „Beenden“ ist kein Rückfall und kann hier nicht geändert werden.\n\nMit + fügst du einen Rückfall hinzu, den du vergessen hast einzutragen: Der Versuch, in den er fällt, wird zweigeteilt.\n\nDas Sanduhr-Symbol berechnet die durchschnittliche Dauer der Versuche, die du auswählst.</string>
     <string name="info_milestones">Meilensteine sind Ziele wie „7 Tage“ oder „3 Monate“. Der Balken zeigt, wie nah du einem Meilenstein bist, und das Datum, wann du ihn erreichst.\n\nMonate und Jahre richten sich nach dem Kalender, genau wie der Zähler.</string>
-    <string name="info_daily_notes">Der tägliche Check-in: wie du dich fühlst (von sehr schlecht bis sehr gut) und eine Notiz dazu, wie der Tag war, was geholfen hat oder was schwierig war. Es gibt einen Check-in pro Tag; nur eine Stimmung oder nur eine Notiz ist auch in Ordnung.\n\nOben siehst du den heutigen Check-in, deine durchschnittliche Stimmung der letzten 7 Tage und an wie vielen Tagen in Folge du eingecheckt hast. Tippe auf + oder „Jetzt einchecken“, um einzuchecken, auf den Stift, um einen Tag zu ändern, und auf den Papierkorb, um ihn zu löschen.\n\nWenn es in den Einstellungen aktiviert ist, bietet die App nach einem Rückfall an, eine Notiz zu schreiben. Eine optionale tägliche Erinnerung kannst du in den Einstellungen einschalten.</string>
+    <string name="info_daily_notes">Das Tagebuch ist dein täglicher Check-in: wie du dich fühlst (von sehr schlecht bis sehr gut) und eine Notiz dazu, wie der Tag war, was geholfen hat oder was schwierig war. Es gibt einen Check-in pro Tag; nur eine Stimmung oder nur eine Notiz ist auch in Ordnung.\n\nOben siehst du den heutigen Check-in, deine durchschnittliche Stimmung der letzten 7 Tage und an wie vielen Tagen in Folge du eingecheckt hast. Tippe auf + oder „Jetzt einchecken“, um einzuchecken, auf den Stift, um einen Tag zu ändern, und auf den Papierkorb, um ihn zu löschen.\n\nWenn es in den Einstellungen aktiviert ist, bietet die App nach einem Rückfall an, eine Notiz zu schreiben. Eine optionale tägliche Erinnerung kannst du in den Einstellungen einschalten.</string>
     <string name="info_summary">Die Übersicht zeigt deinen aktuellen Versuch mit einem Fortschrittsbalken für jede Zeiteinheit.\n\nJeder Balken zeigt, wie weit du in der nächsten Einheit bist, zum Beispiel wie viel vom aktuellen Tag oder Monat schon vergangen ist.</string>
     <string name="info_create">Gib dem Eintrag einen Namen und wähle, wann du aufgehört hast. Du kannst ein Datum in der Vergangenheit wählen oder eines in der Zukunft, wenn du erst später beginnen möchtest.\n\nDie Priorität bestimmt die Reihenfolge der Karten auf dem Hauptbildschirm.</string>
-    <string name="info_diagnostics">Ist die Funktion eingeschaltet, zeichnet die App anonyme technische Daten auf diesem Gerät auf:\n\n• wie lange der Start der App und jedes Bildschirms dauert\n• wie lange Laden und Speichern dauern und wie viele Einträge es gibt\n• ob die Aktualisierung der Zähler flüssig läuft\n• Abstürze (nur Fehlerart und Stelle im Code)\n\nNie aufgezeichnet werden: Namen deiner Einträge, Notizen, Beträge, Zeitpunkte von Rückfällen oder irgendetwas, das dich oder dein Smartphone identifiziert.\n\nDas Protokoll bleibt auf deinem Smartphone (max. 256 KB). Es verlässt das Smartphone nur, wenn du es selbst exportierst und jemandem schickst.</string>
+    <string name="info_diagnostics">Ist die Funktion eingeschaltet, zeichnet die App anonyme technische Daten auf diesem Gerät auf:\n\n• wie lange der Start der App und jedes Bildschirms dauert\n• wie lange Laden und Speichern dauern und wie viele Einträge es gibt\n• ob die Aktualisierung der Zähler flüssig läuft\n• Abstürze (nur Fehlerart und Stelle im Code)\n\nNie aufgezeichnet werden: Namen deiner Einträge, Notizen, Beträge, Zeitpunkte von Rückfällen oder irgendetwas, das dich oder dein Handy identifiziert.\n\nDas Protokoll bleibt auf deinem Handy (max. 256 KB). Es verlässt das Handy nur, wenn du es selbst exportierst und jemandem schickst.</string>
     <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
     <string name="saving_category_time">Zeit</string>
     <string name="saving_hours_hint">Stunden</string>
@@ -317,11 +317,11 @@
     <!-- Statistics screen: selector and key number tiles -->
     <string name="statistics_all">Alle</string>
     <string name="statistics_entries">Einträge</string>
-    <string name="statistics_current_streak">Aktuelle Serie</string>
-    <string name="statistics_longest_streak">Längste Serie</string>
+    <string name="statistics_current_streak">Aktueller Streak</string>
+    <string name="statistics_longest_streak">Längster Streak</string>
     <string name="statistics_relapses_total">Rückfälle insgesamt</string>
     <string name="statistics_relapses_30_days">Rückfälle, letzte 30 Tage</string>
-    <string name="statistics_clean_total">Rückfallfrei insgesamt</string>
+    <string name="statistics_clean_total">Insgesamt clean</string>
     <string name="statistics_stopped">Beendet</string>
     <string name="statistics_not_started">Nicht gestartet</string>
     <!-- Short units of the Statistics screen ("3 Mon. 2 Wo."). Hours, minutes and seconds use the
@@ -338,12 +338,12 @@
     <string name="statistics_toggle_months">Pro Monat</string>
     <string name="statistics_toggle_attempts">Versuche</string>
     <string name="statistics_caption_months">Anzahl der Rückfälle in jedem der letzten 12 Monate, der neueste rechts.</string>
-    <string name="statistics_caption_attempts">Rückfallfreie Tage je Versuch, der neueste rechts (höchstens die letzten %d).</string>
+    <string name="statistics_caption_attempts">Clean-Tage pro Versuch, der neueste rechts (höchstens die letzten %d).</string>
     <!-- Appended below the attempt chart: "Durchschnitt der abgeschlossenen Versuche: 3 Wo. 2 Tg." -->
     <string name="statistics_average_attempt">Durchschnitt der abgeschlossenen Versuche: %s</string>
     <string name="statistics_no_relapses">Noch keine Rückfälle. Die Diagramme erscheinen nach dem ersten Rückfall.</string>
     <string name="statistics_no_relapses_all">Noch bei keinem Eintrag ein Rückfall. Das Diagramm erscheint nach dem ersten Rückfall.</string>
-    <string name="info_statistics">Wähle oben, was du sehen möchtest: „Alle“ oder einen einzelnen Eintrag. Deine Auswahl wird gespeichert.\n\n• Die Kacheln zeigen die wichtigsten Zahlen. Zeiten werden auf die zwei größten Einheiten gekürzt, zum Beispiel „3 Mon. 2 Wo.“ (3 Monate 2 Wochen).\n• „Aktuelle Serie“ ist die Zeit seit deinem letzten Rückfall, „Längste Serie“ dein bisher längster Versuch, „Rückfallfrei insgesamt“ alle Versuche zusammen.\n• Bei einem einzelnen Eintrag kannst du das Diagramm zwischen Rückfällen pro Monat (letzte 12 Monate) und der Dauer deiner Versuche in Tagen umschalten. Unter dem Versuchsdiagramm siehst du den Durchschnitt deiner abgeschlossenen Versuche.\n• Diagramme erscheinen erst nach einem Rückfall; vorher gibt es nichts zu vergleichen.\n\nEinheiten: J. = Jahre, Mon. = Monate, Wo. = Wochen, Tg. = Tage, h = Stunden, min = Minuten.\n\nAlles wird auf deinem Smartphone aus den gespeicherten Zeiten berechnet.</string>
+    <string name="info_statistics">Wähle oben, was du sehen möchtest: „Alle“ oder einen einzelnen Eintrag. Deine Auswahl wird gespeichert.\n\n• Die Kacheln zeigen die wichtigsten Zahlen. Zeiten werden auf die zwei größten Einheiten gekürzt, zum Beispiel „3 Mon. 2 Wo.“ (3 Monate 2 Wochen).\n• „Aktueller Streak“ ist die Zeit seit deinem letzten Rückfall, „Längster Streak“ dein bisher längster Versuch, „Insgesamt clean“ alle Versuche zusammen.\n• Bei einem einzelnen Eintrag kannst du das Diagramm zwischen Rückfällen pro Monat (letzte 12 Monate) und der Dauer deiner Versuche in Tagen umschalten. Unter dem Versuchsdiagramm siehst du den Durchschnitt deiner abgeschlossenen Versuche.\n• Diagramme erscheinen erst nach einem Rückfall; vorher gibt es nichts zu vergleichen.\n\nEinheiten: J. = Jahre, Mon. = Monate, Wo. = Wochen, Tg. = Tage, h = Stunden, min = Minuten.\n\nAlles wird auf deinem Handy aus den gespeicherten Zeiten berechnet.</string>
 
     <string name="default_milestones">Standard-Meilensteine</string>
     <string name="default_milestones_summary">Neue Einträge erhalten eine Reihe von Meilensteinen. Du kannst sie jederzeit aus einem Eintrag entfernen.</string>
@@ -351,7 +351,7 @@
     <string name="apply_default_milestones">Zu vorhandenen Einträgen hinzufügen</string>
     <string name="apply_default_milestones_summary">Fügt die Standard-Meilensteine allen Einträgen hinzu, die sie noch nicht haben</string>
     <string name="apply_default_milestones_confirm">Die Standard-Meilensteine allen vorhandenen Einträgen hinzufügen? Bereits vorhandene Meilensteine bleiben erhalten.</string>
-    <string name="apply_default_milestones_done">Aktualisierte Einträge: %d</string>
+    <string name="apply_default_milestones_done">%d Einträge aktualisiert</string>
 
     <!-- ===== Sobriety Neo 11: new UI ===== -->
     <string name="amoled_black">Echtes Schwarz (AMOLED)</string>
@@ -367,10 +367,10 @@
     <string name="show_all_tab_summary">Der Filter „Alle“ zeigt alle Einträge</string>
     <string name="card_sort">Karten sortieren nach</string>
     <string name="sort_priority">Priorität</string>
-    <string name="sort_streak_desc">Längste Serie zuerst</string>
-    <string name="sort_streak_asc">Kürzeste Serie zuerst</string>
+    <string name="sort_streak_desc">Längster Streak zuerst</string>
+    <string name="sort_streak_asc">Kürzester Streak zuerst</string>
     <string name="sort_name">Name</string>
-    <string name="prompt_neo">Tippe auf „Hinzufügen“, um etwas zu erfassen, worauf du verzichten möchtest.</string>
+    <string name="prompt_neo">Tippe auf „Hinzufügen“, um etwas anzulegen, wovon du loskommen möchtest.</string>
     <string name="add_tracker">Hinzufügen</string>
     <string name="tab_all">Alle</string>
     <string name="tab_default_high">Hohe Priorität</string>
@@ -392,12 +392,12 @@
     <string name="rule_low">Automatisch: niedrige Priorität</string>
     <string name="rule_ongoing">Automatisch: laufend</string>
     <string name="rule_stopped">Automatisch: beendet</string>
-    <string name="info_main_neo">Der Hauptbildschirm hat mehrere Bereiche. Du wechselst zwischen ihnen, indem du nach links oder rechts wischst oder unten auf die Symbole tippst: Zähler, täglicher Check-in, Soforthilfe, Verlangen-Protokoll und Fortschritt (Statistik und Abzeichen). Bereiche, die du nicht brauchst, kannst du unter Einstellungen → Funktionen ausschalten.\n\nZähler: Jede Karte steht für etwas, worauf du verzichten möchtest.\n• Der Ring füllt sich bis zu deinem nächsten Meilenstein. Die Zahl darin ist die Anzahl der vollen Tage.\n• Unter dem Namen siehst du den Zähler (oder einen Countdown bis zum nächsten Meilenstein) und was du gespart hast.\n• Tippe auf die Karte, um eine ausführliche Übersicht zu öffnen. Tippe auf die Priorität, um sie zu ändern.\n• „Rückfall“ erfasst einen Rückfall, optional mit ausgegebenem Geld und aufgewendeter Zeit.\n• „Mehr“ zeigt alle Aktionen des Eintrags: Verlauf, täglicher Check-in, Ersparnisse, Meilensteine, Anzeigeoptionen, Zählung beenden und Löschen. Die Karte gedrückt halten öffnet direkt die Anzeigeoptionen: Zähler oder Countdown, wie genau die Zeit angezeigt wird, der Schnellzugriff, welche Aktionen „Mehr“ zeigt und in welchen Filtern der Eintrag erscheint.\n• Schnellzugriff: Eine dieser Aktionen kann direkt neben „Mehr“ auf der Karte liegen (in den Anzeigeoptionen wählen, oder keine).\n• Das Band unter der Zeit zeigt, wie viel du insgesamt und in der aktuellen Serie gespart hast (wenn Ersparnisse eingerichtet sind).\n\nDie Auswahl über den Karten legt den Filter fest (alle Einträge oder deine eigenen Filter, siehe „Filter verwalten“ im Menü).\n\nIm Hintergrund läuft nichts: Die Zeit wird aus den gespeicherten Zeitstempeln berechnet.</string>
+    <string name="info_main_neo">Der Hauptbildschirm hat mehrere Bereiche. Du wechselst zwischen ihnen, indem du nach links oder rechts wischst oder unten auf die Symbole tippst: Zähler, täglicher Check-in, Soforthilfe, Craving-Protokoll und Fortschritt (Statistik und Abzeichen). Bereiche, die du nicht brauchst, kannst du unter Einstellungen → Funktionen ausschalten.\n\nZähler: Jede Karte steht für etwas, wovon du loskommen möchtest.\n• Der Ring füllt sich bis zu deinem nächsten Meilenstein. Die Zahl darin ist die Anzahl der vollen Tage.\n• Unter dem Namen siehst du den Zähler (oder einen Countdown bis zum nächsten Meilenstein) und was du gespart hast.\n• Tippe auf die Karte, um eine ausführliche Übersicht zu öffnen. Tippe auf die Priorität, um sie zu ändern.\n• „Rückfall“ trägt einen Rückfall ein, optional mit ausgegebenem Geld und verbrachter Zeit.\n• „Mehr“ zeigt alle Aktionen des Eintrags: Verlauf, Tagebuch (täglicher Check-in), Ersparnisse, Meilensteine, Anzeigeoptionen, Zählung beenden und Löschen. Die Karte gedrückt halten öffnet direkt die Anzeigeoptionen: Zähler oder Countdown, wie genau die Zeit angezeigt wird, der Schnellzugriff, welche Aktionen „Mehr“ zeigt und in welchen Filtern der Eintrag erscheint.\n• Schnellzugriff: Eine dieser Aktionen kann direkt neben „Mehr“ auf der Karte liegen (in den Anzeigeoptionen wählen, oder keine).\n• Das Band unter der Zeit zeigt, wie viel du insgesamt und im aktuellen Streak gespart hast (wenn Ersparnisse eingerichtet sind).\n\nDie Auswahl über den Karten legt den Filter fest (alle Einträge oder deine eigenen Filter, siehe „Filter verwalten“ im Menü).\n\nIm Hintergrund läuft nichts: Die Zeit wird aus den gespeicherten Zeitstempeln berechnet.</string>
     <string name="info_tabs">Filter legen fest, welche Einträge die Zähler zeigen. Wähle einen Filter mit der Auswahl über den Karten.\n\n• Automatisch befüllen: Der Filter zeigt jeden passenden Eintrag, zum Beispiel alle Einträge mit hoher Priorität. Neue Einträge erscheinen von selbst.\n• Von Hand hinzufügen: Hake die Einträge an, die immer in diesem Filter sein sollen. Das geht auch in den Anzeigeoptionen einer Karte.\n\nBeides lässt sich kombinieren. Mit den Pfeilen änderst du die Reihenfolge. Der Filter „Alle“ lässt sich in den Einstellungen ausblenden.</string>
 
     <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->
     <string name="info_settings_html"><![CDATA[<b><u>Funktionen</u></b><br>
-Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine, täglicher Check-in, Soforthilfe, Verlangen-Protokoll, Statistik und Abzeichen. Ein ausgeschalteter Teil verschwindet von den Karten, aus den Menüs und den Bereichen, und seine Benachrichtigungen bleiben aus. <b>Es wird nichts gelöscht:</b> Schalte ihn wieder ein und alles ist wieder da.<br><br>
+Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine, täglicher Check-in, Soforthilfe, Craving-Protokoll, Statistik und Abzeichen. Ein ausgeschalteter Teil verschwindet von den Karten, aus den Menüs und den Bereichen, und seine Benachrichtigungen bleiben aus. <b>Es wird nichts gelöscht:</b> Schalte ihn wieder ein und alles ist wieder da.<br><br>
 <b><u>Darstellung</u></b><br>
 <b>Design:</b> hell, dunkel oder wie in den Systemeinstellungen.<br>
 <b>Material You:</b> verwendet die Farben deines Hintergrunds (ab Android 12).<br>
@@ -407,15 +407,15 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b><u>Anordnung</u></b> (nur neue Oberfläche)<br>
 <b>Filter verwalten:</b> Filter für die Zähler hinzufügen, umbenennen, sortieren und löschen und festlegen, wie sie befüllt werden.<br>
 <b>Filter „Alle“ anzeigen:</b> der Filter mit allen Einträgen. Schalte ihn aus, wenn du nur deine eigenen Filter möchtest.<br>
-<b>Karten sortieren nach:</b> Reihenfolge der Karten innerhalb eines Filters: Priorität, längste oder kürzeste Serie oder Name.<br><br>
+<b>Karten sortieren nach:</b> Reihenfolge der Karten innerhalb eines Filters: Priorität, längster oder kürzester Streak oder Name.<br><br>
 <b><u>Allgemein</u></b><br>
 <b>Anleitungen:</b> kurze Rundgänge durch die App, ein Thema nach dem anderen. Sie öffnen sich einmal beim ersten Start und lassen sich hier jederzeit wieder aufrufen.<br>
 <b>Datumsformat:</b> wie Datumsangaben überall in der App geschrieben werden.<br>
-<b>Notiz nach Rückfall:</b> Nach dem Erfassen eines Rückfalls (oder dem Beenden) bietet die App an, eine Notiz für heute zu schreiben.<br>
+<b>Notiz nach Rückfall:</b> Nach dem Eintragen eines Rückfalls (oder dem Beenden) bietet die App an, eine Notiz für heute zu schreiben.<br>
 <b>Anzahl der Rückfälle:</b> wie viele der zuletzt abgeschlossenen Versuche für den „Durchschnitt der letzten Versuche“ auf den Karten verwendet werden. 0 blendet den Durchschnitt aus.<br><br>
 <b><u>Verlauf</u></b><br>
 <b>Alternative Verlaufsansicht:</b> zeigt die Versuche als senkrechte Linie mit Punkten statt als Liste von Karten.<br><br>
-<b><u>Tagesnotizen</u></b><br>
+<b><u>Tagebuch</u></b><br>
 <b>Sortierung:</b> älteste oder neueste Notiz zuerst.<br><br>
 <b><u>Meilensteine</u></b><br>
 <b>Sortierung:</b> kürzester oder längster Meilenstein zuerst.<br>
@@ -423,40 +423,40 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Standard-Meilensteine:</b> Neue Einträge erhalten automatisch eine Reihe von Meilensteinen (1 Tag, 1 Woche, 1, 3 und 6 Monate, 1, 2 und 5 Jahre). Standardmäßig an; du kannst sie jederzeit aus einem Eintrag entfernen.<br>
 <b>Standard-Meilensteine bearbeiten:</b> Meilensteine aus der Reihe entfernen, eigene hinzufügen oder auf die Standardreihe zurücksetzen.<br>
 <b>Zu vorhandenen Einträgen hinzufügen:</b> fügt die Reihe allen Einträgen hinzu, die du schon hast.<br><br><b><u>Soforthilfe</u></b><br>
-<b>Vibration beim Atmen:</b> ergänzt die Atemübung der Soforthilfe um eine sanfte Vibration, die beim Einatmen anschwillt und beim Ausatmen abklingt; während du die Luft anhältst, ruht sie. Funktioniert nur auf Geräten, die eine fein abgestufte Vibration (Amplitude oder Hüllkurve) unterstützen, und berücksichtigt die Einstellung für haptisches Feedback deines Smartphones. Standardmäßig an.<br>
-<b>Karten in Hilfe:</b> Wähle, welche Karten Hilfe zeigt (zum Beispiel ohne Atemübung) und in welcher Reihenfolge. Das Gleiche wie „Karten anordnen“ am Ende von Hilfe.<br>
+<b>Vibration beim Atmen:</b> ergänzt die Atemübung der Soforthilfe um eine sanfte Vibration, die beim Einatmen anschwillt und beim Ausatmen abklingt; während du die Luft anhältst, ruht sie. Funktioniert nur auf Geräten, die eine fein abgestufte Vibration (Amplitude oder Hüllkurve) unterstützen, und berücksichtigt die Einstellung für haptisches Feedback deines Handys. Standardmäßig an.<br>
+<b>Karten in der Soforthilfe:</b> Wähle, welche Karten die Soforthilfe zeigt (zum Beispiel ohne Atemübung) und in welcher Reihenfolge. Das Gleiche wie „Karten anordnen“ am Ende der Soforthilfe.<br>
 <b>Allgemeine Fakten:</b> „Gut zu wissen“ zeigt auch Fakten, die zu jeder Sucht passen. Schalte es aus, um nur die Fakten deiner Themen zu sehen. Standardmäßig an.<br>
 <b>Dauer der Atemübung:</b> 1 (Standard), 2, 3 oder 5 Minuten. Die Übung endet immer nach dem Ausatmen.<br>
 <b>Form der Atemübung:</b> ein Ring, der sich füllt, mit den Sekunden in der Mitte, oder ein Quadrat, um das ein Punkt wandert (bei der Box-Atmung ist jede Seite eine Phase). Die Farbe wechselt mit jeder Phase: einatmen, halten, ausatmen, Pause.<br><br>
 
 <b><u>App-Sperre</u></b><br>
 <b>App mit PIN sperren:</b> Die App fragt beim Öffnen nach deiner PIN (4 bis 8 Ziffern). Die PIN selbst wird nie gespeichert, nur ein geschützter digitaler Fingerabdruck davon (ein gesalzener Hash). Nach 5 falschen Eingaben musst du warten, nach jedem weiteren Fehler länger. Solange die Sperre aktiv ist, wird die App in der Liste der zuletzt verwendeten Apps ausgeblendet und Screenshots von ihr werden blockiert. Standardmäßig aus.<br>
-<b>Mit Fingerabdruck entsperren:</b> verwendet statt der PIN den Fingerabdruck oder die Entsperrung per Gesichtserkennung deines Smartphones. Die PIN funktioniert trotzdem immer.<br>
+<b>Mit Fingerabdruck entsperren:</b> verwendet statt der PIN den Fingerabdruck oder die Gesichtsentsperrung deines Handys. Die PIN funktioniert trotzdem immer.<br>
 <b>Erneut sperren nach:</b> sofort beim Verlassen der App oder nach 1 oder 5 Minuten im Hintergrund.<br>
 <b>PIN ändern:</b> legt eine neue PIN fest.<br>
-<b>Gut zu wissen:</b> Eine vergessene PIN lässt sich nicht wiederherstellen (dann hilft nur, die App-Daten in den Android-Einstellungen zu löschen, wodurch alle Einträge gelöscht werden). Exportiere deshalb vorher eine Sicherung. Das Widget auf dem Startbildschirm und die Meilenstein-Benachrichtigungen zeigt Android außerhalb der App an, daher sind sie nicht gesperrt; Namen zeigen sie nur, wenn du das so eingestellt hast.<br><br>
+<b>Gut zu wissen:</b> Eine vergessene PIN lässt sich nicht wiederherstellen (dann hilft nur, die App-Daten in den Android-Einstellungen zu löschen, wodurch alle Einträge gelöscht werden). Mach deshalb vorher ein Backup. Das Widget auf dem Startbildschirm und die Meilenstein-Benachrichtigungen zeigt Android außerhalb der App an, daher sind sie nicht gesperrt; Namen zeigen sie nur, wenn du das so eingestellt hast.<br><br>
 <b><u>Bildschirmfreigabe</u></b><br>
-<b>Bei Bildschirmfreigabe ausblenden:</b> Wenn du deinen ganzen Bildschirm teilst oder aufnimmst, zum Beispiel in einem Videoanruf, erscheint die App für die anderen leer. Auf deinem Smartphone siehst du weiterhin alles wie gewohnt. Screenshots sind davon nicht betroffen (die blockiert die App-Sperre). Ab Android 15; standardmäßig an.<br><br>
+<b>Bei Bildschirmfreigabe ausblenden:</b> Wenn du deinen ganzen Bildschirm teilst oder aufnimmst, zum Beispiel in einem Videoanruf, erscheint die App für die anderen leer. Auf deinem Handy siehst du weiterhin alles wie gewohnt. Screenshots sind davon nicht betroffen (die blockiert die App-Sperre). Ab Android 15; standardmäßig an.<br><br>
 <b><u>Benachrichtigungen</u></b><br>
 <b>Meilenstein-Benachrichtigungen:</b> eine Benachrichtigung, wenn ein Eintrag einen seiner Meilensteine erreicht, zum Beispiel „1 Woche“. Standardmäßig aus. Ab Android 13 fragt die App nach der Berechtigung. Auf dem Sperrbildschirm zeigt die Benachrichtigung den Namen des Eintrags nicht an. Sie kann ein paar Minuten später kommen, weil die App keine exakten Alarme verwendet (spart Akku). Nach einem Rückfall zählen die Meilensteine ab dem neuen Start.<br>
 <b>Tägliche Check-in-Erinnerung:</b> eine Benachrichtigung pro Tag zur gewählten Uhrzeit (standardmäßig 20:00 Uhr), wenn du für einen laufenden Eintrag noch nicht eingecheckt hast. Sie zeigt nie Namen, Stimmungen oder Notizen. Standardmäßig aus.<br>
 <b>Warte-Timer in Benachrichtigungen anzeigen:</b> zeigt eine lautlose, dauerhafte Countdown-Benachrichtigung (ab Android 16 auch als Live-Update), solange der 15-Minuten-Timer der Soforthilfe läuft. So kannst du die App verlassen und siehst trotzdem, wie viel Zeit noch bleibt. Sie enthält nur neutralen Text und zeigt nie Namen von Einträgen. Standardmäßig an; ab Android 13 ist die Berechtigung für Benachrichtigungen nötig.<br><br>
 <b><u>Diagnose</u></b><br>
-<b>Diagnoseprotokolle aufzeichnen:</b> zeichnet anonyme technische Daten auf diesem Smartphone auf, um Probleme zu finden. Standardmäßig aus.<br>
+<b>Diagnoseprotokolle aufzeichnen:</b> zeichnet anonyme technische Daten auf diesem Handy auf, um Probleme zu finden. Standardmäßig aus.<br>
 <b>Was wird aufgezeichnet?</b> Zeigt genau, was aufgezeichnet wird (und was nicht).<br>
 <b>Diagnoseprotokolle exportieren:</b> speichert das Protokoll als Textdatei, zum Beispiel, um es an die Entwicklung zu schicken.<br>
 <b>Diagnoseprotokolle löschen:</b> entfernt alles bisher Aufgezeichnete.<br><br>
 <b><u>Daten</u></b><br>
-<b>Exportieren:</b> speichert alle Einträge, Notizen, Ersparnisse und Meilensteine in einer Datei. Mach das regelmäßig als Sicherung. Du kannst die Datei mit einem Passwort schützen: Sie wird dann mit AES-256 verschlüsselt (der Schlüssel wird mit PBKDF2-HMAC-SHA256 und 600.000 Runden aus deinem Passwort erzeugt, deshalb ist das Erraten von Passwörtern sehr langsam). Ohne das Passwort kann niemand die Datei lesen, und ein vergessenes Passwort lässt sich nicht wiederherstellen.<br>
-<b>Importieren:</b> fügt die Einträge einer Exportdatei hinzu, zum Beispiel aus der ursprünglichen Sobriety-App oder aus einer Sicherung. Es wird nichts überschrieben. Bei einer verschlüsselten Datei fragt die App nach deren Passwort.<br>
-<b>Automatische Sicherungen:</b> standardmäßig aus. Die App speichert eine Kopie deiner Daten in einem Ordner deiner Wahl auf diesem Smartphone (zum Beispiel „Dokumente“ oder auf einer SD-Karte), standardmäßig verschlüsselt mit einem Passwort, das du einmal festlegst. Die App behält nur einen aus dem Passwort erzeugten Schlüssel, geschützt im sicheren Schlüsselspeicher dieses Smartphones, damit Sicherungen ohne Nachfrage laufen. Zum Wiederherstellen tippst du auf „Importieren“ und gibst das Passwort ein.<br>
-<b>Jetzt sichern:</b> erstellt sofort eine Sicherung und zeigt, wann die letzte erstellt wurde oder was schiefgelaufen ist.<br>
+<b>Exportieren:</b> speichert alle Einträge, Notizen, Ersparnisse und Meilensteine in einer Datei. Mach das regelmäßig als Backup. Du kannst die Datei mit einem Passwort schützen: Sie wird dann mit AES-256 verschlüsselt (der Schlüssel wird mit PBKDF2-HMAC-SHA256 und 600.000 Runden aus deinem Passwort erzeugt, deshalb ist das Erraten von Passwörtern sehr langsam). Ohne das Passwort kann niemand die Datei lesen, und ein vergessenes Passwort lässt sich nicht wiederherstellen.<br>
+<b>Importieren:</b> fügt die Einträge einer Exportdatei hinzu, zum Beispiel aus der ursprünglichen Sobriety-App oder aus einem Backup. Es wird nichts überschrieben. Bei einer verschlüsselten Datei fragt die App nach deren Passwort.<br>
+<b>Automatische Backups:</b> standardmäßig aus. Die App speichert eine Kopie deiner Daten in einem Ordner deiner Wahl auf diesem Handy (zum Beispiel „Dokumente“ oder auf einer SD-Karte), standardmäßig verschlüsselt mit einem Passwort, das du einmal festlegst. Die App behält nur einen aus dem Passwort erzeugten Schlüssel, geschützt im sicheren Schlüsselspeicher dieses Handys, damit Backups ohne Nachfrage laufen. Zum Wiederherstellen tippst du auf „Importieren“ und gibst das Passwort ein.<br>
+<b>Backup jetzt erstellen:</b> macht sofort ein Backup und zeigt, wann das letzte erstellt wurde oder was schiefgelaufen ist.<br>
 <b>Wie oft:</b> täglich, alle 2 oder 3 Tage oder wöchentlich.<br>
-<b>Nur nachts, Nacht beginnt / Nacht endet:</b> Sicherungen finden nur zwischen diesen beiden Uhrzeiten statt (standardmäßig 23:00 bis 06:00 Uhr).<br>
-<b>Nur beim Laden, Nur bei ausgeschaltetem Display:</b> standardmäßig an. Solange eine Sicherung fällig ist, prüft die App regelmäßig, ob diese Bedingungen erfüllt sind. So klappt es auch, wenn du jede Nacht zu einer anderen Zeit schlafen gehst: Die erste Prüfung, nachdem sich dein Display im Nachtzeitraum ausgeschaltet hat, erstellt die Sicherung.<br>
-<b>Prüfintervall:</b> wie oft die App die Bedingungen prüft, solange eine Sicherung fällig ist (15 Minuten bis 1 Stunde). Die Prüfungen sind winzig; um Akku zu sparen, kann Android eine Prüfung etwas verzögern, nachts manchmal um bis zu eine Stunde.<br>
-<b>Neueste behalten:</b> Ältere Sicherungen dieser App im Ordner werden gelöscht. Andere Dateien dort werden nie angerührt.<br>
-<b>Android-Sicherung:</b> Die automatische Cloud-Sicherung von Android enthält die Daten dieser App nur, wenn sie vorher auf deinem Smartphone verschlüsselt werden (dafür ist eine Displaysperre nötig), damit niemand sonst sie lesen kann. Ohne Displaysperre bleibt die App bei der Cloud-Sicherung außen vor; der direkte Umzug vom alten auf ein neues Smartphone funktioniert trotzdem. Android 8.0 und 8.1 können Sicherungen nicht auf diese Weise verschlüsseln, deshalb ist die App dort nie Teil der Android-Sicherung; nutze stattdessen den Export. Die PIN der App-Sperre wird nie gesichert.<br><br>
+<b>Nur nachts, Nacht beginnt / Nacht endet:</b> Backups finden nur zwischen diesen beiden Uhrzeiten statt (standardmäßig 23:00 bis 06:00 Uhr).<br>
+<b>Nur beim Laden, Nur bei ausgeschaltetem Display:</b> standardmäßig an. Solange ein Backup fällig ist, prüft die App regelmäßig, ob diese Bedingungen erfüllt sind. So klappt es auch, wenn du jede Nacht zu einer anderen Zeit schlafen gehst: Die erste Prüfung, nachdem sich dein Display im Nachtzeitraum ausgeschaltet hat, erstellt das Backup.<br>
+<b>Prüfintervall:</b> wie oft die App die Bedingungen prüft, solange ein Backup fällig ist (15 Minuten bis 1 Stunde). Die Prüfungen sind winzig; um Akku zu sparen, kann Android eine Prüfung etwas verzögern, nachts manchmal um bis zu eine Stunde.<br>
+<b>Neueste behalten:</b> Ältere Backups dieser App im Ordner werden gelöscht. Andere Dateien dort werden nie angerührt.<br>
+<b>Android-Backup:</b> Das automatische Cloud-Backup von Android enthält die Daten dieser App nur, wenn sie vorher auf deinem Handy verschlüsselt werden (dafür ist eine Displaysperre nötig), damit niemand sonst sie lesen kann. Ohne Displaysperre bleibt die App beim Cloud-Backup außen vor; der direkte Umzug vom alten auf ein neues Handy funktioniert trotzdem. Android 8.0 und 8.1 können Backups nicht auf diese Weise verschlüsseln, deshalb ist die App dort nie Teil des Android-Backups; nutze stattdessen den Export. Die PIN der App-Sperre ist nie Teil eines Backups.<br><br>
 <b><u>Über die App</u></b><br>
 <b>Version</b>, <b>Problem melden</b> (öffnet die Seite für Problemmeldungen auf GitHub) und <b>Lizenz</b>.
 ]]></string>

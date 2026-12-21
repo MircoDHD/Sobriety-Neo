@@ -7,15 +7,15 @@
     <!-- Help now screen -->
     <string name="help_now">Soforthilfe</string>
     <string name="help_now_intro_title">Das geht vorbei</string>
-    <string name="help_now_intro">Verlangen steigt an, erreicht einen Höhepunkt und ebbt wieder ab, oft schon nach wenigen Minuten. Du musst ihm nicht nachgeben. Probier eine der Möglichkeiten unten aus.</string>
+    <string name="help_now_intro">Ein Craving baut sich auf, erreicht seinen Höhepunkt und ebbt wieder ab, oft schon nach wenigen Minuten. Du musst ihm nicht nachgeben. Probier unten etwas aus.</string>
     <string name="help_wait_title">15 Minuten warten</string>
-    <string name="help_wait_text">Schieb die Entscheidung 15 Minuten auf. Meist wird das Verlangen in dieser Zeit schwächer.</string>
+    <string name="help_wait_text">Schieb die Entscheidung 15 Minuten auf. Die meisten Cravings werden in dieser Zeit schwächer.</string>
     <string name="help_wait_start">15 Minuten starten</string>
     <string name="help_wait_stop">Timer stoppen</string>
     <string name="help_wait_left">Noch %s</string>
-    <string name="help_wait_done">15 Minuten geschafft. Wie stark ist das Verlangen jetzt? Wenn du möchtest, kannst du noch einmal starten.</string>
+    <string name="help_wait_done">15 Minuten geschafft. Wie stark ist das Craving jetzt? Wenn du möchtest, kannst du noch einmal starten.</string>
     <string name="help_breathe_title">Langsam atmen</string>
-    <string name="help_breathe_text">Wähle einen Rhythmus und folge der Form. Langsames Atmen beruhigt den Körper und kann das Verlangen schwächer machen.</string>
+    <string name="help_breathe_text">Wähle einen Rhythmus und folge der Form. Langsames Atmen beruhigt den Körper und kann ein Craving schwächer machen.</string>
     <string name="help_breathe_start">Atemübung starten</string>
     <string name="help_breathe_stop">Beenden</string>
     <string name="help_breathe_in">Einatmen</string>
@@ -32,24 +32,24 @@
     <string name="help_ideas_title">Mach etwas anderes</string>
     <string name="help_ideas_another">Noch eine Idee</string>
     <string name="help_craving_title">Schreib es auf</string>
-    <string name="help_craving_text">Ein Verlangen zu notieren, hilft dir zu erkennen, was es auslöst – und gibt dem Drang ein paar Minuten, um abzuklingen.</string>
+    <string name="help_craving_text">Ein Craving aufzuschreiben hilft dir zu erkennen, was es auslöst – und gibt dem Drang ein paar Minuten, um abzuklingen.</string>
     <string name="help_emergency">Wenn du in Gefahr bist oder daran denkst, dir etwas anzutun, ruf jetzt die örtliche Notrufnummer an.</string>
     <string name="help_choose_entry">Wähle einen Eintrag</string>
     <string name="help_no_entries">Füge zuerst einen Eintrag hinzu.</string>
-    <string name="help_only_craving">Nur ein Verlangen? Zur Soforthilfe</string>
+    <string name="help_only_craving">Nur ein Craving? Zur Soforthilfe</string>
 
     <string-array name="help_distraction_ideas">
         <item>Geh spazieren, auch wenn es nur einmal um den Block ist.</item>
         <item>Trink langsam ein großes Glas kaltes Wasser.</item>
-        <item>Melde dich bei jemandem, den du magst, per Anruf oder Nachricht. Über das Verlangen musst du nicht sprechen.</item>
+        <item>Ruf jemanden an, den du magst, oder schreib ihm. Über das Craving musst du nicht sprechen.</item>
         <item>Geh duschen oder wasch dir das Gesicht mit kaltem Wasser.</item>
         <item>Mach 20 Kniebeugen oder Liegestütze oder dehn dich fünf Minuten lang.</item>
-        <item>Iss etwas Kleines und Gesundes, zum Beispiel Obst oder Nüsse.</item>
-        <item>Hör dir ein Lied an, das du liebst, mit voller Aufmerksamkeit.</item>
+        <item>Iss eine gesunde Kleinigkeit, zum Beispiel Obst oder Nüsse.</item>
+        <item>Hör dir einen Song an, den du liebst, und konzentrier dich ganz darauf.</item>
         <item>Räum eine kleine Ecke auf: eine Schublade, deinen Schreibtisch, deine Tasche.</item>
-        <item>Wechsle den Raum oder geh nach draußen. Ein neuer Ort kann den Drang durchbrechen.</item>
+        <item>Wechsle den Raum oder geh nach draußen. Ein Ortswechsel kann den Drang durchbrechen.</item>
         <item>Schreib in drei Sätzen auf, wie du dich gerade fühlst.</item>
-        <item>Nenne fünf Dinge, die du sehen kannst, vier, die du hören kannst, und drei, die du berühren kannst.</item>
+        <item>Nenne fünf Dinge, die du siehst, vier, die du hörst, und drei, die du anfassen kannst.</item>
         <item>Putz dir die Zähne oder kau einen Kaugummi.</item>
         <item>Spiel ein kurzes Spiel oder löse ein Rätsel auf Papier.</item>
         <item>Lies dir deine Gründe noch einmal durch, ganz langsam.</item>
@@ -57,21 +57,21 @@
     </string-array>
 
     <!-- Craving log -->
-    <string name="cravings">Verlangen-Protokoll</string>
-    <string name="craving_log_this">Verlangen notieren</string>
-    <string name="craving_dialog_title">Verlangen nach „%s“</string>
+    <string name="cravings">Craving-Protokoll</string>
+    <string name="craving_log_this">Craving notieren</string>
+    <string name="craving_dialog_title">Craving nach „%s“</string>
     <string name="craving_when">Wann?</string>
     <string name="craving_time_now">Jetzt</string>
-    <string name="craving_pick_date">Wann hattest du das Verlangen?</string>
+    <string name="craving_pick_date">Wann hattest du das Craving?</string>
     <string name="craving_pick_time">Um welche Uhrzeit?</string>
     <string name="craving_in_future">Dieser Zeitpunkt liegt in der Zukunft.</string>
     <string name="craving_intensity">Wie stark? %1$d von %2$d</string>
     <string name="craving_trigger">Was hat es ausgelöst? (optional)</string>
     <string name="craving_trigger_hint">Zum Beispiel Stress</string>
     <string name="craving_note">Notiz (optional)</string>
-    <string name="craving_saved">Verlangen notiert. Gut, dass du innegehalten hast.</string>
-    <string name="craving_delete_confirm">Dieses notierte Verlangen löschen?</string>
-    <string name="craving_empty">Noch kein Verlangen notiert. Tippe auf +, wenn du einen Drang spürst.</string>
+    <string name="craving_saved">Craving notiert. Gut, dass du innegehalten hast.</string>
+    <string name="craving_delete_confirm">Dieses Craving löschen?</string>
+    <string name="craving_empty">Noch kein Craving notiert. Tippe auf +, wenn du einen Drang spürst.</string>
     <string name="craving_intensity_short">%1$d/%2$d</string>
     <string name="craving_summary_counts">Insgesamt: %1$d · letzte 7 Tage: %2$d</string>
     <string name="craving_summary_average">Durchschnittliche Stärke: %1$s von %2$d</string>
@@ -92,8 +92,8 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nGanz oben zeigt „Gut zu wissen“ kurze, ermutigende Fakten darüber, was nach dem Aufhören besser wird. Mit „Themen wählen“ legst du fest, wovon du loskommen möchtest; allgemeine Fakten sind immer dabei. Zu jedem Fakt steht die Quelle (Gesundheitsbehörden wie die WHO oder der britische NHS oder Studien aus PubMed). Ergebnisse sind von Mensch zu Mensch verschieden. Wichtig: Starkes Trinken, Opioide oder Schlaf- und Beruhigungsmittel (Benzodiazepine) plötzlich abzusetzen, kann gefährlich sein. Sprich vorher mit einer Ärztin oder einem Arzt.\n\nMit „Karten anordnen“ am Ende des Bildschirms bringst du die Karten in die Reihenfolge, die dir am meisten hilft, und blendest aus, was du nicht brauchst.\n\nDu öffnest ihn über den Bereich „Hilfe“ des Hauptbildschirms (Sobriety Neo) oder das Herz in seiner oberen Leiste (Classic), in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die örtliche Notrufnummer an.</string>
-    <string name="info_cravings">Das Verlangen-Protokoll listet die Momente auf, in denen du für diesen Eintrag ein Verlangen notiert hast: wann, wie stark (1 bis 10), was es ausgelöst hat und eine Notiz.\n\nOben siehst du, wie oft du insgesamt und in den letzten 7 Tagen ein Verlangen notiert hast, die durchschnittliche Stärke und deine häufigsten Auslöser. Wenn du deine Auslöser kennst, kannst du sie meiden oder dich auf sie einstellen.\n\nEin Verlangen ist kein Rückfall; es zu notieren, ändert deinen Zähler nicht. Tippe auf ein notiertes Verlangen, um es zu löschen. Notiertes Verlangen ist Teil des Exports.</string>
+    <string name="info_help_now">Öffne diesen Bildschirm, wenn ein Craving stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Craving zu notieren.\n\nGanz oben zeigt „Gut zu wissen“ kurze, ermutigende Fakten darüber, was nach dem Aufhören besser wird. Mit „Themen wählen“ legst du fest, wovon du loskommen möchtest; allgemeine Fakten sind immer dabei. Zu jedem Fakt steht die Quelle (Gesundheitsbehörden wie die WHO oder der britische NHS oder Studien aus PubMed). Ergebnisse sind von Mensch zu Mensch verschieden. Wichtig: Starkes Trinken, Opioide oder Schlaf- und Beruhigungsmittel (Benzodiazepine) plötzlich abzusetzen, kann gefährlich sein. Sprich vorher mit einer Ärztin oder einem Arzt.\n\nMit „Karten anordnen“ am Ende des Bildschirms bringst du die Karten in die Reihenfolge, die dir am meisten hilft, und blendest aus, was du nicht brauchst.\n\nDu öffnest ihn über den Bereich „Hilfe“ des Hauptbildschirms (Sobriety Neo) oder das Herz in seiner oberen Leiste (Classic), in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die örtliche Notrufnummer an.</string>
+    <string name="info_cravings">Das Craving-Protokoll listet die Momente auf, in denen du für diesen Eintrag ein Craving notiert hast: wann, wie stark (1 bis 10), was es ausgelöst hat und eine Notiz.\n\nOben siehst du, wie viele Cravings du insgesamt und in den letzten 7 Tagen notiert hast, die durchschnittliche Stärke und deine häufigsten Auslöser. Wenn du deine Auslöser kennst, kannst du sie meiden oder dich darauf einstellen.\n\nEin Craving ist kein Rückfall; es zu notieren, ändert deinen Zähler nicht. Tippe auf ein Craving, um es zu löschen. Cravings sind Teil des Exports.</string>
     <!-- Help now: "Good to know" card with encouraging facts (utils/HelpFacts.kt) -->
     <string name="help_facts_title">Gut zu wissen</string>
     <string name="help_facts_next">Nächster Fakt</string>
@@ -105,13 +105,13 @@
     <string name="fact_topic_cannabis">Cannabis</string>
     <string name="fact_topic_mdma">MDMA (Ecstasy)</string>
     <string name="fact_topic_amphetamine">Amphetamin (Speed)</string>
-    <string name="fact_topic_methamphetamine">Methamphetamin (Crystal)</string>
+    <string name="fact_topic_methamphetamine">Methamphetamin (Crystal Meth)</string>
     <string name="fact_topic_cocaine">Kokain</string>
     <string name="fact_topic_opioids">Opioide (Heroin, Schmerzmittel)</string>
     <string name="fact_topic_gambling">Glücksspiel</string>
     <string name="fact_topic_pornography">Pornografie</string>
     <string name="fact_topic_gaming">Videospiele</string>
-    <string name="fact_topic_social_media">Soziale Medien und Smartphone</string>
+    <string name="fact_topic_social_media">Social Media und Handy</string>
     <string name="fact_topic_sugar">Zucker und Süßes</string>
     <string name="fact_topic_caffeine">Koffein</string>
     <!-- Help now: reorder and hide the cards (utils/HelpCards.kt) -->
@@ -132,7 +132,7 @@
     <string name="breath_desc_out">aus %1$d s</string>
     <string name="breath_desc_pause">Pause %1$d s</string>
     <string name="help_breathe_meta">Runde %1$d · noch %2$s</string>
-    <string name="help_breathe_done">Gut gemacht. Wie stark ist das Verlangen jetzt?</string>
+    <string name="help_breathe_done">Gut gemacht. Wie stark ist das Craving jetzt?</string>
     <string name="help_breathe_again">Noch einmal</string>
     <string name="breath_minutes">Dauer der Atemübung</string>
     <string name="breath_minutes_1">1 Minute</string>
@@ -143,8 +143,8 @@
     <string name="breath_style_ring">Ring</string>
     <string name="breath_style_square">Quadrat</string>
     <!-- Settings → Help now -->
-    <string name="help_cards_setting">Karten in Hilfe</string>
-    <string name="help_cards_setting_summary">Wähle, welche Karten Hilfe zeigt und in welcher Reihenfolge</string>
+    <string name="help_cards_setting">Karten in der Soforthilfe</string>
+    <string name="help_cards_setting_summary">Wähle, welche Karten die Soforthilfe zeigt und in welcher Reihenfolge</string>
     <string name="help_facts_general_setting">Allgemeine Fakten</string>
     <string name="help_facts_general_setting_summary">In „Gut zu wissen“ auch Fakten zeigen, die zu jeder Sucht passen (immer, solange kein Thema gewählt ist)</string>
 </resources>

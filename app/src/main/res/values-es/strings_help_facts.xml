@@ -22,17 +22,27 @@
         <item>Un año después de dejarlo, tu riesgo de enfermedad cardiaca es aproximadamente la mitad que el de alguien que sigue fumando.</item>
         <item>Diez años después de dejarlo, tu riesgo de cáncer de pulmón es aproximadamente la mitad que el de un fumador.</item>
         <item>Dejarlo suma años a cualquier edad: unos 10 años si lo dejas alrededor de los 30, y todavía unos 3 años alrededor de los 60.</item>
+        <item>En un pequeño estudio con escáneres cerebrales, los receptores extra de nicotina que se acumulan al fumar volvieron a niveles de no fumador después de 6 a 12 semanas.</item>
+        <item>A los pocos meses de dejarlo, los pelitos diminutos de tus vías respiratorias barren mejor la mucosidad y la suciedad fuera de tus pulmones.</item>
+        <item>En un pequeño estudio, las manchas y el enrojecimiento de la piel ya habían disminuido 4 semanas después de dejar de fumar.</item>
+        <item>En un pequeño estudio con grandes fumadores, el recuento de espermatozoides y el volumen de semen aumentaron unos 3 meses después de dejarlo.</item>
+        <item>15 años después de dejarlo, tu riesgo de enfermedad cardíaca es aproximadamente el mismo que el de alguien que nunca fumó.</item>
     </string-array>
     <string-array name="help_facts_alcohol">
         <item>En un estudio, las personas que dejaron de beber durante un mes tuvieron la tensión arterial más baja y regularon mejor el azúcar en sangre.</item>
         <item>Tras un mes sin alcohol, 7 de cada 10 personas en una encuesta durmieron mejor y dos tercios tuvieron más energía.</item>
-        <item>En la misma encuesta, casi 9 de cada 10 personas ahorraron dinero y 8 de cada 10 sintieron que controlaban mejor su consumo de alcohol.</item>
+        <item>En una encuesta tras un mes sin alcohol, casi 9 de cada 10 personas ahorraron dinero y 8 de cada 10 sintieron que controlaban mejor su consumo de alcohol.</item>
         <item>Un mes sin alcohol también ayuda después: seis meses más tarde, las personas bebían menos y les resultaba más fácil decir que no.</item>
         <item>El hígado graso causado por el alcohol suele poder recuperarse si dejas de beber a tiempo.</item>
         <item>La memoria, la concentración y la resolución de problemas vuelven con el tiempo: la mayoría de las dificultades cognitivas desaparecen tras aproximadamente un año sin beber.</item>
         <item>Las pruebas de imagen cerebral muestran que el cerebro empieza a recuperarse a las pocas semanas de dejar de beber y sigue recuperándose durante meses.</item>
         <item>Dejar de beber reduce el riesgo de cáncer de boca y de garganta con los años. Nunca es tarde.</item>
         <item>Si tienes temblores o sudoración sin beber, dejarlo de golpe puede ser peligroso. Un médico puede ayudarte a dejarlo de forma segura.</item>
+        <item>Tras solo 2 semanas sin alcohol, los escáneres cerebrales mostraron que la materia gris empezaba a crecer de nuevo en varias zonas.</item>
+        <item>En un estudio, un «intestino permeable» causado por beber en exceso volvió a la normalidad después de 3 semanas sin alcohol.</item>
+        <item>El sueño suele mejorar un poco en el primer mes sin alcohol. La recuperación completa puede tardar más, así que ten paciencia contigo.</item>
+        <item>En un estudio, la rigidez del hígado bajó claramente después de 4 semanas sin alcohol, y a los 6 meses la mayoría de las personas tenía valores normales.</item>
+        <item>La capa externa del cerebro vuelve a engrosarse sin alcohol: más rápido en el primer mes, y después de unos 7 meses la mayoría de las zonas igualaba a las de personas sin problemas con el alcohol.</item>
     </string-array>
     <string-array name="help_facts_cannabis">
         <item>Unas 4 semanas después de dejarlo, los receptores cannabinoides del cerebro vuelven a niveles normales en los consumidores habituales.</item>
@@ -43,6 +53,9 @@
         <item>Dejar de fumar cannabis suele hacer que la tos matutina, las flemas y los pitidos al respirar vuelvan a la normalidad.</item>
         <item>En un estudio de 12 semanas, reducir el consumo de cannabis se asoció con menos ansiedad y depresión y con un mejor sueño.</item>
         <item>Si el cannabis causaba vómitos repetidos (síndrome de hiperémesis cannabinoide), dejarlo por completo suele hacer que desaparezcan.</item>
+        <item>En un pequeño estudio, los receptores cannabinoides del cerebro ya empezaron a recuperarse en los primeros 2 días sin cannabis.</item>
+        <item>En un pequeño estudio, la irritabilidad y la ansiedad tras dejarlo fueron más fuertes en los primeros 3 días, y el apetito empezó a volver a partir del día 4.</item>
+        <item>Una revisión de 13 estudios no encontró efectos duraderos en las habilidades generales de pensamiento después de 25 días o más sin cannabis.</item>
     </string-array>
     <string-array name="help_facts_mdma">
         <item>El bajón pasa: después de tomar MDMA, la mayoría de las personas se vuelve a sentir mejor en 2 o 3 días.</item>
@@ -51,6 +64,8 @@
         <item>En un estudio pequeño, las personas que se mantuvieron un año sin MDMA sintieron menos hostilidad y culpa.</item>
         <item>Sin pastillas de la calle, ya no te arriesgas a aditivos desconocidos como ketamina u otros estimulantes.</item>
         <item>Mantenerte sin MDMA pone fin a apretar la mandíbula y a la boca seca, lo que protege tus dientes y tu mandíbula.</item>
+        <item>En un estudio, las personas que habían estado sin consumir MDMA durante al menos 5 meses mostraron los primeros signos de recuperación del sistema de serotonina en los escáneres cerebrales.</item>
+        <item>Un pequeño estudio con escáneres cerebrales sugiere que las partes más profundas del sistema de serotonina podrían recuperarse en varios meses sin MDMA.</item>
     </string-array>
     <string-array name="help_facts_amphetamine">
         <item>Tu cuerpo empieza a eliminar la anfetamina enseguida: aproximadamente la mitad desaparece cada 10 a 13 horas.</item>
@@ -69,6 +84,9 @@
         <item>Tras un año o más sin metanfetamina, el sistema de dopamina del cerebro se recupera en parte y la memoria mejora.</item>
         <item>Tras aproximadamente un año sin metanfetamina, las capacidades cognitivas y el bienestar emocional se igualan de media a los de quienes nunca la consumieron.</item>
         <item>En la insuficiencia cardiaca causada por la metanfetamina, aproximadamente 1 de cada 3 personas recuperó una función cardiaca normal en 6 semanas de tratamiento.</item>
+        <item>En un pequeño estudio con escáneres cerebrales, los transportadores de dopamina aumentaron alrededor de un 16 a 19 % después de unos 14 meses sin metanfetamina.</item>
+        <item>En un pequeño estudio, la actividad en una zona clave de relevo del cerebro (el tálamo) volvió a la normalidad después de 12 a 17 meses sin metanfetamina, con una mejoría en el movimiento y la memoria.</item>
+        <item>La metanfetamina reseca la boca: en un pequeño estudio, el flujo de saliva fue claramente mayor después de un mes sin consumirla.</item>
     </string-array>
     <string-array name="help_facts_cocaine">
         <item>La cocaína se elimina rápido de la sangre: aproximadamente la mitad desaparece cada hora más o menos.</item>
@@ -78,6 +96,8 @@
         <item>Tras un año sin cocaína, las capacidades cognitivas de las personas eran similares a las de quienes no la consumen.</item>
         <item>La mayoría de las personas tratadas por adicción a la cocaína en el Reino Unido obtienen buenos resultados y se mantienen sin drogas.</item>
         <item>Las ganas y los bajones de ánimo que queden van desapareciendo poco a poco durante los meses siguientes.</item>
+        <item>En un pequeño estudio, las alteraciones del ritmo cardíaco causadas por la cocaína empezaron a volver a la normalidad en la primera semana sin consumirla.</item>
+        <item>En un estudio con monos, los receptores de dopamina reducidos por la cocaína se recuperaron a distintos ritmos: en algunos en cuestión de meses y en otros tardaron hasta un año.</item>
     </string-array>
     <string-array name="help_facts_opioids">
         <item>La abstinencia aguda de la heroína suele remitir en 4 a 10 días, y la de la metadona en 10 a 20 días.</item>
@@ -88,6 +108,9 @@
         <item>En un estudio a largo plazo, los problemas hormonales fueron mucho menos frecuentes en quienes habían dejado los opioides.</item>
         <item>El tratamiento con metadona o buprenorfina se asocia con muchas menos muertes por diversas causas.</item>
         <item>Tras una pausa tu cuerpo tolera mucho menos, así que una dosis anterior puede ser mortal. Un médico puede ayudarte a dejarlo de forma segura.</item>
+        <item>La abstinencia física de la heroína suele alcanzar su punto máximo a los 2 o 3 días, y los calambres y la diarrea disminuyen después de una semana aproximadamente.</item>
+        <item>En un estudio, cuando los hombres redujeron poco a poco los analgésicos con receta, su testosterona subió claramente durante el primer mes.</item>
+        <item>En un estudio de 1 año, los transportadores de dopamina del cerebro aumentaron bastante en las personas que se mantuvieron sin heroína, aunque todavía no volvieron a la normalidad en todas las zonas.</item>
     </string-array>
     <string-array name="help_facts_gambling">
         <item>Aproximadamente 1 de cada 3 personas que tuvieron un problema con el juego ya no lo tenían un año después, incluso sin tratamiento.</item>
@@ -97,6 +120,9 @@
         <item>Incluso entre 1 y 3 sesiones breves de orientación pueden ayudar a reducir el juego.</item>
         <item>Sentirse a gusto en un grupo de apoyo como Jugadores Anónimos se asocia con menos impulsos de jugar.</item>
         <item>Tras un programa en línea de terapia cognitivo-conductual (TCC), muchas personas se sienten menos ansiosas y deprimidas, y el cambio puede durar años.</item>
+        <item>Los médicos llaman «remisión temprana» a pasar 3 meses sin problemas con el juego y «remisión sostenida» a los 12 meses. Hitos reales a los que apuntar.</item>
+        <item>En un estudio con personas que usaron la autoexclusión, las ganas de apostar disminuyeron en los meses siguientes.</item>
+        <item>En un estudio suizo, las personas excluidas de los casinos se sintieron mejor mentalmente y más satisfechas con su dinero durante el año siguiente.</item>
     </string-array>
     <string-array name="help_facts_pornography">
         <item>En un estudio de 5 años, la mayoría de las personas con dificultades por un comportamiento sexual excesivo vieron cómo se atenuaba con el tiempo.</item>
@@ -105,6 +131,10 @@
         <item>La terapia, como la cognitivo-conductual (TCC), reduce notablemente el uso problemático del porno y puede mejorar el ánimo y la calidad de vida.</item>
         <item>Algunas personas que lo dejan dicen tener mejor ánimo, motivación y relaciones, aunque hace falta más investigación.</item>
         <item>Tras 3 semanas sin porno, en un estudio las personas eligieron más a menudo una recompensa mayor más tarde que una rápida ahora.</item>
+        <item>En 104 diarios de «reboot» de un foro en línea, muchos hombres contaron que dejarlo fue difícil al principio, pero gratificante si seguían adelante. Son relatos personales, no una prueba.</item>
+        <item>Alrededor de un tercio de esos diarios describió una fase de menor deseo sexual («flatline») al dejarlo. Si te pasa, no te pasa solo a ti.</item>
+        <item>El «reboot de 90 días» es una meta de comunidades en línea, no una regla médica. Cada día sin porno cuenta, tarde lo que tarde.</item>
+        <item>En pequeños experimentos, pasar de 2 a 3 semanas sin porno se asoció con un mayor compromiso con la pareja.</item>
     </string-array>
     <string-array name="help_facts_gaming">
         <item>En un estudio, las ganas de jugar bajaron sobre todo en las primeras 24 horas tras dejarlo.</item>
@@ -114,6 +144,8 @@
         <item>Un programa grupal breve ayudó a adolescentes a jugar menos y a sentirse menos deprimidos y ansiosos un año después.</item>
         <item>Las personas que superaron un problema con los videojuegos reaccionaron después con menos fuerza a las señales relacionadas con jugar.</item>
         <item>Más actividad física se asocia con menos ansiedad social y mejor sueño en quienes juegan mucho.</item>
+        <item>En un estudio controlado, un descanso de 2 semanas de los videojuegos redujo el estrés y la ansiedad, y los beneficios se mantuvieron 3 meses después.</item>
+        <item>Después de un programa de terapia de 15 semanas, unos 7 de cada 10 hombres ya no tenían adicción a los videojuegos o a internet, frente a cerca de 1 de cada 4 sin terapia.</item>
     </string-array>
     <string-array name="help_facts_social_media">
         <item>En un ensayo, descansar 1 semana de las redes sociales mejoró el bienestar y redujo la ansiedad y la depresión.</item>
@@ -124,6 +156,8 @@
         <item>Las mujeres jóvenes que se tomaron una semana sin redes sociales se sintieron mejor consigo mismas y con sus cuerpos.</item>
         <item>Ajustes sencillos como la escala de grises y silenciar las notificaciones ayudaron a dormir mejor y a usar menos el móvil.</item>
         <item>Reducir el uso puede ayudar tanto como dejarlo por completo, según una revisión de 10 ensayos.</item>
+        <item>En un ensayo, bloquear el internet móvil en el teléfono durante 2 semanas mejoró la atención, la salud mental o el bienestar en 9 de cada 10 personas.</item>
+        <item>Desactivar Facebook durante 4 semanas hizo que, en promedio, la gente estuviera más feliz, y después también lo usó menos.</item>
     </string-array>
     <string-array name="help_facts_sugar">
         <item>Tu paladar se adapta: tras 3 meses con menos azúcar, las personas notaban la comida dulce claramente más dulce.</item>
@@ -132,13 +166,18 @@
         <item>Tomar menos azúcar durante 8 semanas o más se asocia con una tensión arterial más baja.</item>
         <item>Menos bebidas azucaradas implica un menor riesgo de diabetes tipo 2, tensión alta y enfermedad cardiaca.</item>
         <item>Mantener el azúcar añadido por debajo del 10 % de tus calorías diarias reduce el riesgo de caries.</item>
+        <item>En chicos adolescentes con hígado graso, 8 semanas con muy poco azúcar redujeron la grasa del hígado del 25 % al 17 %.</item>
+        <item>En un pequeño estudio con niños con obesidad, 9 días con menos azúcar ya mejoraron el azúcar en sangre, la insulina y las grasas en sangre.</item>
+        <item>En 30 ensayos, comer menos azúcar llevó a unos 0,8 kg menos de peso corporal en promedio.</item>
     </string-array>
     <string-array name="help_facts_caffeine">
         <item>Los dolores de cabeza y el cansancio por abstinencia de cafeína suelen alcanzar su pico en 1 o 2 días y pasar en 2 a 9 días.</item>
         <item>En un ensayo de 2 semanas, las personas durmieron unos 36 minutos más los días sin café con cafeína.</item>
-        <item>En el mismo ensayo, el corazón tuvo menos latidos extra los días sin cafeína.</item>
+        <item>En un ensayo de 2 semanas, el corazón tuvo menos latidos extra los días sin cafeína.</item>
         <item>La cafeína puede alterar el sueño incluso si se toma 6 horas antes de acostarte, así que evitarla más tarde en el día protege tu sueño.</item>
         <item>Gran parte del empujón que se siente con la cafeína es solo el alivio de su propia abstinencia.</item>
         <item>En un ensayo de 6 semanas, reducir la cafeína disminuyó los problemas de sueño, la ansiedad y el reflujo.</item>
+        <item>Para proteger tu sueño, termina una taza de café unas 9 horas antes de acostarte, y una bebida preentreno fuerte unas 13 horas antes.</item>
+        <item>En ratones, los receptores extra de cafeína en el cerebro volvieron a la normalidad en la mayoría de las zonas en unos 8 días sin cafeína.</item>
     </string-array>
 </resources>

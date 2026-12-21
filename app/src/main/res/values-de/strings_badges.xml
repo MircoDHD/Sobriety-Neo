@@ -27,16 +27,16 @@
     <string name="badge_five_years_text">Schaffe 5 Jahre am Stück.</string>
     <string name="badge_personal_best">Neuer Rekord</string>
     <string name="badge_personal_best_text">Übertriff deinen bisher längsten Versuch (mit mindestens 1 Tag).</string>
-    <string name="badge_comeback">Neuanfang</string>
+    <string name="badge_comeback">Comeback</string>
     <string name="badge_comeback_text">Schaffe nach einem Rückfall oder Neustart wieder 1 Woche.</string>
     <string name="badge_first_craving">Achtsam</string>
-    <string name="badge_first_craving_text">Notiere zum ersten Mal ein Verlangen.</string>
+    <string name="badge_first_craving_text">Notiere zum ersten Mal ein Craving.</string>
     <string name="badge_ten_cravings">Muster erkannt</string>
-    <string name="badge_ten_cravings_text">Notiere 10-mal ein Verlangen.</string>
+    <string name="badge_ten_cravings_text">Notiere 10 Cravings.</string>
     <string name="badge_reasons">Dein Warum</string>
     <string name="badge_reasons_text">Schreib deine Gründe fürs Aufhören auf.</string>
     <string name="badge_seven_notes">Tagebuch</string>
     <string name="badge_seven_notes_text">Mach an 7 Tagen einen Check-in (Stimmung oder Notiz).</string>
 
-    <string name="info_badges">Abzeichen belohnen Schritte auf deinem Weg. Sie werden jedes Mal, wenn du diesen Bildschirm öffnest, aus deinen Daten ermittelt; zusätzlich wird nichts gespeichert.\n\nZeit-Abzeichen richten sich nach deiner bisher längsten Serie, auch aus früheren Versuchen. Ein Rückfall nimmt dir also nie ein Abzeichen weg. „Neuer Rekord“ und „Neuanfang“ gelten für die Versuche nach dem ersten. Andere Abzeichen gibt es dafür, dass du die hilfreichen Werkzeuge nutzt: Verlangen notieren, deine Gründe aufschreiben und den täglichen Check-in machen.\n\nWenn du den Verlauf änderst, passen sich die Abzeichen an die geänderten Daten an.</string>
+    <string name="info_badges">Abzeichen belohnen Schritte auf deinem Weg. Sie werden jedes Mal, wenn du diesen Bildschirm öffnest, aus deinen Daten ermittelt; es wird nichts extra gespeichert.\n\nZeit-Abzeichen richten sich nach deinem bisher längsten Streak, auch aus früheren Versuchen. Ein Rückfall nimmt dir also nie ein Abzeichen weg. „Neuer Rekord“ und „Comeback“ gelten für die Versuche nach dem ersten. Andere Abzeichen gibt es dafür, dass du die hilfreichen Tools nutzt: Cravings notieren, deine Gründe aufschreiben und den täglichen Check-in machen.\n\nWenn du den Verlauf änderst, passen sich die Abzeichen an die geänderten Daten an.</string>
 </resources>

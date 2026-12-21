@@ -10,7 +10,7 @@
     <string name="backup_password_mismatch">Die Passwörter stimmen nicht überein</string>
     <string name="backup_password_wrong">Falsches Passwort</string>
     <string name="backup_export_password_title">Mit Passwort schützen?</string>
-    <string name="backup_export_password_text">Die Datei wird mit deinem Passwort verschlüsselt (AES-256). Ohne das Passwort kann niemand die Datei lesen, auch du nicht: Ein vergessenes Passwort lässt sich auf keinem Weg wiederherstellen. Am besten ist eine lange Passphrase aus mehreren Wörtern.</string>
+    <string name="backup_export_password_text">Die Datei wird mit deinem Passwort verschlüsselt (AES-256). Ohne das Passwort kann niemand die Datei lesen, auch du nicht: Ein vergessenes Passwort lässt sich nicht wiederherstellen. Am besten ist eine lange Passphrase aus mehreren Wörtern.</string>
     <string name="backup_import_password_title">Verschlüsselte Datei</string>
     <string name="backup_import_password_text">Diese Datei ist mit einem Passwort geschützt. Gib es ein, um die Daten zu importieren.</string>
     <string name="backup_working">Bitte warten…</string>
@@ -21,20 +21,20 @@
     <string name="backup_import_failed">Diese Datei konnte nicht importiert werden</string>
 
     <!-- Automatic backups -->
-    <string name="auto_backup_category">Automatische Sicherung</string>
-    <string name="auto_backup">Automatische Sicherungen</string>
-    <string name="auto_backup_summary">Speichert eine Kopie deiner Daten in einem Ordner auf diesem Smartphone</string>
-    <string name="auto_backup_now">Jetzt sichern</string>
+    <string name="auto_backup_category">Automatisches Backup</string>
+    <string name="auto_backup">Automatische Backups</string>
+    <string name="auto_backup_summary">Speichert eine Kopie deiner Daten in einem Ordner auf diesem Handy</string>
+    <string name="auto_backup_now">Backup jetzt erstellen</string>
     <string name="auto_backup_folder">Ordner</string>
     <string name="auto_backup_folder_none">Kein Ordner ausgewählt</string>
     <string name="auto_backup_folder_lost">Kein Zugriff mehr auf den Ordner. Tippe, um ihn erneut auszuwählen.</string>
     <string name="auto_backup_password">Passwort</string>
-    <string name="auto_backup_password_on">Sicherungen werden mit deinem Passwort verschlüsselt. Tippe, um es zu ändern.</string>
-    <string name="auto_backup_password_off">Sicherungen werden nicht verschlüsselt. Tippe, um ein Passwort festzulegen.</string>
-    <string name="auto_backup_password_lost">Der gespeicherte Schlüssel fehlt (zum Beispiel nach dem Umzug auf ein neues Smartphone). Tippe, um das Passwort erneut festzulegen.</string>
-    <string name="auto_backup_password_not_set">Wird beim Einschalten der automatischen Sicherungen abgefragt</string>
-    <string name="auto_backup_password_title">Passwort für Sicherungen</string>
-    <string name="auto_backup_password_text">Automatische Sicherungen werden mit diesem Passwort verschlüsselt (AES-256). Du brauchst es, um eine Sicherung zu importieren; es lässt sich nicht wiederherstellen. Die App behält nur einen daraus erzeugten Schlüssel, geschützt durch den sicheren Schlüsselspeicher dieses Smartphones.</string>
+    <string name="auto_backup_password_on">Backups werden mit deinem Passwort verschlüsselt. Tippe, um es zu ändern.</string>
+    <string name="auto_backup_password_off">Backups werden nicht verschlüsselt. Tippe, um ein Passwort festzulegen.</string>
+    <string name="auto_backup_password_lost">Der gespeicherte Schlüssel fehlt (zum Beispiel nach dem Umzug auf ein neues Handy). Tippe, um das Passwort erneut festzulegen.</string>
+    <string name="auto_backup_password_not_set">Wird beim Einschalten der automatischen Backups abgefragt</string>
+    <string name="auto_backup_password_title">Passwort für Backups</string>
+    <string name="auto_backup_password_text">Automatische Backups werden mit diesem Passwort verschlüsselt (AES-256). Du brauchst es, um ein Backup zu importieren; es lässt sich nicht wiederherstellen. Die App behält nur einen daraus erzeugten Schlüssel, geschützt durch den sicheren Schlüsselspeicher dieses Handys.</string>
     <string name="auto_backup_frequency">Wie oft</string>
     <string name="auto_backup_night_only">Nur nachts</string>
     <string name="auto_backup_night_from">Nacht beginnt</string>
@@ -43,16 +43,16 @@
     <string name="auto_backup_screen_off">Nur bei ausgeschaltetem Display</string>
     <string name="auto_backup_check_interval">Prüfintervall</string>
     <string name="auto_backup_keep">Neueste behalten</string>
-    <string name="auto_backup_choose_folder">Ordner für die Sicherungen wählen</string>
-    <string name="auto_backup_last">Letzte Sicherung: %s</string>
-    <string name="auto_backup_never">Noch keine Sicherung</string>
-    <string name="auto_backup_last_problem">Letzte Sicherung fehlgeschlagen: %s</string>
+    <string name="auto_backup_choose_folder">Ordner für die Backups wählen</string>
+    <string name="auto_backup_last">Letztes Backup: %s</string>
+    <string name="auto_backup_never">Noch kein Backup</string>
+    <string name="auto_backup_last_problem">Letztes Backup fehlgeschlagen: %s</string>
     <string name="auto_backup_problem_folder">kein Zugriff auf den Ordner</string>
     <string name="auto_backup_problem_key">Passwortschlüssel fehlt, bitte lege das Passwort erneut fest</string>
     <string name="auto_backup_problem_write">Die Datei konnte nicht geschrieben werden</string>
-    <string name="auto_backup_done">Sicherung gespeichert</string>
-    <string name="auto_backup_nothing">Es gibt noch keine Daten zum Sichern</string>
-    <string name="auto_backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="auto_backup_done">Backup gespeichert</string>
+    <string name="auto_backup_nothing">Es gibt noch keine Daten für ein Backup</string>
+    <string name="auto_backup_failed">Backup fehlgeschlagen</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Täglich</item>
@@ -66,9 +66,9 @@
         <item>1 Stunde</item>
     </string-array>
     <string-array name="auto_backup_keep_entries">
-        <item>3 Sicherungen</item>
-        <item>5 Sicherungen</item>
-        <item>10 Sicherungen</item>
-        <item>20 Sicherungen</item>
+        <item>3 Backups</item>
+        <item>5 Backups</item>
+        <item>10 Backups</item>
+        <item>20 Backups</item>
     </string-array>
 </resources>

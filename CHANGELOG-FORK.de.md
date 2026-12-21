@@ -13,11 +13,17 @@ Neueste Einträge zuerst.
   nach dem Aufhören besser wird; sie wechselt alle 15 Sekunden (oder mit „Nächster Fakt“). Du
   wählst aus 14 Themen, wovon du loskommen möchtest (Rauchen und Dampfen, Alkohol, Cannabis, MDMA,
   Amphetamin, Crystal, Kokain, Opioide, Glücksspiel, Pornografie, Videospiele, soziale Medien,
-  Zucker, Koffein); allgemeine Fakten sind immer dabei. Jeder Fakt nennt seine Quelle (WHO, NHS,
-  NIDA, Studien aus PubMed, …). Die Fakten wurden recherchiert und jede Quelle geprüft; die
+  Zucker, Koffein); allgemeine Fakten sind auch dabei (Schalter in den Einstellungen). Viele Fakten sind
+  konkrete Etappen: was sich nach welcher Zeit erholt (zum Beispiel die Nikotin-Rezeptoren nach 6
+  bis 12 Wochen, die Hirnrinde innerhalb von Monaten ohne Alkohol, die Dopamin-Transporter nach
+  etwa einem Jahr ohne Meth); Behauptungen aus Communities wie der „90-Tage-Reboot“ sind klar als
+  solche gekennzeichnet. Jeder Fakt nennt seine Quelle (WHO, NHS, NIDA, Studien aus PubMed, …). Die Fakten wurden recherchiert und jede Quelle geprüft; die
   Formulierungen bleiben vorsichtig.
+- **Natürlicheres Deutsch:** Alle deutschen Texte wurden so umformuliert, dass sie nach
+  Alltagsdeutsch klingen statt Wort für Wort übersetzt (zum Beispiel „Tagebuch“, „Craving“,
+  „clean“, „Backup“).
 - **Aufgeräumte Zählerkarten:** Die Ersparnisse stehen jetzt in einem eigenen Band unter der Zeit
-  (insgesamt gespart groß, darunter in dieser Serie), und die Reihe kleiner Symbole ist durch
+  (insgesamt gespart groß, darunter in diesem Streak), und die Reihe kleiner Symbole ist durch
   „Mehr“ ersetzt, ein Menü mit allen Aktionen und ihren Namen. Eine Aktion kann als Schnellzugriff
   neben „Mehr“ auf die Karte (Anzeigeoptionen; standardmäßig keine). Die Zeit bricht nicht mehr
   zwischen Zahl und Einheit um („6 Stunden“ bleibt zusammen).
@@ -25,7 +31,7 @@ Neueste Einträge zuerst.
   Box 4-4-4-4, Seufzer), ein Ring mit den Sekunden jeder Phase oder ein Quadrat, um das ein Punkt
   wandert (Einstellungen), Farben, die mit jeder Phase wechseln (ein, halten, aus, Pause), eine
   Sitzung von 1, 2, 3 oder 5 Minuten (Einstellungen, Standard 1 Minute), die nach dem Ausatmen mit
-  einer kurzen Frage zum Verlangen endet. Der Bildschirm bleibt dabei an.
+  einer kurzen Frage zum Craving endet. Der Bildschirm bleibt dabei an.
 - **Einstellungen für Hilfe:** Auch in den Einstellungen lässt sich wählen, welche Karten Hilfe
   zeigt (und in welcher Reihenfolge), und ein Schalter für die allgemeinen Fakten in „Gut zu wissen“.
 - **Karten in Hilfe anordnen:** Mit „Karten anordnen“ am Ende des Bildschirms ziehst du die Karten
@@ -44,7 +50,7 @@ Neueste Einträge zuerst.
   gleitet hinüber; nach einem Rückfall laufen Ring und Tageszahl ruhig zurück, statt zu springen;
   beim ersten Öffnen des Fortschritts ploppen die Abzeichen nacheinander auf, und ein neu
   erreichtes Abzeichen leuchtet kurz auf; im Check-in treten die nicht gewählten Gesichter zurück;
-  ein neu erfasstes Verlangen gleitet in die Liste; Hinweise auf leeren Seiten schweben sanft.
+  ein neu notiertes Craving gleitet in die Liste; Hinweise auf leeren Seiten schweben sanft.
   Alles folgt der Einstellung Animationsgeschwindigkeit.
 - **Store-Eintrag:** neue Store-Texte und Screenshots von Sobriety Neo auf Englisch und Deutsch
   (fastlane `en-US`, `de-DE`); die veralteten türkischen Texte der Original-App wurden entfernt. Die

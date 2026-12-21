@@ -6,9 +6,9 @@
 <resources>
     <!-- Ongoing 15-minute wait timer notification (never contains entry names) -->
     <string name="wait_timer_channel_name">Warte-Timer</string>
-    <string name="wait_timer_channel_description">Lautloser, dauerhafter Timer, während du ein Verlangen aussitzt</string>
+    <string name="wait_timer_channel_description">Lautloser, dauerhafter Timer, während du ein Craving aussitzt</string>
     <string name="wait_timer_notification_title">Warte-Timer</string>
-    <string name="wait_timer_notification_text">Das Verlangen geht vorbei. Halte durch.</string>
+    <string name="wait_timer_notification_text">Das Craving geht vorbei. Halte durch.</string>
 
     <!-- Settings -->
     <string name="wait_timer_notification">Warte-Timer in Benachrichtigungen anzeigen</string>

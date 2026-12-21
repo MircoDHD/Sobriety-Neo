@@ -7,11 +7,11 @@
     <string name="feature_milestones">Meilensteine</string>
     <string name="feature_milestones_summary">Ziele wie „1 Woche“ und ihre Benachrichtigungen</string>
     <string name="feature_check_in">Täglicher Check-in</string>
-    <string name="feature_check_in_summary">Stimmung und Tagesnotizen, Notiz nach einem Rückfall, Erinnerung</string>
+    <string name="feature_check_in_summary">Stimmung und Tagebuch, Notiz nach einem Rückfall, Erinnerung</string>
     <string name="feature_help_now">Soforthilfe</string>
-    <string name="feature_help_now_summary">Timer, Atemübung, Ideen und deine Gründe bei starkem Verlangen</string>
-    <string name="feature_cravings">Verlangen-Protokoll</string>
-    <string name="feature_cravings_summary">Verlangen notieren und deine Auslöser erkennen</string>
+    <string name="feature_help_now_summary">Timer, Atemübung, Ideen und deine Gründe bei starkem Craving</string>
+    <string name="feature_cravings">Craving-Protokoll</string>
+    <string name="feature_cravings_summary">Cravings notieren und deine Auslöser erkennen</string>
     <string name="feature_statistics">Statistik</string>
     <string name="feature_statistics_summary">Diagramme und Zahlen zu deinen Versuchen</string>
     <string name="feature_badges">Abzeichen</string>
@@ -25,7 +25,7 @@
     <string name="section_counters">Zähler</string>
     <string name="section_check_in">Check-in</string>
     <string name="section_help">Hilfe</string>
-    <string name="section_cravings">Verlangen</string>
+    <string name="section_cravings">Cravings</string>
     <string name="section_progress">Fortschritt</string>
     <string name="filter_title">Einträge anzeigen</string>
     <string name="filter_a11y">Filter: %s</string>
@@ -39,7 +39,7 @@
     <string name="settings_notifications_summary">Meilensteine, Check-in-Erinnerung, Warte-Timer</string>
     <string name="settings_privacy">Datenschutz und Sicherheit</string>
     <string name="settings_privacy_summary">App-Sperre, Bildschirmfreigabe, Diagnose</string>
-    <string name="settings_data_summary">Export und Import (Sicherung)</string>
+    <string name="settings_data_summary">Export und Import (Backup)</string>
     <string name="settings_help_about">Hilfe und Info</string>
     <string name="settings_help_about_summary">Anleitungen, Version, Lizenz</string>
     <string name="feature_off_hint">Ausgeschaltet unter Einstellungen → Funktionen</string>

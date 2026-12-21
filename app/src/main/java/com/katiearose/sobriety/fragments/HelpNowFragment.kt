@@ -269,6 +269,8 @@ class HelpNowFragment : Fragment(), SectionPage {
         syncWaitWithStore()
         if (waitEndElapsed > 0L) startWaitTicker()
         if (breathing) startBreathing()
+        // The shape may have been changed in the settings meanwhile.
+        else binding.breathView.style = requireContext().breathStyle()
         restartFactRotation()
     }
 
@@ -428,6 +430,8 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     /** The rhythm chips; the chosen rhythm is remembered and used from the next start on. */
     private fun setUpBreathPatterns() {
+        // Show the chosen shape (Settings) also before the exercise starts.
+        binding.breathView.style = requireContext().breathStyle()
         val chosen = requireContext().breathPattern()
         for (pattern in BreathPattern.entries) {
             val chip = ItemBreathChipBinding.inflate(layoutInflater, binding.breathPatterns, false).root

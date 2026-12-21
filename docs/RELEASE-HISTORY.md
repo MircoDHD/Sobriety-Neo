@@ -4,6 +4,19 @@ What earlier versions of Sobriety Neo brought, in short. The newest version is d
 [README](../README.md#whats-new-and-fixed); the full list with technical details is in
 [CHANGELOG-FORK.md](../CHANGELOG-FORK.md).
 
+## v12.0.0: help in hard moments, daily check-in, craving log and a new main screen
+- **Help now.** For a moment of strong craving: a 15 minute timer (also in the notifications),
+  a slow breathing exercise you can feel as a gentle vibration, your own reasons for quitting and
+  ideas for something else to do.
+- **Daily check-in** with your mood and a short note, **craving log** (when, how strong, what
+  triggered it) and **badges** for what you achieved.
+- **New main screen** (Sobriety Neo): sections for counters, check-in, help, cravings and progress,
+  a modern Material 3 look with smooth animations, and settings in groups.
+- **Turn off what you do not need** (Settings → Features).
+- **Built for Android 17:** tablets and foldables, Material You widgets, language per app, the app
+  hidden while you share your screen, and Android backups only when they are encrypted.
+- Sobriety Neo now needs Android 12 or newer; Sobriety Neo Classic runs from Android 8.0.
+
 ## v11.1.0: relapses at any time, widgets, notifications and an app lock
 - **Log a relapse at the moment it happened.** "When did it happen?" is "Now" unless you pick
   another day and time. A relapse you forgot to log is added to your history without touching your

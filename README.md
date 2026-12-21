@@ -66,18 +66,19 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
 
 ## What's new and fixed
 
-**New in v12.0.0: help in hard moments, daily check-in, craving log and a new main screen**
-- **Help now.** For a moment of strong craving: a 15 minute timer (also in the notifications),
-  a slow breathing exercise you can feel as a gentle vibration, your own reasons for quitting and
-  ideas for something else to do.
-- **Daily check-in** with your mood and a short note, **craving log** (when, how strong, what
-  triggered it) and **badges** for what you achieved.
-- **New main screen** (Sobriety Neo): sections for counters, check-in, help, cravings and progress,
-  a modern Material 3 look with smooth animations, and settings in groups.
-- **Turn off what you do not need** (Settings → Features).
-- **Built for Android 17:** tablets and foldables, Material You widgets, language per app, the app
-  hidden while you share your screen, and Android backups only when they are encrypted.
-- Sobriety Neo now needs Android 12 or newer; Sobriety Neo Classic runs from Android 8.0.
+**v12.1.0: your language, password-protected backups and automatic backups**
+- **Seven languages.** English (US and UK), German, Spanish, Polish, Ukrainian and Russian,
+  including all help texts and tutorials. Sobriety Neo uses the phone's language; on Android 13
+  and newer you can pick another one for the app alone (Settings → Appearance). Sobriety Neo
+  Classic has its own language list in Settings → Appearance.
+- **Password-protected export.** Your backup file can be encrypted with your own password, so it
+  stays private wherever you keep it.
+- **Automatic backups** into a folder you choose, by default at night, while charging and with the
+  screen off. All of it can be changed in the settings.
+
+**Fixed**
+- Sobriety Neo no longer switches sections by accident while you scroll up or down.
+- Durations read naturally in every language, and some help texts were corrected.
 
 Earlier versions: [release history](docs/RELEASE-HISTORY.md). All details:
 [CHANGELOG-FORK.md](CHANGELOG-FORK.md).
@@ -106,9 +107,8 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
 **Coming next**
 - ✅ Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
   derived with PBKDF2-HMAC-SHA256), so it stays private wherever you keep it
-- ⏳ Automatic local backups: at night, while charging and with the screen off (all adjustable),
-  encrypted with your password. Included in the v12.1.0-beta.1 pre-release, **not yet tested on a
-  real phone**
+- ✅ Automatic local backups: at night, while charging and with the screen off (all adjustable),
+  encrypted with your password
 - ✅ Translations: German, Spanish, Polish, Ukrainian, Russian and English (US and UK).
   Sobriety Neo uses the phone's language; on Android 13 and newer you can pick another one for the
   app alone in Android's settings (Settings → Appearance → "Language in Android settings" opens

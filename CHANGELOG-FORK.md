@@ -4,9 +4,7 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
-## v12.1.0-beta.1 (pre-release) - translations, password-protected export, automatic backups
-
-The automatic backups are not yet tested on a real phone.
+## v12.1.0 - translations, password-protected export, automatic backups
 
 ### Added
 - **Full translations (both variants):** German, Spanish, Polish, Ukrainian, Russian and British

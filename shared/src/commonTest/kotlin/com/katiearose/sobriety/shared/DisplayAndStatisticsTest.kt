@@ -139,6 +139,20 @@ class DisplayAndStatisticsTest {
         assertEquals(a.display, back.display)
     }
 
+    @Test
+    fun quickActionSurvivesJsonAndOldFilesReadAsNone() {
+        val a = addiction(millis(2026, 10, 1) to 0L)
+        a.display = DisplaySettings(quickAction = CardButtons.NOTES)
+        val json = Json { ignoreUnknownKeys = true }
+        val ser = ListSerializer(AddictionSerializer)
+        val text = json.encodeToString(ser, listOf(a))
+        assertEquals(CardButtons.NOTES, json.decodeFromString(ser, text).single().display.quickAction)
+        // A file written before the quick action existed: the key is missing -> no quick action.
+        val old = text.replace(Regex(",?\\s*\"quickAction\"\\s*:\\s*\"notes\""), "")
+        assertFalse(old.contains("quickAction"))
+        assertEquals(null, json.decodeFromString(ser, old).single().display.quickAction)
+    }
+
     // ----- Short durations of the Statistics screen -----
 
     private val now = millis(2026, 10, 22)

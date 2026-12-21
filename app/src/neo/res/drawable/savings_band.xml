@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of the savings band on a tracker card (card_tracker.xml): rounded, lightly tinted. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/savings_band_color" />
+    <corners android:radius="14dp" />
+</shape>

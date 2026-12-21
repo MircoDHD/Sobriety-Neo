@@ -144,6 +144,13 @@
     <string name="card_savings_time">⏱ zaoszczędzono %1$s · %2$s w tej serii</string>
     <string name="card_savings_money_total">💰 zaoszczędzono %1$s</string>
     <string name="card_savings_time_total">⏱ zaoszczędzono %1$s</string>
+    <!-- Savings band and actions on a card of the new UI (TrackerCardAdapter, SavingsFormat.kt) -->
+    <string name="card_savings_band_saved">zaoszczędzono %1$s</string>
+    <string name="card_savings_band_streak">%1$s w tej serii</string>
+    <string name="card_savings_band_time">zaoszczędzono %1$s czasu</string>
+    <string name="card_more">Więcej</string>
+    <string name="quick_access">Szybki dostęp na karcie</string>
+    <string name="quick_access_none">Brak</string>
     <string name="duration_days_hours">%1$d d %2$d h</string>
     <string name="duration_hours_minutes">%1$d h %2$d min</string>
 
@@ -300,7 +307,7 @@
     <string name="largest_unit_years">Lata (zwykły licznik kalendarzowy)</string>
     <string name="display_preview">Podgląd: %s</string>
     <string name="info_display_options">Te opcje zmieniają tylko sposób wyświetlania czasu. Czas jest zawsze liczony co do sekundy.\n\n• Widoczne na karcie: licznik od ostatniego nawrotu, odliczanie do następnego kamienia milowego albo oba. Gdy nie zostały już żadne kamienie milowe, wyświetlany jest licznik.\n• Liczba jednostek: ile jednostek jest wyświetlanych, począwszy od największej osiągniętej. Wartość „1” pokazuje tylko „2 lata” albo, pierwszego dnia, „5 godzin”.\n• Największa jednostka: wszystko powyżej niej jest liczone w tej jednostce. Opcja „Dni” pokazuje „45 dni” zamiast „1 miesiąc 2 tygodnie 1 dzień”, „Tygodnie” – „6 tygodni 3 dni”, a „Godziny” – „1083 godziny”. Dni są liczone według kalendarza, tak jak w zwykłym liczniku.\n• Najmniejsza jednostka: ukrywa wszystko, co mniejsze, np. opcja „Minuty” ukrywa sekundy. Gdy największą i najmniejszą jednostką są „Dni”, zobaczysz samo „45 dni”.\n\nPrzykład: przy liczbie jednostek 2 i najmniejszej jednostce „Minuty” pierwszego dnia zobaczysz „5 godzin 30 minut”, a później „3 dni 4 godziny”.</string>
-    <string name="visible_buttons">Przyciski na karcie</string>
+    <string name="visible_buttons">Pozycje w „Więcej”</string>
     <string name="tabs_for_tracker">Pokazuj w tych filtrach</string>
 
     <string name="statistics">Statystyki</string>
@@ -383,7 +390,7 @@
     <string name="rule_low">Automatycznie: niski priorytet</string>
     <string name="rule_ongoing">Automatycznie: trwające</string>
     <string name="rule_stopped">Automatycznie: zatrzymane</string>
-    <string name="info_main_neo">Ekran główny jest podzielony na sekcje. Przełączaj się między nimi, przesuwając palcem w lewo i w prawo lub dotykając symboli na dole: liczniki, codzienny check-in, szybka pomoc, dziennik głodu i postępy (statystyki i odznaki). Niepotrzebne sekcje możesz wyłączyć w Ustawieniach → Funkcje.\n\nLiczniki: każda karta to jedna rzecz, od której chcesz się trzymać z daleka.\n• Pierścień wypełnia się w kierunku następnego kamienia milowego. Liczba w środku to liczba pełnych dni.\n• Pod nazwą widać licznik (lub odliczanie do następnego kamienia milowego) i to, ile udało ci się zaoszczędzić.\n• Dotknij karty, aby zobaczyć szczegółowe podsumowanie. Dotknij priorytetu, aby go zmienić.\n• Przycisk Nawrót zapisuje nawrót – opcjonalnie z wydanymi pieniędzmi i czasem.\n• ⚙ (lub przytrzymanie karty) otwiera opcje wyświetlania: licznik lub odliczanie, dokładność wyświetlania czasu, widoczne przyciski oraz filtry, w których pojawia się wpis.\n• Pozostałe przyciski otwierają oś czasu, codzienny check-in, oszczędności i kamienie milowe, zatrzymują śledzenie lub usuwają wpis.\n\nLista nad kartami służy do wyboru filtra (wszystkie wpisy lub twoje własne filtry, zob. „Zarządzaj filtrami” w menu).\n\nNic nie działa w tle: czas jest obliczany na podstawie zapisanych znaczników czasu.</string>
+    <string name="info_main_neo">Ekran główny jest podzielony na sekcje. Przełączaj się między nimi, przesuwając palcem w lewo i w prawo lub dotykając symboli na dole: liczniki, codzienny check-in, szybka pomoc, dziennik głodu i postępy (statystyki i odznaki). Niepotrzebne sekcje możesz wyłączyć w Ustawieniach → Funkcje.\n\nLiczniki: każda karta to jedna rzecz, od której chcesz się trzymać z daleka.\n• Pierścień wypełnia się w kierunku następnego kamienia milowego. Liczba w środku to liczba pełnych dni.\n• Pod nazwą widać licznik (lub odliczanie do następnego kamienia milowego) i to, ile udało ci się zaoszczędzić.\n• Dotknij karty, aby zobaczyć szczegółowe podsumowanie. Dotknij priorytetu, aby go zmienić.\n• Przycisk Nawrót zapisuje nawrót – opcjonalnie z wydanymi pieniędzmi i czasem.\n• „Więcej” pokazuje wszystkie działania wpisu: oś czasu, codzienny check-in, oszczędności, kamienie milowe, opcje wyświetlania, zatrzymanie śledzenia i usunięcie. Przytrzymanie karty od razu otwiera opcje wyświetlania: licznik lub odliczanie, dokładność wyświetlania czasu, szybki dostęp, które działania pokazuje „Więcej” oraz filtry, w których pojawia się wpis.\n• Szybki dostęp: jedno z tych działań może być na karcie tuż obok „Więcej” (wybierz je w opcjach wyświetlania albo żadne).\n• Pasek pod czasem pokazuje, ile zaoszczędzono łącznie i w obecnej serii (jeśli ustawiono oszczędności).\n\nLista nad kartami służy do wyboru filtra (wszystkie wpisy lub twoje własne filtry, zob. „Zarządzaj filtrami” w menu).\n\nNic nie działa w tle: czas jest obliczany na podstawie zapisanych znaczników czasu.</string>
     <string name="info_tabs">Filtry określają, które wpisy są widoczne w sekcji Liczniki. Filtr wybierzesz z listy nad kartami.\n\n• Wypełniaj automatycznie: filtr pokazuje każdy pasujący wpis, na przykład wszystkie wpisy o wysokim priorytecie. Nowe wpisy pojawiają się w nim automatycznie.\n• Dodaj ręcznie: zaznacz wpisy, które zawsze mają być w tym filtrze. Możesz to też zrobić w opcjach wyświetlania karty.\n\nObie metody można łączyć. Kolejność zmienisz strzałkami. Filtr „Wszystkie” można ukryć w ustawieniach.</string>
 
     <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->

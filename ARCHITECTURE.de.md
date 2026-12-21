@@ -31,8 +31,10 @@ Das App-Modul hat zwei Flavors (siehe `app/build.gradle.kts`):
 - `BuildConfig.NEW_UI` ist bei `neo` true. Die Einstellungen nutzen das, um Optionen auszublenden, die
   es nur im neuen Aussehen gibt (Tabs, Sortierung, Design mit echtem Schwarz).
 - Nur neue Oberfläche: Tabs werden von `src/neo/.../utils/TabStore.kt` gespeichert (JSON in den
-  Einstellungen), Karten werden von `src/neo/.../TrackerCardAdapter.kt` gezeichnet, Tabs werden in
-  `activities/Tabs.kt` bearbeitet.
+  Einstellungen), Karten werden von `src/neo/.../TrackerCardAdapter.kt` gezeichnet
+  (Ersparnis-Band aus `savingsBand()` in `utils/SavingsFormat.kt`, Popup-Menü „Mehr“,
+  Schnellzugriff-Chip aus `DisplaySettings.quickAction`), Tabs werden in `activities/Tabs.kt`
+  bearbeitet.
 
 Gemeinsame Ergänzungen von Sobriety Neo im Datenmodell (gemeinsames Modul):
 `SavingsCalculator.kt` (Kategorien und Summen der Ersparnisse, Rückfallkosten), `DisplaySettings.kt`

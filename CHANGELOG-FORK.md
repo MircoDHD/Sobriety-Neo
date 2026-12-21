@@ -15,6 +15,11 @@ Newest entries first.
   cocaine, opioids, gambling, pornography, video games, social media, sugar, caffeine); general
   facts are always included. Every fact names its source (WHO, NHS, NIDA, studies in PubMed, …).
   The facts were researched and each source was checked; the wording stays careful.
+- **Tidier counter cards:** the savings now sit in their own band under the time (saved in total,
+  large, and saved in this streak), and the row of small symbols is replaced by "More", a menu
+  with all actions and their names. One action can be put on the card as quick access next to
+  "More" (display options; none by default). The time no longer breaks between a number and its
+  unit ("6 hours" stays together).
 - **New breathing exercise:** five common rhythms to choose (Calm 4-4-6, Even 5-5, 4-7-8, Box
   4-4-4-4, Sigh), a ring with the seconds of each phase or a square with a dot travelling around
   it (Settings), colors that change with each phase (in, hold, out, pause), a session of 1, 2, 3 or

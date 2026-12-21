@@ -153,6 +153,15 @@ fun Context.cardTimeText(addiction: Addiction, now: Long = System.currentTimeMil
 }
 
 /**
+ * Joins each number with the word after it by a non-breaking space ("6 hours" -> "6\u00A0hours"),
+ * so a narrow card breaks the text only between the parts ("1 day, 6 hours"), never between a
+ * number and its unit.
+ */
+fun String.keepNumbersWithUnits(): String = replace(NUMBER_BEFORE_WORD, "\$1\u00A0")
+
+private val NUMBER_BEFORE_WORD = Regex("(\\d) (?=\\p{L})")
+
+/**
  * Time of the current attempt as the cards and the home screen widget show it: up to now while
  * it runs, up to the stop time once stopped, and nothing (0) for a planned start in the future.
  * One function for both, so the widget never shows a different number of days than the app.

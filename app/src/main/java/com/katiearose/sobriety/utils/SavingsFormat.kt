@@ -81,6 +81,50 @@ fun Context.savingsCardText(summary: SavingsSummary): String? {
 }
 
 /**
+ * Texts of the savings band on a card of the new UI: a symbol, one large main value and a smaller
+ * detail line.
+ */
+data class SavingsBand(val icon: String, val main: String, val detail: String?)
+
+/**
+ * The savings band of a card: the money saved in total as the large value (the first currency;
+ * other currencies and the saved time go into the detail line, after the money saved in this
+ * streak). Without money savings the saved time is the large value.
+ *
+ * @return null if there is nothing to show (no money saving and no time saving set)
+ */
+fun Context.savingsBand(summary: SavingsSummary): SavingsBand? {
+    val money = summary.moneyByCurrency.values.toList()
+    val timeTotal = summary.timeTotalMinutes
+    val timeStreak = summary.timeCurrentStreakMinutes
+    val details = mutableListOf<String>()
+    if (money.isNotEmpty()) {
+        val first = money.first()
+        if (summary.hasCurrentStreak) {
+            details += getString(R.string.card_savings_band_streak, formatAmount(first.currentStreak, first.unit))
+        }
+        for (other in money.drop(1)) {
+            details += getString(R.string.card_savings_band_saved, formatAmount(other.total, other.unit))
+        }
+        if (timeTotal != null) details += getString(R.string.card_savings_band_time, formatMinutesShort(timeTotal))
+        return SavingsBand(
+            "💰",
+            getString(R.string.card_savings_band_saved, formatAmount(first.total, first.unit)),
+            details.joinToString(" · ").ifEmpty { null }
+        )
+    }
+    if (timeTotal == null) return null
+    if (summary.hasCurrentStreak && timeStreak != null) {
+        details += getString(R.string.card_savings_band_streak, formatMinutesShort(timeStreak))
+    }
+    return SavingsBand(
+        "⏱",
+        getString(R.string.card_savings_band_saved, formatMinutesShort(timeTotal)),
+        details.joinToString(" · ").ifEmpty { null }
+    )
+}
+
+/**
  * One line of the Savings screen: "Money: 123.40 € (this streak: 12.00 € · this month: 45.10 €)".
  * The streak part is left out if no attempt is running.
  */

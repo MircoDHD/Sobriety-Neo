@@ -148,6 +148,13 @@
     <string name="card_savings_time">⏱ %1$s saved · %2$s this streak</string>
     <string name="card_savings_money_total">💰 %1$s saved</string>
     <string name="card_savings_time_total">⏱ %1$s saved</string>
+    <!-- Savings band and actions on a card of the new UI (TrackerCardAdapter, SavingsFormat.kt) -->
+    <string name="card_savings_band_saved">%1$s saved</string>
+    <string name="card_savings_band_streak">%1$s in this streak</string>
+    <string name="card_savings_band_time">%1$s time saved</string>
+    <string name="card_more">More</string>
+    <string name="quick_access">Quick access on the card</string>
+    <string name="quick_access_none">None</string>
     <string name="duration_days_hours">%1$d d %2$d h</string>
     <string name="duration_hours_minutes">%1$d h %2$d min</string>
 
@@ -303,7 +310,7 @@
     <string name="largest_unit_years">Years (normal calendar counter)</string>
     <string name="display_preview">Preview: %s</string>
     <string name="info_display_options">These options only change how the time is shown. The time is always tracked to the second.\n\n• Shown on the card: the counter since your last relapse, a countdown to your next milestone, or both. Without milestones left the counter is shown.\n• Number of units: how many units are shown, starting with the largest one you have reached. \"1\" shows only \"2 years\", or \"5 hours\" on the first day.\n• Largest unit: everything above it is counted in this unit. \"Days\" shows \"45 days\" instead of \"1 month 2 weeks 1 day\", \"Weeks\" shows \"6 weeks 3 days\", \"Hours\" shows \"1083 hours\". Days follow the calendar, like the normal counter.\n• Smallest unit: hides everything below, e.g. \"Minutes\" hides the seconds. Together with the largest unit \"Days\" and the smallest unit \"Days\" you get just \"45 days\".\n\nExample: number of units 2 and smallest unit minutes shows \"5 hours 30 minutes\" on the first day and \"3 days 4 hours\" later.</string>
-    <string name="visible_buttons">Buttons on the card</string>
+    <string name="visible_buttons">Entries in “More”</string>
     <string name="tabs_for_tracker">Show in these filters</string>
 
     <string name="statistics">Statistics</string>
@@ -386,7 +393,7 @@
     <string name="rule_low">Automatic: low priority</string>
     <string name="rule_ongoing">Automatic: running</string>
     <string name="rule_stopped">Automatic: stopped</string>
-    <string name="info_main_neo">The main screen has sections. Switch between them by swiping left and right or with the symbols at the bottom: counters, daily check-in, help now, craving log and progress (statistics and badges). Sections you do not need can be turned off in Settings → Features.\n\nCounters: each card is one thing you want to stay away from.\n• The ring fills up towards your next milestone. The number inside is the number of full days.\n• Below the name you see the counter (or a countdown to your next milestone) and what you have saved.\n• Tap the card for a detailed summary. Tap the priority to change it.\n• Relapse logs a relapse; optionally with money and time spent.\n• ⚙ (or holding the card) opens the display options: counter or countdown, how exact the time is shown, which buttons are visible and in which filters the entry appears.\n• The other buttons open the timeline, daily check-in, savings and milestones, stop tracking, or delete the entry.\n\nThe selector above the cards chooses a filter (all entries or your own filters, see \"Manage filters\" in the menu).\n\nNothing runs in the background: the time is calculated from the saved timestamps.</string>
+    <string name="info_main_neo">The main screen has sections. Switch between them by swiping left and right or with the symbols at the bottom: counters, daily check-in, help now, craving log and progress (statistics and badges). Sections you do not need can be turned off in Settings → Features.\n\nCounters: each card is one thing you want to stay away from.\n• The ring fills up towards your next milestone. The number inside is the number of full days.\n• Below the name you see the counter (or a countdown to your next milestone) and what you have saved.\n• Tap the card for a detailed summary. Tap the priority to change it.\n• Relapse logs a relapse; optionally with money and time spent.\n• “More” lists all actions of the entry: timeline, daily check-in, savings, milestones, display options, stop tracking and delete. Holding the card opens the display options directly: counter or countdown, how exact the time is shown, the quick access, which actions “More” lists and in which filters the entry appears.\n• Quick access: one of these actions can sit on the card right next to “More” (choose it in the display options, or none).\n• The band under the time shows how much you have saved in total and in the current streak (when savings are set up).\n\nThe selector above the cards chooses a filter (all entries or your own filters, see \"Manage filters\" in the menu).\n\nNothing runs in the background: the time is calculated from the saved timestamps.</string>
     <string name="info_tabs">Filters choose which entries the counters show. Pick a filter with the selector above the cards.\n\n• Fill automatically: the filter shows every entry that matches, for example all entries with high priority. New entries appear by themselves.\n• Add by hand: tick the entries that should always be in this filter. You can also do this from the display options of a card.\n\nBoth can be combined. Use the arrows to change the order. The filter \"All\" can be hidden in the settings.</string>
 
     <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->

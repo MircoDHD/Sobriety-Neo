@@ -31,7 +31,9 @@ The app module has two flavors (see `app/build.gradle.kts`):
 - `BuildConfig.NEW_UI` is true for `neo`. Settings uses it to hide options that only exist in
   the new look (tabs, sorting, true black theme).
 - New UI only: tabs are stored by `src/neo/.../utils/TabStore.kt` (JSON in the preferences),
-  cards are drawn by `src/neo/.../TrackerCardAdapter.kt`, tabs are edited in `activities/Tabs.kt`.
+  cards are drawn by `src/neo/.../TrackerCardAdapter.kt` (savings band from `savingsBand()` in
+  `utils/SavingsFormat.kt`, "More" popup menu, quick-access chip from
+  `DisplaySettings.quickAction`), tabs are edited in `activities/Tabs.kt`.
 
 Shared Sobriety Neo additions in the data model (shared module):
 `SavingsCalculator.kt` (savings categories and totals, relapse costs), `DisplaySettings.kt`

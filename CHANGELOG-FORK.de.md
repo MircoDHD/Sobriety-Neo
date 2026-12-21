@@ -16,6 +16,11 @@ Neueste Einträge zuerst.
   Zucker, Koffein); allgemeine Fakten sind immer dabei. Jeder Fakt nennt seine Quelle (WHO, NHS,
   NIDA, Studien aus PubMed, …). Die Fakten wurden recherchiert und jede Quelle geprüft; die
   Formulierungen bleiben vorsichtig.
+- **Aufgeräumte Zählerkarten:** Die Ersparnisse stehen jetzt in einem eigenen Band unter der Zeit
+  (insgesamt gespart groß, darunter in dieser Serie), und die Reihe kleiner Symbole ist durch
+  „Mehr“ ersetzt, ein Menü mit allen Aktionen und ihren Namen. Eine Aktion kann als Schnellzugriff
+  neben „Mehr“ auf die Karte (Anzeigeoptionen; standardmäßig keine). Die Zeit bricht nicht mehr
+  zwischen Zahl und Einheit um („6 Stunden“ bleibt zusammen).
 - **Neue Atemübung:** fünf verbreitete Rhythmen zur Wahl (Ruhig 4-4-6, Gleichmäßig 5-5, 4-7-8,
   Box 4-4-4-4, Seufzer), ein Ring mit den Sekunden jeder Phase oder ein Quadrat, um das ein Punkt
   wandert (Einstellungen), Farben, die mit jeder Phase wechseln (ein, halten, aus, Pause), eine

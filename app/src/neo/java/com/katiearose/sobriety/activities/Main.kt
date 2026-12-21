@@ -6,8 +6,11 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.CheckBox
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
@@ -463,8 +466,8 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     /**
      * Display options of one tracker. On top of the options of both UIs (counter / countdown,
-     * precision) the new UI adds: which buttons are shown on the card, and to which of the user's
-     * tabs the tracker is added by hand.
+     * precision) the new UI adds: the quick-access action on the card, which actions the "More"
+     * menu shows, and to which of the user's tabs the tracker is added by hand.
      */
     override fun options(addiction: Addiction) {
         showDisplayOptionsDialog(addiction, addExtras = { container, current ->
@@ -474,22 +477,30 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
                 setPadding(0, dp(16), 0, dp(4))
             }.also { container.addView(it) }
 
-            // Visible buttons
+            fun offered(key: String) = TrackerCardAdapter.featureOf(key)?.let { isFeatureOn(it) } ?: true
+
+            // Quick access: one action as a chip on the card, or none.
+            header(R.string.quick_access)
+            val quickKeys = listOf<String?>(null) + CardButtons.QUICK.filter { offered(it) }
+            val quickGroup = RadioGroup(this)
+            container.addView(quickGroup, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            val quickButtons = quickKeys.map { key ->
+                RadioButton(this).apply {
+                    id = View.generateViewId()
+                    setText(if (key == null) R.string.quick_access_none else TrackerCardAdapter.labelOf(key))
+                    quickGroup.addView(this, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                }
+            }
+            // A choice whose feature group is off now shows as "None" but is kept unless changed.
+            val quickIndex = quickKeys.indexOf(current.quickAction).takeIf { it >= 0 } ?: 0
+            quickGroup.check(quickButtons[quickIndex].id)
+
+            // Entries of the "More" menu
             header(R.string.visible_buttons)
-            val buttonLabels = mapOf(
-                CardButtons.TIMELINE to R.string.timeline,
-                CardButtons.NOTES to R.string.daily_notes,
-                CardButtons.SAVINGS to R.string.savings,
-                CardButtons.MILESTONES to R.string.milestones,
-                CardButtons.STOP to R.string.stop,
-                CardButtons.DELETE to R.string.delete
-            )
             // Buttons of turned-off feature groups are not offered (they stay hidden anyway).
-            val buttonBoxes = CardButtons.ALL.filter { key ->
-                TrackerCardAdapter.featureOf(key)?.let { isFeatureOn(it) } ?: true
-            }.associateWith { key ->
+            val buttonBoxes = CardButtons.ALL.filter { offered(it) }.associateWith { key ->
                 CheckBox(this).apply {
-                    setText(buttonLabels.getValue(key))
+                    setText(TrackerCardAdapter.labelOf(key))
                     isChecked = key !in current.hiddenButtons
                     container.addView(this, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
                 }
@@ -518,9 +529,14 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
                     }
                     TabStore.save(this, tabs)
                 }
+                val chosen = quickButtons.indexOfFirst { it.id == quickGroup.checkedRadioButtonId }
+                val quick = if (chosen == quickIndex) current.quickAction else quickKeys.getOrNull(chosen)
                 // Keep the hidden state of buttons that were not offered.
-                settings.copy(hiddenButtons = current.hiddenButtons.filter { it !in buttonBoxes.keys }.toSet() +
-                    buttonBoxes.filterValues { !it.isChecked }.keys)
+                settings.copy(
+                    hiddenButtons = current.hiddenButtons.filter { it !in buttonBoxes.keys }.toSet() +
+                        buttonBoxes.filterValues { !it.isChecked }.keys,
+                    quickAction = quick
+                )
             }
             applyChanges
         }) {

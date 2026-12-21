@@ -5,11 +5,18 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.MenuItemCompat
+import androidx.core.view.isVisible
+import com.google.android.material.color.MaterialColors
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.katiearose.sobriety.databinding.CardTrackerBinding
@@ -29,7 +36,9 @@ import com.katiearose.sobriety.utils.cancelSpringPop
 import com.katiearose.sobriety.utils.cardTimeText
 import com.katiearose.sobriety.utils.currentAttemptElapsed
 import com.katiearose.sobriety.utils.isFeatureOn
-import com.katiearose.sobriety.utils.savingsCardText
+import com.katiearose.sobriety.utils.SavingsBand
+import com.katiearose.sobriety.utils.keepNumbersWithUnits
+import com.katiearose.sobriety.utils.savingsBand
 import com.katiearose.sobriety.utils.scaledForCountUp
 import com.katiearose.sobriety.utils.springPop
 import com.katiearose.sobriety.utils.streakProgressPerMille
@@ -77,6 +86,76 @@ class TrackerCardAdapter(
             CardButtons.MILESTONES -> Feature.MILESTONES
             else -> null
         }
+
+        /** Name of a card action (menu entry, quick-access chip, display options). */
+        @StringRes
+        fun labelOf(action: String): Int = when (action) {
+            CardButtons.TIMELINE -> R.string.timeline
+            CardButtons.NOTES -> R.string.daily_notes
+            CardButtons.SAVINGS -> R.string.savings
+            CardButtons.MILESTONES -> R.string.milestones
+            CardButtons.OPTIONS -> R.string.display_options
+            CardButtons.STOP -> R.string.stop
+            else -> R.string.delete
+        }
+
+        /** Symbol of a card action. */
+        @DrawableRes
+        fun iconOf(action: String): Int = when (action) {
+            CardButtons.TIMELINE -> R.drawable.view_timeline_24
+            CardButtons.NOTES -> R.drawable.edit_note_24px
+            CardButtons.SAVINGS -> R.drawable.credit_card
+            CardButtons.MILESTONES -> R.drawable.emoji_flags
+            CardButtons.OPTIONS -> R.drawable.tune_24px
+            CardButtons.STOP -> R.drawable.ic_baseline_stop_24
+            else -> R.drawable.ic_baseline_delete_24
+        }
+
+        /** Order of the entries in the "More" menu (display options are always there). */
+        private val MENU_ORDER = listOf(
+            CardButtons.TIMELINE, CardButtons.NOTES, CardButtons.SAVINGS, CardButtons.MILESTONES,
+            CardButtons.OPTIONS, CardButtons.STOP, CardButtons.DELETE
+        )
+    }
+
+    /** Runs the card action with the key [action] for [addiction]. */
+    private fun run(action: String, addiction: Addiction) = when (action) {
+        CardButtons.TIMELINE -> actions.timeline(addiction)
+        CardButtons.NOTES -> actions.notes(addiction)
+        CardButtons.SAVINGS -> actions.savings(addiction)
+        CardButtons.MILESTONES -> actions.milestones(addiction)
+        CardButtons.OPTIONS -> actions.options(addiction)
+        CardButtons.STOP -> actions.stop(addiction)
+        CardButtons.DELETE -> actions.delete(addiction)
+        else -> Unit
+    }
+
+    /** Whether [action] can be used at all (its feature group is on). */
+    private fun available(action: String): Boolean =
+        featureOf(action)?.let { context.isFeatureOn(it) } ?: true
+
+    /**
+     * The "More" menu of a card: every action the user has not hidden for this tracker (display
+     * options can not be hidden), with symbols.
+     */
+    private fun showMoreMenu(anchor: View, addiction: Addiction) {
+        val menu = PopupMenu(context, anchor)
+        menu.setForceShowIcon(true)
+        val tint = ColorStateList.valueOf(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurface))
+        val shown = MENU_ORDER.filter { action ->
+            available(action) && (action == CardButtons.OPTIONS || action !in addiction.display.hiddenButtons)
+        }
+        shown.forEachIndexed { index, action ->
+            menu.menu.add(0, index, index, labelOf(action)).apply {
+                setIcon(iconOf(action))
+                MenuItemCompat.setIconTintList(this, tint)
+            }
+        }
+        menu.setOnMenuItemClickListener { item ->
+            shown.getOrNull(item.itemId)?.let { run(it, addiction) }
+            true
+        }
+        menu.show()
     }
 
     private var items: List<Addiction> = emptyList()
@@ -155,16 +234,14 @@ class TrackerCardAdapter(
             click(b.card) { actions.open(it) }
             b.card.setOnLongClickListener { current()?.let { actions.options(it) }; true }
             b.card.applyPressFeedback(PRESS_SCALE_CARD)
-            click(b.btnOptions) { actions.options(it) }
             click(b.priority) { actions.priority(it) }
             click(b.btnRelapse) { actions.relapse(it) }
             b.btnRelapse.applyPressFeedback(PRESS_SCALE_BUTTON)
-            click(b.btnStop) { actions.stop(it) }
-            click(b.btnDelete) { actions.delete(it) }
-            click(b.btnTimeline) { actions.timeline(it) }
-            click(b.btnNotes) { actions.notes(it) }
-            click(b.btnSavings) { actions.savings(it) }
-            click(b.btnMilestones) { actions.milestones(it) }
+            b.btnMore.setOnClickListener { current()?.let { showMoreMenu(b.btnMore, it) } }
+            b.btnQuick.setOnClickListener { view ->
+                val addiction = current() ?: return@setOnClickListener
+                (view.tag as? String)?.let { run(it, addiction) }
+            }
         }
 
         /** Full bind: everything that does not change every second, then [refresh]. */
@@ -182,18 +259,14 @@ class TrackerCardAdapter(
             b.priority.text = context.getString(R.string.priority_dot, context.getString(label))
             b.priority.setTextColor(ResourcesCompat.getColor(context.resources, color, context.theme))
 
-            // Buttons the user has hidden for this tracker (the relapse button is always shown).
-            val hidden = addiction.display.hiddenButtons
-            mapOf(
-                CardButtons.TIMELINE to b.btnTimeline,
-                CardButtons.NOTES to b.btnNotes,
-                CardButtons.SAVINGS to b.btnSavings,
-                CardButtons.MILESTONES to b.btnMilestones,
-                CardButtons.STOP to b.btnStop,
-                CardButtons.DELETE to b.btnDelete
-            ).forEach { (key, view) ->
-                val featureOff = featureOf(key)?.let { !context.isFeatureOn(it) } ?: false
-                view.visibility = if (key in hidden || featureOff) View.GONE else View.VISIBLE
+            // Quick access: one action chosen in the display options, between "More" and
+            // "Relapse" (also in the menu). Not shown while its feature group is turned off.
+            val quick = addiction.display.quickAction?.takeIf { it in CardButtons.QUICK && available(it) }
+            b.btnQuick.isVisible = quick != null
+            b.btnQuick.tag = quick
+            if (quick != null) {
+                b.btnQuick.setText(labelOf(quick))
+                b.btnQuick.setIconResource(iconOf(quick))
             }
             // A stopped or waiting tracker is started again with the same button.
             b.btnRelapse.setText(
@@ -206,18 +279,18 @@ class TrackerCardAdapter(
         /** Updates the parts that change over time: ring, counter, savings. */
         fun refresh(addiction: Addiction, isFirstReveal: Boolean = false) {
             val now = System.currentTimeMillis()
-            b.time.text = context.cardTimeText(addiction, now)
+            b.time.text = context.cardTimeText(addiction, now).keepNumbersWithUnits()
 
             val summary = if (!context.isFeatureOn(Feature.SAVINGS)) null else addiction.calculateSavings(now)
-            val savings = summary?.let { context.savingsCardText(it) }
+            val band = summary?.let { context.savingsBand(it) }
             latestSavings = summary
-            b.savings.visibility = if (savings == null) View.GONE else View.VISIBLE
+            b.savingsBand.isVisible = band != null
             // A running count-up writes the text itself (and ends with the newest value).
-            if (savingsCountUp == null) b.savings.text = savings
-            if (isFirstReveal && savings != null && context.animationsEnabled()) {
+            if (savingsCountUp == null) showBand(band)
+            if (isFirstReveal && band != null && context.animationsEnabled()) {
                 savingsCountUp = context.animateCountUp(DAY_COUNT_UP_DURATION_MS) { f ->
                     val current = latestSavings ?: return@animateCountUp
-                    b.savings.text = context.savingsCardText(if (f >= 1f) current else current.scaledForCountUp(f.toDouble()))
+                    showBand(context.savingsBand(if (f >= 1f) current else current.scaledForCountUp(f.toDouble())))
                     if (f >= 1f) savingsCountUp = null
                 }
             }
@@ -305,6 +378,14 @@ class TrackerCardAdapter(
                     }
                 }
             }
+        }
+
+        private fun showBand(band: SavingsBand?) {
+            if (band == null) return
+            b.savingsIcon.text = band.icon
+            b.savingsMain.text = band.main
+            b.savingsDetail.text = band.detail
+            b.savingsDetail.isVisible = band.detail != null
         }
 
         /** Cancels active animations on this card and optionally snaps the day count to its final value. */

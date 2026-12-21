@@ -144,6 +144,13 @@
     <string name="card_savings_time">⏱ %1$s de ahorro · %2$s en esta racha</string>
     <string name="card_savings_money_total">💰 %1$s de ahorro</string>
     <string name="card_savings_time_total">⏱ %1$s de ahorro</string>
+    <!-- Savings band and actions on a card of the new UI (TrackerCardAdapter, SavingsFormat.kt) -->
+    <string name="card_savings_band_saved">%1$s de ahorro</string>
+    <string name="card_savings_band_streak">%1$s en esta racha</string>
+    <string name="card_savings_band_time">%1$s de tiempo ahorrado</string>
+    <string name="card_more">Más</string>
+    <string name="quick_access">Acceso rápido en la tarjeta</string>
+    <string name="quick_access_none">Ninguno</string>
     <string name="duration_days_hours">%1$d d %2$d h</string>
     <string name="duration_hours_minutes">%1$d h %2$d min</string>
 
@@ -298,7 +305,7 @@
     <string name="largest_unit_years">Años (contador de calendario normal)</string>
     <string name="display_preview">Vista previa: %s</string>
     <string name="info_display_options">Estas opciones solo cambian cómo se muestra el tiempo. El tiempo siempre se cuenta al segundo.\n\n• Qué muestra la tarjeta: el contador desde tu última recaída, una cuenta atrás hasta tu siguiente hito o ambos. Si no quedan hitos, se muestra el contador.\n• Número de unidades: cuántas unidades se muestran, empezando por la más grande que hayas alcanzado. «1» muestra solo «2 años», o «5 horas» el primer día.\n• Unidad más grande: todo lo que está por encima se cuenta en esta unidad. «Días» muestra «45 días» en lugar de «1 mes 2 semanas 1 día», «Semanas» muestra «6 semanas 3 días» y «Horas» muestra «1083 horas». Los días siguen el calendario, como en el contador normal.\n• Unidad más pequeña: oculta todo lo que está por debajo; por ejemplo, «Minutos» oculta los segundos. Con «Días» como unidad más grande y «Días» como unidad más pequeña, solo verás «45 días».\n\nEjemplo: con 2 unidades y «Minutos» como unidad más pequeña, el primer día se muestra «5 horas 30 minutos» y más adelante «3 días 4 horas».</string>
-    <string name="visible_buttons">Botones de la tarjeta</string>
+    <string name="visible_buttons">Opciones en «Más»</string>
     <string name="tabs_for_tracker">Mostrar en estos filtros</string>
 
     <string name="statistics">Estadísticas</string>
@@ -381,7 +388,7 @@
     <string name="rule_low">Automático: prioridad baja</string>
     <string name="rule_ongoing">Automático: en curso</string>
     <string name="rule_stopped">Automático: detenidas</string>
-    <string name="info_main_neo">La pantalla principal tiene secciones. Cambia de una a otra deslizando hacia la izquierda o la derecha, o con los símbolos de la parte inferior: contadores, registro diario, ayuda ahora, registro de ansias y progreso (estadísticas e insignias). Las secciones que no necesites se pueden desactivar en Ajustes → Funciones.\n\nContadores: cada tarjeta es algo que quieres dejar.\n• El anillo se va llenando a medida que te acercas a tu siguiente hito. El número del centro es la cantidad de días completos.\n• Debajo del nombre ves el contador (o una cuenta atrás hasta tu siguiente hito) y lo que has ahorrado.\n• Toca la tarjeta para ver un resumen detallado. Toca la prioridad para cambiarla.\n• Recaída registra una recaída, si quieres con el dinero y el tiempo empleados.\n• ⚙ (o mantener presionada la tarjeta) abre las opciones de visualización: contador o cuenta atrás, con qué precisión se muestra el tiempo, qué botones se ven y en qué filtros aparece la entrada.\n• Los demás botones abren el historial, el registro diario, los ahorros y los hitos, detienen el seguimiento o eliminan la entrada.\n\nEl selector que hay encima de las tarjetas elige un filtro (todas las entradas o tus propios filtros; consulta «Gestionar filtros» en el menú).\n\nNo hay nada funcionando en segundo plano: el tiempo se calcula a partir de las marcas de tiempo guardadas.</string>
+    <string name="info_main_neo">La pantalla principal tiene secciones. Cambia de una a otra deslizando hacia la izquierda o la derecha, o con los símbolos de la parte inferior: contadores, registro diario, ayuda ahora, registro de ansias y progreso (estadísticas e insignias). Las secciones que no necesites se pueden desactivar en Ajustes → Funciones.\n\nContadores: cada tarjeta es algo que quieres dejar.\n• El anillo se va llenando a medida que te acercas a tu siguiente hito. El número del centro es la cantidad de días completos.\n• Debajo del nombre ves el contador (o una cuenta atrás hasta tu siguiente hito) y lo que has ahorrado.\n• Toca la tarjeta para ver un resumen detallado. Toca la prioridad para cambiarla.\n• Recaída registra una recaída, si quieres con el dinero y el tiempo empleados.\n• «Más» muestra todas las acciones de la entrada: historial, registro diario, ahorros, hitos, opciones de visualización, detener el seguimiento y eliminar. Mantener presionada la tarjeta abre directamente las opciones de visualización: contador o cuenta atrás, con qué precisión se muestra el tiempo, el acceso rápido, qué acciones muestra «Más» y en qué filtros aparece la entrada.\n• Acceso rápido: una de estas acciones puede estar en la tarjeta justo al lado de «Más» (elígela en las opciones de visualización, o ninguna).\n• La franja bajo el tiempo muestra cuánto has ahorrado en total y en la racha actual (si configuraste ahorros).\n\nEl selector que hay encima de las tarjetas elige un filtro (todas las entradas o tus propios filtros; consulta «Gestionar filtros» en el menú).\n\nNo hay nada funcionando en segundo plano: el tiempo se calcula a partir de las marcas de tiempo guardadas.</string>
     <string name="info_tabs">Los filtros deciden qué entradas muestran los contadores. Elige un filtro con el selector que hay encima de las tarjetas.\n\n• Completar automáticamente: el filtro muestra todas las entradas que cumplen la condición, por ejemplo, todas las de prioridad alta. Las entradas nuevas aparecen solas.\n• Añadir manualmente: marca las entradas que deben estar siempre en este filtro. También puedes hacerlo desde las opciones de visualización de una tarjeta.\n\nPuedes combinar ambas cosas. Usa las flechas para cambiar el orden. El filtro «Todas» se puede ocultar en los ajustes.</string>
 
     <!-- Settings explanation (HTML, shown by the "i" button on the settings screen) -->

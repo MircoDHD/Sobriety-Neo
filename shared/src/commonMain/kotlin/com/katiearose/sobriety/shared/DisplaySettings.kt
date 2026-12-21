@@ -41,8 +41,14 @@ object CardButtons {
     const val STOP = "stop"
     const val DELETE = "delete"
 
+    /** The display options of the card; can not be hidden, but can be the quick action. */
+    const val OPTIONS = "options"
+
     /** All hideable buttons, in the order they appear on the card. */
     val ALL = listOf(TIMELINE, NOTES, SAVINGS, MILESTONES, STOP, DELETE)
+
+    /** Actions that can be put on the card as quick access (deleting is never one of them). */
+    val QUICK = listOf(TIMELINE, NOTES, SAVINGS, MILESTONES, OPTIONS, STOP)
 }
 
 /**
@@ -55,6 +61,8 @@ object CardButtons {
  *   YEARS (the default) is the normal calendar counter. DAYS shows "45 days" instead of
  *   "1 month 2 weeks 1 day", HOURS shows "1083 hours", and so on. Added later (Sobriety Neo
  *   roadmap "show the streak in different ways"); older files without it read as YEARS.
+ * @property quickAction key from [CardButtons.QUICK] shown as a chip between "More" and "Relapse"
+ *   on the card (new UI only); null = none. Added later; older files without it read as null.
  */
 @Serializable
 data class DisplaySettings(
@@ -62,7 +70,9 @@ data class DisplaySettings(
     val smallestUnit: TimeUnitLevel = TimeUnitLevel.SECONDS,
     val mode: CounterMode = CounterMode.COUNTER,
     val hiddenButtons: Set<String> = emptySet(),
-    val largestUnit: TimeUnitLevel = TimeUnitLevel.YEARS
+    val largestUnit: TimeUnitLevel = TimeUnitLevel.YEARS,
+    // Appended at the end only (data compatibility, see AddictionSerializer).
+    val quickAction: String? = null
 ) {
     /**
      * The smallest unit that is really used: never larger than [largestUnit] (with largest DAYS

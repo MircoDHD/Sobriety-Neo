@@ -1,5 +1,8 @@
 package com.katiearose.sobriety.views
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -7,8 +10,11 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.View
+import android.view.animation.LinearInterpolator
+import android.view.animation.OvershootInterpolator
 import com.google.android.material.color.MaterialColors
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * A small, dependency-free bar chart for the Statistics screen (Sobriety Neo).
@@ -16,6 +22,11 @@ import kotlin.math.max
  * Usage: `chart.setData(listOf("Jan" to 2f, "Feb" to 0f, ...))`. Every bar gets its label below
  * and its value above. Colors come from the current theme (colorPrimary / text color), so it
  * works in light, dark and AMOLED mode.
+ *
+ * `setData(..., animate = true)` lets the bars grow from the bottom one after another (left to
+ * right, a short delay between them, a small overshoot at the top); each value fades in once its
+ * bar is mostly up. Used when the user switches the chart or the tracker. With animations turned
+ * off in Android the bars appear at once.
  */
 class BarChartView @JvmOverloads constructor(
     context: Context,
@@ -40,14 +51,72 @@ class BarChartView @JvmOverloads constructor(
         textSize = sp(11f)
         textAlign = Paint.Align.CENTER
     }
+    /** Alpha of the theme's text color (it may be slightly transparent); values fade up to it. */
+    private val textAlpha = textPaint.alpha
     private val rect = RectF()
 
-    /** Sets the bars (label, value) and redraws. [formatter] formats the value above a bar. */
-    fun setData(bars: List<Pair<String, Float>>, formatter: ((Float) -> String)? = null) {
+    /** Runs the grow animation; null when none is running. */
+    private var animator: ValueAnimator? = null
+
+    /** Milliseconds into the grow animation; null = no animation, every bar at full height. */
+    private var elapsedMs: Float? = null
+
+    /** Delay between two neighbouring bars in the running animation. */
+    private var staggerMs = 0f
+
+    private val growInterpolator = OvershootInterpolator(GROW_OVERSHOOT)
+
+    /**
+     * Sets the bars (label, value) and redraws. [formatter] formats the value above a bar.
+     * [animate] lets the bars grow from the bottom one after another (see the class comment).
+     */
+    fun setData(bars: List<Pair<String, Float>>, formatter: ((Float) -> String)? = null, animate: Boolean = false) {
         data = bars
         if (formatter != null) valueFormatter = formatter
         contentDescription = bars.joinToString(", ") { "${it.first}: ${valueFormatter(it.second)}" }
+        animator?.cancel()
+        if (animate && bars.isNotEmpty() && ValueAnimator.areAnimatorsEnabled()) startGrow(bars.size)
         invalidate()
+    }
+
+    /**
+     * Starts the grow animation for [count] bars. The whole wave is kept short: with many bars
+     * the delay between two bars gets smaller (at most [MAX_STAGGER_TOTAL_MS] in total).
+     */
+    private fun startGrow(count: Int) {
+        staggerMs = if (count > 1) min(STAGGER_MS, MAX_STAGGER_TOTAL_MS / (count - 1)) else 0f
+        val total = GROW_MS + staggerMs * (count - 1)
+        elapsedMs = 0f
+        animator = ValueAnimator.ofFloat(0f, total).apply {
+            duration = total.toLong()
+            interpolator = LinearInterpolator()
+            addUpdateListener {
+                elapsedMs = it.animatedValue as Float
+                invalidate()
+            }
+            addListener(object : AnimatorListenerAdapter() {
+                // Also called on cancel: the bars are then shown at full height.
+                override fun onAnimationEnd(animation: Animator) {
+                    if (animator === animation) {
+                        animator = null
+                        elapsedMs = null
+                        invalidate()
+                    }
+                }
+            })
+            start()
+        }
+    }
+
+    /** How far bar [index] is in its own part of the animation, 0..1 (1 = done or no animation). */
+    private fun barTime(index: Int): Float {
+        val elapsed = elapsedMs ?: return 1f
+        return ((elapsed - index * staggerMs) / GROW_MS).coerceIn(0f, 1f)
+    }
+
+    override fun onDetachedFromWindow() {
+        animator?.cancel()
+        super.onDetachedFromWindow()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -71,11 +140,37 @@ class BarChartView @JvmOverloads constructor(
 
         data.forEachIndexed { index, (label, value) ->
             val centerX = paddingLeft + slot * index + slot / 2
-            val barHeight = chartHeight * (value / maxValue)
-            rect.set(centerX - barWidth / 2, chartBottom - barHeight, centerX + barWidth / 2, chartBottom)
-            canvas.drawRoundRect(rect, dp(3f), dp(3f), barPaint)
-            if (value > 0f) canvas.drawText(valueFormatter(value), centerX, chartBottom - barHeight - dp(3f), textPaint)
+            val t = barTime(index)
+            val barHeight = chartHeight * (value / maxValue) * growInterpolator.getInterpolation(t)
+            if (barHeight > 0f) {
+                rect.set(centerX - barWidth / 2, chartBottom - barHeight, centerX + barWidth / 2, chartBottom)
+                canvas.drawRoundRect(rect, dp(3f), dp(3f), barPaint)
+            }
+            // The value fades in during the last part of its bar's growth.
+            val valueAlpha = ((t - VALUE_FADE_START) / (1f - VALUE_FADE_START)).coerceIn(0f, 1f)
+            if (value > 0f && valueAlpha > 0f) {
+                textPaint.alpha = (textAlpha * valueAlpha).toInt()
+                canvas.drawText(valueFormatter(value), centerX, chartBottom - barHeight - dp(3f), textPaint)
+                textPaint.alpha = textAlpha
+            }
             if (index % labelEvery == 0) canvas.drawText(label, centerX, height - paddingBottom - dp(3f), textPaint)
         }
+    }
+
+    private companion object {
+        /** How long one bar takes to grow. */
+        const val GROW_MS = 420f
+
+        /** Delay between two neighbouring bars ("one after another"). */
+        const val STAGGER_MS = 45f
+
+        /** Upper limit for the sum of all delays, so 15 bars do not take much longer than 5. */
+        const val MAX_STAGGER_TOTAL_MS = 400f
+
+        /** A small overshoot (about 2 %) at the top, so the bars settle softly. */
+        const val GROW_OVERSHOOT = 0.8f
+
+        /** Part of a bar's growth after which its value starts to fade in. */
+        const val VALUE_FADE_START = 0.6f
     }
 }

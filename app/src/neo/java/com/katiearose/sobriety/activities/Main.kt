@@ -53,6 +53,7 @@ import com.katiearose.sobriety.utils.showInfo
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.write
+import com.katiearose.sobriety.views.SlidingNavIndicator
 
 /**
  * Main screen of the NEW user interface (flavor "neo"). The classic main screen is in
@@ -119,6 +120,16 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     /** True while [buildBottomNav] sets the initial selection, so the icon does not pop on launch. */
     private var buildingBottomNav = false
+
+    /** The highlight that glides between the items of the bottom bar (see [SlidingNavIndicator]). */
+    private lateinit var navIndicator: SlidingNavIndicator
+
+    /**
+     * True while a finger drags the pages (and while they settle after it): the highlight then
+     * follows the pager position exactly. A tap on the bottom bar instead lets the highlight
+     * glide on its own, because the pager's own scroll jumps over far-away pages.
+     */
+    private var navFollowsPager = false
 
     // Diagnostics (see DiagnosticsLog)
     private var createdAt = 0L
@@ -193,11 +204,36 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         // The pager may apply the transformer once before its first layout, with a wrong position,
         // which left the first section faint. Apply it again once the pages are laid out.
         binding.pager.post { binding.pager.requestTransform() }
+        navIndicator = SlidingNavIndicator(binding.bottomNav)
+        navIndicator.jumpTo(binding.pager.currentItem.toFloat())
         binding.pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 val section = sections.getOrNull(position) ?: return
                 if (binding.bottomNav.selectedItemId != section.ordinal) binding.bottomNav.selectedItemId = section.ordinal
                 showSectionTitle(section)
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+                // The highlight follows the finger between two items.
+                if (navFollowsPager) navIndicator.jumpTo(position + positionOffset)
+            }
+
+            override fun onPageScrollStateChanged(state: Int) {
+                when (state) {
+                    ViewPager2.SCROLL_STATE_DRAGGING -> {
+                        // The finger takes over, also in the middle of a glide.
+                        navFollowsPager = true
+                        navIndicator.cancel()
+                    }
+                    ViewPager2.SCROLL_STATE_IDLE -> {
+                        navFollowsPager = false
+                        // Make sure it rests exactly on the shown section (not after a tap's glide,
+                        // which ends there by itself).
+                        if (!navIndicator.isAnimating) navIndicator.jumpTo(binding.pager.currentItem.toFloat())
+                    }
+                    // Settling after a drag: keep following; after a tap the glide runs on its own.
+                    ViewPager2.SCROLL_STATE_SETTLING -> Unit
+                }
             }
         })
         binding.bottomNav.setOnItemSelectedListener { item ->
@@ -207,6 +243,10 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
                 if (!buildingBottomNav && binding.bottomNav.isLaidOut) {
                     binding.bottomNav.hapticTick()
                     binding.bottomNav.popItemIcon(index)
+                    // A swipe already moves the highlight with the finger; a tap lets it glide.
+                    if (!navFollowsPager) navIndicator.animateTo(index)
+                } else {
+                    navIndicator.jumpTo(index.toFloat())
                 }
             }
             index >= 0
@@ -516,6 +556,8 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
             }
             showSectionTitle(section)
         }
+        // Same for the highlight in the bottom bar (unless it is gliding there right now).
+        if (!navIndicator.isAnimating && !navFollowsPager) navIndicator.jumpTo(binding.pager.currentItem.toFloat())
         invalidateOptionsMenu()
         if (!startLogged) {
             startLogged = true

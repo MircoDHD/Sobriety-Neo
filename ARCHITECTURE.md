@@ -124,6 +124,11 @@ killed the process.
 - `views/NestedScrollableHost.kt` lets horizontal rows (statistics chips) scroll inside the section pager.
 - `views/SectionSwipeHost.kt` (src/neo) wraps the section pager: dead zone and angle check before a
   sideways swipe switches the section, so vertical scrolling with a slight drift stays in the section.
+- `views/SlidingNavIndicator.kt` (src/neo) draws the highlight of the bottom bar itself (Material's own
+  indicator is made transparent): it glides to a tapped item and follows the finger while the pages are
+  swiped (`Main` feeds it the pager position).
+- `views/BarChartView.kt` draws the statistics chart; `setData(..., animate = true)` lets the bars grow
+  from the bottom one after another (used when the chart or the entry is switched).
 - Large screens: `CountersFragment` switches to a `GridLayoutManager` with `R.integer.counter_columns`
   (1 / 2 from `w600dp` / 3 from `w1240dp`, `src/neo/res`); other sections and screens cap their content at
   `@dimen/max_content_width` (no cap below `w840dp`, 720 dp above), the bottom bar at

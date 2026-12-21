@@ -187,7 +187,7 @@ class StatisticsFragment : Fragment(), SectionPage {
             // Called for the button that is unchecked as well; react only once, to the new one.
             if (isChecked) {
                 chartChoice = binding.chartToggle.checkedButtonId
-                showChart(current, System.currentTimeMillis())
+                showChart(current, System.currentTimeMillis(), animate = true)
             }
         }
         show(choices[selectedIndex], animateTiles = false)
@@ -216,7 +216,8 @@ class StatisticsFragment : Fragment(), SectionPage {
         tileViews().forEach { it.cancelEnter() }
         val now = System.currentTimeMillis()
         if (addiction == null) showAllTiles(now) else showTrackerTiles(addiction, now)
-        showChart(addiction, now)
+        // The bars grow in when the user picks another entry, not when the content is only refreshed.
+        showChart(addiction, now, animate = animateTiles)
         // Progress section with statistics turned off (only the badges are on): no tiles, no chart.
         if (!requireContext().isFeatureOn(Feature.STATISTICS)) {
             binding.tiles.visibility = View.GONE
@@ -272,8 +273,10 @@ class StatisticsFragment : Fragment(), SectionPage {
     /**
      * Shows the chart for "All" ([addiction] == null) or one tracker, or a hint if there was no
      * relapse yet (a single attempt and an empty monthly chart say nothing).
+     * @param animate let the bars grow from the bottom one after another (the user switched the
+     *   chart or the entry); a plain refresh shows them at once
      */
-    private fun showChart(addiction: Addiction?, now: Long) {
+    private fun showChart(addiction: Addiction?, now: Long, animate: Boolean = false) {
         val addictions = if (addiction == null) Trackers.addictions else listOf(addiction)
         val stats = addictions.map { it.statistics(now) }
         if (stats.sumOf { it.relapseCount } == 0) {
@@ -292,8 +295,10 @@ class StatisticsFragment : Fragment(), SectionPage {
             val shown = st.attemptDurations.takeLast(MAX_ATTEMPT_BARS)
             val firstNumber = st.attemptDurations.size - shown.size + 1
             binding.chart.setData(
-                shown.mapIndexed { i, ms -> "#${firstNumber + i}" to (ms / DAY_MILLIS).toFloat() }
-            ) { days -> if (days < 10f) "%.1f".format(days) else "%.0f".format(days) }
+                shown.mapIndexed { i, ms -> "#${firstNumber + i}" to (ms / DAY_MILLIS).toFloat() },
+                formatter = { days -> if (days < 10f) "%.1f".format(days) else "%.0f".format(days) },
+                animate = animate
+            )
             var caption = getString(R.string.statistics_caption_attempts, MAX_ATTEMPT_BARS)
             var spokenCaption = caption
             if (st.averageFinished > 0) {
@@ -306,7 +311,10 @@ class StatisticsFragment : Fragment(), SectionPage {
         } else {
             val monthNames = DateFormatSymbols.getInstance().shortMonths
             val perMonth = relapsesPerMonth(addictions, now, MONTHS, TimeZone.currentSystemDefault())
-            binding.chart.setData(perMonth.map { (month, count) -> monthNames[month.month - 1] to count.toFloat() })
+            binding.chart.setData(
+                perMonth.map { (month, count) -> monthNames[month.month - 1] to count.toFloat() },
+                animate = animate
+            )
             binding.chartCaption.setText(R.string.statistics_caption_months)
             binding.chartCaption.contentDescription = null
         }

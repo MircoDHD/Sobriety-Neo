@@ -139,6 +139,11 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
 - `views/SectionSwipeHost.kt` (src/neo) umschließt den Bereichs-Pager: Totzone und Winkelprüfung, bevor
   eine seitliche Wischgeste den Bereich wechselt, sodass vertikales Scrollen mit leichter Abweichung im
   Bereich bleibt.
+- `views/SlidingNavIndicator.kt` (src/neo) zeichnet die Markierung der unteren Leiste selbst (Materials
+  eigene Markierung wird durchsichtig): Sie gleitet zum angetippten Eintrag und folgt beim Wischen
+  zwischen den Seiten dem Finger (`Main` gibt ihr die Position des Pagers).
+- `views/BarChartView.kt` zeichnet das Statistik-Diagramm; `setData(..., animate = true)` lässt die
+  Balken nacheinander von unten hochwachsen (beim Wechsel des Diagramms oder des Eintrags).
 - Große Bildschirme: `CountersFragment` wechselt zu einem `GridLayoutManager` mit
   `R.integer.counter_columns` (1 / 2 ab `w600dp` / 3 ab `w1240dp`, `src/neo/res`); andere Bereiche und
   Bildschirme begrenzen ihren Inhalt auf `@dimen/max_content_width` (keine Begrenzung unter `w840dp`,

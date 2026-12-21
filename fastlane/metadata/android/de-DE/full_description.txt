@@ -1,0 +1,24 @@
+Sobriety Neo hilft dir, von etwas wegzubleiben, das du aufgeben möchtest: Alkohol, Zigaretten, Glücksspiel oder etwas ganz anderes. Die App zeigt, wie lange dein letzter Rückfall her ist, und unterstützt dich in schweren Momenten.
+
+<b>Privat von Grund auf</b>
+Alle Daten bleiben auf deinem Gerät. Keine Werbung, keine Tracker, kein Konto und kein Internetzugriff.
+
+<b>Funktionen</b>
+<ul>
+<li>Zähler mit einem Fortschrittsring bis zum nächsten Meilenstein, so genau, wie du möchtest: von Jahren bis zu Sekunden</li>
+<li>Gespartes Geld und gesparte Zeit, eingegeben pro Tag, Woche oder Monat</li>
+<li>Soforthilfe: ein 15-Minuten-Timer, eine angeleitete Atemübung und deine eigenen Gründe fürs Aufhören</li>
+<li>Täglicher Check-in mit deiner Stimmung und Notizen</li>
+<li>Verlangen-Protokoll mit Stärke und Auslösern, damit du siehst, was es auslöst</li>
+<li>Statistiken: Serien, Rückfälle pro Monat, rückfallfreie Zeit insgesamt und Abzeichen</li>
+<li>Einen Rückfall zu dem Zeitpunkt erfassen, an dem er passiert ist, und den Verlauf korrigieren</li>
+<li>Tabs, Prioritäten, Meilenstein-Benachrichtigungen und Widgets für den Startbildschirm</li>
+<li>App-Sperre mit PIN oder Fingerabdruck</li>
+<li>Passwortgeschützter Export und automatische lokale Sicherungen</li>
+<li>Verfügbar auf Deutsch, Englisch, Spanisch, Polnisch, Ukrainisch und Russisch</li>
+</ul>
+
+<b>Zwei Varianten</b>
+Sobriety Neo (ab Android 12) hat ein modernes Material-3-Design. Sobriety Neo Classic (ab Android 8.0) behält das Aussehen der Original-App und ist auf der Release-Seite auf GitHub erhältlich.
+
+Sobriety Neo ist ein Fork von Sobriety von seaglade und den weiteren Mitwirkenden. Freie und quelloffene Software unter der GPL-3.0.

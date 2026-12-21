@@ -1,0 +1,2 @@
+Neu: Übersetzungen ins Deutsche, Spanische, Polnische, Ukrainische, Russische und britische Englisch. Passwortgeschützter Export. Automatische lokale Sicherungen, standardmäßig nachts, beim Laden und bei ausgeschaltetem Bildschirm.
+Behoben: Die Bereiche wechseln beim Scrollen nicht mehr versehentlich; Zeitangaben lesen sich in jeder Sprache natürlich.

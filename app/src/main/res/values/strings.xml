@@ -396,7 +396,7 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Theme:</b> light, dark, or follow the system setting.<br>
 <b>Material You:</b> uses the colors of your wallpaper (Android 12 and newer).<br>
 <b>True black (AMOLED):</b> pure black backgrounds in dark mode (new look only). Saves battery on OLED screens.<br>
-<b>Animation speed:</b> short, medium (default) or long: how quickly the bars of the progress chart grow and the highlight of the bottom bar (new look only) glides. If animations are turned off in Android, the app does not animate.<br>
+<b>Animation speed:</b> short, medium (default) or long: how quickly the app\'s animations run, for example growing chart bars, numbers that count up and sliding highlights. If animations are turned off in Android, the app does not animate.<br>
 <b>Language:</b> available in English (US or UK), German, Spanish, Polish, Ukrainian and Russian. Sobriety Neo uses the phone\'s language; on Android 13 and newer you can choose a different one for this app alone in Android\'s settings (the entry “Language in Android settings” opens it). Sobriety Neo Classic has its own language list here, also on older Android versions.<br><br>
 <b><u>Layout</u></b> (new look only)<br>
 <b>Manage filters:</b> add, rename, sort and delete the filters of the counters, and choose how they are filled.<br>

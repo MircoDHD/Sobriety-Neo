@@ -14,6 +14,12 @@ Newest entries first.
   one after another when you switch between "Per month" and "Attempts" or pick another entry. New
   setting Appearance → Animation speed (short, medium, long) sets how quickly both happen. Turned off
   together with Android's animations.
+- **More animations:** the numbers in the Progress tiles, the savings on a card and the check-in
+  streak count up; the selection of the entry chips and of "Per month | Attempts" slides over;
+  after a relapse the ring and the day number run back calmly instead of jumping; on the first
+  visit of Progress the badges pop in one after another, and a newly earned badge gets a short
+  glow; in the check-in the faces you did not choose step back; a newly logged craving glides into
+  the list; hints on empty pages float gently. All follow the animation speed setting.
 - **Store listing:** new store texts and screenshots of Sobriety Neo in English and German
   (fastlane `en-US`, `de-DE`); the outdated Turkish texts of the original app were removed. The
   README shows the screenshots.

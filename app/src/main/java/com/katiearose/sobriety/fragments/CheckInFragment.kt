@@ -1,5 +1,7 @@
 package com.katiearose.sobriety.fragments
 
+import android.animation.Animator
+import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -26,6 +28,9 @@ import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.addMoodButtons
+import com.katiearose.sobriety.utils.animateCountUp
+import com.katiearose.sobriety.utils.animationSpeedFactor
+import com.katiearose.sobriety.utils.animationsEnabled
 import com.katiearose.sobriety.utils.applyElasticOverscroll
 import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.cancelFade
@@ -41,11 +46,13 @@ import com.katiearose.sobriety.utils.pop
 import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
 import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
+import com.katiearose.sobriety.utils.setGentleFloat
 import com.katiearose.sobriety.utils.write
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.text.NumberFormat
+import kotlin.math.roundToInt
 import kotlin.time.Clock
 
 /**
@@ -57,12 +64,22 @@ import kotlin.time.Clock
  */
 class CheckInFragment : Fragment(), SectionPage {
 
+    private companion object {
+        /** How visible the faces that were not chosen stay once a mood is set. */
+        const val RECEDED_ALPHA = 0.45f
+
+        /** Fade of the faces that step back or come forward (speed "medium"). */
+        const val RECEDE_MS = 220L
+    }
+
     private lateinit var binding: FragmentCheckInBinding
     private val adapter = EntryAdapter()
 
     /** Staggers the cards only on the first resume after the view was created. */
     private var animateFirstResume = false
     private var pendingEnter: OneShotPreDrawListener? = null
+    /** Starts the streak count-up of the first visit once the cards are laid out. */
+    private var pendingCountUp: OneShotPreDrawListener? = null
     private var detachListener: RecyclerView.OnChildAttachStateChangeListener? = null
 
     private fun today(): LocalDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
@@ -97,6 +114,7 @@ class CheckInFragment : Fragment(), SectionPage {
         adapter.today = today()
         adapter.notifyDataSetChanged()
         binding.checkInEmpty.visibility = if (adapter.entries.isEmpty()) View.VISIBLE else View.GONE
+        binding.checkInEmpty.setGentleFloat(isResumed)
     }
 
     override fun onResume() {
@@ -106,12 +124,27 @@ class CheckInFragment : Fragment(), SectionPage {
             if (adapter.entries.isNotEmpty()) {
                 pendingEnter?.removeListener()
                 pendingEnter = binding.checkInList.runStaggeredEnter()
+                // First visit: the "in a row" numbers count up while the cards come in.
+                pendingCountUp?.removeListener()
+                pendingCountUp = OneShotPreDrawListener.add(binding.checkInList) {
+                    pendingCountUp = null
+                    forEachHolder { it.playStreakCountUp() }
+                }
             }
+        }
+        binding.checkInEmpty.setGentleFloat(true)
+    }
+
+    private fun forEachHolder(action: (EntryAdapter.Holder) -> Unit) {
+        for (i in 0 until binding.checkInList.childCount) {
+            val child = binding.checkInList.getChildAt(i) ?: continue
+            (binding.checkInList.getChildViewHolder(child) as? EntryAdapter.Holder)?.let(action)
         }
     }
 
     override fun onPause() {
         cancelRunningAnimations()
+        binding.checkInEmpty.setGentleFloat(false)
         super.onPause()
     }
 
@@ -128,11 +161,10 @@ class CheckInFragment : Fragment(), SectionPage {
     private fun cancelRunningAnimations() {
         binding.checkInList.cancelStaggeredEnter(pendingEnter)
         pendingEnter = null
+        pendingCountUp?.removeListener()
+        pendingCountUp = null
         binding.checkInList.resetElasticOverscroll()
-        for (i in 0 until binding.checkInList.childCount) {
-            val child = binding.checkInList.getChildAt(i) ?: continue
-            (binding.checkInList.getChildViewHolder(child) as? EntryAdapter.Holder)?.cancelAnimations()
-        }
+        forEachHolder { it.cancelAnimations() }
     }
 
     /** Opens the daily notes of [addiction]; with [writeToday] the sheet for today opens directly. */
@@ -162,6 +194,10 @@ class CheckInFragment : Fragment(), SectionPage {
             private var entry: Addiction? = null
             /** True while the buttons are set from the data, so the listener does not save. */
             private var updating = false
+            /** "In a row" number shown at the moment (-1 = none yet). */
+            private var shownStreak = -1
+            private var streakAnimator: Animator? = null
+            private val recedeAnimators = mutableListOf<Animator>()
 
             private val listener = MaterialButtonToggleGroup.OnButtonCheckedListener { _, checkedId, isChecked ->
                 val e = entry ?: return@OnButtonCheckedListener
@@ -171,9 +207,11 @@ class CheckInFragment : Fragment(), SectionPage {
                     e.setMood(today, mood)
                     buttons[mood]?.hapticTick()
                     buttons[mood]?.pop()
+                    emphasizeMood(mood, animate = true)
                 } else if (b.checkInMoods.checkedButtonId == View.NO_ID) {
                     // The chosen face was tapped again: no mood for today any more.
                     e.moods.remove(today)
+                    emphasizeMood(null, animate = true)
                 } else {
                     // Another face was chosen; its own "checked" call saves it.
                     return@OnButtonCheckedListener
@@ -200,17 +238,71 @@ class CheckInFragment : Fragment(), SectionPage {
                 buttons.values.forEach { it.cancelPop() }
                 b.checkInQuestion.cancelFade()
                 b.checkInStats.cancelFade()
+                streakAnimator?.cancel()
+                shownStreak = -1
                 updating = true
                 val mood = addiction.moods[today]
                 if (mood == null) b.checkInMoods.clearChecked() else buttons[mood]?.let { b.checkInMoods.check(it.id) }
                 updating = false
+                emphasizeMood(mood, animate = false)
                 showTexts(addiction, animate = false)
+            }
+
+            /**
+             * Once a mood is chosen, the other faces step back (fade a little), so the choice
+             * stands out; without a mood all faces are fully visible. Only the transparency
+             * changes: the scale belongs to the press and pop animations.
+             */
+            private fun emphasizeMood(mood: Int?, animate: Boolean) {
+                recedeAnimators.toList().forEach { it.cancel() }
+                recedeAnimators.clear()
+                val animated = animate && requireContext().animationsEnabled()
+                val duration = (RECEDE_MS * requireContext().animationSpeedFactor()).toLong()
+                for ((m, button) in buttons) {
+                    val target = if (mood == null || m == mood) 1f else RECEDED_ALPHA
+                    // The chosen face is shown fully at once (its pop draws the eye).
+                    if (!animated || m == mood || button.alpha == target) {
+                        button.alpha = target
+                        continue
+                    }
+                    recedeAnimators += ObjectAnimator.ofFloat(button, View.ALPHA, target).apply {
+                        this.duration = duration
+                        start()
+                    }
+                }
+            }
+
+            /** First visit: the "in a row" number counts up from 0. */
+            fun playStreakCountUp() {
+                val e = entry ?: return
+                if (b.checkInStats.visibility != View.VISIBLE) return
+                val summary = e.checkInSummary(today)
+                if (summary.streak < 2) return
+                countStreak(0, summary.streak, averageText(summary.averageLastSevenDays))
+            }
+
+            private fun averageText(average: Double?): String =
+                average?.let { NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(it) } ?: "–"
+
+            private fun statsLine(streak: Int, average: String) =
+                getString(R.string.check_in_stats_line, streak, average, Mood.MAX)
+
+            /** Lets the "in a row" number run from [from] to [to]; cancelling shows [to]. */
+            private fun countStreak(from: Int, to: Int, average: String) {
+                streakAnimator?.cancel()
+                streakAnimator = requireContext().animateCountUp { f ->
+                    b.checkInStats.text = statsLine((from + (to - from) * f).roundToInt(), average)
+                    if (f >= 1f) streakAnimator = null
+                }
             }
 
             /** Cancels button and text animations and settles the card into its final state. */
             fun cancelAnimations() {
                 b.root.cancelPressFeedback()
                 buttons.values.forEach { it.cancelPop() }
+                streakAnimator?.cancel()
+                recedeAnimators.toList().forEach { it.cancel() }
+                recedeAnimators.clear()
                 b.checkInQuestion.cancelFade()
                 b.checkInStats.cancelFade()
                 entry?.let { showTexts(it, animate = false) }
@@ -223,9 +315,10 @@ class CheckInFragment : Fragment(), SectionPage {
                 val summary = addiction.checkInSummary(today)
                 val average = summary.averageLastSevenDays
                 val showStats = average != null || summary.streak > 0
-                val format = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }
-                val statsText = getString(R.string.check_in_stats_line, summary.streak,
-                    average?.let { format.format(it) } ?: "–", Mood.MAX)
+                val averageText = averageText(average)
+                val statsText = statsLine(summary.streak, averageText)
+                val previousStreak = shownStreak
+                shownStreak = summary.streak
 
                 if (animate) {
                     b.checkInQuestion.crossFadeText(questionText)
@@ -234,6 +327,9 @@ class CheckInFragment : Fragment(), SectionPage {
                             b.checkInStats.text = statsText
                             b.checkInStats.fadeIn()
                         }
+                        // The streak changed: the number runs to its new value.
+                        showStats && previousStreak >= 0 && previousStreak != summary.streak ->
+                            countStreak(previousStreak, summary.streak, averageText)
                         showStats -> b.checkInStats.crossFadeText(statsText)
                         else -> b.checkInStats.fadeOutToGone()
                     }

@@ -23,6 +23,7 @@ import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.activities.Tabs
 import com.katiearose.sobriety.databinding.FragmentCountersBinding
 import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.utils.setGentleFloat
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
@@ -160,12 +161,20 @@ class CountersFragment : Fragment(), SectionPage {
         super.onResume()
         tickHandler.removeCallbacks(tick)
         tickHandler.post(tick)
+        setEmptyHintsFloating(true)
+    }
+
+    /** The hints shown instead of cards float gently while the section is visible. */
+    private fun setEmptyHintsFloating(on: Boolean) {
+        binding.prompt.setGentleFloat(on)
+        binding.empty.setGentleFloat(on)
     }
 
     override fun refreshContent() = refresh()
 
     override fun onPause() {
         tickHandler.removeCallbacks(tick)
+        setEmptyHintsFloating(false)
         binding.list.cancelStaggeredEnter(pendingEnter)
         pendingEnter = null
         binding.list.resetElasticOverscroll()
@@ -254,6 +263,7 @@ class CountersFragment : Fragment(), SectionPage {
         adapter.submit(TabStore.sort(requireContext(), filtered, System.currentTimeMillis()))
         binding.prompt.visibility = if (all.isEmpty()) View.VISIBLE else View.GONE
         binding.empty.visibility = if (filtered.isEmpty() && all.isNotEmpty()) View.VISIBLE else View.GONE
+        setEmptyHintsFloating(isResumed)
         if (animate && filtered.isNotEmpty()) {
             pendingEnter = binding.list.runStaggeredEnter()
         } else if (filtered.isEmpty()) {

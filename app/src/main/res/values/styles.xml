@@ -9,4 +9,12 @@
     <style name="Preference.MaterialSwitchPreference" parent="Preference.SwitchPreferenceCompat.Material">
         <item name="android:widgetLayout">@layout/preferences_material_switch</item>
     </style>
+
+    <!--
+      Chips "All / entry …" on the statistics screen. Without the opaque surface layer, so the row
+      can draw the chip shapes and the sliding selection itself (views/SlidingSelection.kt).
+    -->
+    <style name="Widget.Sobriety.StatisticsChip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipSurfaceColor">@android:color/transparent</item>
+    </style>
 </resources>

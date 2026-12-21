@@ -146,6 +146,14 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
   Balken nacheinander von unten hochwachsen (beim Wechsel des Diagramms oder des Eintrags). Beide
   Dauern folgen der Einstellung Darstellung → Animationsgeschwindigkeit
   (`Context.animationSpeedFactor()` in `utils/Animations.kt`).
+- `views/SlidingSelection.kt` lässt die Auswahl einer Chip-Reihe oder einer
+  `MaterialButtonToggleGroup` gleiten: Die Einträge werden durchsichtig, und die Reihe zeichnet
+  deren Formen und die wandernde Markierung als ihren Hintergrund (Statistik-Chips: Stil
+  `Widget.Sobriety.StatisticsChip` ohne Surface-Ebene).
+- Weitere Bewegungs-Helfer in `utils/Animations.kt`: `animateCountUp()` (hochzählende Zahlen),
+  `setGentleFloat()` (Hinweise auf leeren Seiten, nur zwischen onResume und onPause). Neu erreichte
+  Abzeichen: `celebrateNewBadges()` in `utils/BadgeViews.kt` merkt sich gesehene Abzeichen in der
+  Einstellung `badges_seen`.
 - Große Bildschirme: `CountersFragment` wechselt zu einem `GridLayoutManager` mit
   `R.integer.counter_columns` (1 / 2 ab `w600dp` / 3 ab `w1240dp`, `src/neo/res`); andere Bereiche und
   Bildschirme begrenzen ihren Inhalt auf `@dimen/max_content_width` (keine Begrenzung unter `w840dp`,

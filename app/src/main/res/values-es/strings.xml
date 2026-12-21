@@ -391,7 +391,7 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b>Tema:</b> claro, oscuro o según el ajuste del sistema.<br>
 <b>Material You:</b> usa los colores de tu fondo de pantalla (Android 12 y versiones posteriores).<br>
 <b>Negro puro (AMOLED):</b> fondos completamente negros en el modo oscuro (solo con el aspecto nuevo). Ahorra batería en pantallas OLED.<br>
-<b>Velocidad de las animaciones:</b> corta, media (predeterminada) o larga: lo rápido que crecen las barras del gráfico de progreso y que se desliza la marca de la barra inferior (solo con el aspecto nuevo). Si las animaciones están desactivadas en Android, la app no muestra animaciones.<br>
+<b>Velocidad de las animaciones:</b> corta, media (predeterminada) o larga: lo rápido que se ejecutan las animaciones de la app, por ejemplo las barras que crecen, los números que van subiendo y las marcas que se deslizan. Si las animaciones están desactivadas en Android, la app no muestra animaciones.<br>
 <b>Idioma:</b> disponible en inglés (EE. UU. o Reino Unido), alemán, español, polaco, ucraniano y ruso. Sobriety Neo usa el idioma del teléfono; en Android 13 y versiones posteriores puedes elegir otro solo para esta app en los ajustes de Android (la opción «Idioma en los ajustes de Android» los abre). Sobriety Neo Classic tiene aquí su propia lista de idiomas, también en versiones anteriores de Android.<br><br>
 <b><u>Diseño</u></b> (solo con el aspecto nuevo)<br>
 <b>Gestionar filtros:</b> añade, cambia de nombre, ordena y elimina los filtros de los contadores, y elige cómo se completan.<br>

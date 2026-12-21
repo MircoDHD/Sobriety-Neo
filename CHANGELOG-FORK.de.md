@@ -15,6 +15,13 @@ Neueste Einträge zuerst.
   oder einen anderen Eintrag wählst. Die neue Einstellung Darstellung → Animationsgeschwindigkeit
   (kurz, mittel, lang) legt fest, wie schnell beides geht. Aus, wenn die Animationen in Android
   ausgeschaltet sind.
+- **Mehr Animationen:** Die Zahlen in den Kacheln im Fortschritt, das Gesparte auf einer Karte und
+  die Check-in-Serie zählen hoch; die Auswahl der Eintrags-Chips und von „Pro Monat | Versuche“
+  gleitet hinüber; nach einem Rückfall laufen Ring und Tageszahl ruhig zurück, statt zu springen;
+  beim ersten Öffnen des Fortschritts ploppen die Abzeichen nacheinander auf, und ein neu
+  erreichtes Abzeichen leuchtet kurz auf; im Check-in treten die nicht gewählten Gesichter zurück;
+  ein neu erfasstes Verlangen gleitet in die Liste; Hinweise auf leeren Seiten schweben sanft.
+  Alles folgt der Einstellung Animationsgeschwindigkeit.
 - **Store-Eintrag:** neue Store-Texte und Screenshots von Sobriety Neo auf Englisch und Deutsch
   (fastlane `en-US`, `de-DE`); die veralteten türkischen Texte der Original-App wurden entfernt. Die
   README zeigt die Screenshots.

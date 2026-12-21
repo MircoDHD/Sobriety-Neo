@@ -130,6 +130,12 @@ killed the process.
 - `views/BarChartView.kt` draws the statistics chart; `setData(..., animate = true)` lets the bars grow
   from the bottom one after another (used when the chart or the entry is switched). Both durations
   follow the setting Appearance → Animation speed (`Context.animationSpeedFactor()` in `utils/Animations.kt`).
+- `views/SlidingSelection.kt` lets the selection of a chip row or a `MaterialButtonToggleGroup` slide:
+  the items become transparent and the row draws their shapes and the moving highlight as its
+  background (statistics chips: style `Widget.Sobriety.StatisticsChip` without the surface layer).
+- More motion helpers in `utils/Animations.kt`: `animateCountUp()` (numbers counting up),
+  `setGentleFloat()` (empty-state hints, only between onResume and onPause). Newly earned badges:
+  `celebrateNewBadges()` in `utils/BadgeViews.kt` remembers seen badges in the setting `badges_seen`.
 - Large screens: `CountersFragment` switches to a `GridLayoutManager` with `R.integer.counter_columns`
   (1 / 2 from `w600dp` / 3 from `w1240dp`, `src/neo/res`); other sections and screens cap their content at
   `@dimen/max_content_width` (no cap below `w840dp`, 720 dp above), the bottom bar at

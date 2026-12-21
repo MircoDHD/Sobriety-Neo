@@ -9,12 +9,14 @@ import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.OneShotPreDrawListener
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
@@ -70,8 +72,9 @@ const val PREF_ANIMATION_SPEED = "animation_speed"
 
 /**
  * Factor for the durations of the animations that follow the setting Appearance → Animation
- * speed (the growing chart bars and the gliding bottom bar highlight): short 2/3, medium 1
- * (default), long 4/3. Android's own animation scale still applies on top of it.
+ * speed (growing chart bars, gliding and sliding highlights, numbers that count up, the ring
+ * after a relapse, …): short 2/3, medium 1 (default), long 4/3. Android's own animation scale
+ * still applies on top of it. Older, very short effects (press feedback, pops) keep their timing.
  */
 fun Context.animationSpeedFactor(): Float = when (getSharedPref().getString(PREF_ANIMATION_SPEED, "medium")) {
     "short" -> 2f / 3f
@@ -501,3 +504,64 @@ fun View.animateGentlePulse(baseScale: Float, amplitude: Float, durationMs: Long
         start()
     }
 }
+
+/** Length of a count-up (numbers in the statistics tiles, savings, check-in streak) at speed "medium". */
+const val COUNT_UP_MS = 600L
+
+private val COUNT_UP_INTERPOLATOR: TimeInterpolator = DecelerateInterpolator(1.6f)
+
+/**
+ * Counts a value up: calls [onFrame] with a fraction from 0 to 1 over [durationMs] (times the
+ * setting Animation speed), fast at first and slowing down at the end. The caller turns the
+ * fraction into its text, e.g. `(target * f).roundToInt()`.
+ *
+ * Cancelling the returned animator jumps to the end: [onFrame] is always called with 1 at the
+ * end, also on cancel. When animations are turned off, [onFrame] is called with 1 right away and
+ * null is returned.
+ */
+fun Context.animateCountUp(durationMs: Long = COUNT_UP_MS, startDelay: Long = 0L, onFrame: (Float) -> Unit): ValueAnimator? {
+    if (!animationsEnabled()) {
+        onFrame(1f)
+        return null
+    }
+    onFrame(0f)
+    return ValueAnimator.ofFloat(0f, 1f).apply {
+        duration = (durationMs * animationSpeedFactor()).toLong()
+        this.startDelay = (startDelay * animationSpeedFactor()).toLong()
+        interpolator = COUNT_UP_INTERPOLATOR
+        addUpdateListener { onFrame(it.animatedValue as Float) }
+        addListener(object : AnimatorListenerAdapter() {
+            override fun onAnimationEnd(animation: Animator) = onFrame(1f)
+        })
+        start()
+    }
+}
+
+private const val GENTLE_FLOAT_PERIOD_MS = 3600L
+private const val GENTLE_FLOAT_DP = 4f
+
+/**
+ * Lets an empty-state hint ("No entries yet" and the like) float up and down very slightly, so
+ * the page does not look frozen. Turn it on only while the page is visible (onResume) and off
+ * again in onPause: it runs until it is turned off. [on] = false stops it and puts the view back
+ * in place. Does nothing when animations are turned off in Android.
+ */
+fun View.setGentleFloat(on: Boolean) {
+    val running = getTag(R.id.tag_gentle_float) as? Animator
+    if (on && isVisible && running == null && context.animationsEnabled()) {
+        val amplitude = GENTLE_FLOAT_DP * resources.displayMetrics.density
+        val animator = ValueAnimator.ofFloat(0f, (2.0 * Math.PI).toFloat()).apply {
+            duration = GENTLE_FLOAT_PERIOD_MS
+            interpolator = LINEAR
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener { translationY = -amplitude * sin((it.animatedValue as Float).toDouble()).toFloat() }
+        }
+        setTag(R.id.tag_gentle_float, animator)
+        animator.start()
+    } else if ((!on || !isVisible) && running != null) {
+        setTag(R.id.tag_gentle_float, null)
+        running.cancel()
+        translationY = 0f
+    }
+}
+

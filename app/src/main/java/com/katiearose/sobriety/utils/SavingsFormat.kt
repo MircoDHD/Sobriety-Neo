@@ -38,6 +38,23 @@ fun Context.formatMinutesShort(minutes: Double): String {
 }
 
 /**
+ * The same summary with all saved amounts multiplied by [fraction] (0..1). Used to let the
+ * savings on a card count up from 0 when it is shown for the first time.
+ */
+fun SavingsSummary.scaledForCountUp(fraction: Double): SavingsSummary = copy(
+    moneyByCurrency = moneyByCurrency.mapValues { (_, money) ->
+        money.copy(
+            total = money.total * fraction,
+            thisMonth = money.thisMonth * fraction,
+            currentStreak = money.currentStreak * fraction
+        )
+    },
+    timeTotalMinutes = timeTotalMinutes?.times(fraction),
+    timeThisMonthMinutes = timeThisMonthMinutes?.times(fraction),
+    timeCurrentStreakMinutes = timeCurrentStreakMinutes?.times(fraction)
+)
+
+/**
  * The short savings text for a card on the main screen: saved in total and saved in the current
  * streak (since the last relapse), for example "💰 123.40 € saved · 12.00 € this streak" and
  * "⏱ 3 d 4 h saved · 20 h this streak". Without a running streak (stopped, or starting in the

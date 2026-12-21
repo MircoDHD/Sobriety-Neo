@@ -117,7 +117,7 @@
                 app:defaultValue="false"
                 app:iconSpaceReserved="false"/>
 
-            <!-- How long the chart bars and the bottom bar highlight take (both variants). -->
+            <!-- How long the app's animations take (both variants), see Context.animationSpeedFactor. -->
             <ListPreference
                 app:key="animation_speed"
                 app:title="@string/animation_speed"

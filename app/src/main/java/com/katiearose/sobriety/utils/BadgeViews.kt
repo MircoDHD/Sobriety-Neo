@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import androidx.annotation.StringRes
+import androidx.core.content.edit
+import com.google.android.material.card.MaterialCardView
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ListItemBadgeBinding
 import com.katiearose.sobriety.shared.BadgeId
@@ -50,12 +52,23 @@ private const val BADGE_ENTER_MS = 240L
 private const val BADGE_STAGGER_MS = 30L
 private const val BADGE_SYMBOL_POP_OFFSET_MS = 140L
 
+/** How far the symbol of a newly earned badge grows in its celebration pop. */
+private const val NEW_BADGE_POP_SCALE = 1.45f
+
+/**
+ * Setting (not shown to the user) with the badges the user has already seen, per entry:
+ * "BADGE_ID:entry name", plus "*:entry name" once an entry was shown at all. Lets
+ * [celebrateNewBadges] tell which badges are new. Local only, like all settings.
+ */
+private const val PREF_BADGES_SEEN = "badges_seen"
+
 /**
  * Fills [container] (a vertical LinearLayout) with one card per badge, [columns] per row. Earned
  * badges come first and show their date; the others show their progress, with a dimmed symbol.
- * Cards appear staggered with a fade and small scale; earned badge symbols do one short pop.
+ * With [animate], cards appear staggered with a fade and small scale and earned badge symbols do
+ * one short pop (only when the grid is visible: the Progress section fills it off-screen without).
  */
-fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, columns: Int) {
+fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, columns: Int, animate: Boolean = true) {
     cancelBadgeGridAnimations(container)
     container.removeAllViews()
     val dateFormatter = DateTimeFormatter.ofPattern(getSharedPref().getDateFormatPattern())
@@ -80,6 +93,7 @@ fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, col
         }
         val b = ListItemBadgeBinding.inflate(inflater, row, false)
         bindBadge(b, state, dateFormatter)
+        b.root.setTag(R.id.tag_badge_id, state.id)
         b.root.applyPressFeedback(PRESS_SCALE_CARD)
         // Equal width per column; the margins of the card layout are kept.
         val params = (b.root.layoutParams as LinearLayout.LayoutParams).apply { width = 0; weight = 1f }
@@ -92,7 +106,7 @@ fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, col
     if (last != null) repeat(columns - last.childCount) {
         last.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f))
     }
-    if (animationsEnabled() && cards.isNotEmpty()) {
+    if (animate && animationsEnabled() && cards.isNotEmpty()) {
         staggerEnterViews(
             cards,
             slideOffsetDp = 0f,
@@ -103,6 +117,38 @@ fun Context.fillBadgeGrid(container: LinearLayout, states: List<BadgeState>, col
         for ((index, symbol) in earnedSymbols) {
             val cardDelay = minOf(index, MAX_STAGGER_STEPS) * BADGE_STAGGER_MS
             symbol.pop(peakScale = 1.18f, startDelay = cardDelay + BADGE_SYMBOL_POP_OFFSET_MS)
+        }
+    }
+}
+
+/**
+ * Celebrates the badges of the entry [entryName] that were earned since the user last saw its
+ * badges: their symbol pops bigger than usual and the card glows briefly, after [delayMs] (so the
+ * cards of a freshly filled grid have popped in first). Then all earned badges count as seen.
+ *
+ * The first time an entry's badges are shown nothing is celebrated (otherwise every old badge
+ * would celebrate after an update); from then on only new ones do. Call it only while the grid
+ * is visible.
+ */
+fun Context.celebrateNewBadges(container: LinearLayout, entryName: String, states: List<BadgeState>, delayMs: Long) {
+    val prefs = getSharedPref()
+    val seen = prefs.getStringSet(PREF_BADGES_SEEN, null).orEmpty()
+    val marker = "*:$entryName"
+    val earned = states.filter { it.earned }.map { it.id }
+    val newOnes = if (marker in seen) earned.filter { "${it.name}:$entryName" !in seen }.toSet() else emptySet()
+    val updated = HashSet(seen).apply {
+        add(marker)
+        earned.forEach { add("${it.name}:$entryName") }
+    }
+    if (updated != seen) prefs.edit { putStringSet(PREF_BADGES_SEEN, updated) }
+    if (newOnes.isEmpty() || !animationsEnabled()) return
+    for (i in 0 until container.childCount) {
+        val row = container.getChildAt(i) as? LinearLayout ?: continue
+        for (j in 0 until row.childCount) {
+            val card = row.getChildAt(j) as? MaterialCardView ?: continue
+            if (card.getTag(R.id.tag_badge_id) !in newOnes) continue
+            card.findViewById<View>(R.id.badge_symbol)?.pop(peakScale = NEW_BADGE_POP_SCALE, startDelay = delayMs)
+            card.postDelayed({ if (card.isAttachedToWindow) card.highlightBriefly() }, delayMs)
         }
     }
 }

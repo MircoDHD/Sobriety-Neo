@@ -1,5 +1,6 @@
 package com.katiearose.sobriety.fragments
 
+import android.animation.Animator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.core.content.edit
 import com.google.android.material.chip.Chip
+import com.google.android.material.color.MaterialColors
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityStatisticsBinding
 import com.katiearose.sobriety.databinding.ItemStatisticsChipBinding
@@ -20,8 +22,10 @@ import com.katiearose.sobriety.shared.statistics
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.animateCountUp
 import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.badgeColumns
+import com.katiearose.sobriety.utils.celebrateNewBadges
 import com.katiearose.sobriety.utils.cancelBadgeGridAnimations
 import com.katiearose.sobriety.utils.cancelEnter
 import com.katiearose.sobriety.utils.cancelPressFeedback
@@ -32,9 +36,12 @@ import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.staggerEnterViews
 import com.katiearose.sobriety.utils.visibleBadges
+import com.katiearose.sobriety.utils.setGentleFloat
 import com.katiearose.sobriety.utils.write
+import com.katiearose.sobriety.views.SlidingSelection
 import kotlinx.datetime.TimeZone
 import java.text.DateFormatSymbols
+import kotlin.math.roundToInt
 
 /**
  * Statistics (Sobriety Neo, both UI variants). Shown by the [com.katiearose.sobriety.activities.Statistics]
@@ -74,6 +81,9 @@ class StatisticsFragment : Fragment(), SectionPage {
         private const val PREF_SELECTED = "statistics_selected_tracker"
         /** Saved toggle state so "Attempt lengths" stays selected across rotations. */
         private const val STATE_CHART_ATTEMPTS = "state_chart_attempts"
+
+        /** Wait until the badge cards have popped in before celebrating a new one. */
+        private const val BADGE_CELEBRATE_DELAY_MS = 450L
     }
 
     /** The chart chosen with the toggle (survives rebuilding the content). */
@@ -81,6 +91,21 @@ class StatisticsFragment : Fragment(), SectionPage {
 
     /** The tracker shown at the moment (null = "All"); used by the chart toggle. */
     private var current: Addiction? = null
+
+    /** Sliding highlight of the chips "All / entry …" (created with the first chip). */
+    private var chipSelection: SlidingSelection? = null
+
+    /** Sliding highlight of the toggle "Per month | Attempts". */
+    private lateinit var toggleSelection: SlidingSelection
+
+    /** Running count-ups of the tile numbers (cancelling one shows its final value). */
+    private val tileAnimators = mutableListOf<Animator>()
+
+    /**
+     * True until the section was shown once: then tiles, numbers, bars and badges play their
+     * entrance (the content is built earlier, while the section is still off-screen).
+     */
+    private var entrancePending = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = ActivityStatisticsBinding.inflate(inflater, container, false)
@@ -93,6 +118,25 @@ class StatisticsFragment : Fragment(), SectionPage {
             chartChoice = R.id.chart_attempts
         }
         tileViews().forEach { it.applyPressFeedback(PRESS_SCALE_CARD) }
+        toggleSelection = SlidingSelection.forToggle(
+            binding.chartToggle,
+            MaterialColors.getColor(view, com.google.android.material.R.attr.colorSecondaryContainer, 0)
+        )
+        // Not again after a rotation (the user has seen the section already).
+        entrancePending = savedInstanceState == null
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (entrancePending && Trackers.addictions.isNotEmpty()) {
+            entrancePending = false
+            show(current, animateTiles = true)
+            celebrateNewBadges(current, delayMs = BADGE_CELEBRATE_DELAY_MS)
+        } else {
+            // Badges earned since the section was last visible get their short celebration.
+            celebrateNewBadges(current, delayMs = 0L)
+        }
+        binding.noData.setGentleFloat(true)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -126,6 +170,7 @@ class StatisticsFragment : Fragment(), SectionPage {
 
     override fun onPause() {
         cancelRunningAnimations()
+        binding.noData.setGentleFloat(false)
         super.onPause()
     }
 
@@ -142,7 +187,17 @@ class StatisticsFragment : Fragment(), SectionPage {
             it.cancelPressFeedback()
             it.cancelEnter()
         }
+        cancelTileCountUps()
+        chipSelection?.cancel()
+        if (::toggleSelection.isInitialized) toggleSelection.cancel()
         cancelBadgeGridAnimations(binding.badgesGrid)
+    }
+
+    /** Stops the tile count-ups; each tile jumps to its final value. */
+    private fun cancelTileCountUps() {
+        val running = tileAnimators.toList()
+        tileAnimators.clear()
+        running.forEach { it.cancel() }
     }
 
     /** Without any tracker there is nothing to select: only a hint, no tiles and no chart. */
@@ -158,6 +213,7 @@ class StatisticsFragment : Fragment(), SectionPage {
         binding.chartCard.visibility = View.GONE
         binding.noData.visibility = View.VISIBLE
         binding.noData.setText(text)
+        binding.noData.setGentleFloat(isResumed)
     }
 
     /**
@@ -174,18 +230,24 @@ class StatisticsFragment : Fragment(), SectionPage {
             val chip: Chip = ItemStatisticsChipBinding.inflate(layoutInflater, binding.trackerChips, false).root
             chip.id = View.generateViewId()
             chip.text = addiction?.name ?: getString(R.string.statistics_all)
+            // The selection highlight slides between the chips (colors taken from the first chip).
+            if (chipSelection == null) chipSelection = SlidingSelection.forChips(binding.trackerChips, chip)
+            SlidingSelection.prepareChip(chip)
             binding.trackerChips.addView(chip)
             chip.id
         }
 
         val selectedIndex = choices.indexOfFirst { it?.name == remembered }.coerceAtLeast(0)
         binding.trackerChips.check(chipIds[selectedIndex])
+        chipSelection?.select(binding.trackerChips.findViewById(chipIds[selectedIndex]), animate = false)
         // Keep the chart the user chose (per month / attempts) when the content is rebuilt.
         binding.chartToggle.clearOnButtonCheckedListeners()
         binding.chartToggle.check(chartChoice)
-        binding.chartToggle.addOnButtonCheckedListener { _, _, isChecked ->
+        toggleSelection.select(binding.chartToggle.findViewById(chartChoice), animate = false)
+        binding.chartToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
             // Called for the button that is unchecked as well; react only once, to the new one.
             if (isChecked) {
+                toggleSelection.select(binding.chartToggle.findViewById(checkedId), animate = true)
                 chartChoice = binding.chartToggle.checkedButtonId
                 showChart(current, System.currentTimeMillis(), animate = true)
             }
@@ -203,10 +265,12 @@ class StatisticsFragment : Fragment(), SectionPage {
             if (index < 0) return@setOnCheckedStateChangeListener
             val selected = choices[index]
             if (selected === current) return@setOnCheckedStateChangeListener
+            chipSelection?.select(binding.trackerChips.findViewById(chipIds[index]), animate = true)
             requireContext().getSharedPref().edit {
                 if (selected == null) remove(PREF_SELECTED) else putString(PREF_SELECTED, selected.name)
             }
             show(selected, animateTiles = true)
+            celebrateNewBadges(selected, delayMs = BADGE_CELEBRATE_DELAY_MS)
         }
     }
 
@@ -214,8 +278,10 @@ class StatisticsFragment : Fragment(), SectionPage {
     private fun show(addiction: Addiction?, animateTiles: Boolean = false) {
         current = addiction
         tileViews().forEach { it.cancelEnter() }
+        cancelTileCountUps()
         val now = System.currentTimeMillis()
-        if (addiction == null) showAllTiles(now) else showTrackerTiles(addiction, now)
+        // The numbers count up when the user picks another entry (and on the first visit).
+        if (addiction == null) showAllTiles(now, animateTiles) else showTrackerTiles(addiction, now, animateTiles)
         // The bars grow in when the user picks another entry, not when the content is only refreshed.
         showChart(addiction, now, animate = animateTiles)
         // Progress section with statistics turned off (only the badges are on): no tiles, no chart.
@@ -223,17 +289,18 @@ class StatisticsFragment : Fragment(), SectionPage {
             binding.tiles.visibility = View.GONE
             binding.chartCard.visibility = View.GONE
             binding.noData.visibility = View.GONE
+            binding.noData.setGentleFloat(false)
         } else if (animateTiles) {
             staggerEnterViews(tileViews(), slideOffsetDp = 16f)
         }
-        showBadges(addiction, now)
+        showBadges(addiction, now, animateTiles)
     }
 
     /**
      * Progress section only: the badges of the selected entry, or for "All" a hint to choose one.
      * Hidden on the statistics screen and when badges are turned off (Settings → Features).
      */
-    private fun showBadges(addiction: Addiction?, now: Long) {
+    private fun showBadges(addiction: Addiction?, now: Long, animate: Boolean) {
         val show = arguments?.getBoolean(ARG_SHOW_BADGES) == true && requireContext().isFeatureOn(Feature.BADGES)
         binding.badgesSection.visibility = if (show) View.VISIBLE else View.GONE
         if (!show) {
@@ -248,26 +315,41 @@ class StatisticsFragment : Fragment(), SectionPage {
         }
         val states = requireContext().visibleBadges(addiction.badges(now, TimeZone.currentSystemDefault()))
         binding.badgesTitle.text = getString(R.string.badges_count, states.count { it.earned }, states.size)
-        requireContext().fillBadgeGrid(binding.badgesGrid, states, requireContext().badgeColumns())
+        requireContext().fillBadgeGrid(binding.badgesGrid, states, requireContext().badgeColumns(), animate)
     }
 
-    private fun showAllTiles(now: Long) {
+    /**
+     * A short pop and glow on badges of [addiction] that were earned since they were last shown.
+     * Called only while the section is visible (the user must see it to count as "shown").
+     */
+    private fun celebrateNewBadges(addiction: Addiction?, delayMs: Long) {
+        if (addiction == null || binding.badgesSection.visibility != View.VISIBLE) return
+        val states = requireContext().visibleBadges(addiction.badges(System.currentTimeMillis(), TimeZone.currentSystemDefault()))
+        requireContext().celebrateNewBadges(binding.badgesGrid, addiction.name, states, delayMs)
+    }
+
+    private fun showAllTiles(now: Long, animate: Boolean) {
         val all = Trackers.addictions.map { it.statistics(now) }
-        setTile(binding.tile1, Trackers.addictions.size.toString(), R.string.statistics_entries)
-        setDurationTile(binding.tile2, all.sumOf { it.totalSober }, now, R.string.statistics_clean_total)
-        setTile(binding.tile3, all.sumOf { it.relapseCount }.toString(), R.string.statistics_relapses_total)
-        setTile(binding.tile4, all.sumOf { it.relapsesLast30Days }.toString(), R.string.statistics_relapses_30_days)
+        setCountTile(binding.tile1, Trackers.addictions.size, R.string.statistics_entries, animate)
+        setDurationTile(binding.tile2, all.sumOf { it.totalSober }, now, R.string.statistics_clean_total, animate)
+        setCountTile(binding.tile3, all.sumOf { it.relapseCount }, R.string.statistics_relapses_total, animate)
+        setCountTile(binding.tile4, all.sumOf { it.relapsesLast30Days }, R.string.statistics_relapses_30_days, animate)
     }
 
-    private fun showTrackerTiles(addiction: Addiction, now: Long) {
+    private fun showTrackerTiles(addiction: Addiction, now: Long, animate: Boolean) {
         val st = addiction.statistics(now)
+        // Only a running streak counts up; "Stopped" / "Not started" is a word, not a number.
+        val streakCountUp: ((Float) -> String)? = if (addiction.status == Addiction.Status.Ongoing) {
+            { f -> requireContext().compactDurationText((st.currentStreak * f).toLong(), now) }
+        } else null
         setTile(
             binding.tile1, currentStreakText(addiction, st, now), R.string.statistics_current_streak,
-            spoken = currentStreakText(addiction, st, now, spoken = true)
+            spoken = currentStreakText(addiction, st, now, spoken = true),
+            countUp = streakCountUp.takeIf { animate }
         )
-        setDurationTile(binding.tile2, st.longestStreak, now, R.string.statistics_longest_streak)
-        setTile(binding.tile3, st.relapsesLast30Days.toString(), R.string.statistics_relapses_30_days)
-        setDurationTile(binding.tile4, st.totalSober, now, R.string.statistics_clean_total)
+        setDurationTile(binding.tile2, st.longestStreak, now, R.string.statistics_longest_streak, animate)
+        setCountTile(binding.tile3, st.relapsesLast30Days, R.string.statistics_relapses_30_days, animate)
+        setDurationTile(binding.tile4, st.totalSober, now, R.string.statistics_clean_total, animate)
     }
 
     /**
@@ -284,6 +366,7 @@ class StatisticsFragment : Fragment(), SectionPage {
             return
         }
         binding.noData.visibility = View.GONE
+        binding.noData.setGentleFloat(false)
         binding.chartCard.visibility = View.VISIBLE
         // "All" has only the monthly chart: a plain title instead of the toggle.
         binding.chartToggle.visibility = if (addiction == null) View.GONE else View.VISIBLE
@@ -337,16 +420,36 @@ class StatisticsFragment : Fragment(), SectionPage {
      * @param spoken what screen readers say for [value]; defaults to the value itself. Durations
      *   pass the full words (see [setDurationTile]).
      */
-    private fun setTile(tile: ItemStatisticsTileBinding, value: String, label: Int, spoken: String = value) {
-        tile.tileValue.text = value
+    private fun setTile(
+        tile: ItemStatisticsTileBinding, value: String, label: Int, spoken: String = value,
+        countUp: ((Float) -> String)? = null
+    ) {
         tile.tileLabel.setText(label)
         // Read as one item by screen readers: "Current streak: 3 months 2 weeks".
         tile.root.contentDescription = "${getString(label)}: $spoken"
+        // countUp turns a fraction (0..1) into the text shown on the way to the final value.
+        if (countUp == null) {
+            tile.tileValue.text = value
+            return
+        }
+        requireContext().animateCountUp { f -> tile.tileValue.text = if (f >= 1f) value else countUp(f) }
+            ?.let { tileAnimators += it }
     }
 
-    /** A tile with a duration: short text on screen ("3 mo 2 w"), full words for screen readers. */
-    private fun setDurationTile(tile: ItemStatisticsTileBinding, millis: Long, now: Long, label: Int) {
+    /** A tile with a whole number, e.g. the number of relapses; [animate] counts it up from 0. */
+    private fun setCountTile(tile: ItemStatisticsTileBinding, count: Int, label: Int, animate: Boolean) {
+        setTile(tile, count.toString(), label, countUp = if (animate) { f -> (count * f).roundToInt().toString() } else null)
+    }
+
+    /**
+     * A tile with a duration: short text on screen ("3 mo 2 w"), full words for screen readers.
+     * [animate] lets the duration run up from 0 like a fast clock.
+     */
+    private fun setDurationTile(tile: ItemStatisticsTileBinding, millis: Long, now: Long, label: Int, animate: Boolean) {
         val context = requireContext()
-        setTile(tile, context.compactDurationText(millis, now), label, context.spokenDurationText(millis, now))
+        setTile(
+            tile, context.compactDurationText(millis, now), label, context.spokenDurationText(millis, now),
+            countUp = if (animate) { f -> context.compactDurationText((millis * f).toLong(), now) } else null
+        )
     }
 }

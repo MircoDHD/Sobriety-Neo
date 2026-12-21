@@ -1,11 +1,14 @@
 package com.katiearose.sobriety.fragments
 
 import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.OneShotPreDrawListener
 import androidx.core.view.ViewCompat
@@ -27,6 +30,8 @@ import com.katiearose.sobriety.shared.deleteCraving
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
+import com.katiearose.sobriety.utils.animationSpeedFactor
+import com.katiearose.sobriety.utils.animationsEnabled
 import com.katiearose.sobriety.utils.applyElasticOverscroll
 import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.bindEntrySelector
@@ -38,6 +43,7 @@ import com.katiearose.sobriety.utils.resetAnimationsOnChildDetach
 import com.katiearose.sobriety.utils.resetElasticOverscroll
 import com.katiearose.sobriety.utils.runStaggeredEnter
 import com.katiearose.sobriety.utils.selectedEntry
+import com.katiearose.sobriety.utils.setGentleFloat
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
 import com.katiearose.sobriety.utils.write
@@ -59,6 +65,10 @@ class CravingsFragment : Fragment(), SectionPage {
         const val ARG_POSITION = "position"
         private const val PREF_SELECTED = "cravings_selected_entry"
 
+        /** A just logged craving glides down from this far above its place (speed "medium"). */
+        private const val SLIDE_IN_DP = 28f
+        private const val SLIDE_IN_MS = 320L
+
         fun newInstance(position: Int = -1) = CravingsFragment().apply {
             arguments = Bundle().apply { putInt(ARG_POSITION, position) }
         }
@@ -75,6 +85,8 @@ class CravingsFragment : Fragment(), SectionPage {
     private var pendingEnter: OneShotPreDrawListener? = null
     private var pendingHighlight: OneShotPreDrawListener? = null
     private var highlightAnimator: Animator? = null
+    /** Slides a just logged craving into the top of the list. */
+    private var slideInAnimator: Animator? = null
     private var detachListener: RecyclerView.OnChildAttachStateChangeListener? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -112,6 +124,7 @@ class CravingsFragment : Fragment(), SectionPage {
             animateFirstShow = false
             update(animateList = true)
         }
+        binding.cravingEmpty.setGentleFloat(true)
     }
 
     override fun refreshContent() {
@@ -128,6 +141,7 @@ class CravingsFragment : Fragment(), SectionPage {
 
     override fun onPause() {
         cancelRunningAnimations()
+        binding.cravingEmpty.setGentleFloat(false)
         super.onPause()
     }
 
@@ -143,6 +157,8 @@ class CravingsFragment : Fragment(), SectionPage {
     private fun cancelRunningAnimations() {
         highlightAnimator?.cancel()
         highlightAnimator = null
+        slideInAnimator?.cancel()
+        slideInAnimator = null
         pendingHighlight?.removeListener()
         pendingHighlight = null
         binding.cravingList.cancelStaggeredEnter(pendingEnter)
@@ -170,10 +186,20 @@ class CravingsFragment : Fragment(), SectionPage {
     private fun update(animateList: Boolean = false, highlightTop: Boolean = false) {
         cancelRunningAnimations()
         val entry = addiction
+        val previousCount = adapter.items.size
         adapter.items = entry?.cravings?.asReversed()?.toList().orEmpty()
-        adapter.notifyDataSetChanged()
+        val oneAdded = highlightTop && previousCount > 0 && adapter.items.size == previousCount + 1
+        if (oneAdded && requireContext().animationsEnabled()) {
+            // A craving was just logged: the rows below move down smoothly to make room (the
+            // list's item animator), the summary card at position 0 is updated.
+            adapter.notifyItemChanged(0)
+            adapter.notifyItemInserted(1)
+        } else {
+            adapter.notifyDataSetChanged()
+        }
         binding.cravingEmpty.setText(if (entry == null) R.string.help_no_entries else R.string.craving_empty)
         binding.cravingEmpty.visibility = if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
+        binding.cravingEmpty.setGentleFloat(isResumed)
         if (animateList && adapter.items.isNotEmpty()) {
             pendingEnter = binding.cravingList.runStaggeredEnter()
         } else if (highlightTop && adapter.items.isNotEmpty()) {
@@ -182,8 +208,30 @@ class CravingsFragment : Fragment(), SectionPage {
             pendingHighlight = binding.cravingList.doOnPreDraw {
                 pendingHighlight = null
                 val card = binding.cravingList.findViewHolderForAdapterPosition(1)?.itemView as? MaterialCardView
+                card?.let { slideInAnimator = slideIn(it) }
                 highlightAnimator = card?.highlightBriefly()
             }
+        }
+    }
+
+    /**
+     * The new craving glides down into its place from a little above (the item animator fades it
+     * in at the same time). Uses its own animator for the position, so it does not disturb the
+     * fade. Returns null when animations are off.
+     */
+    private fun slideIn(card: View): Animator? {
+        if (!requireContext().animationsEnabled()) return null
+        val offset = -SLIDE_IN_DP * resources.displayMetrics.density
+        return ObjectAnimator.ofFloat(card, View.TRANSLATION_Y, offset, 0f).apply {
+            duration = (SLIDE_IN_MS * requireContext().animationSpeedFactor()).toLong()
+            interpolator = DecelerateInterpolator(1.5f)
+            addListener(object : AnimatorListenerAdapter() {
+                // Also on cancel: the card never stays shifted.
+                override fun onAnimationEnd(animation: Animator) {
+                    card.translationY = 0f
+                }
+            })
+            start()
         }
     }
 

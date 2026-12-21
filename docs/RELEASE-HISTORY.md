@@ -1,5 +1,7 @@
 # Release history
 
+**English** | [Deutsch](RELEASE-HISTORY.de.md)
+
 What earlier versions of Sobriety Neo brought, in short. The newest version is described in the
 [README](../README.md#whats-new-and-fixed); the full list with technical details is in
 [CHANGELOG-FORK.md](../CHANGELOG-FORK.md).

@@ -1,5 +1,7 @@
 # Sobriety Neo
 
+**English** | [Deutsch](README.de.md)
+
 **A recovery companion for Android: private, offline and free.**
 
 Sobriety Neo tracks how long you have stayed away from anything you want to quit. It shows the time

@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [Deutsch](ARCHITECTURE.de.md)
+
 A short map of the code for people who want to read, fix or extend it.
 All user-visible texts are in English in `app/src/main/res/values/strings.xml`.
 

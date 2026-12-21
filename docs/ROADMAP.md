@@ -1,5 +1,7 @@
 # Roadmap: finished stages
 
+**English** | [Deutsch](ROADMAP.de.md)
+
 The work is done in stages. Each stage is tested on a real device before the next one starts.
 This file keeps the details of the finished stages; what is still to come is in the
 [README](../README.md#roadmap).

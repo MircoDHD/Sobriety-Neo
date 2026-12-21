@@ -1,5 +1,7 @@
 # Translating Sobriety Neo
 
+**English** | [Deutsch](TRANSLATING.de.md)
+
 The app's texts are Android string resources. English (US) is the source; every other language
 has its own folder next to it with files of the same names:
 

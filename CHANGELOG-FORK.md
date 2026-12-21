@@ -1,5 +1,7 @@
 # Changes in this fork
 
+**English** | [Deutsch](CHANGELOG-FORK.de.md)
+
 This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.

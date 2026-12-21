@@ -14,7 +14,7 @@
     <string name="help_wait_left">Залишилося: %s</string>
     <string name="help_wait_done">15 хвилин минуло. Наскільки сильна тяга зараз? За потреби можна запустити таймер знову.</string>
     <string name="help_breathe_title">Дихайте повільно</string>
-    <string name="help_breathe_text">Вдихайте протягом 4 секунд, затримайте дихання на 4 секунди й видихайте протягом 6 секунд. Стежте за колом кілька хвилин.</string>
+    <string name="help_breathe_text">Виберіть ритм і стежте за фігурою. Повільне дихання заспокоює тіло й може послабити тягу.</string>
     <string name="help_breathe_start">Почати вправу</string>
     <string name="help_breathe_stop">Зупинити</string>
     <string name="help_breathe_in">Вдих</string>
@@ -117,4 +117,33 @@
     <string name="help_arrange_cards">Упорядкувати картки</string>
     <string name="help_arrange_hint">Перетягніть картки за маркер у порядку, який вам найбільше допомагає. Зніміть позначку, щоб приховати картку.</string>
     <string name="help_arrange_show">Показувати: %1$s</string>
+    <!-- Help now: breathing rhythms and session (utils/Breathing.kt) -->
+    <string name="help_breathe_in_more">Ще трохи вдиху</string>
+    <string name="help_breathe_pause">Пауза</string>
+    <string name="breath_pattern_calm">Спокійно</string>
+    <string name="breath_pattern_coherent">Рівно</string>
+    <string name="breath_pattern_478">4-7-8</string>
+    <string name="breath_pattern_box">Квадрат</string>
+    <string name="breath_pattern_sigh">Зітхання</string>
+    <string name="breath_desc_in">вдих %1$d с</string>
+    <string name="breath_desc_in_more">ще трохи %1$d с</string>
+    <string name="breath_desc_hold">затримка %1$d с</string>
+    <string name="breath_desc_out">видих %1$d с</string>
+    <string name="breath_desc_pause">пауза %1$d с</string>
+    <string name="help_breathe_meta">Раунд %1$d · залишилося %2$s</string>
+    <string name="help_breathe_done">Чудово. Наскільки сильна тяга зараз?</string>
+    <string name="help_breathe_again">Ще раз</string>
+    <string name="breath_minutes">Тривалість дихальної вправи</string>
+    <string name="breath_minutes_1">1 хвилина</string>
+    <string name="breath_minutes_2">2 хвилини</string>
+    <string name="breath_minutes_3">3 хвилини</string>
+    <string name="breath_minutes_5">5 хвилин</string>
+    <string name="breath_style">Форма дихальної вправи</string>
+    <string name="breath_style_ring">Кільце</string>
+    <string name="breath_style_square">Квадрат</string>
+    <!-- Settings → Help now -->
+    <string name="help_cards_setting">Картки в Допомозі</string>
+    <string name="help_cards_setting_summary">Виберіть, які картки показує Допомога і в якому порядку</string>
+    <string name="help_facts_general_setting">Загальні факти</string>
+    <string name="help_facts_general_setting_summary">У «Варто знати» показувати й факти, що стосуються будь-якої залежності (завжди, поки не вибрано жодної теми)</string>
 </resources>

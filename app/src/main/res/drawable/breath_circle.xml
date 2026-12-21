@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- The circle of the breathing exercise on the "Help now" screen. It grows and shrinks. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="?attr/colorSecondary" />
-</shape>

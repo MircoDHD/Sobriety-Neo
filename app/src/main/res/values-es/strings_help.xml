@@ -16,7 +16,7 @@
     <string name="help_wait_left">Quedan %s</string>
     <string name="help_wait_done">Han pasado los 15 minutos. ¿Con qué intensidad sientes ahora el ansia? Puedes volver a empezar si lo necesitas.</string>
     <string name="help_breathe_title">Respira despacio</string>
-    <string name="help_breathe_text">Inhala durante 4 segundos, mantén el aire 4 y exhala durante 6. Sigue el círculo durante unos minutos.</string>
+    <string name="help_breathe_text">Elige un ritmo y sigue la forma. Respirar despacio calma el cuerpo y puede hacer que el ansia sea más débil.</string>
     <string name="help_breathe_start">Empezar el ejercicio</string>
     <string name="help_breathe_stop">Detener</string>
     <string name="help_breathe_in">Inhala</string>
@@ -119,4 +119,33 @@
     <string name="help_arrange_cards">Ordenar tarjetas</string>
     <string name="help_arrange_hint">Arrastra las tarjetas por el asa al orden que más te ayude. Desmarca una tarjeta para ocultarla.</string>
     <string name="help_arrange_show">Mostrar %1$s</string>
+    <!-- Help now: breathing rhythms and session (utils/Breathing.kt) -->
+    <string name="help_breathe_in_more">Un poco más</string>
+    <string name="help_breathe_pause">Pausa</string>
+    <string name="breath_pattern_calm">Calma</string>
+    <string name="breath_pattern_coherent">Uniforme</string>
+    <string name="breath_pattern_478">4-7-8</string>
+    <string name="breath_pattern_box">Caja</string>
+    <string name="breath_pattern_sigh">Suspiro</string>
+    <string name="breath_desc_in">inhala %1$d s</string>
+    <string name="breath_desc_in_more">un poco más %1$d s</string>
+    <string name="breath_desc_hold">mantén %1$d s</string>
+    <string name="breath_desc_out">exhala %1$d s</string>
+    <string name="breath_desc_pause">pausa %1$d s</string>
+    <string name="help_breathe_meta">Ronda %1$d · quedan %2$s</string>
+    <string name="help_breathe_done">Bien hecho. ¿Qué tan fuerte es el ansia ahora?</string>
+    <string name="help_breathe_again">Empezar de nuevo</string>
+    <string name="breath_minutes">Duración del ejercicio de respiración</string>
+    <string name="breath_minutes_1">1 minuto</string>
+    <string name="breath_minutes_2">2 minutos</string>
+    <string name="breath_minutes_3">3 minutos</string>
+    <string name="breath_minutes_5">5 minutos</string>
+    <string name="breath_style">Forma del ejercicio de respiración</string>
+    <string name="breath_style_ring">Anillo</string>
+    <string name="breath_style_square">Cuadrado</string>
+    <!-- Settings → Help now -->
+    <string name="help_cards_setting">Tarjetas de Ayuda</string>
+    <string name="help_cards_setting_summary">Elige qué tarjetas muestra Ayuda y en qué orden</string>
+    <string name="help_facts_general_setting">Datos generales</string>
+    <string name="help_facts_general_setting_summary">En \"Bueno saberlo\", mostrar también datos que sirven para cualquier adicción (siempre, mientras no elijas ningún tema)</string>
 </resources>

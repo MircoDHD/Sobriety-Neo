@@ -15,6 +15,13 @@ Newest entries first.
   cocaine, opioids, gambling, pornography, video games, social media, sugar, caffeine); general
   facts are always included. Every fact names its source (WHO, NHS, NIDA, studies in PubMed, …).
   The facts were researched and each source was checked; the wording stays careful.
+- **New breathing exercise:** five common rhythms to choose (Calm 4-4-6, Even 5-5, 4-7-8, Box
+  4-4-4-4, Sigh), a ring with the seconds of each phase or a square with a dot travelling around
+  it (Settings), colors that change with each phase (in, hold, out, pause), a session of 1, 2, 3 or
+  5 minutes (Settings, 1 minute by default) that ends after breathing out with a short question
+  about the craving. The screen stays on while it runs.
+- **Help now settings:** choose which cards Help now shows (and their order) in the settings too,
+  and a switch for the general facts in "Good to know".
 - **Arrange the Help now cards:** "Arrange cards" at the end of the screen lets you drag the cards
   into your own order and hide the ones you do not need. New default order: facts, your reasons,
   "This will pass", then the timer, breathing, ideas and "Write it down".

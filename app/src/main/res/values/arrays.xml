@@ -108,6 +108,27 @@
         <item>60</item>
         <item>300</item>
     </string-array>
+    <!-- Settings → Help now: length and shape of the breathing exercise (utils/Breathing.kt). -->
+    <string-array name="breath_minutes_entries">
+        <item>@string/breath_minutes_1</item>
+        <item>@string/breath_minutes_2</item>
+        <item>@string/breath_minutes_3</item>
+        <item>@string/breath_minutes_5</item>
+    </string-array>
+    <string-array name="breath_minutes_values" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="breath_style_entries">
+        <item>@string/breath_style_ring</item>
+        <item>@string/breath_style_square</item>
+    </string-array>
+    <string-array name="breath_style_values" translatable="false">
+        <item>ring</item>
+        <item>square</item>
+    </string-array>
     <!-- Settings → Appearance → Animation speed (see Context.animationSpeedFactor). -->
     <string-array name="animation_speed_entries">
         <item>@string/animation_speed_short</item>

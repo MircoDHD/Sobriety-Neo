@@ -55,6 +55,9 @@ enum class FactTopic(
     }
 }
 
+/** Setting: also show the general facts (on by default). */
+private const val PREF_FACTS_GENERAL = "help_facts_general"
+
 /** Setting with the keys of the picked topics ([FactTopic.key]). */
 private const val PREF_FACT_TOPICS = "help_fact_topics"
 
@@ -74,6 +77,10 @@ fun Context.helpFactPool(): List<HelpFact> {
         // Both arrays have the same length; a translation that is shorter must not crash the app.
         return texts.indices.map { HelpFact(texts[it], names.getOrElse(it) { "" }, topic) }
     }
-    val general = load(R.array.help_facts_general, R.array.help_facts_general_sources, null)
-    return general + chosenFactTopics().sortedBy { it.ordinal }.flatMap { load(it.facts, it.sources, it) }
+    val topics = chosenFactTopics().sortedBy { it.ordinal }.flatMap { load(it.facts, it.sources, it) }
+    // General facts can be turned off in the settings; while no topic is picked they are
+    // always shown, so the card is never empty.
+    val withGeneral = topics.isEmpty() || getSharedPref().getBoolean(PREF_FACTS_GENERAL, true)
+    val general = if (withGeneral) load(R.array.help_facts_general, R.array.help_facts_general_sources, null) else emptyList()
+    return general + topics
 }

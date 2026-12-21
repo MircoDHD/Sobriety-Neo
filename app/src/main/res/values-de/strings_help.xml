@@ -15,7 +15,7 @@
     <string name="help_wait_left">Noch %s</string>
     <string name="help_wait_done">15 Minuten geschafft. Wie stark ist das Verlangen jetzt? Wenn du möchtest, kannst du noch einmal starten.</string>
     <string name="help_breathe_title">Langsam atmen</string>
-    <string name="help_breathe_text">Atme 4 Sekunden lang ein, halte die Luft 4 Sekunden an und atme 6 Sekunden lang aus. Folge ein paar Minuten lang dem Kreis.</string>
+    <string name="help_breathe_text">Wähle einen Rhythmus und folge der Form. Langsames Atmen beruhigt den Körper und kann das Verlangen schwächer machen.</string>
     <string name="help_breathe_start">Atemübung starten</string>
     <string name="help_breathe_stop">Beenden</string>
     <string name="help_breathe_in">Einatmen</string>
@@ -118,4 +118,33 @@
     <string name="help_arrange_cards">Karten anordnen</string>
     <string name="help_arrange_hint">Zieh die Karten am Griff in die Reihenfolge, die dir am meisten hilft. Entferne den Haken, um eine Karte auszublenden.</string>
     <string name="help_arrange_show">%1$s anzeigen</string>
+    <!-- Help now: breathing rhythms and session (utils/Breathing.kt) -->
+    <string name="help_breathe_in_more">Noch etwas ein</string>
+    <string name="help_breathe_pause">Pause</string>
+    <string name="breath_pattern_calm">Ruhig</string>
+    <string name="breath_pattern_coherent">Gleichmäßig</string>
+    <string name="breath_pattern_478">4-7-8</string>
+    <string name="breath_pattern_box">Box</string>
+    <string name="breath_pattern_sigh">Seufzer</string>
+    <string name="breath_desc_in">ein %1$d s</string>
+    <string name="breath_desc_in_more">noch etwas ein %1$d s</string>
+    <string name="breath_desc_hold">halten %1$d s</string>
+    <string name="breath_desc_out">aus %1$d s</string>
+    <string name="breath_desc_pause">Pause %1$d s</string>
+    <string name="help_breathe_meta">Runde %1$d · noch %2$s</string>
+    <string name="help_breathe_done">Gut gemacht. Wie stark ist das Verlangen jetzt?</string>
+    <string name="help_breathe_again">Noch einmal</string>
+    <string name="breath_minutes">Dauer der Atemübung</string>
+    <string name="breath_minutes_1">1 Minute</string>
+    <string name="breath_minutes_2">2 Minuten</string>
+    <string name="breath_minutes_3">3 Minuten</string>
+    <string name="breath_minutes_5">5 Minuten</string>
+    <string name="breath_style">Form der Atemübung</string>
+    <string name="breath_style_ring">Ring</string>
+    <string name="breath_style_square">Quadrat</string>
+    <!-- Settings → Help now -->
+    <string name="help_cards_setting">Karten in Hilfe</string>
+    <string name="help_cards_setting_summary">Wähle, welche Karten Hilfe zeigt und in welcher Reihenfolge</string>
+    <string name="help_facts_general_setting">Allgemeine Fakten</string>
+    <string name="help_facts_general_setting_summary">In „Gut zu wissen“ auch Fakten zeigen, die zu jeder Sucht passen (immer, solange kein Thema gewählt ist)</string>
 </resources>

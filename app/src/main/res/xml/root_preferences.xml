@@ -261,7 +261,7 @@
 
         </PreferenceCategory>
 
-        <!-- Sobriety Neo: Help now breathing haptics (utils/Haptics.kt), on by default. -->
+        <!-- Sobriety Neo: Help now (breathing haptics in utils/Haptics.kt, exercise in utils/Breathing.kt). -->
         <PreferenceCategory app:title="@string/help_now"
             app:iconSpaceReserved="false">
 
@@ -271,6 +271,41 @@
                 app:key="breath_vibration"
                 app:summary="@string/breath_vibration_summary"
                 app:title="@string/breath_vibration" />
+
+            <!-- Which cards Help now shows, and in which order (utils/HelpCards.kt). -->
+            <Preference
+                app:key="help_cards"
+                app:persistent="false"
+                app:title="@string/help_cards_setting"
+                app:summary="@string/help_cards_setting_summary"
+                app:iconSpaceReserved="false" />
+
+            <!-- "Good to know": also the facts that fit any addiction (utils/HelpFacts.kt). -->
+            <SwitchPreferenceCompat
+                app:key="help_facts_general"
+                app:defaultValue="true"
+                app:title="@string/help_facts_general_setting"
+                app:summary="@string/help_facts_general_setting_summary"
+                app:iconSpaceReserved="false" />
+
+            <!-- Length and shape of the breathing exercise (utils/Breathing.kt). -->
+            <ListPreference
+                app:key="breath_minutes"
+                app:title="@string/breath_minutes"
+                app:entries="@array/breath_minutes_entries"
+                app:entryValues="@array/breath_minutes_values"
+                app:defaultValue="1"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+
+            <ListPreference
+                app:key="breath_style"
+                app:title="@string/breath_style"
+                app:entries="@array/breath_style_entries"
+                app:entryValues="@array/breath_style_values"
+                app:defaultValue="ring"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
 
         </PreferenceCategory>
     </PreferenceScreen>

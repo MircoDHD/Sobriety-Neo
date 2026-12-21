@@ -416,7 +416,11 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Standard-Meilensteine:</b> Neue Einträge erhalten automatisch eine Reihe von Meilensteinen (1 Tag, 1 Woche, 1, 3 und 6 Monate, 1, 2 und 5 Jahre). Standardmäßig an; du kannst sie jederzeit aus einem Eintrag entfernen.<br>
 <b>Standard-Meilensteine bearbeiten:</b> Meilensteine aus der Reihe entfernen, eigene hinzufügen oder auf die Standardreihe zurücksetzen.<br>
 <b>Zu vorhandenen Einträgen hinzufügen:</b> fügt die Reihe allen Einträgen hinzu, die du schon hast.<br><br><b><u>Soforthilfe</u></b><br>
-<b>Vibration beim Atmen:</b> ergänzt die Atemübung der Soforthilfe um eine sanfte Vibration, die beim Einatmen anschwillt und beim Ausatmen abklingt; während du die Luft anhältst, ruht sie. Funktioniert nur auf Geräten, die eine fein abgestufte Vibration (Amplitude oder Hüllkurve) unterstützen, und berücksichtigt die Einstellung für haptisches Feedback deines Smartphones. Standardmäßig an.<br><br>
+<b>Vibration beim Atmen:</b> ergänzt die Atemübung der Soforthilfe um eine sanfte Vibration, die beim Einatmen anschwillt und beim Ausatmen abklingt; während du die Luft anhältst, ruht sie. Funktioniert nur auf Geräten, die eine fein abgestufte Vibration (Amplitude oder Hüllkurve) unterstützen, und berücksichtigt die Einstellung für haptisches Feedback deines Smartphones. Standardmäßig an.<br>
+<b>Karten in Hilfe:</b> Wähle, welche Karten Hilfe zeigt (zum Beispiel ohne Atemübung) und in welcher Reihenfolge. Das Gleiche wie „Karten anordnen“ am Ende von Hilfe.<br>
+<b>Allgemeine Fakten:</b> „Gut zu wissen“ zeigt auch Fakten, die zu jeder Sucht passen. Schalte es aus, um nur die Fakten deiner Themen zu sehen. Standardmäßig an.<br>
+<b>Dauer der Atemübung:</b> 1 (Standard), 2, 3 oder 5 Minuten. Die Übung endet immer nach dem Ausatmen.<br>
+<b>Form der Atemübung:</b> ein Ring, der sich füllt, mit den Sekunden in der Mitte, oder ein Quadrat, um das ein Punkt wandert (bei der Box-Atmung ist jede Seite eine Phase). Die Farbe wechselt mit jeder Phase: einatmen, halten, ausatmen, Pause.<br><br>
 
 <b><u>App-Sperre</u></b><br>
 <b>App mit PIN sperren:</b> Die App fragt beim Öffnen nach deiner PIN (4 bis 8 Ziffern). Die PIN selbst wird nie gespeichert, nur ein geschützter digitaler Fingerabdruck davon (ein gesalzener Hash). Nach 5 falschen Eingaben musst du warten, nach jedem weiteren Fehler länger. Solange die Sperre aktiv ist, wird die App in der Liste der zuletzt verwendeten Apps ausgeblendet und Screenshots von ihr werden blockiert. Standardmäßig aus.<br>

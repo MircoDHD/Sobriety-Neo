@@ -149,7 +149,9 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
 - Hilfe: `utils/HelpFacts.kt` (Themen, gewählte Themen, Fakten-Pool; Fakten und Quellennamen in
   `res/values*/strings_help_facts.xml`, Recherche-Notizen außerhalb des Repositorys) und
   `utils/HelpCards.kt` (Reihenfolge und ausgeblendete Karten, Dialog „Karten anordnen“ mit
-  Ziehgriffen).
+  Ziehgriffen). Atmen: `utils/Breathing.kt` (Rhythmen, Zeitmodell `stateAt`, Einstellungen) und
+  `views/BreathingView.kt` (Ring oder Quadrat, Phasenfarben); das Fragment treibt sie mit einer
+  `Choreographer`-Bildschleife an, solange die Übung läuft.
 - `views/SlidingSelection.kt` lässt die Auswahl einer Chip-Reihe oder einer
   `MaterialButtonToggleGroup` gleiten: Die Einträge werden durchsichtig, und die Reihe zeichnet
   deren Formen und die wandernde Markierung als ihren Hintergrund (Statistik-Chips: Stil

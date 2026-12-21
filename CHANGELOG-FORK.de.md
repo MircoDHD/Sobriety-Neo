@@ -16,6 +16,13 @@ Neueste Einträge zuerst.
   Zucker, Koffein); allgemeine Fakten sind immer dabei. Jeder Fakt nennt seine Quelle (WHO, NHS,
   NIDA, Studien aus PubMed, …). Die Fakten wurden recherchiert und jede Quelle geprüft; die
   Formulierungen bleiben vorsichtig.
+- **Neue Atemübung:** fünf verbreitete Rhythmen zur Wahl (Ruhig 4-4-6, Gleichmäßig 5-5, 4-7-8,
+  Box 4-4-4-4, Seufzer), ein Ring mit den Sekunden jeder Phase oder ein Quadrat, um das ein Punkt
+  wandert (Einstellungen), Farben, die mit jeder Phase wechseln (ein, halten, aus, Pause), eine
+  Sitzung von 1, 2, 3 oder 5 Minuten (Einstellungen, Standard 1 Minute), die nach dem Ausatmen mit
+  einer kurzen Frage zum Verlangen endet. Der Bildschirm bleibt dabei an.
+- **Einstellungen für Hilfe:** Auch in den Einstellungen lässt sich wählen, welche Karten Hilfe
+  zeigt (und in welcher Reihenfolge), und ein Schalter für die allgemeinen Fakten in „Gut zu wissen“.
 - **Karten in Hilfe anordnen:** Mit „Karten anordnen“ am Ende des Bildschirms ziehst du die Karten
   in deine eigene Reihenfolge und blendest aus, was du nicht brauchst. Neue Standard-Reihenfolge:
   Fakten, deine Gründe, „Das geht vorbei“, dann Timer, Atmen, Ideen und „Aufschreiben“.

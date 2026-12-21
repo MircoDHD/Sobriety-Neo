@@ -15,7 +15,7 @@
     <string name="help_wait_left">Pozostało: %s</string>
     <string name="help_wait_done">Minęło 15 minut. Jak silny jest teraz głód? W razie potrzeby możesz zacząć od nowa.</string>
     <string name="help_breathe_title">Oddychaj powoli</string>
-    <string name="help_breathe_text">Wdech przez 4 sekundy, wstrzymanie oddechu na 4, wydech przez 6. Przez kilka minut podążaj za kołem.</string>
+    <string name="help_breathe_text">Wybierz rytm i podążaj za kształtem. Powolne oddychanie uspokaja ciało i może osłabić głód.</string>
     <string name="help_breathe_start">Rozpocznij ćwiczenie</string>
     <string name="help_breathe_stop">Zatrzymaj</string>
     <string name="help_breathe_in">Wdech</string>
@@ -118,4 +118,33 @@
     <string name="help_arrange_cards">Ułóż karty</string>
     <string name="help_arrange_hint">Przeciągnij karty za uchwyt w kolejności, która najbardziej ci pomaga. Odznacz kartę, aby ją ukryć.</string>
     <string name="help_arrange_show">Pokaż: %1$s</string>
+    <!-- Help now: breathing rhythms and session (utils/Breathing.kt) -->
+    <string name="help_breathe_in_more">Jeszcze trochę wdechu</string>
+    <string name="help_breathe_pause">Pauza</string>
+    <string name="breath_pattern_calm">Spokojny</string>
+    <string name="breath_pattern_coherent">Równy</string>
+    <string name="breath_pattern_478">4-7-8</string>
+    <string name="breath_pattern_box">Kwadrat</string>
+    <string name="breath_pattern_sigh">Westchnienie</string>
+    <string name="breath_desc_in">wdech %1$d s</string>
+    <string name="breath_desc_in_more">jeszcze trochę %1$d s</string>
+    <string name="breath_desc_hold">zatrzymaj %1$d s</string>
+    <string name="breath_desc_out">wydech %1$d s</string>
+    <string name="breath_desc_pause">pauza %1$d s</string>
+    <string name="help_breathe_meta">Runda %1$d · zostało %2$s</string>
+    <string name="help_breathe_done">Dobra robota. Jak silny jest teraz głód?</string>
+    <string name="help_breathe_again">Jeszcze raz</string>
+    <string name="breath_minutes">Długość ćwiczenia oddechowego</string>
+    <string name="breath_minutes_1">1 minuta</string>
+    <string name="breath_minutes_2">2 minuty</string>
+    <string name="breath_minutes_3">3 minuty</string>
+    <string name="breath_minutes_5">5 minut</string>
+    <string name="breath_style">Kształt ćwiczenia oddechowego</string>
+    <string name="breath_style_ring">Pierścień</string>
+    <string name="breath_style_square">Kwadrat</string>
+    <!-- Settings → Help now -->
+    <string name="help_cards_setting">Karty w Pomocy</string>
+    <string name="help_cards_setting_summary">Wybierz, które karty pokazuje Pomoc i w jakiej kolejności</string>
+    <string name="help_facts_general_setting">Ogólne fakty</string>
+    <string name="help_facts_general_setting_summary">W „Dobrze wiedzieć” pokazuj też fakty pasujące do każdego uzależnienia (zawsze, dopóki nie wybrano tematu)</string>
 </resources>

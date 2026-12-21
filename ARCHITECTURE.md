@@ -133,6 +133,9 @@ killed the process.
 - Help now: `utils/HelpFacts.kt` (topics, picked topics, fact pool; facts and source names in
   `res/values*/strings_help_facts.xml`, research notes outside the repository) and
   `utils/HelpCards.kt` (order and hidden cards, "Arrange cards" dialog with drag handles).
+  Breathing: `utils/Breathing.kt` (rhythms, timing model `stateAt`, settings) and
+  `views/BreathingView.kt` (ring or square, phase colors); the fragment drives it with a
+  `Choreographer` frame loop while the exercise runs.
 - `views/SlidingSelection.kt` lets the selection of a chip row or a `MaterialButtonToggleGroup` slide:
   the items become transparent and the row draws their shapes and the moving highlight as its
   background (statistics chips: style `Widget.Sobriety.StatisticsChip` without the surface layer).

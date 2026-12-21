@@ -15,7 +15,7 @@
     <string name="help_wait_left">%s left</string>
     <string name="help_wait_done">15 minutes done. How strong is the craving now? You can start again if you need to.</string>
     <string name="help_breathe_title">Breathe slowly</string>
-    <string name="help_breathe_text">Breathe in for 4 seconds, hold for 4, breathe out for 6. Follow the circle for a few minutes.</string>
+    <string name="help_breathe_text">Pick a rhythm and follow the shape. Slow breathing calms your body and can make a craving weaker.</string>
     <string name="help_breathe_start">Start breathing</string>
     <string name="help_breathe_stop">Stop</string>
     <string name="help_breathe_in">Breathe in</string>
@@ -118,4 +118,33 @@
     <string name="help_arrange_cards">Arrange cards</string>
     <string name="help_arrange_hint">Drag the cards by their handle into the order that helps you most. Untick a card to hide it.</string>
     <string name="help_arrange_show">Show %1$s</string>
+    <!-- Help now: breathing rhythms and session (utils/Breathing.kt) -->
+    <string name="help_breathe_in_more">A little more in</string>
+    <string name="help_breathe_pause">Pause</string>
+    <string name="breath_pattern_calm">Calm</string>
+    <string name="breath_pattern_coherent">Even</string>
+    <string name="breath_pattern_478">4-7-8</string>
+    <string name="breath_pattern_box">Box</string>
+    <string name="breath_pattern_sigh">Sigh</string>
+    <string name="breath_desc_in">in %1$d s</string>
+    <string name="breath_desc_in_more">a little more %1$d s</string>
+    <string name="breath_desc_hold">hold %1$d s</string>
+    <string name="breath_desc_out">out %1$d s</string>
+    <string name="breath_desc_pause">pause %1$d s</string>
+    <string name="help_breathe_meta">Round %1$d · %2$s left</string>
+    <string name="help_breathe_done">Well done. How strong is the craving now?</string>
+    <string name="help_breathe_again">Start again</string>
+    <string name="breath_minutes">Length of the breathing exercise</string>
+    <string name="breath_minutes_1">1 minute</string>
+    <string name="breath_minutes_2">2 minutes</string>
+    <string name="breath_minutes_3">3 minutes</string>
+    <string name="breath_minutes_5">5 minutes</string>
+    <string name="breath_style">Shape of the breathing exercise</string>
+    <string name="breath_style_ring">Ring</string>
+    <string name="breath_style_square">Square</string>
+    <!-- Settings → Help now -->
+    <string name="help_cards_setting">Cards on Help now</string>
+    <string name="help_cards_setting_summary">Choose which cards Help now shows and in which order</string>
+    <string name="help_facts_general_setting">General facts</string>
+    <string name="help_facts_general_setting_summary">In \"Good to know\", also show facts that fit any addiction (always shown while no topic is chosen)</string>
 </resources>

@@ -414,7 +414,11 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Domyślne kamienie milowe:</b> nowe wpisy automatycznie otrzymują zestaw kamieni milowych (1 dzień, 1 tydzień, 1, 3 i 6 miesięcy, 1, 2 i 5 lat). Domyślnie włączone; w każdej chwili możesz je usunąć z wybranego wpisu.<br>
 <b>Edytuj domyślne kamienie milowe:</b> usuń kamienie milowe z zestawu, dodaj własne albo przywróć zestaw standardowy.<br>
 <b>Dodaj do istniejących wpisów:</b> dodaje zestaw do wszystkich wpisów, które już masz.<br><br><b><u>Szybka pomoc</u></b><br>
-<b>Wibracje podczas oddychania:</b> podczas ćwiczenia oddechowego na ekranie „Szybka pomoc” dodaje delikatną wibrację, która narasta przy wdechu i słabnie przy wydechu, a w fazie wstrzymania oddechu ustaje. Działa tylko na urządzeniach obsługujących łagodne wibracje o zmiennej amplitudzie lub obwiedni i uwzględnia ustawienie reakcji na dotyk w telefonie. Domyślnie włączone.<br><br>
+<b>Wibracje podczas oddychania:</b> podczas ćwiczenia oddechowego na ekranie „Szybka pomoc” dodaje delikatną wibrację, która narasta przy wdechu i słabnie przy wydechu, a w fazie wstrzymania oddechu ustaje. Działa tylko na urządzeniach obsługujących łagodne wibracje o zmiennej amplitudzie lub obwiedni i uwzględnia ustawienie reakcji na dotyk w telefonie. Domyślnie włączone.<br>
+<b>Karty w Pomocy:</b> wybierz, które karty pokazuje Pomoc (na przykład bez ćwiczenia oddechowego) i w jakiej kolejności. To samo co „Ułóż karty” na końcu Pomocy.<br>
+<b>Ogólne fakty:</b> „Dobrze wiedzieć” pokazuje też fakty pasujące do każdego uzależnienia. Wyłącz, aby widzieć tylko fakty z wybranych tematów. Domyślnie włączone.<br>
+<b>Długość ćwiczenia oddechowego:</b> 1 (domyślnie), 2, 3 lub 5 minut. Ćwiczenie zawsze kończy się po wydechu.<br>
+<b>Kształt ćwiczenia oddechowego:</b> pierścień, który się wypełnia, z sekundami w środku, albo kwadrat, po którym wędruje punkt (przy oddychaniu kwadratowym każdy bok to jedna faza). Kolor zmienia się z każdą fazą: wdech, zatrzymanie, wydech, pauza.<br><br>
 
 <b><u>Blokada aplikacji</u></b><br>
 <b>Blokuj aplikację kodem PIN:</b> przy otwieraniu aplikacja prosi o PIN (od 4 do 8 cyfr). Sam PIN nigdy nie jest zapisywany – tylko jego zabezpieczony odcisk (skrót z solą). Po 5 nieudanych próbach trzeba odczekać, a po każdym kolejnym błędzie coraz dłużej. Gdy blokada jest włączona, aplikacja jest ukryta na liście ostatnich aplikacji, a zrzuty ekranu są zablokowane. Domyślnie wyłączone.<br>

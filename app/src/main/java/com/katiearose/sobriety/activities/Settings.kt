@@ -1,6 +1,7 @@
 package com.katiearose.sobriety.activities
 
 import android.graphics.Typeface
+import com.katiearose.sobriety.utils.showArrangeHelpCardsDialog
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.ScreenShareProtection
 import com.google.android.material.textfield.TextInputLayout
@@ -917,6 +918,15 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                 if (!helpNowOn) {
                     switch.isEnabled = false
                     switch.summary = getString(R.string.feature_off_hint)
+                }
+            }
+            // The same dialog as "Arrange cards" on Help now: hide what you do not use.
+            findPreference<Preference>("help_cards")?.let { pref ->
+                pref.isEnabled = helpNowOn
+                if (!helpNowOn) pref.summary = getString(R.string.feature_off_hint)
+                pref.setOnPreferenceClickListener {
+                    requireContext().showArrangeHelpCardsDialog { }
+                    true
                 }
             }
         }

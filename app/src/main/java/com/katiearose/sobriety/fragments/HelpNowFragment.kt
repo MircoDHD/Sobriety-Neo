@@ -1,6 +1,5 @@
 package com.katiearose.sobriety.fragments
 
-import android.animation.Animator
 import android.content.Intent
 import android.graphics.Typeface
 import android.text.SpannableStringBuilder
@@ -11,6 +10,7 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.Choreographer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,10 +25,10 @@ import com.katiearose.sobriety.activities.Cravings
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
+import com.katiearose.sobriety.databinding.ItemBreathChipBinding
 import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
-import com.katiearose.sobriety.utils.FAST_OUT_SLOW_IN
 import com.katiearose.sobriety.utils.FactTopic
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.HelpCard
@@ -37,11 +37,18 @@ import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.WaitTimerStore
-import com.katiearose.sobriety.utils.animateGentlePulse
-import com.katiearose.sobriety.utils.animateScaleTo
 import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.breathVibration
 import com.katiearose.sobriety.utils.cancelBreathVibration
+import com.katiearose.sobriety.utils.BreathKind
+import com.katiearose.sobriety.utils.BreathPattern
+import com.katiearose.sobriety.utils.breathPattern
+import com.katiearose.sobriety.utils.breathPatternDescription
+import com.katiearose.sobriety.utils.breathSessionMs
+import com.katiearose.sobriety.utils.breathStyle
+import com.katiearose.sobriety.utils.setBreathPattern
+import com.katiearose.sobriety.utils.sessionEndMs
+import com.katiearose.sobriety.utils.stateAt
 import com.katiearose.sobriety.utils.cancelFade
 import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.chosenFactTopics
@@ -66,8 +73,9 @@ import kotlin.random.Random
  *
  * Parts, top to bottom: "Good to know" (rotating encouraging facts about quitting, for the
  * topics the user picked, see HelpFacts.kt), a 15 minute "wait it out" timer, a slow breathing
- * exercise (in 4 s, hold 4 s, out 6 s), the user's own reasons for quitting, ideas to do
- * something else, and a quick way to log the craving.
+ * exercise (five rhythms, ring or square, 1 to 5 minutes, see Breathing.kt and BreathingView),
+ * the user's own reasons for quitting, ideas to do something else, and a quick way to log the
+ * craving. The user can reorder and hide the cards (HelpCards.kt).
  *
  * Shown for one entry (argument [ARG_POSITION], from the summary screen or the relapse sheet) or
  * for all entries (no argument: the main screen). With all entries the
@@ -96,25 +104,6 @@ class HelpNowFragment : Fragment(), SectionPage {
         /** A new fact appears this often while the section is visible (not with a screen reader). */
         private const val FACT_ROTATE_MS = 15_000L
 
-        /** One phase of the breathing cycle (hold pulses gently instead of scaling to a new size). */
-        private data class BreathPhase(
-            @StringRes val text: Int,
-            val durationMs: Long,
-            val targetScale: Float,
-            val hold: Boolean = false,
-            val inhale: Boolean = false
-        )
-
-        private const val CIRCLE_MIN_SCALE = 0.5f
-        private const val HOLD_PULSE_AMPLITUDE = 0.02f
-        private const val STOP_BREATH_DURATION_MS = 300L
-
-        /** Breathing pattern: in 4 s, hold 4 s (gentle ±2 % pulse), out 6 s. */
-        private val BREATH_PHASES = listOf(
-            BreathPhase(R.string.help_breathe_in, 4000L, 1.0f, inhale = true),
-            BreathPhase(R.string.help_breathe_hold, 4000L, 1.0f, hold = true),
-            BreathPhase(R.string.help_breathe_out, 6000L, CIRCLE_MIN_SCALE, inhale = false)
-        )
     }
 
     private lateinit var binding: ActivityHelpNowBinding
@@ -133,28 +122,19 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     // --- Breathing -----------------------------------------------------------------------------
     private var breathing = false
-    private var phaseIndex = 0
-    private var breathAnimator: Animator? = null
-    private val breathHandler = Handler(Looper.getMainLooper())
-    private val nextPhase = object : Runnable {
-        override fun run() {
-            val phase = BREATH_PHASES[phaseIndex]
-            binding.breathPhase.crossFadeText(getString(phase.text))
-            if (phase.hold) {
-                // Hold stays completely still (no vibration or tick) so the pause between
-                // inhale and exhale feels calm and turning breathing vibration off stays silent.
-                requireContext().cancelBreathVibration()
-            } else {
-                requireContext().breathVibration(inhale = phase.inhale, durationMs = phase.durationMs)
-            }
-            breathAnimator?.cancel()
-            breathAnimator = if (phase.hold) {
-                binding.breathCircle.animateGentlePulse(phase.targetScale, HOLD_PULSE_AMPLITUDE, phase.durationMs)
-            } else {
-                binding.breathCircle.animateScaleTo(phase.targetScale, phase.durationMs)
-            }
-            phaseIndex = (phaseIndex + 1) % BREATH_PHASES.size
-            breathHandler.postDelayed(this, phase.durationMs)
+    private var breathPattern = BreathPattern.CALM
+    /** Start of the running session in [SystemClock.elapsedRealtime]. */
+    private var breathStartMs = 0L
+    /** Length of the session, rounded up to whole cycles (it ends after breathing out). */
+    private var breathEndMs = 0L
+    /** Cycle and phase of the last frame, to react once when a new phase begins. */
+    private var lastBreathPhaseKey = -1
+    private var lastBreathSecondsLeft = -1L
+    private val breathFrame = object : Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
+            if (!breathing || view == null) return
+            onBreathFrame()
+            if (breathing) Choreographer.getInstance().postFrameCallback(this)
         }
     }
 
@@ -171,7 +151,9 @@ class HelpNowFragment : Fragment(), SectionPage {
     private val factHandler = Handler(Looper.getMainLooper())
     private val rotateFact = object : Runnable {
         override fun run() {
-            showNextFact(animate = true)
+            // Not while breathing: a new fact could change the card's height and move the
+            // exercise on the screen.
+            if (!breathing) showNextFact(animate = true)
             factHandler.postDelayed(this, FACT_ROTATE_MS)
         }
     }
@@ -226,9 +208,9 @@ class HelpNowFragment : Fragment(), SectionPage {
 
         breathing = savedInstanceState?.getBoolean(STATE_BREATHING) ?: false
         binding.btnBreathe.setOnClickListener {
-            breathing = !breathing
-            if (breathing) startBreathing() else stopBreathing()
+            if (breathing) stopBreathing() else startBreathing()
         }
+        setUpBreathPatterns()
 
         binding.btnEditReasons.setOnClickListener {
             requireContext().withChosenTracker(addiction) { requireContext().showEditReasonsDialog(it) { showReasons() } }
@@ -319,17 +301,10 @@ class HelpNowFragment : Fragment(), SectionPage {
         factHandler.removeCallbacks(rotateFact)
         binding.factText.cancelFade()
         binding.factSource.cancelFade()
-        breathHandler.removeCallbacks(nextPhase)
+        Choreographer.getInstance().removeFrameCallback(breathFrame)
         context?.cancelBreathVibration()
-        breathAnimator?.cancel()
-        breathAnimator = null
+        binding.root.keepScreenOn = false
         binding.breathPhase.cancelFade()
-        if (!breathing) {
-            // A "stop" animation may have been cut off: never leave the circle enlarged.
-            binding.breathCircle.scaleX = CIRCLE_MIN_SCALE
-            binding.breathCircle.scaleY = CIRCLE_MIN_SCALE
-            binding.breathPhase.setText(R.string.help_breathe_ready)
-        }
         binding.waitStatus.cancelFade()
         helpCards().forEach { it.cancelPressFeedback() }
         helpButtons().forEach { it.cancelPressFeedback() }
@@ -451,29 +426,99 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     // --- Breathing -----------------------------------------------------------------------------
 
-    private fun startBreathing() {
-        breathHandler.removeCallbacks(nextPhase)
-        binding.btnBreathe.setText(R.string.help_breathe_stop)
-        // Always start with "breathe in" from the small circle.
-        phaseIndex = 0
-        breathAnimator?.cancel()
-        breathAnimator = null
-        binding.breathCircle.scaleX = CIRCLE_MIN_SCALE
-        binding.breathCircle.scaleY = CIRCLE_MIN_SCALE
-        breathHandler.post(nextPhase)
+    /** The rhythm chips; the chosen rhythm is remembered and used from the next start on. */
+    private fun setUpBreathPatterns() {
+        val chosen = requireContext().breathPattern()
+        for (pattern in BreathPattern.entries) {
+            val chip = ItemBreathChipBinding.inflate(layoutInflater, binding.breathPatterns, false).root
+            chip.id = View.generateViewId()
+            chip.setText(pattern.title)
+            chip.tag = pattern
+            binding.breathPatterns.addView(chip)
+            if (pattern == chosen) binding.breathPatterns.check(chip.id)
+        }
+        binding.breathPatternDesc.text = requireContext().breathPatternDescription(chosen)
+        binding.breathPatterns.setOnCheckedStateChangeListener { group, ids ->
+            val pattern = group.findViewById<View>(ids.firstOrNull() ?: return@setOnCheckedStateChangeListener)?.tag as? BreathPattern
+                ?: return@setOnCheckedStateChangeListener
+            requireContext().setBreathPattern(pattern)
+            binding.breathPatternDesc.text = requireContext().breathPatternDescription(pattern)
+            // A running exercise starts again with the new rhythm.
+            if (breathing) startBreathing()
+        }
     }
 
+    /**
+     * Starts a session with the chosen rhythm, shape and length (Settings → Help now). It always
+     * begins with breathing in; the screen stays on while it runs.
+     */
+    private fun startBreathing() {
+        val context = requireContext()
+        breathing = true
+        breathPattern = context.breathPattern()
+        binding.breathView.style = context.breathStyle()
+        breathStartMs = SystemClock.elapsedRealtime()
+        breathEndMs = breathPattern.sessionEndMs(context.breathSessionMs())
+        lastBreathPhaseKey = -1
+        lastBreathSecondsLeft = -1L
+        binding.root.keepScreenOn = true
+        binding.btnBreathe.setText(R.string.help_breathe_stop)
+        Choreographer.getInstance().removeFrameCallback(breathFrame)
+        Choreographer.getInstance().postFrameCallback(breathFrame)
+    }
+
+    /** One frame: shape, phase text and vibration when a phase begins, time left. */
+    private fun onBreathFrame() {
+        val elapsed = SystemClock.elapsedRealtime() - breathStartMs
+        if (elapsed >= breathEndMs) {
+            finishBreathing()
+            return
+        }
+        val state = breathPattern.stateAt(elapsed)
+        binding.breathView.show(state)
+        val key = state.cycle * 100 + state.phaseIndex
+        if (key != lastBreathPhaseKey) {
+            lastBreathPhaseKey = key
+            binding.breathPhase.crossFadeText(getString(state.phase.kind.label))
+            val phaseMs = state.phase.seconds * 1000L
+            when {
+                state.phase.kind.isInhale -> requireContext().breathVibration(inhale = true, durationMs = phaseMs)
+                state.phase.kind == BreathKind.OUT -> requireContext().breathVibration(inhale = false, durationMs = phaseMs)
+                // Holds stay completely still (no vibration), so they feel calm.
+                else -> requireContext().cancelBreathVibration()
+            }
+        }
+        val secondsLeft = (breathEndMs - elapsed + 999) / 1000
+        if (secondsLeft != lastBreathSecondsLeft) {
+            lastBreathSecondsLeft = secondsLeft
+            binding.breathMeta.text = getString(
+                R.string.help_breathe_meta, state.cycle + 1, "%d:%02d".format(secondsLeft / 60, secondsLeft % 60)
+            )
+        }
+    }
+
+    /** The session is over: a calm closing message and a question about the craving. */
+    private fun finishBreathing() {
+        endBreathing()
+        binding.breathPhase.crossFadeText(getString(R.string.help_breathe_done))
+        binding.btnBreathe.setText(R.string.help_breathe_again)
+        binding.breathPhase.hapticConfirm()
+    }
+
+    /** Stopped by the user. */
     private fun stopBreathing() {
-        breathHandler.removeCallbacks(nextPhase)
-        context?.cancelBreathVibration()
-        breathAnimator?.cancel()
-        breathAnimator = binding.breathCircle.animateScaleTo(
-            CIRCLE_MIN_SCALE,
-            STOP_BREATH_DURATION_MS,
-            FAST_OUT_SLOW_IN
-        )
+        endBreathing()
         binding.breathPhase.crossFadeText(getString(R.string.help_breathe_ready))
         binding.btnBreathe.setText(R.string.help_breathe_start)
+    }
+
+    private fun endBreathing() {
+        breathing = false
+        Choreographer.getInstance().removeFrameCallback(breathFrame)
+        context?.cancelBreathVibration()
+        binding.root.keepScreenOn = false
+        binding.breathView.show(null)
+        binding.breathMeta.text = ""
     }
 
     // --- Reasons and ideas ---------------------------------------------------------------------

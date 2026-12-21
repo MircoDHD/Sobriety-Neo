@@ -93,19 +93,24 @@ wird der importierte umbenannt, zum Beispiel in „Rauchen (2)“, sodass nichts
 
 ## Neuerungen und Fehlerbehebungen
 
-**v12.1.0: deine Sprache, passwortgeschützte und automatische Sicherungen**
-- **Sieben Sprachen.** Englisch (USA und Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch
-  und Russisch, mit allen Hilfetexten und Tutorials. Sobriety Neo nutzt die Sprache des Handys; ab
-  Android 13 kannst du eine andere nur für die App wählen (Einstellungen → Darstellung). Sobriety
-  Neo Classic hat eine eigene Sprachauswahl unter Einstellungen → Darstellung.
-- **Passwortgeschützter Export.** Deine Sicherungsdatei lässt sich mit einem eigenen Passwort
-  verschlüsseln, damit sie privat bleibt, egal wo du sie aufbewahrst.
-- **Automatische Sicherungen** in einen Ordner deiner Wahl, standardmäßig nachts, beim Laden und
-  bei ausgeschaltetem Bildschirm. Alles davon lässt sich in den Einstellungen ändern.
+**v12.2.0: Hilfe, die zu dir passt, eine neue Atemübung und aufgeräumte Karten**
+- **Gut zu wissen.** Die Soforthilfe beginnt mit kurzen, ermutigenden Fakten darüber, was nach dem
+  Aufhören besser wird, jeweils mit Quelle. Wähle deine Themen (Rauchen, Alkohol, Cannabis, Kokain,
+  Glücksspiel, Pornos, Gaming und mehr); viele Fakten sind konkrete Etappen, zum Beispiel
+  Nikotin-Rezeptoren, die nach 6 bis 12 Wochen wieder normal sind.
+- **Deine eigene Soforthilfe.** Zieh die Karten in deine eigene Reihenfolge und blende aus, was du
+  nicht nutzt.
+- **Neue Atemübung.** Fünf Rhythmen (Ruhig, Gleichmäßig, 4-7-8, Box, Seufzer), als Ring oder
+  Quadrat, dessen Farbe mit jeder Phase wechselt; 1 bis 5 Minuten.
+- **Aufgeräumte Zählerkarten.** Deine Ersparnisse in einem eigenen Band, alle Aktionen mit Namen
+  unter „Mehr“ und eine Aktion deiner Wahl als Schnellzugriff auf der Karte.
+- **Flüssigere Bewegungen.** Eine gleitende Leiste unten, wachsende Balken, hochzählende Zahlen und
+  mehr; die Geschwindigkeit lässt sich in den Einstellungen wählen.
+- **Natürlicheres Deutsch.** Alle deutschen Texte klingen jetzt nach Alltagsdeutsch.
 
 **Behoben**
-- Sobriety Neo wechselt beim Scrollen nach oben oder unten nicht mehr versehentlich den Bereich.
-- Zeitangaben lesen sich in jeder Sprache natürlich, und einige Hilfetexte wurden korrigiert.
+- Die Zeit auf einer Karte bricht nicht mehr zwischen Zahl und Einheit um („6 Stunden“ bleibt
+  zusammen).
 
 Frühere Versionen: [Versionsgeschichte](docs/RELEASE-HISTORY.de.md). Alle Details:
 [CHANGELOG-FORK.md](CHANGELOG-FORK.de.md).
@@ -130,13 +135,14 @@ Abgeschlossene Stufen (Details in [docs/ROADMAP.md](docs/ROADMAP.de.md)):
 - ✅ [Stufe 4: Rückfälle zu jedem Zeitpunkt, Widgets, Anleitungen, Benachrichtigungen, App-Sperre](docs/ROADMAP.de.md#stufe-4-rückfälle-zu-jedem-zeitpunkt-widgets-anleitungen-benachrichtigungen-app-sperre) (v11.1.0)
 - ✅ [Stufe 5: Weitere Funktionen](docs/ROADMAP.de.md#stufe-5-weitere-funktionen) (v12.0.0)
 - ✅ [Stufe 5.1: Noch mehr Funktionen](docs/ROADMAP.de.md#stufe-51-noch-mehr-funktionen) (v12.1.0)
+- ✅ [Stufe 5.2: Hilfe, die zu dir passt](docs/ROADMAP.de.md#stufe-52-hilfe-die-zu-dir-passt) (v12.2.0)
 
 ### Was als Nächstes kommt
 
 **Bald**
 - **Gesunde Gewohnheiten, die dir helfen.** Erfasse gesunde Gewohnheiten (zum Beispiel Joggen,
   Meditation, kalt duschen) einmal für alle Einträge. Für jeden Eintrag bewertest du, wie gut eine
-  Gewohnheit gegen Verlangen hilft, zusammen mit deiner Stimmung. Mit der Zeit zeigt die App, ob eine
+  Gewohnheit gegen Cravings hilft, zusammen mit deiner Stimmung. Mit der Zeit zeigt die App, ob eine
   Gewohnheit vor einem Rückfall ausgeübt (oder ausgelassen) wurde und ob sie geholfen hat, sodass du
   die Muster erkennen kannst, die zu einem Rückfall führen.
 

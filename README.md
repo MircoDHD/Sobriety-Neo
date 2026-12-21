@@ -89,19 +89,22 @@ one is renamed, for example "Smoking (2)", so nothing is overwritten.
 
 ## What's new and fixed
 
-**v12.1.0: your language, password-protected backups and automatic backups**
-- **Seven languages.** English (US and UK), German, Spanish, Polish, Ukrainian and Russian,
-  including all help texts and tutorials. Sobriety Neo uses the phone's language; on Android 13
-  and newer you can pick another one for the app alone (Settings → Appearance). Sobriety Neo
-  Classic has its own language list in Settings → Appearance.
-- **Password-protected export.** Your backup file can be encrypted with your own password, so it
-  stays private wherever you keep it.
-- **Automatic backups** into a folder you choose, by default at night, while charging and with the
-  screen off. All of it can be changed in the settings.
+**v12.2.0: help that fits you, a new breathing exercise and tidier cards**
+- **Good to know.** Help now starts with short, encouraging facts about what gets better after
+  quitting, with a source for each. Pick your topics (smoking, alcohol, cannabis, cocaine,
+  gambling, porn, gaming and more); many facts are concrete milestones, like nicotine receptors
+  back to normal after 6 to 12 weeks.
+- **Your own Help now.** Drag the cards into your own order and hide the ones you do not use.
+- **New breathing exercise.** Five rhythms (Calm, Even, 4-7-8, Box, Sigh), shown as a ring or a
+  square whose colour changes with each phase; 1 to 5 minutes.
+- **Tidier counter cards.** Your savings in their own band, all actions with names under "More",
+  and one action of your choice as quick access on the card.
+- **Smoother motion.** A gliding bottom bar, growing chart bars, numbers that count up and more;
+  the speed can be set in the settings.
+- **More natural German.** All German texts now read like everyday German.
 
 **Fixed**
-- Sobriety Neo no longer switches sections by accident while you scroll up or down.
-- Durations read naturally in every language, and some help texts were corrected.
+- The time on a card no longer breaks between a number and its unit ("6 hours" stays together).
 
 Earlier versions: [release history](docs/RELEASE-HISTORY.md). All details:
 [CHANGELOG-FORK.md](CHANGELOG-FORK.md).
@@ -125,6 +128,7 @@ Finished stages (details in [docs/ROADMAP.md](docs/ROADMAP.md)):
 - ✅ [Stage 4: Relapses at any time, widgets, tutorials, notifications, app lock](docs/ROADMAP.md#stage-4-relapses-at-any-time-widgets-tutorials-notifications-app-lock) (v11.1.0)
 - ✅ [Stage 5: More features](docs/ROADMAP.md#stage-5-more-features) (v12.0.0)
 - ✅ [Stage 5.1: Even more features](docs/ROADMAP.md#stage-51-even-more-features) (v12.1.0)
+- ✅ [Stage 5.2: Help that fits you](docs/ROADMAP.md#stage-52-help-that-fits-you) (v12.2.0)
 
 ### What comes next
 

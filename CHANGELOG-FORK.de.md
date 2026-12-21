@@ -6,7 +6,7 @@ Diese Datei listet auf, worin sich dieser Fork vom Upstream-Projekt unterscheide
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), letzter Upstream-Commit `ad94ed6`).
 Neueste Einträge zuerst.
 
-## Nächste Version (noch nicht veröffentlicht)
+## v12.2.0 - Gut zu wissen, anordenbare Soforthilfe, neue Atemübung, aufgeräumte Karten, Bewegung
 
 ### Neu
 - **„Gut zu wissen“ in Hilfe:** eine Karte ganz oben mit kurzen, ermutigenden Fakten darüber, was

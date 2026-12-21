@@ -48,7 +48,7 @@ Done in v12.0.0 (see the [release history](RELEASE-HISTORY.md#v1200-help-in-hard
 - ✅ Privacy: hide the app while sharing the screen, backups only when encrypted
 
 ## Stage 5.1: Even more features
-Done in v12.1.0 (see the [README](../README.md#whats-new-and-fixed)).
+Done in v12.1.0 (see the [release history](RELEASE-HISTORY.md#v1210-your-language-password-protected-backups-and-automatic-backups)).
 
 **Planned**
 - ✅ Password-protected export: the backup file encrypted with your own password (AES-256-GCM, key
@@ -62,3 +62,14 @@ Done in v12.1.0 (see the [README](../README.md#whats-new-and-fixed)).
 
 **Also done**
 - ✅ Sections no longer switch by accident while scrolling up or down (Sobriety Neo)
+
+## Stage 5.2: Help that fits you
+Done in v12.2.0 (see the [README](../README.md#whats-new-and-fixed)).
+
+- ✅ "Good to know": encouraging facts with sources on Help now, for the topics you pick, many of
+  them concrete recovery milestones; a switch for general facts
+- ✅ Arrange and hide the cards of Help now
+- ✅ New breathing exercise: five rhythms, ring or square, colours per phase, 1 to 5 minutes
+- ✅ Tidier counter cards: savings band, "More" menu with names, optional quick access
+- ✅ Smoother motion with an animation speed setting
+- ✅ More natural German texts

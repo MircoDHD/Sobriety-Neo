@@ -6,7 +6,7 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
-## Next version (not released yet)
+## v12.2.0 - good to know, arrangeable help, new breathing, tidier cards, motion
 
 ### Added
 - **"Good to know" on Help now:** a card at the top with short, encouraging facts about what gets

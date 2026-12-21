@@ -6,6 +6,20 @@ Was frühere Versionen von Sobriety Neo gebracht haben, in Kürze. Die neueste V
 [README](../README.de.md#neuerungen-und-fehlerbehebungen) beschrieben; die vollständige Liste mit
 technischen Details steht in [CHANGELOG-FORK.md](../CHANGELOG-FORK.de.md).
 
+## v12.1.0: deine Sprache, passwortgeschützte und automatische Sicherungen
+- **Sieben Sprachen.** Englisch (USA und Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch
+  und Russisch, mit allen Hilfetexten und Tutorials. Sobriety Neo nutzt die Sprache des Handys; ab
+  Android 13 kannst du eine andere nur für die App wählen (Einstellungen → Darstellung). Sobriety
+  Neo Classic hat eine eigene Sprachauswahl unter Einstellungen → Darstellung.
+- **Passwortgeschützter Export.** Deine Sicherungsdatei lässt sich mit einem eigenen Passwort
+  verschlüsseln, damit sie privat bleibt, egal wo du sie aufbewahrst.
+- **Automatische Sicherungen** in einen Ordner deiner Wahl, standardmäßig nachts, beim Laden und
+  bei ausgeschaltetem Bildschirm. Alles davon lässt sich in den Einstellungen ändern.
+
+**Behoben in v12.1.0**
+- Sobriety Neo wechselt beim Scrollen nach oben oder unten nicht mehr versehentlich den Bereich.
+- Zeitangaben lesen sich in jeder Sprache natürlich, und einige Hilfetexte wurden korrigiert.
+
 ## v12.0.0: Hilfe in schweren Momenten, täglicher Check-in, Verlangen-Protokoll und ein neuer Hauptbildschirm
 - **Soforthilfe.** Für einen Moment mit starkem Verlangen: ein 15-Minuten-Timer (auch in den
   Benachrichtigungen), eine langsame Atemübung, die du als sanfte Vibration spüren kannst, deine

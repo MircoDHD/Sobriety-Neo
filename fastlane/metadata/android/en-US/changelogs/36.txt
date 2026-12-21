@@ -1,0 +1,2 @@
+New: "Good to know" facts with sources on Help now, many of them concrete recovery milestones. Arrange and hide the Help now cards. New breathing exercise with five rhythms, ring or square. Tidier counter cards with a savings band, a "More" menu and optional quick access. Smoother animations with a speed setting. More natural German.
+Fixed: the time on a card no longer breaks between a number and its unit.

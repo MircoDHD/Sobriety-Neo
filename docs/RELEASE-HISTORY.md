@@ -6,6 +6,20 @@ What earlier versions of Sobriety Neo brought, in short. The newest version is d
 [README](../README.md#whats-new-and-fixed); the full list with technical details is in
 [CHANGELOG-FORK.md](../CHANGELOG-FORK.md).
 
+## v12.1.0: your language, password-protected backups and automatic backups
+- **Seven languages.** English (US and UK), German, Spanish, Polish, Ukrainian and Russian,
+  including all help texts and tutorials. Sobriety Neo uses the phone's language; on Android 13
+  and newer you can pick another one for the app alone (Settings → Appearance). Sobriety Neo
+  Classic has its own language list in Settings → Appearance.
+- **Password-protected export.** Your backup file can be encrypted with your own password, so it
+  stays private wherever you keep it.
+- **Automatic backups** into a folder you choose, by default at night, while charging and with the
+  screen off. All of it can be changed in the settings.
+
+**Fixed in v12.1.0**
+- Sobriety Neo no longer switches sections by accident while you scroll up or down.
+- Durations read naturally in every language, and some help texts were corrected.
+
 ## v12.0.0: help in hard moments, daily check-in, craving log and a new main screen
 - **Help now.** For a moment of strong craving: a 15 minute timer (also in the notifications),
   a slow breathing exercise you can feel as a gentle vibration, your own reasons for quitting and

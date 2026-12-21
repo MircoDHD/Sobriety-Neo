@@ -1,0 +1,2 @@
+Neu: „Gut zu wissen“-Fakten mit Quellen in der Soforthilfe, viele davon konkrete Etappen der Erholung. Karten der Soforthilfe anordnen und ausblenden. Neue Atemübung mit fünf Rhythmen, als Ring oder Quadrat. Aufgeräumte Zählerkarten mit Ersparnis-Band, „Mehr“-Menü und optionalem Schnellzugriff. Flüssigere Animationen mit einstellbarer Geschwindigkeit. Natürlicheres Deutsch.
+Behoben: Die Zeit auf einer Karte bricht nicht mehr zwischen Zahl und Einheit um.

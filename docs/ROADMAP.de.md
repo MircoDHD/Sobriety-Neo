@@ -49,7 +49,7 @@ Abgeschlossen in v12.0.0 (siehe die [Versionsgeschichte](RELEASE-HISTORY.de.md#v
 - ✅ Datenschutz: die App beim Teilen des Bildschirms ausblenden, Sicherungen nur verschlüsselt
 
 ## Stufe 5.1: Noch mehr Funktionen
-Abgeschlossen in v12.1.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+Abgeschlossen in v12.1.0 (siehe die [Versionsgeschichte](RELEASE-HISTORY.de.md#v1210-deine-sprache-passwortgeschützte-und-automatische-sicherungen)).
 
 **Geplant**
 - ✅ Passwortgeschützter Export: die Sicherungsdatei, verschlüsselt mit deinem eigenen Passwort
@@ -65,3 +65,14 @@ Abgeschlossen in v12.1.0 (siehe die [README](../README.de.md#neuerungen-und-fehl
 
 **Außerdem umgesetzt**
 - ✅ Die Bereiche wechseln beim Scrollen nach oben oder unten nicht mehr versehentlich (Sobriety Neo)
+
+## Stufe 5.2: Hilfe, die zu dir passt
+Abgeschlossen in v12.2.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+
+- ✅ „Gut zu wissen“: ermutigende Fakten mit Quellen in der Soforthilfe, zu den Themen deiner Wahl,
+  viele davon konkrete Etappen der Erholung; ein Schalter für allgemeine Fakten
+- ✅ Karten der Soforthilfe anordnen und ausblenden
+- ✅ Neue Atemübung: fünf Rhythmen, Ring oder Quadrat, Farben je Phase, 1 bis 5 Minuten
+- ✅ Aufgeräumte Zählerkarten: Ersparnis-Band, „Mehr“-Menü mit Namen, optionaler Schnellzugriff
+- ✅ Flüssigere Bewegungen mit einstellbarer Animationsgeschwindigkeit
+- ✅ Natürlichere deutsche Texte

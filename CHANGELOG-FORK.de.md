@@ -6,6 +6,17 @@ Diese Datei listet auf, worin sich dieser Fork vom Upstream-Projekt unterscheide
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), letzter Upstream-Commit `ad94ed6`).
 Neueste Einträge zuerst.
 
+## Nächste Version (noch nicht veröffentlicht)
+
+### Geändert
+- **Store-Eintrag:** neue Store-Texte und Screenshots von Sobriety Neo auf Englisch und Deutsch
+  (fastlane `en-US`, `de-DE`); die veralteten türkischen Texte der Original-App wurden entfernt. Die
+  README zeigt die Screenshots.
+- **Mehr Prüfungen auf GitHub:** Android Lint (`.github/workflows/lint.yml`) und die
+  Sicherheitsanalyse CodeQL (`.github/workflows/codeql.yml`) laufen bei jedem Push auf master; die
+  README zeigt ihren Status neben Abzeichen für die neueste Version, die Android-Versionen, den
+  Datenschutz und einem Button „Holen mit Obtainium“.
+
 ## v12.1.0 - Übersetzungen, passwortgeschützter Export, automatische Sicherungen
 
 ### Hinzugefügt

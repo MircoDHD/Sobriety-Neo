@@ -1,0 +1,53 @@
+# CodeQL: GitHub's free security analysis for public repositories.
+#
+# Scans the Kotlin and Java code for typical security problems (for example unsafe file or
+# intent handling). Kotlin can only be analysed while it is compiled, so the debug builds of
+# both variants are built here. Findings appear under "Security" -> "Code scanning" on GitHub.
+# Runs on pushes to master, on pull requests and once a week (new rules are added over time).
+# Its status is shown as the "CodeQL" badge in the README.
+name: CodeQL
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to upload the results to the "Code scanning" page.
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
+      # The Gradle daemon is turned off so CodeQL sees every compiler call.
+      - name: Build both variants
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-build-cache :app:assembleNeoDebug :app:assembleClassicDebug
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:java-kotlin

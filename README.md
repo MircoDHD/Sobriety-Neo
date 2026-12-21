@@ -15,8 +15,15 @@ here. Its last release (v10.0.0) was published in January 2023 and the repositor
 since the end of 2024. This fork continues where it left off: it fixes bugs, documents the code and adds
 new features step by step.
 
+[![Latest release](https://img.shields.io/github/v/release/MircoDHD/Sobriety-Neo?label=release)](https://github.com/MircoDHD/Sobriety-Neo/releases/latest)
+[![Android 12+ (Neo), 8.0+ (Classic)](https://img.shields.io/badge/Android-12%2B%20%28Neo%29%20%C2%B7%208.0%2B%20%28Classic%29-3DDC84?logo=android&logoColor=white)](#download-and-install)
+[![Privacy: no trackers, offline](https://img.shields.io/badge/privacy-no%20trackers%20%C2%B7%20offline-2ea44f)](#sobriety-neo)
 [![Android CI](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml)
+[![Lint](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/lint.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/lint.yml)
+[![CodeQL](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/codeql.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/codeql.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MircoDHD/Sobriety-Neo"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
 
 <table>
   <tr>

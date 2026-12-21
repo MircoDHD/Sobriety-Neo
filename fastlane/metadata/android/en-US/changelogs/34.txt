@@ -1,0 +1,2 @@
+New: translations into German, Spanish, Polish, Ukrainian, Russian and British English. Password-protected export. Automatic local backups, by default at night, while charging and with the screen off.
+Fixed: sections no longer switch by accident while scrolling; durations read naturally in every language.

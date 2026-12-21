@@ -18,6 +18,21 @@ new features step by step.
 [![Android CI](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-counters.png" width="240" alt="Counters: three entries with the time since the last relapse"><br><sub><b>Counters</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-check-in.png" width="240" alt="Check-in: mood of the day and check-ins in a row"><br><sub><b>Daily check-in</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-help-reasons.png" width="240" alt="Help: breathing exercise and your own reasons"><br><sub><b>Help in hard moments</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-cravings-log.png" width="240" alt="Cravings: list of logged cravings with triggers"><br><sub><b>Craving log</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-log-a-craving.png" width="240" alt="Logging a craving with strength and trigger"><br><sub><b>Log a craving</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06-progress-statistics.png" width="240" alt="Progress: streaks, relapses per month and badges"><br><sub><b>Progress and badges</b></sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots of Sobriety Neo (dark theme with true black). The app is shown in English with made-up example data.</sub>
+
 ---
 
 ## Contents

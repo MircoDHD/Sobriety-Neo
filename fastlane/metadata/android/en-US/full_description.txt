@@ -1,3 +1,24 @@
-Track your addictions and maintain sobriety!
+Sobriety Neo helps you stay away from anything you want to quit: alcohol, cigarettes, gambling or anything else. It shows how long it has been since your last relapse and supports you in the hard moments.
 
-<i>Sobriety</i>, the free and open source addiction tracker, is designed to be simple: You input a starting date and time, as well as a name for the addiction, and it tells you how long it's been since you last logged a relapse. You can keep notes on your recovery, track milestones, log how much time or money (or anything else) you're saving by staying sober, and view your relapse history all from one easy to use app.
+<b>Private by design</b>
+All data stays on your device. No ads, no trackers, no accounts and no internet access.
+
+<b>Features</b>
+<ul>
+<li>Counters with a progress ring towards your next milestone, shown as precisely as you like, from years down to seconds</li>
+<li>Money and time saved, entered per day, week or month</li>
+<li>Help now: a 15 minute timer, a guided breathing exercise and your own reasons for quitting</li>
+<li>Daily check-in with your mood and notes</li>
+<li>Craving log with strength and triggers, so you can see what sets them off</li>
+<li>Statistics: streaks, relapses per month, time clean in total, and badges</li>
+<li>Log a relapse at the time it happened and correct your history</li>
+<li>Tabs, priorities, milestone notifications and home screen widgets</li>
+<li>App lock with PIN or fingerprint</li>
+<li>Password-protected export and automatic local backups</li>
+<li>Available in English, German, Spanish, Polish, Ukrainian and Russian</li>
+</ul>
+
+<b>Two variants</b>
+Sobriety Neo (Android 12 and newer) has a modern Material 3 look. Sobriety Neo Classic (Android 8.0 and newer) keeps the look of the original app and is available on the GitHub releases page.
+
+Sobriety Neo is a fork of Sobriety by seaglade and its contributors. Free and open source under the GPL-3.0.

@@ -195,7 +195,6 @@ Thank you to everyone who contributed to the original project, including (by Git
 - [mvnowak](https://github.com/mvnowak)
 - [CastelJeremy](https://github.com/CastelJeremy)
 - [Eric-Jim-Lab](https://github.com/Eric-Jim-Lab)
-- [IzzySoft](https://github.com/IzzySoft), for distributing the app through the IzzyOnDroid repository
 - [Poussinou](https://github.com/Poussinou)
 - [Donnnno](https://github.com/Donnnno), for the Sobriety icon in the [Arcticons](https://github.com/Donnnno/Arcticons) icon pack
 - and everyone else who contributed code, translations, bug reports and ideas

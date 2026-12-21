@@ -213,7 +213,6 @@ Danke an alle, die zum Originalprojekt beigetragen haben, darunter (nach GitHub-
 - [mvnowak](https://github.com/mvnowak)
 - [CastelJeremy](https://github.com/CastelJeremy)
 - [Eric-Jim-Lab](https://github.com/Eric-Jim-Lab)
-- [IzzySoft](https://github.com/IzzySoft), für die Verteilung der App über das IzzyOnDroid-Repository
 - [Poussinou](https://github.com/Poussinou)
 - [Donnnno](https://github.com/Donnnno), für das Sobriety-Symbol im Icon-Pack [Arcticons](https://github.com/Donnnno/Arcticons)
 - und alle anderen, die Code, Übersetzungen, Fehlerberichte und Ideen beigesteuert haben

@@ -7,7 +7,7 @@ All data stays on your device. No ads, no trackers, no accounts and no internet 
 <ul>
 <li>Counters with a progress ring towards your next milestone, shown as precisely as you like, from years down to seconds</li>
 <li>Money and time saved, entered per day, week or month</li>
-<li>Help now: a 15 minute timer, a guided breathing exercise and your own reasons for quitting</li>
+<li>Help now: encouraging facts with sources, your own reasons for quitting, a breathing exercise with five rhythms and a 15 minute timer, in your own order</li>
 <li>Daily check-in with your mood and notes</li>
 <li>Craving log with strength and triggers, so you can see what sets them off</li>
 <li>Statistics: streaks, relapses per month, time clean in total, and badges</li>

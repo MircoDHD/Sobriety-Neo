@@ -26,9 +26,9 @@ new features step by step.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-counters.png" width="240" alt="Counters: three entries with the time since the last relapse"><br><sub><b>Counters</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-counters.png" width="240" alt="Counters: three entries with the time since the last relapse and the savings"><br><sub><b>Counters</b></sub></td>
     <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-check-in.png" width="240" alt="Check-in: mood of the day and check-ins in a row"><br><sub><b>Daily check-in</b></sub></td>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-help-reasons.png" width="240" alt="Help: breathing exercise and your own reasons"><br><sub><b>Help in hard moments</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-help-reasons.png" width="240" alt="Help: an encouraging fact, your own reasons and the breathing exercise"><br><sub><b>Help in hard moments</b></sub></td>
   </tr>
   <tr>
     <td align="center" width="33%"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-cravings-log.png" width="240" alt="Cravings: list of logged cravings with triggers"><br><sub><b>Craving log</b></sub></td>
@@ -37,7 +37,8 @@ new features step by step.
   </tr>
 </table>
 
-<sub>Screenshots of Sobriety Neo (dark theme with true black). The app is shown in English with made-up example data.</sub>
+<sub>Screenshots of Sobriety Neo (dark theme with true black). The app is shown in English with made-up example data.<br>
+The screenshots show the Neo variant; Sobriety Neo Classic keeps the look of the original app.</sub>
 
 ---
 

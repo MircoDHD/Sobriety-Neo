@@ -28,18 +28,19 @@ neue Funktionen.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/01-counters.png" width="240" alt="Zähler: drei Einträge mit der Zeit seit dem letzten Rückfall"><br><sub><b>Zähler</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/01-counters.png" width="240" alt="Zähler: drei Einträge mit der Zeit seit dem letzten Rückfall und den Ersparnissen"><br><sub><b>Zähler</b></sub></td>
     <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/02-check-in.png" width="240" alt="Check-in: Stimmung des Tages und Check-ins in Folge"><br><sub><b>Täglicher Check-in</b></sub></td>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/03-help-reasons.png" width="240" alt="Hilfe: Atemübung und deine eigenen Gründe"><br><sub><b>Hilfe in schweren Momenten</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/03-help-reasons.png" width="240" alt="Hilfe: ein ermutigender Fakt, deine eigenen Gründe und die Atemübung"><br><sub><b>Hilfe in schweren Momenten</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/04-cravings-log.png" width="240" alt="Verlangen: Liste der erfassten Verlangen mit Auslösern"><br><sub><b>Verlangen-Protokoll</b></sub></td>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/05-log-a-craving.png" width="240" alt="Ein Verlangen mit Stärke und Auslöser erfassen"><br><sub><b>Verlangen erfassen</b></sub></td>
-    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/06-progress-statistics.png" width="240" alt="Fortschritt: Serien, Rückfälle pro Monat und Abzeichen"><br><sub><b>Fortschritt und Abzeichen</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/04-cravings-log.png" width="240" alt="Cravings: Liste der notierten Cravings mit Auslösern"><br><sub><b>Craving-Protokoll</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/05-log-a-craving.png" width="240" alt="Ein Craving mit Stärke und Auslöser notieren"><br><sub><b>Craving notieren</b></sub></td>
+    <td align="center" width="33%"><img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/06-progress-statistics.png" width="240" alt="Fortschritt: Streaks, Rückfälle pro Monat und Abzeichen"><br><sub><b>Fortschritt und Abzeichen</b></sub></td>
   </tr>
 </table>
 
-<sub>Screenshots von Sobriety Neo (dunkles Design mit echtem Schwarz). Die App ist auf Deutsch zu sehen, mit erfundenen Beispieldaten.</sub>
+<sub>Screenshots von Sobriety Neo (dunkles Design mit echtem Schwarz). Die App ist auf Deutsch zu sehen, mit erfundenen Beispieldaten.<br>
+Die Screenshots zeigen die Neo-Variante; Sobriety Neo Classic behält das Aussehen der Original-App.</sub>
 
 ---
 

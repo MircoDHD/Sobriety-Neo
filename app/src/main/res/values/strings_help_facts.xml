@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Encouraging facts for the "Good to know" card on Help now (utils/HelpFacts.kt).
+  Each topic has two arrays of the same length: the facts (translated) and the short name of
+  the source of each fact (not translated). The facts were researched, checked against their
+  sources and worded carefully ("many people", "in one study"). When you translate, keep the
+  meaning and the caution exactly; do not make a fact stronger than it is.
+-->
+<resources>
+    <string-array name="help_facts_general">
+        <item>Change is common: nearly 3 in 4 US adults who ever had a substance use problem say they are in recovery.</item>
+        <item>A relapse does not mean failure. It is common and a sign to adjust your plan or your support, not to give up.</item>
+        <item>In the first years of recovery, quality of life, happiness and self-esteem usually keep rising, even after a hard first year.</item>
+        <item>A new habit takes about 66 days on average to feel automatic. It varies a lot, so be patient with yourself.</item>
+        <item>Missing one day does not ruin a new habit. Just pick it up again.</item>
+        <item>Regular exercise such as walking, cycling or tai chi can help many people feel fewer cravings.</item>
+        <item>Adding up the money you save can boost your motivation and help a craving pass.</item>
+    </string-array>
+    <string-array name="help_facts_general_sources" translatable="false">
+        <item>PubMed</item>
+        <item>NIDA</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>Smokefree.gov</item>
+    </string-array>
+    <string-array name="help_facts_nicotine">
+        <item>20 minutes after your last cigarette, your heart rate and blood pressure start to drop.</item>
+        <item>About 12 hours after your last cigarette, the carbon monoxide in your blood is back to normal.</item>
+        <item>Within days to weeks of quitting, many people breathe more easily, taste and smell more and have more energy.</item>
+        <item>From about 2 weeks without cigarettes your sense of taste starts to recover, and by about 9 weeks across the whole tongue.</item>
+        <item>Between 2 and 12 weeks after quitting, your circulation improves and your lungs work better.</item>
+        <item>Within 1 to 9 months, coughing and shortness of breath get less for many people.</item>
+        <item>After about 6 weeks without smoking, people tend to feel less anxious and stressed and in a better mood.</item>
+        <item>Cravings come and go. With time they come less often, even if a mild urge still shows up now and then.</item>
+        <item>One year after quitting, your risk of heart disease is about half that of someone who still smokes.</item>
+        <item>Ten years after quitting, your risk of lung cancer is about half that of a smoker.</item>
+        <item>Quitting adds years at any age: about 10 years if you stop around 30, and still about 3 years around 60.</item>
+    </string-array>
+    <string-array name="help_facts_nicotine_sources" translatable="false">
+        <item>WHO</item>
+        <item>WHO</item>
+        <item>NHS</item>
+        <item>PubMed</item>
+        <item>WHO</item>
+        <item>WHO</item>
+        <item>PubMed</item>
+        <item>US National Cancer Institute</item>
+        <item>WHO</item>
+        <item>WHO</item>
+        <item>WHO</item>
+    </string-array>
+    <string-array name="help_facts_alcohol">
+        <item>In one study, people who stopped drinking for a month had lower blood pressure and handled blood sugar better.</item>
+        <item>After one alcohol-free month, 7 in 10 people in a survey slept better and two thirds had more energy.</item>
+        <item>In the same survey, almost 9 in 10 people saved money and 8 in 10 felt more in control of their drinking.</item>
+        <item>An alcohol-free month helps later too: six months on, people drank less and found it easier to say no.</item>
+        <item>Fatty liver caused by alcohol can usually recover if you stop drinking early on.</item>
+        <item>Memory, focus and problem-solving come back with time: most thinking problems fade within about a year sober.</item>
+        <item>Brain scans show the brain starts to recover within weeks of stopping drinking and keeps recovering for months.</item>
+        <item>Stopping drinking lowers the risk of mouth and throat cancer over the years. It is never too late.</item>
+        <item>If you get shaky or sweaty without a drink, stopping suddenly can be dangerous. A doctor can help you stop safely.</item>
+    </string-array>
+    <string-array name="help_facts_alcohol_sources" translatable="false">
+        <item>PubMed</item>
+        <item>University of Sussex</item>
+        <item>University of Sussex</item>
+        <item>PubMed</item>
+        <item>NHS</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>US National Cancer Institute</item>
+        <item>NHS</item>
+    </string-array>
+    <string-array name="help_facts_cannabis">
+        <item>About 4 weeks after stopping, the brain\'s cannabinoid receptors are back to normal levels in regular users.</item>
+        <item>In young people, learning and memory get better mainly in the first week without cannabis.</item>
+        <item>A review of 69 studies found that thinking problems linked to cannabis fade after more than 3 days without it.</item>
+        <item>Cannabis withdrawal is usually mild: it starts in 1 to 2 days and is mostly over within 3 weeks.</item>
+        <item>Sleep trouble after quitting is temporary: in a study of teens, sleep was back to normal by week 4.</item>
+        <item>Stopping smoked cannabis often brings morning cough, phlegm and wheezing back to normal.</item>
+        <item>In a 12-week study, cutting back on cannabis went along with less anxiety and depression and better sleep.</item>
+        <item>If cannabis caused repeated vomiting (CHS), stopping completely usually makes it go away.</item>
+    </string-array>
+    <string-array name="help_facts_cannabis_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>Alcohol and Drug Foundation</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_mdma">
+        <item>The comedown passes: after taking MDMA, most people feel better again within 2 to 3 days.</item>
+        <item>Brain imaging studies show that the brain\'s serotonin system can recover after people stop taking MDMA.</item>
+        <item>In one large study, former MDMA users had brain serotonin levels similar to people who never used it.</item>
+        <item>In a small study, people who stayed off MDMA for a year felt less hostility and guilt.</item>
+        <item>Without street pills, you no longer risk unknown additives such as ketamine or other stimulants.</item>
+        <item>Staying off MDMA ends jaw clenching and dry mouth, which protects your teeth and jaw.</item>
+    </string-array>
+    <string-array name="help_facts_mdma_sources" translatable="false">
+        <item>Better Health Channel</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>NIDA</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_amphetamine">
+        <item>Your body starts clearing amphetamine at once: about half of it is gone every 10 to 13 hours.</item>
+        <item>The comedown with tiredness, restless sleep and mood swings usually belongs to the first 2 to 4 days.</item>
+        <item>For many people, withdrawal settles after about a week and is mostly gone after a month.</item>
+        <item>If speed caused hallucinations or paranoia, these usually clear within days to weeks after stopping.</item>
+        <item>Regular exercise, for example three sessions a week, can help reduce cravings.</item>
+        <item>Counselling, groups and talking to people who went through the same help many people recover.</item>
+    </string-array>
+    <string-array name="help_facts_amphetamine_sources" translatable="false">
+        <item>PubChem (NIH)</item>
+        <item>Alcohol and Drug Foundation</item>
+        <item>Alcohol and Drug Foundation</item>
+        <item>CAMH</item>
+        <item>PubMed</item>
+        <item>Better Health Channel</item>
+    </string-array>
+    <string-array name="help_facts_methamphetamine">
+        <item>Withdrawal usually peaks 2 to 3 days after the last use and often eases within about a week.</item>
+        <item>For many people, withdrawal settles after about a week and is mostly gone after a month.</item>
+        <item>In one study, low mood and psychotic symptoms largely cleared within a week, and cravings began to drop in week 2.</item>
+        <item>Sleep gets better: in one study, poor sleep fell from almost everyone in week 1 to about half after 4 weeks.</item>
+        <item>Brain scans show grey matter starting to grow back within a month of stopping.</item>
+        <item>After a year or more without meth, the brain\'s dopamine system partly recovers, and memory improves.</item>
+        <item>After about a year without meth, thinking skills and emotional well-being on average match people who never used.</item>
+        <item>In heart failure caused by meth, about 1 in 3 people got normal heart function back within 6 weeks of treatment.</item>
+    </string-array>
+    <string-array name="help_facts_methamphetamine_sources" translatable="false">
+        <item>NIDA</item>
+        <item>Alcohol and Drug Foundation</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_cocaine">
+        <item>Cocaine leaves your blood fast: about half of it is gone every hour or so.</item>
+        <item>In a 4-week study, low mood and cravings went down steadily, week after week.</item>
+        <item>If cocaine caused paranoia or hallucinations, they usually go away within a few weeks of stopping.</item>
+        <item>After 6 months without cocaine, brain scans showed recovery in the front of the brain and better decisions.</item>
+        <item>After a year without cocaine, people\'s thinking skills were similar to those of people who do not use it.</item>
+        <item>Most people treated for cocaine addiction in the UK have good results and stay drug free.</item>
+        <item>Any cravings and low moods that remain fade gradually over the following months.</item>
+    </string-array>
+    <string-array name="help_facts_cocaine_sources" translatable="false">
+        <item>PubChem (NIH)</item>
+        <item>PubMed</item>
+        <item>healthdirect</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>NHS</item>
+        <item>Alcohol and Drug Foundation</item>
+    </string-array>
+    <string-array name="help_facts_opioids">
+        <item>Acute withdrawal from heroin usually eases within 4 to 10 days, from methadone within 10 to 20 days.</item>
+        <item>When people slowly reduce long-term painkillers, many feel better and can do more in daily life.</item>
+        <item>In a 1-year study, depression and anxiety went down clearly after 3, 6 and 12 months without heroin.</item>
+        <item>Brain pathways for emotions and self-control can return to normal during treatment.</item>
+        <item>With treatment, staying off opioids became more common over 18 months, and overdoses and emergency visits fell.</item>
+        <item>In a long-term study, hormone problems were much rarer in people who had stopped opioids.</item>
+        <item>Treatment with methadone or buprenorphine is linked to far fewer deaths from many causes.</item>
+        <item>After a break your body handles much less, so an old dose can be deadly. A doctor can help you stop safely.</item>
+    </string-array>
+    <string-array name="help_facts_opioids_sources" translatable="false">
+        <item>WHO</item>
+        <item>NHS</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>MedlinePlus</item>
+    </string-array>
+    <string-array name="help_facts_gambling">
+        <item>About 1 in 3 people who once had a gambling problem were problem-free a year later, even without treatment.</item>
+        <item>Most people who got over a gambling problem in an Australian survey did it without therapy. You can change.</item>
+        <item>Self-exclusion from casinos and betting sites helps many people gamble less and feel better.</item>
+        <item>People who used self-exclusion said it helped them get their money and relationships back on track.</item>
+        <item>Even 1 to 3 short counselling sessions can help reduce gambling.</item>
+        <item>Feeling at home in a support group like Gamblers Anonymous goes with fewer urges.</item>
+        <item>After an online CBT program, many people feel less anxious and depressed, and the change can last for years.</item>
+    </string-array>
+    <string-array name="help_facts_gambling_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_pornography">
+        <item>In a 5-year study, most people who struggled with excessive sexual behaviour saw it ease over time.</item>
+        <item>In a 7-day trial, people who stopped watching porn did not get a general wave of bad mood or withdrawal.</item>
+        <item>After a 6-week online self-help program, people reported fewer cravings and more confidence to stay away.</item>
+        <item>Therapy such as CBT strongly reduces problematic porn use and can improve mood and quality of life.</item>
+        <item>Some people who quit report better mood, motivation and relationships, although more research is needed.</item>
+        <item>After 3 weeks without porn, people in one study more often chose a bigger reward later over a quick one now.</item>
+    </string-array>
+    <string-array name="help_facts_pornography_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_gaming">
+        <item>In one study, the urge to play dropped most within the first 24 hours of stopping.</item>
+        <item>Urges and tension already began to fade by the first night and the next morning.</item>
+        <item>In a 5-year study, excessive gaming was temporary for most people and declined over time.</item>
+        <item>About half of students with problematic internet use no longer had it a year later.</item>
+        <item>A short group program helped teens game less and feel less depressed and anxious a year later.</item>
+        <item>People who got over problem gaming later reacted less strongly to gaming cues.</item>
+        <item>More physical activity goes with less social anxiety and better sleep in heavy gamers.</item>
+    </string-array>
+    <string-array name="help_facts_gaming_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_social_media">
+        <item>A 1-week break from social media improved well-being and reduced anxiety and depression in a trial.</item>
+        <item>In a 1-week detox study of young adults, depression went down by a quarter and anxiety by 16 % on average.</item>
+        <item>Using the phone 2 hours a day or less for 3 weeks improved sleep, stress and mood.</item>
+        <item>30 minutes less social media a day for 2 weeks made people happier, for up to 6 months together with exercise.</item>
+        <item>No phone in the last 30 minutes before bed helped people fall asleep faster and sleep longer.</item>
+        <item>Young women who took a week off social media felt better about themselves and their bodies.</item>
+        <item>Simple settings like grayscale and muted alerts helped people sleep better and use their phone less.</item>
+        <item>Cutting back can help as much as quitting completely, a review of 10 trials found.</item>
+    </string-array>
+    <string-array name="help_facts_social_media_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+    <string-array name="help_facts_sugar">
+        <item>Your taste adapts: after 3 months with less sugar, people found sweet food clearly sweeter.</item>
+        <item>In children with obesity, cutting sugar for just 9 days nearly halved the fat in the liver.</item>
+        <item>Less sugar is linked to lower blood fats and cholesterol, even without losing weight.</item>
+        <item>Eating less sugar for 8 weeks or longer is linked to lower blood pressure.</item>
+        <item>Fewer sugary drinks means a lower risk of type 2 diabetes, high blood pressure and heart disease.</item>
+        <item>Keeping added sugar under 10 % of your daily calories lowers your risk of tooth decay.</item>
+    </string-array>
+    <string-array name="help_facts_sugar_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>WHO</item>
+    </string-array>
+    <string-array name="help_facts_caffeine">
+        <item>Caffeine withdrawal headaches and tiredness usually peak within 1 to 2 days and pass within 2 to 9 days.</item>
+        <item>In a 2-week trial, people slept about 36 minutes longer on days without caffeinated coffee.</item>
+        <item>In the same trial, the heart had fewer extra beats on caffeine-free days.</item>
+        <item>Caffeine can disturb sleep even when taken 6 hours before bed, so skipping it later in the day protects your sleep.</item>
+        <item>Much of the boost people feel from caffeine is only relief from its own withdrawal.</item>
+        <item>In a 6-week trial, cutting down on caffeine reduced sleep problems, anxiety and reflux.</item>
+    </string-array>
+    <string-array name="help_facts_caffeine_sources" translatable="false">
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+        <item>PubMed</item>
+    </string-array>
+</resources>

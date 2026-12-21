@@ -92,6 +92,30 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Otwórz ten ekran, gdy głód staje się silny.\n\nZnajdziesz tu 15-minutowy minutnik, który pozwala odłożyć decyzję, ćwiczenie powolnego oddychania, swoje własne powody, dla których chcesz rzucić, pomysły na zajęcie się czymś innym oraz szybki sposób na zapisanie głodu.\n\nMożesz go otworzyć z sekcji „Pomoc” na ekranie głównym (Sobriety Neo) lub ikoną serca na jego górnym pasku (Classic), z podsumowania wpisu oraz z okna zapisu nawrotu.\n\nGdy działa 15-minutowy minutnik, ciche powiadomienie z neutralnym tekstem może pokazywać odliczanie po wyjściu z aplikacji (na Androidzie 16 i nowszym jako aktualizacja na żywo). Ćwiczenie oddechowe może cię też prowadzić delikatną wibracją podczas wdechu i wydechu. Obie funkcje można wyłączyć w ustawieniach.\n\nTen ekran nie zastępuje profesjonalnej pomocy. Jeśli grozi ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.</string>
+    <string name="info_help_now">Otwórz ten ekran, gdy głód staje się silny.\n\nZnajdziesz tu 15-minutowy minutnik, który pozwala odłożyć decyzję, ćwiczenie powolnego oddychania, swoje własne powody, dla których chcesz rzucić, pomysły na zajęcie się czymś innym oraz szybki sposób na zapisanie głodu.\n\nNa górze karta „Dobrze wiedzieć” pokazuje krótkie, motywujące fakty o tym, co poprawia się po rzuceniu. Przyciskiem „Wybierz tematy” wskazujesz, z czym chcesz skończyć; ogólne fakty są zawsze dołączone. Przy każdym fakcie podane jest źródło (instytucje zdrowia, takie jak WHO lub brytyjski NHS, albo badania z bazy PubMed). Efekty różnią się u różnych osób. Ważne: nagłe odstawienie dużych ilości alkoholu, opioidów lub leków nasennych (benzodiazepin) może być niebezpieczne, dlatego najpierw porozmawiaj z lekarzem.\n\nPrzyciskiem „Ułóż karty” na końcu ekranu ustawisz karty w kolejności, która najbardziej ci pomaga, i ukryjesz te, których nie potrzebujesz.\n\nMożesz go otworzyć z sekcji „Pomoc” na ekranie głównym (Sobriety Neo) lub ikoną serca na jego górnym pasku (Classic), z podsumowania wpisu oraz z okna zapisu nawrotu.\n\nGdy działa 15-minutowy minutnik, ciche powiadomienie z neutralnym tekstem może pokazywać odliczanie po wyjściu z aplikacji (na Androidzie 16 i nowszym jako aktualizacja na żywo). Ćwiczenie oddechowe może cię też prowadzić delikatną wibracją podczas wdechu i wydechu. Obie funkcje można wyłączyć w ustawieniach.\n\nTen ekran nie zastępuje profesjonalnej pomocy. Jeśli grozi ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy.</string>
     <string name="info_cravings">Dziennik głodu pokazuje epizody głodu zapisane dla tego wpisu: kiedy wystąpiły, jak były silne (od 1 do 10) i co je wywołało, a także notatki.\n\nU góry widzisz, ile epizodów głodu zapisano łącznie i w ciągu ostatnich 7 dni, średnią siłę oraz najczęstsze wyzwalacze. Znajomość wyzwalaczy pomaga ich unikać albo się na nie przygotować.\n\nGłód to nie nawrót – jego zapisanie nie zmienia licznika. Dotknij epizodu, aby go usunąć. Epizody głodu są częścią eksportu.</string>
+    <!-- Help now: "Good to know" card with encouraging facts (utils/HelpFacts.kt) -->
+    <string name="help_facts_title">Dobrze wiedzieć</string>
+    <string name="help_facts_next">Następny fakt</string>
+    <string name="help_facts_topics">Wybierz tematy</string>
+    <string name="help_facts_topics_title">Z czym chcesz skończyć?</string>
+    <string name="help_facts_source">Źródło: %1$s</string>
+    <string name="fact_topic_nicotine">Palenie i e-papierosy (nikotyna)</string>
+    <string name="fact_topic_alcohol">Alkohol</string>
+    <string name="fact_topic_cannabis">Konopie (marihuana)</string>
+    <string name="fact_topic_mdma">MDMA (ecstasy)</string>
+    <string name="fact_topic_amphetamine">Amfetamina</string>
+    <string name="fact_topic_methamphetamine">Metamfetamina</string>
+    <string name="fact_topic_cocaine">Kokaina</string>
+    <string name="fact_topic_opioids">Opioidy (heroina, leki przeciwbólowe)</string>
+    <string name="fact_topic_gambling">Hazard</string>
+    <string name="fact_topic_pornography">Pornografia</string>
+    <string name="fact_topic_gaming">Gry wideo</string>
+    <string name="fact_topic_social_media">Media społecznościowe i smartfon</string>
+    <string name="fact_topic_sugar">Cukier i słodycze</string>
+    <string name="fact_topic_caffeine">Kofeina</string>
+    <!-- Help now: reorder and hide the cards (utils/HelpCards.kt) -->
+    <string name="help_arrange_cards">Ułóż karty</string>
+    <string name="help_arrange_hint">Przeciągnij karty za uchwyt w kolejności, która najbardziej ci pomaga. Odznacz kartę, aby ją ukryć.</string>
+    <string name="help_arrange_show">Pokaż: %1$s</string>
 </resources>

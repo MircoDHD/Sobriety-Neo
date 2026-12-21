@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One row of the "Arrange cards" dialog of Help now (utils/HelpCards.kt): drag handle, name of
+  the card, and a check box to show or hide it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp">
+
+    <ImageView
+        android:id="@+id/arrange_handle"
+        android:layout_width="40dp"
+        android:layout_height="48dp"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        android:src="@drawable/drag_indicator_24px" />
+
+    <TextView
+        android:id="@+id/arrange_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:textSize="16sp" />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/arrange_visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

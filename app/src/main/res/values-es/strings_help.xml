@@ -93,6 +93,30 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Abre esta pantalla cuando el ansia se haga fuerte.\n\nTe ofrece un temporizador de 15 minutos para aplazar la decisión, un ejercicio de respiración lenta, tus propios motivos para dejarlo, ideas para hacer otra cosa y una forma rápida de anotar el ansia.\n\nPuedes abrirla desde la sección Ayuda de la pantalla principal (Sobriety Neo) o el corazón de su barra superior (Classic), desde el resumen de una entrada y desde el panel de recaída.\n\nMientras el temporizador de 15 minutos está en marcha, una notificación silenciosa con texto neutro puede mantener visible la cuenta atrás cuando sales de la app (como actualización en vivo en Android 16 y versiones posteriores). El ejercicio de respiración también puede guiarte con una vibración suave al inhalar y al exhalar. Ambas cosas se pueden desactivar en los ajustes.\n\nEsta pantalla no sustituye la ayuda profesional. Si estás en peligro, llama al número de emergencias local.</string>
+    <string name="info_help_now">Abre esta pantalla cuando el ansia se haga fuerte.\n\nTe ofrece un temporizador de 15 minutos para aplazar la decisión, un ejercicio de respiración lenta, tus propios motivos para dejarlo, ideas para hacer otra cosa y una forma rápida de anotar el ansia.\n\nArriba, \"Bueno saberlo\" muestra datos breves y alentadores sobre lo que mejora al dejarlo. Con \"Elegir temas\" indicas qué quieres dejar; los datos generales siempre se incluyen. Cada dato indica su fuente (organismos de salud como la OMS o el NHS británico, o estudios recogidos en PubMed). Los resultados varían de una persona a otra. Importante: dejar de golpe el consumo intenso de alcohol, los opioides o los somníferos (benzodiacepinas) puede ser peligroso, así que habla antes con un médico.\n\nCon \"Ordenar tarjetas\", al final de la pantalla, puedes poner las tarjetas en el orden que más te ayude y ocultar las que no necesites.\n\nPuedes abrirla desde la sección Ayuda de la pantalla principal (Sobriety Neo) o el corazón de su barra superior (Classic), desde el resumen de una entrada y desde el panel de recaída.\n\nMientras el temporizador de 15 minutos está en marcha, una notificación silenciosa con texto neutro puede mantener visible la cuenta atrás cuando sales de la app (como actualización en vivo en Android 16 y versiones posteriores). El ejercicio de respiración también puede guiarte con una vibración suave al inhalar y al exhalar. Ambas cosas se pueden desactivar en los ajustes.\n\nEsta pantalla no sustituye la ayuda profesional. Si estás en peligro, llama al número de emergencias local.</string>
     <string name="info_cravings">El registro de ansias reúne los impulsos que has anotado para esta entrada: cuándo, con qué intensidad (de 1 a 10), qué los desencadenó y una nota.\n\nArriba ves cuántas veces has anotado el ansia en total y en los últimos 7 días, la intensidad promedio y tus desencadenantes más frecuentes. Conocer tus desencadenantes te ayuda a evitarlos o a prepararte para ellos.\n\nSentir ansia no es recaer: anotarla no cambia tu contador. Toca una anotación para eliminarla. Las ansias anotadas se incluyen en la exportación.</string>
+    <!-- Help now: "Good to know" card with encouraging facts (utils/HelpFacts.kt) -->
+    <string name="help_facts_title">Bueno saberlo</string>
+    <string name="help_facts_next">Siguiente dato</string>
+    <string name="help_facts_topics">Elegir temas</string>
+    <string name="help_facts_topics_title">¿Qué quieres dejar?</string>
+    <string name="help_facts_source">Fuente: %1$s</string>
+    <string name="fact_topic_nicotine">Fumar y vapear (nicotina)</string>
+    <string name="fact_topic_alcohol">Alcohol</string>
+    <string name="fact_topic_cannabis">Cannabis</string>
+    <string name="fact_topic_mdma">MDMA (éxtasis)</string>
+    <string name="fact_topic_amphetamine">Anfetamina (speed)</string>
+    <string name="fact_topic_methamphetamine">Metanfetamina (cristal)</string>
+    <string name="fact_topic_cocaine">Cocaína</string>
+    <string name="fact_topic_opioids">Opioides (heroína, analgésicos)</string>
+    <string name="fact_topic_gambling">Juegos de azar</string>
+    <string name="fact_topic_pornography">Pornografía</string>
+    <string name="fact_topic_gaming">Videojuegos</string>
+    <string name="fact_topic_social_media">Redes sociales y móvil</string>
+    <string name="fact_topic_sugar">Azúcar y dulces</string>
+    <string name="fact_topic_caffeine">Cafeína</string>
+    <!-- Help now: reorder and hide the cards (utils/HelpCards.kt) -->
+    <string name="help_arrange_cards">Ordenar tarjetas</string>
+    <string name="help_arrange_hint">Arrastra las tarjetas por el asa al orden que más te ayude. Desmarca una tarjeta para ocultarla.</string>
+    <string name="help_arrange_show">Mostrar %1$s</string>
 </resources>

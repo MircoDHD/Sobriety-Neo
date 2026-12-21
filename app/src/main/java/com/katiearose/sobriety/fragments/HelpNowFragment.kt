@@ -14,10 +14,13 @@ import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityManager
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.katiearose.sobriety.activities.Cravings
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
@@ -26,7 +29,10 @@ import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.utils.FAST_OUT_SLOW_IN
+import com.katiearose.sobriety.utils.FactTopic
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.HelpCard
+import com.katiearose.sobriety.utils.HelpFact
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
@@ -38,10 +44,16 @@ import com.katiearose.sobriety.utils.breathVibration
 import com.katiearose.sobriety.utils.cancelBreathVibration
 import com.katiearose.sobriety.utils.cancelFade
 import com.katiearose.sobriety.utils.cancelPressFeedback
+import com.katiearose.sobriety.utils.chosenFactTopics
 import com.katiearose.sobriety.utils.crossFadeText
 import com.katiearose.sobriety.utils.fadeIn
 import com.katiearose.sobriety.utils.hapticConfirm
+import com.katiearose.sobriety.utils.helpCardOrder
+import com.katiearose.sobriety.utils.helpFactPool
+import com.katiearose.sobriety.utils.hiddenHelpCards
 import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.setChosenFactTopics
+import com.katiearose.sobriety.utils.showArrangeHelpCardsDialog
 import com.katiearose.sobriety.utils.showEditReasonsDialog
 import com.katiearose.sobriety.utils.showLogCravingSheet
 import com.katiearose.sobriety.utils.withChosenTracker
@@ -52,9 +64,10 @@ import kotlin.random.Random
  * "Help now" (Sobriety Neo): support for a moment of strong craving. Shown by the [HelpNow]
  * screen and as a section of the main screen of the new UI.
  *
- * Parts, top to bottom: a 15 minute "wait it out" timer, a slow breathing exercise (in 4 s,
- * hold 4 s, out 6 s), the user's own reasons for quitting, ideas to do something else, and a
- * quick way to log the craving.
+ * Parts, top to bottom: "Good to know" (rotating encouraging facts about quitting, for the
+ * topics the user picked, see HelpFacts.kt), a 15 minute "wait it out" timer, a slow breathing
+ * exercise (in 4 s, hold 4 s, out 6 s), the user's own reasons for quitting, ideas to do
+ * something else, and a quick way to log the craving.
  *
  * Shown for one entry (argument [ARG_POSITION], from the summary screen or the relapse sheet) or
  * for all entries (no argument: the main screen). With all entries the
@@ -78,6 +91,10 @@ class HelpNowFragment : Fragment(), SectionPage {
         private const val STATE_WAIT_DONE = "wait_done"
         private const val STATE_BREATHING = "breathing"
         private const val STATE_IDEA = "idea"
+        private const val STATE_FACT = "fact"
+
+        /** A new fact appears this often while the section is visible (not with a screen reader). */
+        private const val FACT_ROTATE_MS = 15_000L
 
         /** One phase of the breathing cycle (hold pulses gently instead of scaling to a new size). */
         private data class BreathPhase(
@@ -145,6 +162,20 @@ class HelpNowFragment : Fragment(), SectionPage {
     private lateinit var ideas: Array<String>
     private var ideaIndex = 0
 
+    // --- Good to know (facts) ------------------------------------------------------------------
+    /** The facts that can be shown (general ones plus the picked topics). */
+    private var facts: List<HelpFact> = emptyList()
+    private var factIndex = -1
+    /** Facts not shown yet in this round (shuffled), so every fact comes once before repeats. */
+    private val factBag = ArrayDeque<Int>()
+    private val factHandler = Handler(Looper.getMainLooper())
+    private val rotateFact = object : Runnable {
+        override fun run() {
+            showNextFact(animate = true)
+            factHandler.postDelayed(this, FACT_ROTATE_MS)
+        }
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = ActivityHelpNowBinding.inflate(inflater, container, false)
         return binding.root
@@ -162,6 +193,16 @@ class HelpNowFragment : Fragment(), SectionPage {
         ideaIndex = savedInstanceState?.getInt(STATE_IDEA, -1)?.takeIf { it in ideas.indices }
             ?: Random.nextInt(ideas.size)
         showIdea()
+
+        facts = requireContext().helpFactPool()
+        factIndex = savedInstanceState?.getInt(STATE_FACT, -1)?.takeIf { it in facts.indices } ?: -1
+        if (factIndex >= 0) showFact(animate = false) else showNextFact(animate = false)
+        binding.btnNextFact.setOnClickListener {
+            showNextFact(animate = true)
+            restartFactRotation()
+        }
+        binding.btnFactTopics.setOnClickListener { chooseFactTopics() }
+
         binding.btnAnotherIdea.setOnClickListener {
             // Always a different idea than the one shown.
             ideaIndex = (ideaIndex + 1 + Random.nextInt(ideas.size - 1)) % ideas.size
@@ -203,9 +244,36 @@ class HelpNowFragment : Fragment(), SectionPage {
                 )
             }
         }
+        binding.btnArrangeCards.setOnClickListener {
+            requireContext().showArrangeHelpCardsDialog {
+                arrangeCards()
+                restartFactRotation()
+            }
+        }
         helpCards().forEach { it.applyPressFeedback(PRESS_SCALE_CARD) }
         helpButtons().forEach { it.applyPressFeedback(PRESS_SCALE_BUTTON) }
+        arrangeCards()
         showReasons()
+    }
+
+    /**
+     * Puts the cards in the user's order and hides the ones they turned off (see HelpCards.kt).
+     * The craving card is also hidden while the craving log is turned off (Settings → Features).
+     */
+    private fun arrangeCards() {
+        val content = binding.helpContent
+        val hidden = requireContext().hiddenHelpCards()
+        val cravingsOn = requireContext().isFeatureOn(Feature.CRAVINGS)
+        val ordered = requireContext().helpCardOrder().mapNotNull { card ->
+            content.findViewById<View>(card.viewId)?.let { it to card }
+        }
+        // The cards come first, in order; the emergency note and the button stay below them.
+        ordered.forEach { (view, _) -> content.removeView(view) }
+        ordered.forEachIndexed { index, (view, card) ->
+            content.addView(view, index)
+            val show = card !in hidden && (card != HelpCard.CRAVING || cravingsOn)
+            view.visibility = if (show) View.VISIBLE else View.GONE
+        }
     }
 
     override fun onStart() {
@@ -219,13 +287,14 @@ class HelpNowFragment : Fragment(), SectionPage {
         syncWaitWithStore()
         if (waitEndElapsed > 0L) startWaitTicker()
         if (breathing) startBreathing()
+        restartFactRotation()
     }
 
     /** Reasons or feature switches may have been changed on another screen. */
     override fun refreshContent() {
         if (view == null) return
-        // The craving log can be turned off (Settings → Features).
-        binding.cravingCard.visibility = if (requireContext().isFeatureOn(Feature.CRAVINGS)) View.VISIBLE else View.GONE
+        // Order, hidden cards and the craving log switch (Settings → Features) may have changed.
+        arrangeCards()
         showReasons()
     }
 
@@ -247,6 +316,9 @@ class HelpNowFragment : Fragment(), SectionPage {
     private fun cancelRunningAnimations() {
         countDown?.cancel()
         countDown = null
+        factHandler.removeCallbacks(rotateFact)
+        binding.factText.cancelFade()
+        binding.factSource.cancelFade()
         breathHandler.removeCallbacks(nextPhase)
         context?.cancelBreathVibration()
         breathAnimator?.cancel()
@@ -268,6 +340,9 @@ class HelpNowFragment : Fragment(), SectionPage {
         (0 until binding.helpContent.childCount).mapNotNull { binding.helpContent.getChildAt(it) as? MaterialCardView }
 
     private fun helpButtons(): List<View> = listOf(
+        binding.btnNextFact,
+        binding.btnFactTopics,
+        binding.btnArrangeCards,
         binding.btnWait,
         binding.btnBreathe,
         binding.btnEditReasons,
@@ -281,6 +356,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         outState.putBoolean(STATE_WAIT_DONE, waitDone)
         outState.putBoolean(STATE_BREATHING, breathing)
         outState.putInt(STATE_IDEA, ideaIndex)
+        outState.putInt(STATE_FACT, factIndex)
     }
 
     // --- Timer ---------------------------------------------------------------------------------
@@ -425,5 +501,68 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     private fun showIdea() {
         binding.ideaText.text = ideas[ideaIndex]
+    }
+
+    // --- Good to know (facts) ------------------------------------------------------------------
+
+    /**
+     * Starts (again) the automatic change of facts, e.g. after the user tapped "Next fact", so a
+     * fact never changes right after the tap. Not while a screen reader is on: text that changes
+     * by itself would interrupt it; the button still works.
+     */
+    private fun restartFactRotation() {
+        factHandler.removeCallbacks(rotateFact)
+        val a11y = requireContext().getSystemService(AccessibilityManager::class.java)
+        if (isResumed && facts.size > 1 && binding.factCard.isVisible &&
+            a11y?.isTouchExplorationEnabled != true) {
+            factHandler.postDelayed(rotateFact, FACT_ROTATE_MS)
+        }
+    }
+
+    /** Shows the next fact: every fact once in random order, then a new round. */
+    private fun showNextFact(animate: Boolean) {
+        if (facts.isEmpty()) return
+        if (factBag.isEmpty()) {
+            // A new round; it does not start with the fact that is shown right now.
+            factBag.addAll(facts.indices.shuffled().filter { it != factIndex || facts.size == 1 })
+        }
+        factIndex = factBag.removeFirst()
+        showFact(animate)
+    }
+
+    private fun showFact(animate: Boolean) {
+        val fact = facts.getOrNull(factIndex) ?: return
+        val source = if (fact.source.isBlank()) "" else getString(R.string.help_facts_source, fact.source)
+        if (animate) {
+            binding.factText.crossFadeText(fact.text)
+            binding.factSource.crossFadeText(source)
+        } else {
+            binding.factText.text = fact.text
+            binding.factSource.text = source
+        }
+        binding.factSource.visibility = if (source.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    /** Lets the user pick the topics (what they want to quit); general facts are always shown. */
+    private fun chooseFactTopics() {
+        val topics = FactTopic.entries
+        val chosen = requireContext().chosenFactTopics()
+        val checked = BooleanArray(topics.size) { topics[it] in chosen }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.help_facts_topics_title)
+            .setMultiChoiceItems(topics.map { getString(it.title) }.toTypedArray(), checked) { _, which, isChecked ->
+                checked[which] = isChecked
+            }
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                requireContext().setChosenFactTopics(topics.filterIndexed { i, _ -> checked[i] }.toSet())
+                facts = requireContext().helpFactPool()
+                factBag.clear()
+                // Start with a fact of a picked topic, so the choice shows at once.
+                factIndex = facts.indices.filter { facts[it].topic != null }.randomOrNull() ?: -1
+                if (factIndex >= 0) showFact(animate = true) else showNextFact(animate = true)
+                restartFactRotation()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }

@@ -130,6 +130,9 @@ killed the process.
 - `views/BarChartView.kt` draws the statistics chart; `setData(..., animate = true)` lets the bars grow
   from the bottom one after another (used when the chart or the entry is switched). Both durations
   follow the setting Appearance → Animation speed (`Context.animationSpeedFactor()` in `utils/Animations.kt`).
+- Help now: `utils/HelpFacts.kt` (topics, picked topics, fact pool; facts and source names in
+  `res/values*/strings_help_facts.xml`, research notes outside the repository) and
+  `utils/HelpCards.kt` (order and hidden cards, "Arrange cards" dialog with drag handles).
 - `views/SlidingSelection.kt` lets the selection of a chip row or a `MaterialButtonToggleGroup` slide:
   the items become transparent and the row draws their shapes and the moving highlight as its
   background (statistics chips: style `Widget.Sobriety.StatisticsChip` without the surface layer).

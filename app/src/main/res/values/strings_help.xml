@@ -92,6 +92,30 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Open this screen when a craving gets strong.\n\nIt offers a 15 minute timer to put off the decision, a slow breathing exercise, your own reasons for quitting, ideas to do something else, and a quick way to log the craving.\n\nYou can open it from the Help section of the main screen (Sobriety Neo) or the heart in its top bar (Classic), from the summary of an entry, and from the relapse sheet.\n\nWhile the 15 minute timer is running, a silent notification with neutral text can keep the countdown visible when you leave the app (as a Live Update on Android 16 and newer). The breathing exercise can also guide you with a soft vibration as you breathe in and out. Both can be turned off in the settings.\n\nThis screen does not replace professional help. If you are in danger, call your local emergency number.</string>
+    <string name="info_help_now">Open this screen when a craving gets strong.\n\nIt offers a 15 minute timer to put off the decision, a slow breathing exercise, your own reasons for quitting, ideas to do something else, and a quick way to log the craving.\n\nAt the top, \"Good to know\" shows short, encouraging facts about what gets better after quitting. With \"Choose topics\" you pick what you want to quit; general facts are always included. Each fact names its source (health agencies such as the WHO or the NHS, or studies listed in PubMed). Results differ from person to person. Important: stopping heavy drinking, opioids or sleeping pills (benzodiazepines) suddenly can be dangerous, so talk to a doctor first.\n\nWith \"Arrange cards\" at the end of the screen you can put the cards in the order that helps you most and hide the ones you do not need.\n\nYou can open it from the Help section of the main screen (Sobriety Neo) or the heart in its top bar (Classic), from the summary of an entry, and from the relapse sheet.\n\nWhile the 15 minute timer is running, a silent notification with neutral text can keep the countdown visible when you leave the app (as a Live Update on Android 16 and newer). The breathing exercise can also guide you with a soft vibration as you breathe in and out. Both can be turned off in the settings.\n\nThis screen does not replace professional help. If you are in danger, call your local emergency number.</string>
     <string name="info_cravings">The craving log lists the urges you wrote down for this entry: when, how strong (1 to 10), what triggered it and a note.\n\nAt the top you see how many cravings you logged in total and in the last 7 days, the average strength and your most common triggers. Knowing your triggers helps you to avoid them or to plan for them.\n\nA craving is not a relapse; logging one does not change your counter. Tap a craving to delete it. Cravings are part of the export.</string>
+    <!-- Help now: "Good to know" card with encouraging facts (utils/HelpFacts.kt) -->
+    <string name="help_facts_title">Good to know</string>
+    <string name="help_facts_next">Next fact</string>
+    <string name="help_facts_topics">Choose topics</string>
+    <string name="help_facts_topics_title">What do you want to quit?</string>
+    <string name="help_facts_source">Source: %1$s</string>
+    <string name="fact_topic_nicotine">Smoking and vaping (nicotine)</string>
+    <string name="fact_topic_alcohol">Alcohol</string>
+    <string name="fact_topic_cannabis">Cannabis</string>
+    <string name="fact_topic_mdma">MDMA (ecstasy)</string>
+    <string name="fact_topic_amphetamine">Amphetamine (speed)</string>
+    <string name="fact_topic_methamphetamine">Methamphetamine (crystal meth)</string>
+    <string name="fact_topic_cocaine">Cocaine</string>
+    <string name="fact_topic_opioids">Opioids (heroin, painkillers)</string>
+    <string name="fact_topic_gambling">Gambling</string>
+    <string name="fact_topic_pornography">Pornography</string>
+    <string name="fact_topic_gaming">Video games</string>
+    <string name="fact_topic_social_media">Social media and smartphone</string>
+    <string name="fact_topic_sugar">Sugar and sweets</string>
+    <string name="fact_topic_caffeine">Caffeine</string>
+    <!-- Help now: reorder and hide the cards (utils/HelpCards.kt) -->
+    <string name="help_arrange_cards">Arrange cards</string>
+    <string name="help_arrange_hint">Drag the cards by their handle into the order that helps you most. Untick a card to hide it.</string>
+    <string name="help_arrange_show">Show %1$s</string>
 </resources>

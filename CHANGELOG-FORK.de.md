@@ -8,6 +8,18 @@ Neueste Einträge zuerst.
 
 ## Nächste Version (noch nicht veröffentlicht)
 
+### Neu
+- **„Gut zu wissen“ in Hilfe:** eine Karte ganz oben mit kurzen, ermutigenden Fakten darüber, was
+  nach dem Aufhören besser wird; sie wechselt alle 15 Sekunden (oder mit „Nächster Fakt“). Du
+  wählst aus 14 Themen, wovon du loskommen möchtest (Rauchen und Dampfen, Alkohol, Cannabis, MDMA,
+  Amphetamin, Crystal, Kokain, Opioide, Glücksspiel, Pornografie, Videospiele, soziale Medien,
+  Zucker, Koffein); allgemeine Fakten sind immer dabei. Jeder Fakt nennt seine Quelle (WHO, NHS,
+  NIDA, Studien aus PubMed, …). Die Fakten wurden recherchiert und jede Quelle geprüft; die
+  Formulierungen bleiben vorsichtig.
+- **Karten in Hilfe anordnen:** Mit „Karten anordnen“ am Ende des Bildschirms ziehst du die Karten
+  in deine eigene Reihenfolge und blendest aus, was du nicht brauchst. Neue Standard-Reihenfolge:
+  Fakten, deine Gründe, „Das geht vorbei“, dann Timer, Atmen, Ideen und „Aufschreiben“.
+
 ### Geändert
 - **Flüssigere Bewegungen:** Die Markierung in der unteren Leiste gleitet jetzt zum angetippten
   Bereich und folgt beim Wischen zwischen den Bereichen dem Finger. Im Fortschritt wachsen die Balken

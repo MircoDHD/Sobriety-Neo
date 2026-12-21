@@ -9,4 +9,7 @@
     <item name="tag_gentle_float" type="id" />
     <!-- View tag: the BadgeId of a badge card (utils/BadgeViews.kt). -->
     <item name="tag_badge_id" type="id" />
+    <!-- Accessibility actions of the "Arrange cards" dialog of Help now (utils/HelpCards.kt). -->
+    <item name="accessibility_action_move_up" type="id" />
+    <item name="accessibility_action_move_down" type="id" />
 </resources>

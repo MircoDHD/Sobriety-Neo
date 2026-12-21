@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encouraging facts for "Gut zu wissen" (see values/strings_help_facts.xml). Sources are not translated. -->
+<resources>
+    <string-array name="help_facts_general">
+        <item>Veränderung ist häufig: Fast 3 von 4 Erwachsenen in den USA, die je ein Suchtproblem hatten, sagen, dass sie auf dem Weg der Genesung sind.</item>
+        <item>Ein Rückfall bedeutet kein Scheitern. Er ist häufig und ein Zeichen, deinen Plan oder deine Unterstützung anzupassen, nicht aufzugeben.</item>
+        <item>In den ersten Jahren der Genesung steigen Lebensqualität, Zufriedenheit und Selbstwert meist weiter an, auch nach einem schweren ersten Jahr.</item>
+        <item>Eine neue Gewohnheit braucht im Schnitt etwa 66 Tage, bis sie automatisch läuft. Das ist sehr unterschiedlich, also sei geduldig mit dir.</item>
+        <item>Ein verpasster Tag macht eine neue Gewohnheit nicht kaputt. Mach einfach weiter.</item>
+        <item>Regelmäßige Bewegung wie Spazierengehen, Radfahren oder Tai-Chi kann vielen helfen, weniger Verlangen zu spüren.</item>
+        <item>Das gesparte Geld zusammenzurechnen kann deine Motivation stärken und einem Verlangen helfen, vorbeizugehen.</item>
+    </string-array>
+    <string-array name="help_facts_nicotine">
+        <item>20 Minuten nach der letzten Zigarette beginnen Puls und Blutdruck zu sinken.</item>
+        <item>Etwa 12 Stunden nach der letzten Zigarette ist das Kohlenmonoxid in deinem Blut wieder auf normalem Niveau.</item>
+        <item>Innerhalb von Tagen bis Wochen atmen viele leichter, schmecken und riechen mehr und haben mehr Energie.</item>
+        <item>Ab etwa 2 Wochen ohne Zigaretten erholt sich dein Geschmackssinn, nach etwa 9 Wochen auf der ganzen Zunge.</item>
+        <item>Zwischen 2 und 12 Wochen nach dem Aufhören wird deine Durchblutung besser und deine Lunge arbeitet besser.</item>
+        <item>Innerhalb von 1 bis 9 Monaten werden Husten und Kurzatmigkeit bei vielen weniger.</item>
+        <item>Nach etwa 6 Wochen ohne Rauchen fühlen sich viele weniger ängstlich und gestresst und sind besser gelaunt.</item>
+        <item>Verlangen kommt und geht. Mit der Zeit kommt es seltener, auch wenn sich ab und zu noch ein leichter Drang meldet.</item>
+        <item>Ein Jahr nach dem Aufhören ist dein Risiko für Herzkrankheiten etwa halb so hoch wie bei jemandem, der weiter raucht.</item>
+        <item>Zehn Jahre nach dem Aufhören ist dein Lungenkrebsrisiko etwa halb so hoch wie bei einem Raucher.</item>
+        <item>Aufhören schenkt in jedem Alter Lebensjahre: etwa 10 Jahre, wenn du mit rund 30 aufhörst, und immer noch etwa 3 Jahre mit rund 60.</item>
+    </string-array>
+    <string-array name="help_facts_alcohol">
+        <item>In einer Studie hatten Menschen nach einem Monat ohne Alkohol einen niedrigeren Blutdruck und kamen besser mit Blutzucker zurecht.</item>
+        <item>Nach einem alkoholfreien Monat schliefen in einer Umfrage 7 von 10 Menschen besser, und zwei Drittel hatten mehr Energie.</item>
+        <item>In derselben Umfrage sparten fast 9 von 10 Menschen Geld, und 8 von 10 hatten ihr Trinken besser im Griff.</item>
+        <item>Ein alkoholfreier Monat wirkt nach: Sechs Monate später tranken die Menschen weniger und konnten leichter Nein sagen.</item>
+        <item>Eine Fettleber durch Alkohol kann sich meist erholen, wenn du früh mit dem Trinken aufhörst.</item>
+        <item>Gedächtnis, Konzentration und Problemlösen kommen mit der Zeit zurück: Die meisten Denkprobleme verschwinden innerhalb von etwa einem Jahr ohne Alkohol.</item>
+        <item>Hirnscans zeigen: Das Gehirn beginnt sich innerhalb von Wochen nach dem Aufhören zu erholen und erholt sich monatelang weiter.</item>
+        <item>Wer mit dem Trinken aufhört, senkt über die Jahre das Risiko für Mund- und Speiseröhrenkrebs. Es ist nie zu spät.</item>
+        <item>Wenn du ohne Alkohol zitterst oder schwitzt, kann plötzliches Aufhören gefährlich sein. Ein Arzt kann dir helfen, sicher aufzuhören.</item>
+    </string-array>
+    <string-array name="help_facts_cannabis">
+        <item>Etwa 4 Wochen nach dem Aufhören sind die Cannabinoid-Rezeptoren im Gehirn bei regelmäßig Konsumierenden wieder auf normalem Niveau.</item>
+        <item>Bei jungen Menschen werden Lernen und Gedächtnis vor allem in der ersten Woche ohne Cannabis besser.</item>
+        <item>Eine Auswertung von 69 Studien zeigt: Denkprobleme durch Cannabis verschwinden nach mehr als 3 Tagen ohne.</item>
+        <item>Der Cannabis-Entzug ist meist mild: Er beginnt nach 1 bis 2 Tagen und ist nach 3 Wochen größtenteils vorbei.</item>
+        <item>Schlafprobleme nach dem Aufhören sind vorübergehend: In einer Studie mit Jugendlichen war der Schlaf nach 4 Wochen wieder normal.</item>
+        <item>Wer mit dem Kiffen aufhört, hat morgens oft bald wieder so wenig Husten, Schleim und Pfeifen beim Atmen wie Nichtkonsumierende.</item>
+        <item>In einer 12-wöchigen Studie ging weniger Cannabis mit weniger Angst und Niedergeschlagenheit und besserem Schlaf einher.</item>
+        <item>Wenn Cannabis wiederholtes Erbrechen ausgelöst hat (CHS), verschwindet es meist, wenn man ganz aufhört.</item>
+    </string-array>
+    <string-array name="help_facts_mdma">
+        <item>Der Kater geht vorbei: Nach MDMA fühlen sich die meisten innerhalb von 2 bis 3 Tagen wieder besser.</item>
+        <item>Bildgebende Studien zeigen, dass sich das Serotonin-System des Gehirns erholen kann, wenn man mit MDMA aufhört.</item>
+        <item>In einer großen Studie hatten ehemalige MDMA-Konsumierende ähnliche Serotonin-Werte im Gehirn wie Menschen, die es nie genommen haben.</item>
+        <item>In einer kleinen Studie fühlten Menschen nach einem Jahr ohne MDMA weniger Feindseligkeit und Schuld.</item>
+        <item>Ohne Pillen vom Schwarzmarkt gehst du kein Risiko mehr mit unbekannten Beimischungen wie Ketamin oder anderen Aufputschmitteln ein.</item>
+        <item>Ohne MDMA hören Kieferpressen und Mundtrockenheit auf, das schützt Zähne und Kiefer.</item>
+    </string-array>
+    <string-array name="help_facts_amphetamine">
+        <item>Dein Körper baut Amphetamin sofort ab: Etwa die Hälfte ist alle 10 bis 13 Stunden verschwunden.</item>
+        <item>Der Absturz mit Erschöpfung, unruhigem Schlaf und Stimmungsschwankungen gehört meist zu den ersten 2 bis 4 Tagen.</item>
+        <item>Bei vielen beruhigt sich der Entzug nach etwa einer Woche und ist nach einem Monat größtenteils vorbei.</item>
+        <item>Wenn Speed Halluzinationen oder Verfolgungsgefühle ausgelöst hat, verschwinden diese meist innerhalb von Tagen bis Wochen nach dem Aufhören.</item>
+        <item>Regelmäßige Bewegung, zum Beispiel dreimal pro Woche, kann helfen, das Verlangen zu verringern.</item>
+        <item>Beratung, Gruppen und Gespräche mit Menschen, die dasselbe erlebt haben, helfen vielen, gesund zu werden.</item>
+    </string-array>
+    <string-array name="help_facts_methamphetamine">
+        <item>Der Entzug erreicht meist 2 bis 3 Tage nach dem letzten Konsum seinen Höhepunkt und lässt oft innerhalb etwa einer Woche nach.</item>
+        <item>Bei vielen beruhigt sich der Entzug nach etwa einer Woche und ist nach einem Monat größtenteils vorbei.</item>
+        <item>In einer Studie verschwanden Niedergeschlagenheit und psychotische Symptome weitgehend innerhalb einer Woche, und das Verlangen sank ab Woche 2.</item>
+        <item>Der Schlaf wird besser: In einer Studie hatten in Woche 1 fast alle schlecht geschlafen, nach 4 Wochen nur noch etwa die Hälfte.</item>
+        <item>Hirnscans zeigen, dass die graue Substanz schon innerhalb eines Monats nach dem Aufhören wieder zu wachsen beginnt.</item>
+        <item>Nach einem Jahr oder mehr ohne Crystal erholt sich das Dopamin-System des Gehirns teilweise, und das Gedächtnis wird besser.</item>
+        <item>Nach etwa einem Jahr ohne Crystal entsprechen Denkfähigkeit und seelisches Wohlbefinden im Schnitt denen von Menschen, die nie konsumiert haben.</item>
+        <item>Bei Herzschwäche durch Crystal bekam etwa jeder Dritte innerhalb von 6 Wochen Behandlung wieder eine normale Herzleistung.</item>
+    </string-array>
+    <string-array name="help_facts_cocaine">
+        <item>Kokain verschwindet schnell aus dem Blut: Etwa die Hälfte ist ungefähr jede Stunde abgebaut.</item>
+        <item>In einer 4-wöchigen Studie gingen Niedergeschlagenheit und Verlangen Woche für Woche stetig zurück.</item>
+        <item>Wenn Kokain Verfolgungsgefühle oder Halluzinationen ausgelöst hat, verschwinden sie meist innerhalb weniger Wochen nach dem Aufhören.</item>
+        <item>Nach 6 Monaten ohne Kokain zeigten Hirnscans eine Erholung im vorderen Gehirn und bessere Entscheidungen.</item>
+        <item>Nach einem Jahr ohne Kokain waren die Denkfähigkeiten ähnlich wie bei Menschen, die es nicht nehmen.</item>
+        <item>Die meisten, die in Großbritannien wegen Kokainabhängigkeit behandelt werden, haben gute Ergebnisse und bleiben drogenfrei.</item>
+        <item>Verlangen und Tiefs, die noch bleiben, lassen in den folgenden Monaten allmählich nach.</item>
+    </string-array>
+    <string-array name="help_facts_opioids">
+        <item>Der akute Entzug von Heroin lässt meist innerhalb von 4 bis 10 Tagen nach, von Methadon innerhalb von 10 bis 20 Tagen.</item>
+        <item>Wenn Menschen Langzeit-Schmerzmittel langsam reduzieren, fühlen sich viele besser und schaffen mehr im Alltag.</item>
+        <item>In einer einjährigen Studie gingen Niedergeschlagenheit und Angst nach 3, 6 und 12 Monaten ohne Heroin deutlich zurück.</item>
+        <item>Nervenbahnen im Gehirn für Gefühle und Selbstkontrolle können sich während einer Behandlung wieder normalisieren.</item>
+        <item>Mit Behandlung blieben über 18 Monate immer mehr Menschen ohne Opioide, und Überdosen und Notaufnahme-Besuche wurden seltener.</item>
+        <item>In einer Langzeitstudie waren Hormonstörungen bei Menschen, die mit Opioiden aufgehört hatten, viel seltener.</item>
+        <item>Eine Behandlung mit Methadon oder Buprenorphin geht mit deutlich weniger Todesfällen aus vielen Ursachen einher.</item>
+        <item>Nach einer Pause verträgt dein Körper viel weniger, eine alte Dosis kann tödlich sein. Ein Arzt kann dir helfen, sicher aufzuhören.</item>
+    </string-array>
+    <string-array name="help_facts_gambling">
+        <item>Etwa jeder Dritte, der einmal ein Glücksspielproblem hatte, war ein Jahr später problemfrei, auch ohne Behandlung.</item>
+        <item>Die meisten, die in einer australischen Umfrage ein Glücksspielproblem überwunden hatten, schafften es ohne Therapie. Du kannst dich ändern.</item>
+        <item>Eine Selbstsperre bei Casinos und Wettanbietern hilft vielen, weniger zu spielen und sich besser zu fühlen.</item>
+        <item>Menschen mit Selbstsperre sagten, sie habe ihnen geholfen, Geld und Beziehungen wieder in den Griff zu bekommen.</item>
+        <item>Schon 1 bis 3 kurze Beratungsgespräche können helfen, weniger zu spielen.</item>
+        <item>Sich in einer Selbsthilfegruppe wie den Anonymen Spielern zu Hause zu fühlen, geht mit weniger Spieldrang einher.</item>
+        <item>Nach einem Online-Programm mit Verhaltenstherapie fühlen sich viele weniger ängstlich und niedergeschlagen, und das kann jahrelang anhalten.</item>
+    </string-array>
+    <string-array name="help_facts_pornography">
+        <item>In einer 5-Jahres-Studie ließ übermäßiges sexuelles Verhalten bei den meisten Betroffenen mit der Zeit nach.</item>
+        <item>In einer 7-tägigen Studie bekamen Menschen, die mit Pornos aufhörten, keine allgemeine Welle schlechter Laune oder Entzugserscheinungen.</item>
+        <item>Nach einem 6-wöchigen Online-Selbsthilfeprogramm berichteten Teilnehmende von weniger Verlangen und mehr Zuversicht, die Finger davon zu lassen.</item>
+        <item>Therapie wie Verhaltenstherapie verringert problematischen Pornokonsum deutlich und kann Stimmung und Lebensqualität verbessern.</item>
+        <item>Manche, die aufhören, berichten von besserer Stimmung, mehr Antrieb und besseren Beziehungen, auch wenn dazu noch mehr Forschung nötig ist.</item>
+        <item>Nach 3 Wochen ohne Pornos entschieden sich Menschen in einer Studie öfter für eine größere Belohnung später statt einer schnellen jetzt.</item>
+    </string-array>
+    <string-array name="help_facts_gaming">
+        <item>In einer Studie sank der Drang zu spielen am stärksten in den ersten 24 Stunden nach dem Aufhören.</item>
+        <item>Drang und Anspannung begannen schon in der ersten Nacht und am nächsten Morgen nachzulassen.</item>
+        <item>In einer 5-Jahres-Studie war übermäßiges Zocken für die meisten nur eine Phase und nahm mit der Zeit ab.</item>
+        <item>Etwa die Hälfte der Studierenden mit problematischer Internetnutzung hatte sie ein Jahr später nicht mehr.</item>
+        <item>Ein kurzes Gruppenprogramm half Jugendlichen, weniger zu spielen und sich ein Jahr später weniger niedergeschlagen und ängstlich zu fühlen.</item>
+        <item>Wer problematisches Spielen überwunden hatte, reagierte später weniger stark auf Spiel-Reize.</item>
+        <item>Mehr Bewegung geht bei Vielspielenden mit weniger sozialer Angst und besserem Schlaf einher.</item>
+    </string-array>
+    <string-array name="help_facts_social_media">
+        <item>Eine Woche Pause von sozialen Medien verbesserte in einer Studie das Wohlbefinden und verringerte Angst und Niedergeschlagenheit.</item>
+        <item>In einer einwöchigen Digital-Detox-Studie mit jungen Erwachsenen sank die Niedergeschlagenheit um ein Viertel und die Angst im Schnitt um 16 %.</item>
+        <item>Das Handy 3 Wochen lang höchstens 2 Stunden am Tag zu nutzen, verbesserte Schlaf, Stress und Stimmung.</item>
+        <item>30 Minuten weniger soziale Medien pro Tag für 2 Wochen machten Menschen glücklicher, zusammen mit Bewegung bis zu 6 Monate lang.</item>
+        <item>Kein Handy in den letzten 30 Minuten vor dem Schlafen half Menschen, schneller einzuschlafen und länger zu schlafen.</item>
+        <item>Junge Frauen, die eine Woche Pause von sozialen Medien machten, fühlten sich wohler mit sich und ihrem Körper.</item>
+        <item>Einfache Einstellungen wie Graustufen und stumme Benachrichtigungen halfen, besser zu schlafen und das Handy weniger zu nutzen.</item>
+        <item>Weniger nutzen kann genauso helfen wie ganz aufhören, ergab eine Auswertung von 10 Studien.</item>
+    </string-array>
+    <string-array name="help_facts_sugar">
+        <item>Dein Geschmack passt sich an: Nach 3 Monaten mit weniger Zucker empfanden Menschen Süßes deutlich süßer.</item>
+        <item>Bei Kindern mit Übergewicht halbierte sich das Fett in der Leber fast, als sie nur 9 Tage lang weniger Zucker aßen.</item>
+        <item>Weniger Zucker geht mit niedrigeren Blutfetten und weniger Cholesterin einher, auch ohne Gewichtsabnahme.</item>
+        <item>Wer 8 Wochen oder länger weniger Zucker isst, hat im Schnitt einen niedrigeren Blutdruck.</item>
+        <item>Weniger zuckerhaltige Getränke bedeuten ein geringeres Risiko für Typ-2-Diabetes, Bluthochdruck und Herzkrankheiten.</item>
+        <item>Wenn zugesetzter Zucker unter 10 % deiner täglichen Kalorien bleibt, sinkt dein Risiko für Karies.</item>
+    </string-array>
+    <string-array name="help_facts_caffeine">
+        <item>Kopfschmerzen und Müdigkeit beim Koffein-Entzug sind meist nach 1 bis 2 Tagen am stärksten und nach 2 bis 9 Tagen vorbei.</item>
+        <item>In einer 2-wöchigen Studie schliefen Menschen an Tagen ohne koffeinhaltigen Kaffee etwa 36 Minuten länger.</item>
+        <item>In derselben Studie hatte das Herz an koffeinfreien Tagen weniger Extraschläge.</item>
+        <item>Koffein kann den Schlaf sogar stören, wenn man es 6 Stunden vor dem Zubettgehen trinkt. Später am Tag darauf zu verzichten, schützt deinen Schlaf.</item>
+        <item>Ein großer Teil des Schubs, den Koffein zu geben scheint, ist nur die Erleichterung vom eigenen Entzug.</item>
+        <item>In einer 6-wöchigen Studie verringerte weniger Koffein Schlafprobleme, Angst und Sodbrennen.</item>
+    </string-array>
+</resources>

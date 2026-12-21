@@ -8,6 +8,17 @@ Newest entries first.
 
 ## Next version (not released yet)
 
+### Added
+- **"Good to know" on Help now:** a card at the top with short, encouraging facts about what gets
+  better after quitting, changing every 15 seconds (or with "Next fact"). Pick what you want to
+  quit from 14 topics (smoking and vaping, alcohol, cannabis, MDMA, amphetamine, crystal meth,
+  cocaine, opioids, gambling, pornography, video games, social media, sugar, caffeine); general
+  facts are always included. Every fact names its source (WHO, NHS, NIDA, studies in PubMed, …).
+  The facts were researched and each source was checked; the wording stays careful.
+- **Arrange the Help now cards:** "Arrange cards" at the end of the screen lets you drag the cards
+  into your own order and hide the ones you do not need. New default order: facts, your reasons,
+  "This will pass", then the timer, breathing, ideas and "Write it down".
+
 ### Changed
 - **Smoother motion:** the highlight in the bottom bar now glides to the tapped section and follows
   the finger while swiping between sections. In Progress, the bars of the chart grow from the bottom

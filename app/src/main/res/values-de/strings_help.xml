@@ -92,6 +92,30 @@
     </string-array>
 
     <!-- Explanations behind the "i" buttons -->
-    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nDu öffnest ihn über den Bereich „Hilfe“ des Hauptbildschirms (Sobriety Neo) oder das Herz in seiner oberen Leiste (Classic), in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die örtliche Notrufnummer an.</string>
+    <string name="info_help_now">Öffne diesen Bildschirm, wenn das Verlangen stark wird.\n\nEr bietet einen 15-Minuten-Timer, um die Entscheidung aufzuschieben, eine langsame Atemübung, deine eigenen Gründe fürs Aufhören, Ideen für etwas anderes und einen schnellen Weg, das Verlangen zu notieren.\n\nGanz oben zeigt „Gut zu wissen“ kurze, ermutigende Fakten darüber, was nach dem Aufhören besser wird. Mit „Themen wählen“ legst du fest, wovon du loskommen möchtest; allgemeine Fakten sind immer dabei. Zu jedem Fakt steht die Quelle (Gesundheitsbehörden wie die WHO oder der britische NHS oder Studien aus PubMed). Ergebnisse sind von Mensch zu Mensch verschieden. Wichtig: Starkes Trinken, Opioide oder Schlaf- und Beruhigungsmittel (Benzodiazepine) plötzlich abzusetzen, kann gefährlich sein. Sprich vorher mit einer Ärztin oder einem Arzt.\n\nMit „Karten anordnen“ am Ende des Bildschirms bringst du die Karten in die Reihenfolge, die dir am meisten hilft, und blendest aus, was du nicht brauchst.\n\nDu öffnest ihn über den Bereich „Hilfe“ des Hauptbildschirms (Sobriety Neo) oder das Herz in seiner oberen Leiste (Classic), in der Übersicht eines Eintrags und im Rückfall-Dialog.\n\nSolange der 15-Minuten-Timer läuft, kann eine lautlose Benachrichtigung mit neutralem Text den Countdown sichtbar halten, wenn du die App verlässt (ab Android 16 als Live-Update). Die Atemübung kann dich außerdem beim Ein- und Ausatmen mit einer sanften Vibration begleiten. Beides lässt sich in den Einstellungen ausschalten.\n\nDieser Bildschirm ersetzt keine professionelle Hilfe. Wenn du in Gefahr bist, ruf die örtliche Notrufnummer an.</string>
     <string name="info_cravings">Das Verlangen-Protokoll listet die Momente auf, in denen du für diesen Eintrag ein Verlangen notiert hast: wann, wie stark (1 bis 10), was es ausgelöst hat und eine Notiz.\n\nOben siehst du, wie oft du insgesamt und in den letzten 7 Tagen ein Verlangen notiert hast, die durchschnittliche Stärke und deine häufigsten Auslöser. Wenn du deine Auslöser kennst, kannst du sie meiden oder dich auf sie einstellen.\n\nEin Verlangen ist kein Rückfall; es zu notieren, ändert deinen Zähler nicht. Tippe auf ein notiertes Verlangen, um es zu löschen. Notiertes Verlangen ist Teil des Exports.</string>
+    <!-- Help now: "Good to know" card with encouraging facts (utils/HelpFacts.kt) -->
+    <string name="help_facts_title">Gut zu wissen</string>
+    <string name="help_facts_next">Nächster Fakt</string>
+    <string name="help_facts_topics">Themen wählen</string>
+    <string name="help_facts_topics_title">Wovon möchtest du loskommen?</string>
+    <string name="help_facts_source">Quelle: %1$s</string>
+    <string name="fact_topic_nicotine">Rauchen und Dampfen (Nikotin)</string>
+    <string name="fact_topic_alcohol">Alkohol</string>
+    <string name="fact_topic_cannabis">Cannabis</string>
+    <string name="fact_topic_mdma">MDMA (Ecstasy)</string>
+    <string name="fact_topic_amphetamine">Amphetamin (Speed)</string>
+    <string name="fact_topic_methamphetamine">Methamphetamin (Crystal)</string>
+    <string name="fact_topic_cocaine">Kokain</string>
+    <string name="fact_topic_opioids">Opioide (Heroin, Schmerzmittel)</string>
+    <string name="fact_topic_gambling">Glücksspiel</string>
+    <string name="fact_topic_pornography">Pornografie</string>
+    <string name="fact_topic_gaming">Videospiele</string>
+    <string name="fact_topic_social_media">Soziale Medien und Smartphone</string>
+    <string name="fact_topic_sugar">Zucker und Süßes</string>
+    <string name="fact_topic_caffeine">Koffein</string>
+    <!-- Help now: reorder and hide the cards (utils/HelpCards.kt) -->
+    <string name="help_arrange_cards">Karten anordnen</string>
+    <string name="help_arrange_hint">Zieh die Karten am Griff in die Reihenfolge, die dir am meisten hilft. Entferne den Haken, um eine Karte auszublenden.</string>
+    <string name="help_arrange_show">%1$s anzeigen</string>
 </resources>

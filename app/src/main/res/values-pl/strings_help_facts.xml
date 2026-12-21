@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encouraging facts (see values/strings_help_facts.xml). Sources are not translated. -->
+<resources>
+    <string-array name="help_facts_general">
+        <item>Zmiana jest powszechna: niemal 3 na 4 dorosłych w USA, którzy kiedykolwiek mieli problem z substancjami, mówi, że jest w trakcie zdrowienia.</item>
+        <item>Nawrót nie oznacza porażki. Zdarza się często i jest sygnałem, żeby dostosować swój plan albo wsparcie, a nie się poddawać.</item>
+        <item>W pierwszych latach zdrowienia jakość życia, poczucie szczęścia i samoocena zwykle dalej rosną, nawet po trudnym pierwszym roku.</item>
+        <item>Wyrobienie nowego nawyku zajmuje średnio około 66 dni, zanim zacznie przychodzić automatycznie. Bardzo się to jednak różni, więc miej dla siebie cierpliwość.</item>
+        <item>Pominięcie jednego dnia nie niszczy nowego nawyku. Po prostu do niego wróć.</item>
+        <item>Regularny ruch, taki jak spacery, jazda na rowerze czy tai chi, może pomóc wielu osobom odczuwać mniejszy głód nałogowy.</item>
+        <item>Podliczanie zaoszczędzonych pieniędzy może wzmocnić twoją motywację i pomóc przeczekać głód nałogowy.</item>
+    </string-array>
+    <string-array name="help_facts_nicotine">
+        <item>20 minut po ostatnim papierosie twoje tętno i ciśnienie krwi zaczynają spadać.</item>
+        <item>Około 12 godzin po ostatnim papierosie poziom tlenku węgla w twojej krwi wraca do normy.</item>
+        <item>W ciągu kilku dni do kilku tygodni po rzuceniu wiele osób oddycha łatwiej, lepiej czuje smak i zapach oraz ma więcej energii.</item>
+        <item>Po około 2 tygodniach bez papierosów twój zmysł smaku zaczyna się regenerować, a po około 9 tygodniach dotyczy to już całego języka.</item>
+        <item>Między 2. a 12. tygodniem po rzuceniu poprawia się twoje krążenie, a płuca zaczynają pracować lepiej.</item>
+        <item>W ciągu 1 do 9 miesięcy u wielu osób zmniejszają się kaszel i duszności.</item>
+        <item>Po około 6 tygodniach bez palenia ludzie zwykle odczuwają mniej lęku i stresu oraz mają lepszy nastrój.</item>
+        <item>Głód nikotynowy przychodzi i odchodzi. Z czasem pojawia się rzadziej, nawet jeśli od czasu do czasu odezwie się lekka chęć.</item>
+        <item>Rok po rzuceniu twoje ryzyko chorób serca jest mniej więcej o połowę mniejsze niż u osoby, która nadal pali.</item>
+        <item>Dziesięć lat po rzuceniu twoje ryzyko raka płuc jest mniej więcej o połowę mniejsze niż u osoby palącej.</item>
+        <item>Rzucenie palenia wydłuża życie w każdym wieku: około 10 lat, jeśli przestaniesz w wieku około 30 lat, i wciąż około 3 lat w wieku około 60 lat.</item>
+    </string-array>
+    <string-array name="help_facts_alcohol">
+        <item>W jednym z badań osoby, które przestały pić na miesiąc, miały niższe ciśnienie krwi i lepiej regulowały poziom cukru we krwi.</item>
+        <item>Po miesiącu bez alkoholu 7 na 10 osób w pewnej ankiecie spało lepiej, a dwie trzecie miało więcej energii.</item>
+        <item>W tej samej ankiecie prawie 9 na 10 osób zaoszczędziło pieniądze, a 8 na 10 czuło większą kontrolę nad swoim piciem.</item>
+        <item>Miesiąc bez alkoholu pomaga też na dłużej: sześć miesięcy później ludzie pili mniej i łatwiej było im mówić nie.</item>
+        <item>Stłuszczenie wątroby wywołane przez alkohol zwykle może się cofnąć, jeśli przestaniesz pić odpowiednio wcześnie.</item>
+        <item>Pamięć, koncentracja i umiejętność rozwiązywania problemów wracają z czasem: większość trudności z myśleniem ustępuje w ciągu około roku trzeźwości.</item>
+        <item>Badania obrazowe mózgu pokazują, że zaczyna się on regenerować w ciągu kilku tygodni od odstawienia alkoholu i regeneruje się dalej przez kolejne miesiące.</item>
+        <item>Rezygnacja z alkoholu z biegiem lat obniża ryzyko raka jamy ustnej i gardła. Nigdy nie jest za późno.</item>
+        <item>Jeśli bez alkoholu odczuwasz drżenie albo pocisz się, nagłe odstawienie może być niebezpieczne. Lekarz może pomóc ci przestać bezpiecznie.</item>
+    </string-array>
+    <string-array name="help_facts_cannabis">
+        <item>Po około 4 tygodniach od odstawienia receptory kannabinoidowe w mózgu wracają do normy u osób, które regularnie używały konopi.</item>
+        <item>U młodych osób uczenie się i pamięć poprawiają się głównie w pierwszym tygodniu bez konopi.</item>
+        <item>Przegląd 69 badań wykazał, że problemy z myśleniem związane z konopiami ustępują po ponad 3 dniach bez nich.</item>
+        <item>Objawy odstawienia konopi są zwykle łagodne: zaczynają się po 1 do 2 dniach i w większości mijają w ciągu 3 tygodni.</item>
+        <item>Problemy ze snem po odstawieniu są przejściowe: w badaniu z udziałem nastolatków sen wracał do normy do 4. tygodnia.</item>
+        <item>Po odstawieniu palonych konopi dolegliwości takie jak poranny kaszel, flegma czy świszczący oddech często ustępują.</item>
+        <item>W 12-tygodniowym badaniu ograniczenie konopi szło w parze z mniejszym nasileniem lęku i depresji oraz lepszym snem.</item>
+        <item>Jeśli konopie powodowały u ciebie nawracające wymioty (CHS), całkowite odstawienie zwykle sprawia, że one ustępują.</item>
+    </string-array>
+    <string-array name="help_facts_mdma">
+        <item>Zjazd mija: po przyjęciu MDMA większość osób czuje się lepiej w ciągu 2 do 3 dni.</item>
+        <item>Badania obrazowe mózgu pokazują, że układ serotoninowy w mózgu może się zregenerować po zaprzestaniu przyjmowania MDMA.</item>
+        <item>W jednym dużym badaniu byli użytkownicy MDMA mieli w mózgu poziom serotoniny podobny do osób, które nigdy jej nie brały.</item>
+        <item>W małym badaniu osoby, które przez rok nie brały MDMA, odczuwały mniej wrogości i poczucia winy.</item>
+        <item>Bez tabletek z ulicy nie ryzykujesz już nieznanych domieszek, takich jak ketamina czy inne stymulanty.</item>
+        <item>Rezygnacja z MDMA kończy z zaciskaniem szczęki i suchością w ustach, co chroni twoje zęby i szczękę.</item>
+    </string-array>
+    <string-array name="help_facts_amphetamine">
+        <item>Twój organizm od razu zaczyna usuwać amfetaminę: mniej więcej połowa znika co 10 do 13 godzin.</item>
+        <item>Zjazd ze zmęczeniem, niespokojnym snem i wahaniami nastroju zwykle przypada na pierwsze 2 do 4 dni.</item>
+        <item>U wielu osób objawy odstawienia słabną po około tygodniu, a po miesiącu w większości mijają.</item>
+        <item>Jeśli amfetamina powodowała halucynacje lub paranoję, zwykle ustępują one w ciągu kilku dni do kilku tygodni po odstawieniu.</item>
+        <item>Regularny ruch, na przykład trzy treningi w tygodniu, może pomóc zmniejszyć głód narkotykowy.</item>
+        <item>Konsultacje ze specjalistą, grupy wsparcia i rozmowy z osobami, które przeszły przez to samo, pomagają wielu osobom wyjść z nałogu.</item>
+    </string-array>
+    <string-array name="help_facts_methamphetamine">
+        <item>Objawy odstawienia zwykle osiągają szczyt 2 do 3 dni po ostatnim użyciu i często słabną po około tygodniu.</item>
+        <item>U wielu osób objawy odstawienia słabną po około tygodniu, a po miesiącu w większości mijają.</item>
+        <item>W jednym z badań obniżony nastrój i objawy psychotyczne w dużej mierze ustąpiły w ciągu tygodnia, a głód zaczął spadać w 2. tygodniu.</item>
+        <item>Sen się poprawia: w jednym z badań zły sen dotyczył prawie wszystkich osób w 1. tygodniu, a po 4 tygodniach już tylko około połowy.</item>
+        <item>Badania obrazowe mózgu pokazują, że istota szara zaczyna się odbudowywać w ciągu miesiąca od odstawienia.</item>
+        <item>Po roku lub dłużej bez metamfetaminy układ dopaminowy w mózgu częściowo się regeneruje, a pamięć się poprawia.</item>
+        <item>Po około roku bez metamfetaminy sprawność myślenia i samopoczucie emocjonalne średnio dorównują osobom, które nigdy jej nie używały.</item>
+        <item>Przy niewydolności serca wywołanej metamfetaminą u około 1 na 3 osób prawidłowa praca serca wracała w ciągu 6 tygodni leczenia.</item>
+    </string-array>
+    <string-array name="help_facts_cocaine">
+        <item>Kokaina szybko opuszcza krew: około połowa znika co mniej więcej godzinę.</item>
+        <item>W 4-tygodniowym badaniu obniżony nastrój i głód spadały systematycznie, tydzień po tygodniu.</item>
+        <item>Jeśli kokaina powodowała paranoję lub halucynacje, zwykle mijają one w ciągu kilku tygodni po odstawieniu.</item>
+        <item>Po 6 miesiącach bez kokainy badania obrazowe pokazały regenerację przedniej części mózgu i lepsze podejmowanie decyzji.</item>
+        <item>Po roku bez kokainy sprawność myślenia była podobna jak u osób, które jej nie używają.</item>
+        <item>Większość osób leczonych z uzależnienia od kokainy w Wielkiej Brytanii osiąga dobre wyniki i pozostaje wolna od narkotyków.</item>
+        <item>Jeśli nadal pojawia się głód lub obniżony nastrój, z czasem stopniowo słabną przez kolejne miesiące.</item>
+    </string-array>
+    <string-array name="help_facts_opioids">
+        <item>Ostre objawy odstawienia heroiny zwykle słabną w ciągu 4 do 10 dni, a metadonu w ciągu 10 do 20 dni.</item>
+        <item>Wiele osób, które powoli ograniczają długo przyjmowane leki przeciwbólowe, czuje się lepiej i może więcej robić na co dzień.</item>
+        <item>W rocznym badaniu depresja i lęk wyraźnie się zmniejszały po 3, 6 i 12 miesiącach bez heroiny.</item>
+        <item>Szlaki w mózgu odpowiedzialne za emocje i samokontrolę mogą w trakcie leczenia wrócić do normy.</item>
+        <item>Dzięki leczeniu w ciągu 18 miesięcy coraz więcej osób utrzymywało abstynencję od opioidów, a liczba przedawkowań i wizyt na pogotowiu spadała.</item>
+        <item>W długoterminowym badaniu problemy hormonalne występowały znacznie rzadziej u osób, które odstawiły opioidy.</item>
+        <item>Leczenie metadonem lub buprenorfiną wiąże się ze znacznie mniejszą liczbą zgonów z wielu przyczyn.</item>
+        <item>Po przerwie twój organizm toleruje znacznie mniej, więc dawna dawka może być śmiertelna. Lekarz może pomóc ci przestać bezpiecznie.</item>
+    </string-array>
+    <string-array name="help_facts_gambling">
+        <item>U około 1 na 3 osób, które miały kiedyś problem z hazardem, rok później problem już nie występował, nawet bez leczenia.</item>
+        <item>Większość osób, które poradziły sobie z problemem hazardowym w australijskim badaniu ankietowym, zrobiła to bez terapii. Możesz się zmienić.</item>
+        <item>Samowykluczenie z kasyn i stron bukmacherskich pomaga wielu osobom grać mniej i czuć się lepiej.</item>
+        <item>Osoby, które skorzystały z samowykluczenia, mówiły, że pomogło im to uporządkować finanse i relacje.</item>
+        <item>Nawet 1 do 3 krótkich spotkań ze specjalistą może pomóc ograniczyć hazard.</item>
+        <item>Poczucie, że jest się u siebie w grupie wsparcia, takiej jak Anonimowi Hazardziści, wiąże się z rzadszą chęcią gry.</item>
+        <item>Po internetowym programie terapii poznawczo-behawioralnej (CBT) wiele osób odczuwa mniej lęku i depresji, a zmiana może utrzymywać się latami.</item>
+    </string-array>
+    <string-array name="help_facts_pornography">
+        <item>W 5-letnim badaniu u większości osób zmagających się z nadmiernymi zachowaniami seksualnymi problem z czasem słabł.</item>
+        <item>W 7-dniowym badaniu osoby, które przestały oglądać pornografię, nie doświadczały ogólnej fali złego nastroju ani objawów odstawienia.</item>
+        <item>Po 6-tygodniowym internetowym programie samopomocy uczestnicy zgłaszali mniejszą chęć sięgnięcia po pornografię i większą pewność, że dadzą radę się powstrzymać.</item>
+        <item>Terapia, taka jak CBT, wyraźnie zmniejsza problemowe korzystanie z pornografii i może poprawić nastrój oraz jakość życia.</item>
+        <item>Niektóre osoby, które przestają, zgłaszają lepszy nastrój, motywację i relacje, choć potrzeba jeszcze więcej badań.</item>
+        <item>Po 3 tygodniach bez pornografii uczestnicy jednego z badań częściej wybierali większą nagrodę później zamiast szybkiej od razu.</item>
+    </string-array>
+    <string-array name="help_facts_gaming">
+        <item>W jednym z badań chęć grania spadła najbardziej w ciągu pierwszych 24 godzin po przerwaniu gry.</item>
+        <item>Chęć gry i napięcie zaczynały słabnąć już pierwszej nocy i następnego ranka.</item>
+        <item>W 5-letnim badaniu nadmierne granie było u większości osób przejściowe i z czasem słabło.</item>
+        <item>U około połowy uczniów i studentów z problemowym korzystaniem z internetu rok później ten problem już nie występował.</item>
+        <item>Krótki program grupowy pomógł nastolatkom grać mniej oraz odczuwać mniej depresji i lęku rok później.</item>
+        <item>Osoby, które poradziły sobie z problemowym graniem, później słabiej reagowały na bodźce związane z grami.</item>
+        <item>Większa aktywność fizyczna wiąże się z mniejszym lękiem społecznym i lepszym snem u osób, które bardzo dużo grają.</item>
+    </string-array>
+    <string-array name="help_facts_social_media">
+        <item>W jednym badaniu 1-tygodniowa przerwa od mediów społecznościowych poprawiła samopoczucie oraz zmniejszyła lęk i depresję.</item>
+        <item>W 1-tygodniowym badaniu nad detoksem u młodych dorosłych objawy depresji spadły średnio o jedną czwartą, a lęku o 16%.</item>
+        <item>Korzystanie z telefonu przez 2 godziny dziennie lub mniej przez 3 tygodnie poprawiło sen, nastrój i zmniejszyło stres.</item>
+        <item>30 minut mniej w mediach społecznościowych dziennie przez 2 tygodnie sprawiało, że ludzie byli szczęśliwsi — a w połączeniu z ruchem nawet do 6 miesięcy.</item>
+        <item>Brak telefonu przez ostatnie 30 minut przed snem pomagał szybciej zasnąć i spać dłużej.</item>
+        <item>Młode kobiety, które zrobiły sobie tydzień przerwy od mediów społecznościowych, lepiej czuły się ze sobą i swoim ciałem.</item>
+        <item>Proste ustawienia, takie jak tryb skali szarości i wyciszone powiadomienia, pomagały lepiej spać i rzadziej korzystać z telefonu.</item>
+        <item>Jak wykazał przegląd 10 badań, ograniczenie może pomóc tak samo jak całkowita rezygnacja.</item>
+    </string-array>
+    <string-array name="help_facts_sugar">
+        <item>Twój smak się dostosowuje: po 3 miesiącach z mniejszą ilością cukru ludzie odbierali słodkie jedzenie jako wyraźnie słodsze.</item>
+        <item>U dzieci z otyłością ograniczenie cukru na zaledwie 9 dni zmniejszyło ilość tłuszczu w wątrobie prawie o połowę.</item>
+        <item>Mniejsza ilość cukru wiąże się z niższym poziomem tłuszczów i cholesterolu we krwi, nawet bez utraty wagi.</item>
+        <item>Jedzenie mniejszej ilości cukru przez 8 tygodni lub dłużej wiąże się z niższym ciśnieniem krwi.</item>
+        <item>Mniej słodzonych napojów oznacza niższe ryzyko cukrzycy typu 2, nadciśnienia i chorób serca.</item>
+        <item>Utrzymywanie cukrów dodanych poniżej 10% dziennych kalorii obniża ryzyko próchnicy.</item>
+    </string-array>
+    <string-array name="help_facts_caffeine">
+        <item>Bóle głowy i zmęczenie po odstawieniu kofeiny zwykle osiągają szczyt po 1 do 2 dniach i mijają w ciągu 2 do 9 dni.</item>
+        <item>W 2-tygodniowym badaniu ludzie spali około 36 minut dłużej w dni bez kawy z kofeiną.</item>
+        <item>W tym samym badaniu serce miało mniej dodatkowych skurczów w dni bez kofeiny.</item>
+        <item>Kofeina może zaburzać sen nawet wtedy, gdy przyjmiesz ją 6 godzin przed snem, więc odpuszczenie jej w późniejszej części dnia chroni twój sen.</item>
+        <item>Duża część pobudzenia, które odczuwa się po kofeinie, to tylko ulga po ustąpieniu objawów jej własnego odstawienia.</item>
+        <item>W 6-tygodniowym badaniu ograniczenie kofeiny zmniejszyło problemy ze snem, lęk i refluks.</item>
+    </string-array>
+</resources>

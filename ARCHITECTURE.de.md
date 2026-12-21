@@ -146,6 +146,10 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
   Balken nacheinander von unten hochwachsen (beim Wechsel des Diagramms oder des Eintrags). Beide
   Dauern folgen der Einstellung Darstellung → Animationsgeschwindigkeit
   (`Context.animationSpeedFactor()` in `utils/Animations.kt`).
+- Hilfe: `utils/HelpFacts.kt` (Themen, gewählte Themen, Fakten-Pool; Fakten und Quellennamen in
+  `res/values*/strings_help_facts.xml`, Recherche-Notizen außerhalb des Repositorys) und
+  `utils/HelpCards.kt` (Reihenfolge und ausgeblendete Karten, Dialog „Karten anordnen“ mit
+  Ziehgriffen).
 - `views/SlidingSelection.kt` lässt die Auswahl einer Chip-Reihe oder einer
   `MaterialButtonToggleGroup` gleiten: Die Einträge werden durchsichtig, und die Reihe zeichnet
   deren Formen und die wandernde Markierung als ihren Hintergrund (Statistik-Chips: Stil

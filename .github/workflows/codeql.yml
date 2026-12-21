@@ -3,14 +3,16 @@
 # Scans the Kotlin and Java code for typical security problems (for example unsafe file or
 # intent handling). Kotlin can only be analysed while it is compiled, so the debug builds of
 # both variants are built here. Findings appear under "Security" -> "Code scanning" on GitHub.
-# Runs on pushes to master, on pull requests and once a week (new rules are added over time).
-# Its status is shown as the "CodeQL" badge in the README.
+# Runs once a week and can be started by hand from the "Actions" tab.
+#
+# PAUSED ON PUSH (2026-12-21): CodeQL does not support Kotlin 2.5 yet ("Kotlin version 2.5.0 is too
+# recent. CodeQL currently supports versions below 2.4.30"; github/codeql issue #23167, planned
+# for CodeQL 2.27.8). The action always uses the newest CodeQL, so the weekly run turns green by
+# itself once support ships. Then add `push: branches: [master]` and `pull_request:` back and put
+# the "CodeQL" badge back into README.md and README.de.md.
 name: CodeQL
 
 on:
-  push:
-    branches: [master]
-  pull_request:
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:

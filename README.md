@@ -20,7 +20,6 @@ new features step by step.
 [![Privacy: no trackers, offline](https://img.shields.io/badge/privacy-no%20trackers%20%C2%B7%20offline-2ea44f)](#sobriety-neo)
 [![Android CI](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/ci.yml)
 [![Lint](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/lint.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/lint.yml)
-[![CodeQL](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/codeql.yml/badge.svg)](https://github.com/MircoDHD/Sobriety-Neo/actions/workflows/codeql.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MircoDHD/Sobriety-Neo"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>

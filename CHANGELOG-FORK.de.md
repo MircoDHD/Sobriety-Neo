@@ -12,9 +12,10 @@ Neueste Einträge zuerst.
 - **Store-Eintrag:** neue Store-Texte und Screenshots von Sobriety Neo auf Englisch und Deutsch
   (fastlane `en-US`, `de-DE`); die veralteten türkischen Texte der Original-App wurden entfernt. Die
   README zeigt die Screenshots.
-- **Mehr Prüfungen auf GitHub:** Android Lint (`.github/workflows/lint.yml`) und die
-  Sicherheitsanalyse CodeQL (`.github/workflows/codeql.yml`) laufen bei jedem Push auf master; die
-  README zeigt ihren Status neben Abzeichen für die neueste Version, die Android-Versionen, den
+- **Mehr Prüfungen auf GitHub:** Android Lint (`.github/workflows/lint.yml`) läuft bei jedem Push
+  auf master. Die Sicherheitsanalyse CodeQL (`.github/workflows/codeql.yml`) ist vorbereitet, läuft
+  aber nur wöchentlich, bis CodeQL Kotlin 2.5 unterstützt. Die README zeigt den Lint-Status neben
+  Abzeichen für die neueste Version, die Android-Versionen, den
   Datenschutz und einem Button „Holen mit Obtainium“.
 
 ## v12.1.0 - Übersetzungen, passwortgeschützter Export, automatische Sicherungen

@@ -12,9 +12,9 @@ Newest entries first.
 - **Store listing:** new store texts and screenshots of Sobriety Neo in English and German
   (fastlane `en-US`, `de-DE`); the outdated Turkish texts of the original app were removed. The
   README shows the screenshots.
-- **More checks on GitHub:** Android Lint (`.github/workflows/lint.yml`) and the CodeQL security
-  analysis (`.github/workflows/codeql.yml`) run on every push to master; the README shows their
-  status next to badges for the latest version, the Android versions, privacy and a
+- **More checks on GitHub:** Android Lint (`.github/workflows/lint.yml`) runs on every push to
+  master. The CodeQL security analysis (`.github/workflows/codeql.yml`) is prepared but runs only
+  weekly until CodeQL supports Kotlin 2.5. The README shows the lint status next to badges for the latest version, the Android versions, privacy and a
   "Get it on Obtainium" button.
 
 ## v12.1.0 - translations, password-protected export, automatic backups

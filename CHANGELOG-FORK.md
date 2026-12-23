@@ -34,10 +34,18 @@ Newest entries first.
     and notes keep the calendar day.
   - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
 
+- **More on the summary of an entry** (tap its card): below the time you see what you saved, and after
+  the first relapse the statistics of this entry with their charts. The numbers count up and the
+  charts grow when you scroll to them.
+- **Time display** of the summary: bars, slim bars, rings, only the numbers, or off (menu of the
+  summary, or Settings → Entries and screens).
 - **Automatic backups can report** (Settings → Data, both off by default): a silent notification when
   a backup was made, and one when the set time is over without a backup.
 
 ### Changed
+- **Total saved** (savings screen) is a list with symbols and large numbers that count up.
+- **Bars of the summary:** the text can be read on the filled and on the empty part, also in the dark
+  theme.
 - **Milestone notifications are silent now**, without sound and vibration. If you changed their
   channel in Android's settings, your choice stays.
 - **Home screen widgets:** slim, round progress bars in the widget's own colors.
@@ -48,6 +56,7 @@ Newest entries first.
   automatic backups and technical data about the habits (never their names).
 
 ### Fixed
+- Saved time was labeled "time of day" in German, Spanish and Polish.
 - **Check-in reminder came twice** on phones that deliver alarms a few minutes early. It could also
   be lost if the app was opened shortly after the reminder time, before the reminder had arrived.
 

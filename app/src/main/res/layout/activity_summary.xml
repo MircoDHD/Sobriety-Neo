@@ -1,20 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Progress bar summary of one entry (see activities/Summary.kt); width-capped on wide screens. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Summary of one entry (see activities/Summary.kt): the progress bars, what was saved and, after
+  the first relapse, its statistics. The whole screen scrolls; width-capped on wide screens.
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/summary_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activities.Summary">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/progress_bar_list"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_max="@dimen/max_content_width" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/max_content_width">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/progress_bar_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Only if the time display is off and there is nothing else to show. -->
+            <TextView
+                android:id="@+id/summary_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="@string/summary_empty"
+                android:visibility="gone" />
+
+            <!-- Hidden without savings or with the feature turned off. -->
+            <LinearLayout
+                android:id="@+id/savings_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="14dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/savings_totals"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:ignore="UnusedAttribute" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/savings_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="14dp"
+                    app:cardCornerRadius="16dp"
+                    app:contentPadding="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/savings_rows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Hidden before the first relapse or with the feature turned off. -->
+            <LinearLayout
+                android:id="@+id/statistics_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="14dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/statistics"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:ignore="UnusedAttribute" />
+
+                <!-- StatisticsFragment for this entry. -->
+                <FrameLayout
+                    android:id="@+id/statistics_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

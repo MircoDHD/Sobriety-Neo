@@ -20,7 +20,8 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Tutorials:</b> short guided tours through the app, one topic at a time. They open once on the first start and can be opened here again at any time.<br>
 <b>Date format:</b> how dates are written everywhere in the app.<br>
 <b>Add note after relapse:</b> after logging a relapse (or stopping), the app offers to write a note for today.<br>
-<b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br><br>
+<b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br>
+<b>Time display:</b> how the summary of an entry (tap its card) shows the time: bars, slim bars, rings, only the numbers, or not at all. Also in the menu of the summary.<br><br>
 <b><u>Timeline</u></b><br>
 <b>Use alternative timeline view:</b> shows the attempts as a vertical line with points instead of a list of cards.<br><br>
 <b><u>Daily notes</u></b><br>

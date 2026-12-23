@@ -38,11 +38,19 @@ Neueste Einträge zuerst.
   - Ausschaltbar unter Einstellungen → Funktionen. Erklärt hinter den ⓘ-Buttons und in den
     Anleitungen.
 
+- **Mehr in der Übersicht eines Eintrags** (Karte antippen): Unter der Zeit siehst du, was du gespart
+  hast, und nach dem ersten Rückfall die Statistik dieses Eintrags mit ihren Diagrammen. Die Zahlen
+  zählen hoch und die Diagramme wachsen, wenn du zu ihnen scrollst.
+- **Zeitanzeige** der Übersicht: Balken, schmale Balken, Ringe, nur Zahlen oder aus (Menü der
+  Übersicht oder Einstellungen → Einträge und Ansichten).
 - **Automatische Backups können sich melden** (Einstellungen → Daten, beides standardmäßig aus): eine
   lautlose Benachrichtigung, wenn ein Backup erstellt wurde, und eine, wenn der eingestellte Zeitraum
   ohne Backup vorbei ist.
 
 ### Geändert
+- **Insgesamt gespart** (Ersparnisse) ist eine Liste mit Symbolen und großen Zahlen, die hochzählen.
+- **Balken der Übersicht:** Der Text ist auf dem gefüllten und auf dem leeren Teil lesbar, auch im
+  dunklen Design.
 - **Meilenstein-Benachrichtigungen sind jetzt lautlos**, ohne Ton und Vibration. Hast du ihren Kanal
   in den Android-Einstellungen geändert, bleibt deine Wahl.
 - **Startbildschirm-Widgets:** schmale, runde Fortschrittsbalken in den Farben des Widgets.
@@ -55,6 +63,7 @@ Neueste Einträge zuerst.
   Namen).
 
 ### Behoben
+- Gesparte Zeit hieß auf Deutsch, Spanisch und Polnisch „Uhrzeit“.
 - **Check-in-Erinnerung kam doppelt** auf Handys, die Alarme ein paar Minuten zu früh zustellen. Sie
   konnte auch ausfallen, wenn die App kurz nach der Uhrzeit geöffnet wurde, bevor die Erinnerung da
   war.

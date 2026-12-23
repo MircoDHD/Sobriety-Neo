@@ -46,12 +46,19 @@
             android:layout_margin="6dp"
             app:contentPadding="10dp">
 
-            <TextView
-                android:id="@+id/totals_text"
+            <!-- One item_savings_total per value, or a hint without savings. -->
+            <LinearLayout
+                android:id="@+id/totals_rows"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="4dp"
-                tools:text="Money: 123.40 € (this month 45.10 €)" />
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/totals_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/savings_totals_empty"
+                android:visibility="gone" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Savings list -->

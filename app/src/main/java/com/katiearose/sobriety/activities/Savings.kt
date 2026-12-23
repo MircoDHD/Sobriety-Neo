@@ -25,7 +25,8 @@ import com.katiearose.sobriety.utils.applyThemes
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import com.katiearose.sobriety.utils.isInputEmpty
 import com.katiearose.sobriety.utils.loadAddictionFromIntent
-import com.katiearose.sobriety.utils.savingsDetailText
+import com.katiearose.sobriety.utils.SavingsOverview
+import com.katiearose.sobriety.utils.savingsRows
 import com.katiearose.sobriety.utils.setInfoClick
 import com.katiearose.sobriety.utils.showConfirmDialog
 import com.katiearose.sobriety.utils.toDoubleLenient
@@ -36,7 +37,8 @@ import com.katiearose.sobriety.utils.write
  * and how much has been saved in total. Opened from the "more" button on a card.
  *
  * Sobriety Neo:
- *  - a totals card at the top (see SavingsCalculator.kt in the shared module),
+ *  - a totals card at the top (see SavingsCalculator.kt in the shared module) whose numbers count
+ *    up (see [SavingsOverview]),
  *  - every saving has a category: money, time or other. Time used to be a separate field
  *    ("time saved per day"); it is now a category like the others and old values are moved into
  *    a "Time" saving when the data is loaded (Trackers.migrate),
@@ -52,6 +54,10 @@ class Savings : AppCompatActivity() {
     private lateinit var addiction: Addiction
     private lateinit var cacheHandler: CacheHandler
     private lateinit var adapter: SavingsAdapter
+    private lateinit var overview: SavingsOverview
+
+    /** True until the totals were shown once; not after a rotation. */
+    private var animateFirstResume = false
 
     /** Order of the categories in the dropdown (must match R.array.saving_categories). */
     private val categoryOrder = listOf(SavingCategory.MONEY, SavingCategory.TIME, SavingCategory.CUSTOM)
@@ -62,6 +68,8 @@ class Savings : AppCompatActivity() {
         binding = ActivitySavingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         cacheHandler = CacheHandler(this)
+        overview = SavingsOverview(binding.totalsRows)
+        animateFirstResume = savedInstanceState == null
 
         addiction = loadAddictionFromIntent() ?: run {
             finish()
@@ -215,18 +223,26 @@ class Savings : AppCompatActivity() {
     private fun update() {
         cacheHandler.write()
         adapter.update()
-        updateTotals()
+        updateTotals(animate = true)
     }
 
     /** Recalculates the totals card at the top (money, time, other savings, spent on relapses). */
-    private fun updateTotals() {
-        binding.totalsText.text = savingsDetailText(addiction.calculateSavings(), addiction.primaryCurrency)
+    private fun updateTotals(animate: Boolean) {
+        val rows = savingsRows(addiction.calculateSavings(), addiction.primaryCurrency)
+        binding.totalsEmpty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+        overview.show(rows, animate)
     }
 
     override fun onResume() {
         super.onResume()
         // The totals grow over time; refresh them whenever the screen is shown again.
-        if (::addiction.isInitialized) updateTotals()
+        if (::addiction.isInitialized) updateTotals(animateFirstResume)
+        animateFirstResume = false
+    }
+
+    override fun onPause() {
+        if (::overview.isInitialized) overview.cancel()
+        super.onPause()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

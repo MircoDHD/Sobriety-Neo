@@ -113,6 +113,13 @@
     <string name="license">Licencia</string>
     <string name="average_attempts_window_pref">Número de recaídas (0 para desactivar)</string>
     <string name="summary">Resumen</string>
+    <string name="summary_style">Vista del tiempo</string>
+    <string name="summary_style_bars">Barras</string>
+    <string name="summary_style_slim">Barras finas</string>
+    <string name="summary_style_rings">Anillos</string>
+    <string name="summary_style_numbers">Solo números</string>
+    <string name="summary_style_off">Desactivada</string>
+    <string name="summary_empty">La vista del tiempo está desactivada. Puedes elegir otra en el menú de arriba.</string>
     <!-- Added in the fork: input validation messages -->
     <string name="error_invalid_amount">Escribe un número válido, por ejemplo, 4,50</string>
     <string name="error_amount_too_large">El número es demasiado grande (máximo %d)</string>
@@ -134,11 +141,11 @@
     <string name="savings_totals">Total ahorrado</string>
     <string name="savings_totals_empty">Aún no hay nada que calcular. Añade un ahorro abajo o define el tiempo ahorrado al día.</string>
     <!-- "Dinero: 123,40 € (esta racha: 12,00 € · este mes: 45,10 €)" -->
-    <string name="savings_total_line">%1$s: %2$s (esta racha: %3$s · este mes: %4$s)</string>
+    <string name="savings_row_detail">esta racha: %1$s · este mes: %2$s</string>
     <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
-    <string name="savings_total_line_no_streak">%1$s: %2$s (este mes: %3$s)</string>
-    <string name="savings_spent_money_line">Dinero gastado en recaídas: %1$s (este mes: %2$s)</string>
-    <string name="savings_spent_time_line">Tiempo empleado en recaídas: %1$s (este mes: %2$s)</string>
+    <string name="savings_row_month">este mes: %s</string>
+    <string name="savings_spent_money">Dinero gastado en recaídas</string>
+    <string name="savings_spent_time">Tiempo empleado en recaídas</string>
     <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
     <string name="card_savings_money">💰 %1$s de ahorro · %2$s en esta racha</string>
     <string name="card_savings_time">⏱ %1$s de ahorro · %2$s en esta racha</string>
@@ -268,7 +275,7 @@
     <string name="info_timeline">El historial muestra todos los intentos: cuándo empezó cada uno, cuándo terminó y cuánto duró.\n\nToca un intento para corregirlo:\n• Cambia la hora de la recaída con la que empezó. El intento anterior se alarga o se acorta. La nueva hora tiene que quedar entre la recaída anterior y la siguiente.\n• Elimina la recaída. El intento anterior y este se unen en uno solo. También se eliminan el dinero y el tiempo que anotaste con esta recaída.\n• En el primer intento: cambia cuándo empezó el seguimiento.\n\nUn inicio después de «Detener» no es una recaída y no se puede cambiar aquí.\n\nEl botón + añade una recaída que olvidaste registrar: el intento en el que cae se divide en dos.\n\nEl botón del reloj de arena calcula la duración promedio de los intentos que elijas.</string>
     <string name="info_milestones">Los hitos son metas como «7 días» o «3 meses». La barra muestra lo cerca que estás y la fecha indica cuándo lo alcanzarás.\n\nLos meses y los años siguen el calendario, exactamente igual que el contador.</string>
     <string name="info_daily_notes">El registro diario: cómo te sientes (de muy mal a muy bien) y una nota sobre cómo fue el día, qué te ayudó o qué te costó. Hay un registro por día; también vale solo el estado de ánimo o solo una nota.\n\nArriba ves el registro de hoy, tu estado de ánimo promedio de los últimos 7 días y cuántos días seguidos has hecho el registro. Toca + o «Registrar ahora» para hacer el registro, el lápiz para cambiar un día y la papelera para eliminarlo.\n\nSi lo activas en los ajustes, la app te ofrece escribir una nota después de una recaída. En los ajustes también puedes activar un recordatorio diario opcional.</string>
-    <string name="info_summary">El resumen muestra tu intento actual con una barra de progreso para cada unidad de tiempo.\n\nCada barra muestra cuánto llevas de la siguiente unidad, por ejemplo, qué parte del día o del mes en curso ha pasado ya.</string>
+    <string name="info_summary">El resumen muestra tu intento actual con una barra de progreso para cada unidad de tiempo.\n\nCada barra muestra cuánto llevas de la siguiente unidad, por ejemplo, qué parte del día o del mes en curso ha pasado ya.\n\nDebajo de las barras ves lo que has ahorrado. Después de la primera recaída aparecen también las estadísticas de esta entrada: tus cifras clave, las recaídas por mes y la duración de tus intentos. Ambas partes se pueden desactivar en Ajustes → Funciones.\n\nEn el menú de arriba, «Vista del tiempo» te permite elegir barras finas, anillos o solo los números, o desactivar la vista. Se aplica a todas las entradas.</string>
     <string name="info_create">Ponle un nombre a la entrada y elige cuándo lo dejaste. Puedes elegir una fecha pasada, o una futura si quieres empezar más adelante.\n\nLa prioridad decide el orden de las tarjetas en la pantalla principal.</string>
     <string name="info_diagnostics">Si lo activas, la app registra datos técnicos anónimos en este dispositivo:\n\n• cuánto tardan en abrirse la app y cada pantalla\n• cuánto tardan la carga y el guardado, y cuántas entradas hay\n• si las actualizaciones del contador funcionan con fluidez\n• si los recordatorios llegan puntuales y si las copias automáticas funcionan\n• que se ha marcado un hábito (app, widget o notificación), pero no cuál ni cómo\n• fallos (solo el tipo de error y su ubicación en el código)\n\nNunca se registran: los nombres de tus entradas y hábitos, las notas, las cantidades, las fechas de las recaídas ni nada que te identifique a ti o a tu teléfono.\n\nEl registro se queda en tu teléfono (máx. 256 KB). Solo sale del teléfono si lo exportas y se lo envías tú a alguien.</string>
     <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
@@ -408,7 +415,8 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b>Tutoriales:</b> visitas guiadas breves por la app, un tema cada vez. Se abren una vez en el primer inicio y puedes volver a abrirlas aquí cuando quieras.<br>
 <b>Formato de fecha:</b> cómo se escriben las fechas en toda la app.<br>
 <b>Añadir nota tras una recaída:</b> después de registrar una recaída (o de detener el seguimiento), la app te ofrece escribir una nota para hoy.<br>
-<b>Número de recaídas:</b> cuántos de los últimos intentos terminados se usan para el «Promedio reciente» de las tarjetas. Con 0 se oculta el promedio.<br><br>
+<b>Número de recaídas:</b> cuántos de los últimos intentos terminados se usan para el «Promedio reciente» de las tarjetas. Con 0 se oculta el promedio.<br>
+<b>Vista del tiempo:</b> cómo muestra el tiempo el resumen de una entrada (toca su tarjeta): barras, barras finas, anillos, solo números o nada. También en el menú del resumen.<br><br>
 <b><u>Historial</u></b><br>
 <b>Usar la vista alternativa del historial:</b> muestra los intentos como una línea vertical con puntos en lugar de una lista de tarjetas.<br><br>
 <b><u>Notas diarias</u></b><br>

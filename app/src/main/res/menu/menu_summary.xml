@@ -16,6 +16,11 @@
         app:showAsAction="always"/>
 
     <item
+        android:id="@+id/summary_style"
+        android:title="@string/summary_style"
+        app:showAsAction="never"/>
+
+    <item
         android:id="@+id/badges"
         android:title="@string/badges"
         app:showAsAction="never"/>

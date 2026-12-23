@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One value of "Total saved": symbol, name, large number and details (utils/SavingsOverview.kt). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Emoji on a soft circle, only decoration: the label says the same. -->
+    <TextView
+        android:id="@+id/savings_row_icon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/savings_icon_background"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textSize="20sp"
+        tools:text="💰" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/savings_row_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            tools:text="Money" />
+
+        <!-- "tnum": all digits are equally wide, so the number does not tremble while it counts. -->
+        <TextView
+            android:id="@+id/savings_row_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            tools:text="528.36 €" />
+
+        <TextView
+            android:id="@+id/savings_row_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textSize="13sp"
+            tools:text="this streak: 104.17 € · this month: 49.20 €" />
+    </LinearLayout>
+</LinearLayout>

@@ -144,7 +144,7 @@ Eigenes Datenmodul; `Sobriety.cache` und `AddictionSerializer` wissen nichts dav
 |---|---|
 | `Main` | Liste der Einträge; besitzt die statische Liste `Main.addictions` und den Sekunden-Timer |
 | `Create` | neuer Eintrag (Name, Start, Priorität) |
-| `Summary` | Fortschrittsbalken pro Einheit |
+| `Summary` | die Zeit pro Einheit (`utils/SummaryStyle.kt`: Balken, schmale Balken, Ringe, Zahlen, aus), Ersparnisse (`utils/SavingsOverview.kt`) und nach dem ersten Rückfall `StatisticsFragment.forEntry` |
 | `Timeline` | Liste aller Versuche; Tippen auf einen Versuch verschiebt / löscht seinen Rückfall, + fügt einen vergangenen Rückfall hinzu |
 | `DailyNotes`, `Savings`, `Milestones` | das „Mehr“-Menü einer Karte |
 | `Settings` | Einstellungen, Export / Import, öffnet die Anleitungen |

@@ -199,6 +199,15 @@
 
                 app:iconSpaceReserved="false"/>
 
+            <!-- The entries are set in Settings.setUpSummaryStyle. -->
+            <ListPreference
+                app:key="summary_style"
+                app:defaultValue="bars"
+                app:title="@string/summary_style"
+                app:dialogTitle="@string/summary_style"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+
         </PreferenceCategory>
 
         <PreferenceCategory app:title="@string/timeline"

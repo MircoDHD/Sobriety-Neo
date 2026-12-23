@@ -57,6 +57,9 @@ import kotlin.math.roundToInt
  *    relapses per month and the length of the attempts (with the average of the finished ones).
  *    Without any relapse there is nothing to compare, so a short hint replaces the chart.
  *
+ * With [ARG_ENTRY] it shows only that entry, without the selector: part of the summary of an entry
+ * ([com.katiearose.sobriety.activities.Summary]), which calls [playEntrance] when it scrolls into view.
+ *
  * The numbers come from Statistics.kt in the shared module. The screen is built when it is
  * opened and when the selection changes; it does not tick, so it costs nothing while it is not
  * on screen.
@@ -68,6 +71,13 @@ class StatisticsFragment : Fragment(), SectionPage {
     companion object {
         /** Boolean argument: also show the badges of the selected entry (Progress section). */
         const val ARG_SHOW_BADGES = "show_badges"
+
+        /** String argument: the name of the only entry to show (summary of an entry). */
+        private const val ARG_ENTRY = "entry"
+
+        fun forEntry(name: String) = StatisticsFragment().apply {
+            arguments = Bundle().apply { putString(ARG_ENTRY, name) }
+        }
 
         fun newInstance(showBadges: Boolean) = StatisticsFragment().apply {
             arguments = Bundle().apply { putBoolean(ARG_SHOW_BADGES, showBadges) }
@@ -82,12 +92,18 @@ class StatisticsFragment : Fragment(), SectionPage {
         /** Saved toggle state so "Attempt lengths" stays selected across rotations. */
         private const val STATE_CHART_ATTEMPTS = "state_chart_attempts"
 
+        /** So much of the numbers or the chart has to be visible before they play their entrance. */
+        private const val ENTRANCE_VISIBLE_DP = 80
+
         /** Wait until the badge cards have popped in before celebrating a new one. */
         private const val BADGE_CELEBRATE_DELAY_MS = 450L
     }
 
     /** The chart chosen with the toggle (survives rebuilding the content). */
     private var chartChoice = R.id.chart_per_month
+
+    /** Name of the only entry to show, or null for the full screen with its selector. */
+    private val onlyEntry: String? get() = arguments?.getString(ARG_ENTRY)
 
     /** The tracker shown at the moment (null = "All"); used by the chart toggle. */
     private var current: Addiction? = null
@@ -106,6 +122,9 @@ class StatisticsFragment : Fragment(), SectionPage {
      * entrance (the content is built earlier, while the section is still off-screen).
      */
     private var entrancePending = false
+
+    /** The same for the chart alone, see [playEntrance]. */
+    private var chartEntrancePending = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = ActivityStatisticsBinding.inflate(inflater, container, false)
@@ -128,15 +147,42 @@ class StatisticsFragment : Fragment(), SectionPage {
 
     override fun onResume() {
         super.onResume()
-        if (entrancePending && Trackers.addictions.isNotEmpty()) {
-            entrancePending = false
-            show(current, animateTiles = true)
+        if (onlyEntry != null) {
+            // The summary decides when, see playEntrance(). It shows no badges.
+        } else if (entrancePending && Trackers.addictions.isNotEmpty()) {
+            playEntrance()
             celebrateNewBadges(current, delayMs = BADGE_CELEBRATE_DELAY_MS)
         } else {
             // Badges earned since the section was last visible get their short celebration.
             celebrateNewBadges(current, delayMs = 0L)
         }
         binding.noData.setGentleFloat(true)
+    }
+
+    /** Lets the numbers count up and the bars grow, once: when the section is first seen. */
+    private fun playEntrance() {
+        entrancePending = false
+        show(current, animateTiles = true)
+    }
+
+    /**
+     * For [ARG_ENTRY]: plays the entrance of what can be seen, first the numbers and then the
+     * chart, each once.
+     *
+     * @param visibleHeight how much of this view, from its top, is on the screen (pixels)
+     */
+    fun playEntrance(visibleHeight: Int) {
+        if (view == null) return
+        val enough = ENTRANCE_VISIBLE_DP * resources.displayMetrics.density
+        if (entrancePending && visibleHeight >= enough) {
+            entrancePending = false
+            chartEntrancePending = true
+            show(current, animateTiles = true, animateChart = false)
+        }
+        if (chartEntrancePending && visibleHeight >= binding.chartCard.top + enough) {
+            chartEntrancePending = false
+            showChart(current, System.currentTimeMillis(), animate = true)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -159,6 +205,13 @@ class StatisticsFragment : Fragment(), SectionPage {
         binding.trackerChips.setOnCheckedStateChangeListener(null)
         binding.trackerChips.removeAllViews()
         val addictions = Trackers.addictions
+        onlyEntry?.let { name ->
+            binding.trackerChips.visibility = View.GONE
+            setUpChartToggle()
+            // Deleted meanwhile: the summary closes itself.
+            addictions.firstOrNull { it.name == name }?.let { show(it) }
+            return
+        }
         if (addictions.isEmpty()) {
             showEmpty()
             return
@@ -240,18 +293,7 @@ class StatisticsFragment : Fragment(), SectionPage {
         val selectedIndex = choices.indexOfFirst { it?.name == remembered }.coerceAtLeast(0)
         binding.trackerChips.check(chipIds[selectedIndex])
         chipSelection?.select(binding.trackerChips.findViewById(chipIds[selectedIndex]), animate = false)
-        // Keep the chart the user chose (per month / attempts) when the content is rebuilt.
-        binding.chartToggle.clearOnButtonCheckedListeners()
-        binding.chartToggle.check(chartChoice)
-        toggleSelection.select(binding.chartToggle.findViewById(chartChoice), animate = false)
-        binding.chartToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            // Called for the button that is unchecked as well; react only once, to the new one.
-            if (isChecked) {
-                toggleSelection.select(binding.chartToggle.findViewById(checkedId), animate = true)
-                chartChoice = binding.chartToggle.checkedButtonId
-                showChart(current, System.currentTimeMillis(), animate = true)
-            }
-        }
+        setUpChartToggle()
         show(choices[selectedIndex], animateTiles = false)
         // Scroll the selected chip into view once the chips have been laid out.
         binding.trackerChips.post {
@@ -274,8 +316,24 @@ class StatisticsFragment : Fragment(), SectionPage {
         }
     }
 
+    /** The toggle "Per month | Attempts". */
+    private fun setUpChartToggle() {
+        // Keep the chart the user chose (per month / attempts) when the content is rebuilt.
+        binding.chartToggle.clearOnButtonCheckedListeners()
+        binding.chartToggle.check(chartChoice)
+        toggleSelection.select(binding.chartToggle.findViewById(chartChoice), animate = false)
+        binding.chartToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            // Called for the button that is unchecked as well; react only once, to the new one.
+            if (isChecked) {
+                toggleSelection.select(binding.chartToggle.findViewById(checkedId), animate = true)
+                chartChoice = binding.chartToggle.checkedButtonId
+                showChart(current, System.currentTimeMillis(), animate = true)
+            }
+        }
+    }
+
     /** Fills the tiles and the chart for "All" ([addiction] == null) or one tracker. */
-    private fun show(addiction: Addiction?, animateTiles: Boolean = false) {
+    private fun show(addiction: Addiction?, animateTiles: Boolean = false, animateChart: Boolean = animateTiles) {
         current = addiction
         tileViews().forEach { it.cancelEnter() }
         cancelTileCountUps()
@@ -283,7 +341,7 @@ class StatisticsFragment : Fragment(), SectionPage {
         // The numbers count up when the user picks another entry (and on the first visit).
         if (addiction == null) showAllTiles(now, animateTiles) else showTrackerTiles(addiction, now, animateTiles)
         // The bars grow in when the user picks another entry, not when the content is only refreshed.
-        showChart(addiction, now, animate = animateTiles)
+        showChart(addiction, now, animate = animateChart)
         // Progress section with statistics turned off (only the badges are on): no tiles, no chart.
         if (!requireContext().isFeatureOn(Feature.STATISTICS)) {
             binding.tiles.visibility = View.GONE

@@ -117,6 +117,13 @@
     <string name="license">License</string>
     <string name="average_attempts_window_pref">Number of Relapses (0 to disable)</string>
     <string name="summary">Summary</string>
+    <string name="summary_style">Time display</string>
+    <string name="summary_style_bars">Bars</string>
+    <string name="summary_style_slim">Slim bars</string>
+    <string name="summary_style_rings">Rings</string>
+    <string name="summary_style_numbers">Numbers only</string>
+    <string name="summary_style_off">Off</string>
+    <string name="summary_empty">The time display is off. You can choose another one in the menu at the top.</string>
     <!-- Added in the fork: input validation messages -->
     <string name="error_invalid_amount">Enter a valid number, for example 4.50</string>
     <string name="error_amount_too_large">Number is too large (maximum %d)</string>
@@ -137,12 +144,14 @@
     <string name="saving_rate_line">%1$s %2$s · %3$s</string>
     <string name="savings_totals">Total saved</string>
     <string name="savings_totals_empty">Nothing to calculate yet. Add a saving below or set the time saved per day.</string>
-    <!-- "Money: 123.40 € (this streak: 12.00 € · this month: 45.10 €)" -->
-    <string name="savings_total_line">%1$s: %2$s (this streak: %3$s · this month: %4$s)</string>
+    <!-- Small line below a saved amount: "this streak: 12.00 € · this month: 45.10 €" -->
+    <string name="savings_row_detail">this streak: %1$s · this month: %2$s</string>
     <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
-    <string name="savings_total_line_no_streak">%1$s: %2$s (this month: %3$s)</string>
-    <string name="savings_spent_money_line">Spent during relapses: %1$s (this month: %2$s)</string>
-    <string name="savings_spent_time_line">Time spent during relapses: %1$s (this month: %2$s)</string>
+    <string name="savings_row_month">this month: %s</string>
+    <string name="savings_spent_money">Spent during relapses</string>
+    <string name="savings_spent_time">Time spent during relapses</string>
+    <!-- For screen readers: name, value, details -->
+    <string name="savings_row_spoken" translatable="false">%1$s: %2$s, %3$s</string>
     <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
     <string name="card_savings_money">💰 %1$s saved · %2$s this streak</string>
     <string name="card_savings_time">⏱ %1$s saved · %2$s this streak</string>
@@ -273,7 +282,7 @@
     <string name="info_timeline">The timeline lists every attempt: when it started, when it ended and how long it lasted.\n\nTap an attempt to correct it:\n• Change the time of the relapse that started it. The attempt before gets longer or shorter. The new time has to stay between the previous and the next relapse.\n• Delete the relapse. The attempt before and this one become one attempt. Money and time spent that you entered with this relapse are deleted too.\n• For the first attempt: change when tracking started.\n\nA start after \"Stop\" is not a relapse and can not be changed here.\n\nThe + button adds a relapse you forgot to log: the attempt it falls into is split in two.\n\nThe hourglass button calculates the average length of the attempts you choose.</string>
     <string name="info_milestones">Milestones are goals such as \"7 days\" or \"3 months\". The bar shows how close you are, and the date shows when you will reach it.\n\nMonths and years follow the calendar, exactly like the counter.</string>
     <string name="info_daily_notes">The daily check-in: how you feel (from very bad to very good) and a note about how the day went, what helped or what was difficult. There is one check-in per day; a mood or a note alone is fine too.\n\nAt the top you see today\'s check-in, your average mood of the last 7 days and how many days in a row you checked in. Tap + or \"Check in now\" to check in, the pencil to change a day, the bin to delete it.\n\nIf enabled in the settings, the app offers to write a note after a relapse. An optional daily reminder can be turned on in the settings.</string>
-    <string name="info_summary">The summary shows your current attempt with a progress bar for each unit of time.\n\nEach bar shows how far you are into the next unit, for example how much of the current day or month has passed.</string>
+    <string name="info_summary">The summary shows your current attempt with a progress bar for each unit of time.\n\nEach bar shows how far you are into the next unit, for example how much of the current day or month has passed.\n\nBelow the bars you see what you have saved. After the first relapse, the statistics of this entry follow: your key numbers, the relapses per month and the length of your attempts. Both can be turned off in Settings → Features.\n\nIn the menu at the top, \"Time display\" lets you choose slim bars, rings or only the numbers instead, or turn the display off. This applies to all entries.</string>
     <string name="info_create">Give the entry a name and choose when you stopped. You can choose a date in the past, or in the future if you want to start later.\n\nThe priority decides the order of the cards on the main screen.</string>
     <string name="info_diagnostics">When turned on, the app records anonymous technical data on this device:\n\n• how long the app and each screen take to start\n• how long loading and saving takes, and how many entries there are\n• whether the counter updates run smoothly\n• how punctual reminders are and whether automatic backups work\n• that a habit was marked (app, widget or notification), but not which one or how\n• crashes (error type and code location only)\n\nNever recorded: names of your entries and habits, notes, amounts, dates of relapses, or anything that identifies you or your phone.\n\nThe log stays on your phone (max. 256 KB). It only leaves the phone if you export it and send it to someone yourself.</string>
     <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
@@ -413,7 +422,8 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Tutorials:</b> short guided tours through the app, one topic at a time. They open once on the first start and can be opened here again at any time.<br>
 <b>Date format:</b> how dates are written everywhere in the app.<br>
 <b>Add note after relapse:</b> after logging a relapse (or stopping), the app offers to write a note for today.<br>
-<b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br><br>
+<b>Number of Relapses:</b> how many of the last finished attempts are used for the “Recent average” on the cards. 0 hides the average.<br>
+<b>Time display:</b> how the summary of an entry (tap its card) shows the time: bars, slim bars, rings, only the numbers, or not at all. Also in the menu of the summary.<br><br>
 <b><u>Timeline</u></b><br>
 <b>Use alternative timeline view:</b> shows the attempts as a vertical line with points instead of a list of cards.<br><br>
 <b><u>Daily notes</u></b><br>

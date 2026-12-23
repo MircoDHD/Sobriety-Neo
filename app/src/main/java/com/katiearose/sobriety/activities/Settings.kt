@@ -41,6 +41,8 @@ import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.MAX_DAY_END_HOUR
 import com.katiearose.sobriety.shared.withImported
 import com.katiearose.sobriety.utils.PREF_HABIT_DAY_END
+import com.katiearose.sobriety.utils.PREF_SUMMARY_STYLE
+import com.katiearose.sobriety.utils.SummaryStyle
 import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.backup.AutoBackup
@@ -188,6 +190,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             setUpCheckInReminder()
             setUpHelpNowPreferences()
             setUpFeatures()
+            setUpSummaryStyle()
             setUpHabits()
             setUpDiagnostics()
             setUpDefaultMilestones()
@@ -933,6 +936,13 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     false
                 }
             }
+        }
+
+        /** How the summary of an entry shows the time ([SummaryStyle]); also in the menu there. */
+        private fun setUpSummaryStyle() {
+            val pref = findPreference<ListPreference>(PREF_SUMMARY_STYLE) ?: return
+            pref.entryValues = SummaryStyle.entries.map { it.key }.toTypedArray()
+            pref.entries = SummaryStyle.entries.map { getString(it.label) }.toTypedArray()
         }
 
         /**

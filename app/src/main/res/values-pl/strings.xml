@@ -113,6 +113,13 @@
     <string name="license">Licencja</string>
     <string name="average_attempts_window_pref">Liczba nawrotów (0, aby wyłączyć)</string>
     <string name="summary">Podsumowanie</string>
+    <string name="summary_style">Widok czasu</string>
+    <string name="summary_style_bars">Paski</string>
+    <string name="summary_style_slim">Wąskie paski</string>
+    <string name="summary_style_rings">Pierścienie</string>
+    <string name="summary_style_numbers">Tylko liczby</string>
+    <string name="summary_style_off">Wyłączony</string>
+    <string name="summary_empty">Widok czasu jest wyłączony. Inny możesz wybrać w menu u góry.</string>
     <!-- Added in the fork: input validation messages -->
     <string name="error_invalid_amount">Wpisz prawidłową liczbę, na przykład 4,50</string>
     <string name="error_amount_too_large">Liczba jest za duża (maksymalnie %d)</string>
@@ -134,11 +141,11 @@
     <string name="savings_totals">Łącznie zaoszczędzono</string>
     <string name="savings_totals_empty">Na razie nie ma czego liczyć. Dodaj oszczędność poniżej lub ustaw czas zaoszczędzony dziennie.</string>
     <!-- "Pieniądze: 123,40 zł (w tej serii: 12,00 zł · w tym miesiącu: 45,10 zł)" -->
-    <string name="savings_total_line">%1$s: %2$s (w tej serii: %3$s · w tym miesiącu: %4$s)</string>
+    <string name="savings_row_detail">w tej serii: %1$s · w tym miesiącu: %2$s</string>
     <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
-    <string name="savings_total_line_no_streak">%1$s: %2$s (w tym miesiącu: %3$s)</string>
-    <string name="savings_spent_money_line">Wydano podczas nawrotów: %1$s (w tym miesiącu: %2$s)</string>
-    <string name="savings_spent_time_line">Czas spędzony podczas nawrotów: %1$s (w tym miesiącu: %2$s)</string>
+    <string name="savings_row_month">w tym miesiącu: %s</string>
+    <string name="savings_spent_money">Wydano podczas nawrotów</string>
+    <string name="savings_spent_time">Czas spędzony podczas nawrotów</string>
     <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
     <string name="card_savings_money">💰 zaoszczędzono %1$s · %2$s w tej serii</string>
     <string name="card_savings_time">⏱ zaoszczędzono %1$s · %2$s w tej serii</string>
@@ -268,7 +275,7 @@
     <string name="info_timeline">Oś czasu pokazuje każdą próbę: kiedy się zaczęła, kiedy się skończyła i jak długo trwała.\n\nDotknij próby, aby ją poprawić:\n• Zmień czas nawrotu, od którego się zaczęła. Poprzednia próba się wydłuży lub skróci. Nowy czas musi się mieścić między poprzednim a następnym nawrotem.\n• Usuń nawrót. Poprzednia próba i ta połączą się w jedną. Pieniądze i czas wpisane przy tym nawrocie również zostaną usunięte.\n• W przypadku pierwszej próby: zmień czas rozpoczęcia śledzenia.\n\nPonowne rozpoczęcie po „Zatrzymaj” nie jest nawrotem i nie można go tu zmienić.\n\nPrzycisk + dodaje zapomniany nawrót: próba, w którą on wypada, zostanie podzielona na dwie.\n\nPrzycisk klepsydry oblicza średnią długość wybranych prób.</string>
     <string name="info_milestones">Kamienie milowe to cele, takie jak „7 dni” czy „3 miesiące”. Pasek pokazuje, jak blisko celu jesteś, a data – kiedy go osiągniesz.\n\nMiesiące i lata są liczone według kalendarza, dokładnie tak jak w liczniku.</string>
     <string name="info_daily_notes">Codzienny check-in to twój nastrój (od bardzo złego do bardzo dobrego) i notatka o tym, jak minął dzień, co pomogło, a co było trudne. Na każdy dzień przypada jeden check-in; sam nastrój albo sama notatka też wystarczą.\n\nU góry widzisz dzisiejszy check-in, swój średni nastrój z ostatnich 7 dni oraz liczbę check-inów z rzędu. Dotknij + lub „Zrób check-in”, aby dodać check-in, ołówka, aby zmienić dany dzień, albo kosza, aby go usunąć.\n\nPo włączeniu tej opcji w ustawieniach aplikacja proponuje napisanie notatki po nawrocie. Opcjonalne codzienne przypomnienie możesz włączyć w ustawieniach.</string>
-    <string name="info_summary">Podsumowanie pokazuje obecną próbę z paskiem postępu dla każdej jednostki czasu.\n\nKażdy pasek pokazuje postęp w kolejnej jednostce, na przykład jaka część bieżącego dnia lub miesiąca już minęła.</string>
+    <string name="info_summary">Podsumowanie pokazuje obecną próbę z paskiem postępu dla każdej jednostki czasu.\n\nKażdy pasek pokazuje postęp w kolejnej jednostce, na przykład jaka część bieżącego dnia lub miesiąca już minęła.\n\nPod paskami widać, ile udało się zaoszczędzić. Po pierwszym nawrocie pojawiają się też statystyki tego wpisu: najważniejsze liczby, nawroty w poszczególnych miesiącach i długość prób. Obie części można wyłączyć w Ustawieniach → Funkcje.\n\nW menu u góry, w pozycji „Widok czasu”, możesz zamiast tego wybrać wąskie paski, pierścienie albo same liczby lub wyłączyć widok. Dotyczy to wszystkich wpisów.</string>
     <string name="info_create">Nadaj wpisowi nazwę i wybierz datę rzucenia. Możesz wybrać datę w przeszłości albo w przyszłości, jeśli chcesz zacząć później.\n\nPriorytet decyduje o kolejności kart na ekranie głównym.</string>
     <string name="info_diagnostics">Po włączeniu tej opcji aplikacja zapisuje na tym urządzeniu anonimowe dane techniczne:\n\n• jak długo uruchamia się aplikacja i poszczególne ekrany\n• jak długo trwa wczytywanie i zapisywanie oraz ile jest wpisów\n• czy licznik odświeża się płynnie\n• czy przypomnienia przychodzą punktualnie i czy automatyczne kopie zapasowe działają\n• że oznaczono nawyk (w aplikacji, widżecie lub powiadomieniu), ale nie który ani jak\n• awarie (tylko rodzaj błędu i miejsce w kodzie)\n\nNigdy nie są zapisywane: nazwy twoich wpisów i nawyków, notatki, kwoty, daty nawrotów ani nic, co pozwala zidentyfikować ciebie lub twój telefon.\n\nDziennik pozostaje na twoim telefonie (maks. 256 KB). Opuszcza go tylko wtedy, gdy samodzielnie go wyeksportujesz i komuś wyślesz.</string>
     <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
@@ -410,7 +417,8 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Samouczki:</b> krótkie przewodniki po aplikacji, po jednym temacie naraz. Otwierają się raz przy pierwszym uruchomieniu, a tutaj możesz je otworzyć ponownie w dowolnej chwili.<br>
 <b>Format daty:</b> sposób zapisu dat w całej aplikacji.<br>
 <b>Notatka po nawrocie:</b> po zapisaniu nawrotu (lub zatrzymaniu śledzenia) aplikacja proponuje napisanie notatki na dziś.<br>
-<b>Liczba nawrotów:</b> ile ostatnich zakończonych prób jest branych pod uwagę przy „Średniej z ostatnich prób” na kartach. 0 ukrywa średnią.<br><br>
+<b>Liczba nawrotów:</b> ile ostatnich zakończonych prób jest branych pod uwagę przy „Średniej z ostatnich prób” na kartach. 0 ukrywa średnią.<br>
+<b>Widok czasu:</b> jak podsumowanie wpisu (dotknij jego karty) pokazuje czas: paski, wąskie paski, pierścienie, tylko liczby albo wcale. Także w menu podsumowania.<br><br>
 <b><u>Oś czasu</u></b><br>
 <b>Użyj alternatywnego widoku osi czasu:</b> pokazuje próby jako pionową linię z punktami zamiast listy kart.<br><br>
 <b><u>Codzienne notatki</u></b><br>

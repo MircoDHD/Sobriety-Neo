@@ -114,6 +114,13 @@
     <string name="license">Lizenz</string>
     <string name="average_attempts_window_pref">Anzahl der Rückfälle (0 = aus)</string>
     <string name="summary">Übersicht</string>
+    <string name="summary_style">Zeitanzeige</string>
+    <string name="summary_style_bars">Balken</string>
+    <string name="summary_style_slim">Schmale Balken</string>
+    <string name="summary_style_rings">Ringe</string>
+    <string name="summary_style_numbers">Nur Zahlen</string>
+    <string name="summary_style_off">Aus</string>
+    <string name="summary_empty">Die Zeitanzeige ist ausgeschaltet. Oben im Menü kannst du eine andere wählen.</string>
     <!-- Added in the fork: input validation messages -->
     <string name="error_invalid_amount">Gib eine gültige Zahl ein, zum Beispiel 4,50</string>
     <string name="error_amount_too_large">Die Zahl ist zu groß (höchstens %d)</string>
@@ -135,11 +142,11 @@
     <string name="savings_totals">Insgesamt gespart</string>
     <string name="savings_totals_empty">Noch nichts zu berechnen. Füge unten eine Ersparnis hinzu oder lege die gesparte Zeit pro Tag fest.</string>
     <!-- "Geld: 123,40 € (dieser Streak: 12,00 € · dieser Monat: 45,10 €)" -->
-    <string name="savings_total_line">%1$s: %2$s (dieser Streak: %3$s · dieser Monat: %4$s)</string>
+    <string name="savings_row_detail">dieser Streak: %1$s · dieser Monat: %2$s</string>
     <!-- Same for a stopped entry or one that starts in the future (no running streak). -->
-    <string name="savings_total_line_no_streak">%1$s: %2$s (dieser Monat: %3$s)</string>
-    <string name="savings_spent_money_line">Bei Rückfällen ausgegeben: %1$s (dieser Monat: %2$s)</string>
-    <string name="savings_spent_time_line">Bei Rückfällen verbrachte Zeit: %1$s (dieser Monat: %2$s)</string>
+    <string name="savings_row_month">dieser Monat: %s</string>
+    <string name="savings_spent_money">Bei Rückfällen ausgegeben</string>
+    <string name="savings_spent_time">Bei Rückfällen verbrachte Zeit</string>
     <!-- Cards on the main screen: saved in total · saved since the last relapse. -->
     <string name="card_savings_money">💰 %1$s gespart · %2$s in diesem Streak</string>
     <string name="card_savings_time">⏱ %1$s gespart · %2$s in diesem Streak</string>
@@ -270,7 +277,7 @@
     <string name="info_timeline">Der Verlauf listet jeden Versuch auf: wann er begann, wann er endete und wie lange er dauerte.\n\nTippe auf einen Versuch, um ihn zu korrigieren:\n• Den Zeitpunkt des Rückfalls ändern, mit dem er begonnen hat. Der Versuch davor wird dadurch länger oder kürzer. Der neue Zeitpunkt muss zwischen dem vorherigen und dem nächsten Rückfall liegen.\n• Den Rückfall löschen. Der Versuch davor und dieser werden zu einem Versuch zusammengefasst. Ausgegebenes Geld und verbrachte Zeit, die du bei diesem Rückfall eingetragen hast, werden ebenfalls gelöscht.\n• Beim ersten Versuch: den Beginn der Zählung ändern.\n\nEin Neustart nach „Beenden“ ist kein Rückfall und kann hier nicht geändert werden.\n\nMit + fügst du einen Rückfall hinzu, den du vergessen hast einzutragen: Der Versuch, in den er fällt, wird zweigeteilt.\n\nDas Sanduhr-Symbol berechnet die durchschnittliche Dauer der Versuche, die du auswählst.</string>
     <string name="info_milestones">Meilensteine sind Ziele wie „7 Tage“ oder „3 Monate“. Der Balken zeigt, wie nah du einem Meilenstein bist, und das Datum, wann du ihn erreichst.\n\nMonate und Jahre richten sich nach dem Kalender, genau wie der Zähler.</string>
     <string name="info_daily_notes">Das Tagebuch ist dein täglicher Check-in: wie du dich fühlst (von sehr schlecht bis sehr gut) und eine Notiz dazu, wie der Tag war, was geholfen hat oder was schwierig war. Es gibt einen Check-in pro Tag; nur eine Stimmung oder nur eine Notiz ist auch in Ordnung.\n\nOben siehst du den heutigen Check-in, deine durchschnittliche Stimmung der letzten 7 Tage und an wie vielen Tagen in Folge du eingecheckt hast. Tippe auf + oder „Jetzt einchecken“, um einzuchecken, auf den Stift, um einen Tag zu ändern, und auf den Papierkorb, um ihn zu löschen.\n\nWenn es in den Einstellungen aktiviert ist, bietet die App nach einem Rückfall an, eine Notiz zu schreiben. Eine optionale tägliche Erinnerung kannst du in den Einstellungen einschalten.</string>
-    <string name="info_summary">Die Übersicht zeigt deinen aktuellen Versuch mit einem Fortschrittsbalken für jede Zeiteinheit.\n\nJeder Balken zeigt, wie weit du in der nächsten Einheit bist, zum Beispiel wie viel vom aktuellen Tag oder Monat schon vergangen ist.</string>
+    <string name="info_summary">Die Übersicht zeigt deinen aktuellen Versuch mit einem Fortschrittsbalken für jede Zeiteinheit.\n\nJeder Balken zeigt, wie weit du in der nächsten Einheit bist, zum Beispiel wie viel vom aktuellen Tag oder Monat schon vergangen ist.\n\nUnter den Balken siehst du, was du gespart hast. Nach dem ersten Rückfall kommt die Statistik dieses Eintrags dazu: deine wichtigsten Zahlen, die Rückfälle pro Monat und die Länge deiner Versuche. Beides kannst du unter Einstellungen → Funktionen ausschalten.\n\nOben im Menü kannst du unter „Zeitanzeige“ stattdessen schmale Balken, Ringe oder nur die Zahlen wählen oder die Anzeige ausschalten. Das gilt für alle Einträge.</string>
     <string name="info_create">Gib dem Eintrag einen Namen und wähle, wann du aufgehört hast. Du kannst ein Datum in der Vergangenheit wählen oder eines in der Zukunft, wenn du erst später beginnen möchtest.\n\nDie Priorität bestimmt die Reihenfolge der Karten auf dem Hauptbildschirm.</string>
     <string name="info_diagnostics">Ist die Funktion eingeschaltet, zeichnet die App anonyme technische Daten auf diesem Gerät auf:\n\n• wie lange der Start der App und jedes Bildschirms dauert\n• wie lange Laden und Speichern dauern und wie viele Einträge es gibt\n• ob die Aktualisierung der Zähler flüssig läuft\n• wie pünktlich Erinnerungen kommen und ob automatische Backups klappen\n• dass eine Gewohnheit markiert wurde (App, Widget oder Benachrichtigung), aber nicht welche und wie\n• Abstürze (nur Fehlerart und Stelle im Code)\n\nNie aufgezeichnet werden: Namen deiner Einträge und Gewohnheiten, Notizen, Beträge, Zeitpunkte von Rückfällen oder irgendetwas, das dich oder dein Handy identifiziert.\n\nDas Protokoll bleibt auf deinem Handy (max. 256 KB). Es verlässt das Handy nur, wenn du es selbst exportierst und jemandem schickst.</string>
     <!-- ===== Sobriety Neo 11: savings, display options, statistics, default milestones ===== -->
@@ -412,7 +419,8 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Anleitungen:</b> kurze Rundgänge durch die App, ein Thema nach dem anderen. Sie öffnen sich einmal beim ersten Start und lassen sich hier jederzeit wieder aufrufen.<br>
 <b>Datumsformat:</b> wie Datumsangaben überall in der App geschrieben werden.<br>
 <b>Notiz nach Rückfall:</b> Nach dem Eintragen eines Rückfalls (oder dem Beenden) bietet die App an, eine Notiz für heute zu schreiben.<br>
-<b>Anzahl der Rückfälle:</b> wie viele der zuletzt abgeschlossenen Versuche für den „Durchschnitt der letzten Versuche“ auf den Karten verwendet werden. 0 blendet den Durchschnitt aus.<br><br>
+<b>Anzahl der Rückfälle:</b> wie viele der zuletzt abgeschlossenen Versuche für den „Durchschnitt der letzten Versuche“ auf den Karten verwendet werden. 0 blendet den Durchschnitt aus.<br>
+<b>Zeitanzeige:</b> wie die Übersicht eines Eintrags (Karte antippen) die Zeit zeigt: Balken, schmale Balken, Ringe, nur Zahlen oder gar nicht. Auch im Menü der Übersicht.<br><br>
 <b><u>Verlauf</u></b><br>
 <b>Alternative Verlaufsansicht:</b> zeigt die Versuche als senkrechte Linie mit Punkten statt als Liste von Karten.<br><br>
 <b><u>Tagebuch</u></b><br>

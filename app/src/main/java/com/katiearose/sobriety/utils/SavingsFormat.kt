@@ -125,52 +125,51 @@ fun Context.savingsBand(summary: SavingsSummary): SavingsBand? {
 }
 
 /**
- * One line of the Savings screen: "Money: 123.40 € (this streak: 12.00 € · this month: 45.10 €)".
- * The streak part is left out if no attempt is running.
+ * One value of "Total saved" (see [SavingsOverview]). The texts are functions of a fraction from 0
+ * to 1, so the number can count up; 1 gives the real values.
  */
-private fun Context.totalLine(summary: SavingsSummary, label: String, total: String, streak: String, month: String): String =
-    if (summary.hasCurrentStreak) getString(R.string.savings_total_line, label, total, streak, month)
-    else getString(R.string.savings_total_line_no_streak, label, total, month)
+class SavingsRow(val icon: String, val label: String, val value: (Double) -> String, val detail: (Double) -> String)
 
-/** The full overview for the Savings screen (one line per value). */
-fun Context.savingsDetailText(summary: SavingsSummary, currency: String): String {
-    if (summary.isEmpty && summary.moneySpentTotal == 0.0 && summary.minutesSpentTotal == 0L)
-        return getString(R.string.savings_totals_empty)
-    val lines = mutableListOf<String>()
+/**
+ * Everything saved, one row per value: money per currency, other things, time, and what was spent
+ * during relapses. Empty if there is nothing to show.
+ *
+ * @param currency unit of the money spent during relapses
+ */
+fun Context.savingsRows(summary: SavingsSummary, currency: String): List<SavingsRow> {
+    val rows = mutableListOf<SavingsRow>()
+    /** The part of this streak is left out if no attempt is running. */
+    fun saved(icon: String, label: String, total: Double, streak: Double, month: Double, format: (Double) -> String) {
+        rows += SavingsRow(icon, label, { format(total * it) }) {
+            if (summary.hasCurrentStreak) getString(R.string.savings_row_detail, format(streak * it), format(month * it))
+            else getString(R.string.savings_row_month, format(month * it))
+        }
+    }
     for (money in summary.moneyByCurrency.values) {
-        lines += totalLine(
-            summary, getString(R.string.saving_category_money), formatAmount(money.total, money.unit),
-            formatAmount(money.currentStreak, money.unit), formatAmount(money.thisMonth, money.unit)
-        )
+        saved("💰", getString(R.string.saving_category_money), money.total, money.currentStreak, money.thisMonth) {
+            formatAmount(it, money.unit)
+        }
     }
     for (item in summary.items.filter { it.category == SavingCategory.CUSTOM }) {
-        lines += totalLine(
-            summary, item.name, formatCount(item.total, item.unit),
-            formatCount(item.currentStreak, item.unit), formatCount(item.thisMonth, item.unit)
-        )
+        saved("✨", item.name, item.total, item.currentStreak, item.thisMonth) { formatCount(it, item.unit) }
     }
     val timeTotal = summary.timeTotalMinutes
     val timeMonth = summary.timeThisMonthMinutes
     val timeStreak = summary.timeCurrentStreakMinutes
     if (timeTotal != null && timeMonth != null && timeStreak != null) {
-        lines += totalLine(
-            summary, getString(R.string.time), formatMinutesShort(timeTotal),
-            formatMinutesShort(timeStreak), formatMinutesShort(timeMonth)
-        )
+        saved("⏱️", getString(R.string.saving_category_time), timeTotal, timeStreak, timeMonth) { formatMinutesShort(it) }
     }
     if (summary.moneySpentTotal > 0.0) {
-        lines += getString(
-            R.string.savings_spent_money_line,
-            formatAmount(summary.moneySpentTotal, currency),
-            formatAmount(summary.moneySpentThisMonth, currency)
+        rows += SavingsRow(
+            "💸", getString(R.string.savings_spent_money), { formatAmount(summary.moneySpentTotal * it, currency) },
+            { getString(R.string.savings_row_month, formatAmount(summary.moneySpentThisMonth * it, currency)) }
         )
     }
     if (summary.minutesSpentTotal > 0L) {
-        lines += getString(
-            R.string.savings_spent_time_line,
-            formatMinutesShort(summary.minutesSpentTotal.toDouble()),
-            formatMinutesShort(summary.minutesSpentThisMonth.toDouble())
+        rows += SavingsRow(
+            "⌛", getString(R.string.savings_spent_time), { formatMinutesShort(summary.minutesSpentTotal * it) },
+            { getString(R.string.savings_row_month, formatMinutesShort(summary.minutesSpentThisMonth * it)) }
         )
     }
-    return lines.joinToString("\n")
+    return rows
 }

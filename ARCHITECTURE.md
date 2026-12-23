@@ -130,7 +130,7 @@ Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about i
 |---|---|
 | `Main` | list of addictions; owns the static list `Main.addictions` and the one-second timer |
 | `Create` | new addiction (name, start, priority) |
-| `Summary` | progress bars per unit |
+| `Summary` | the time per unit (`utils/SummaryStyle.kt`: bars, slim bars, rings, numbers, off), savings (`utils/SavingsOverview.kt`) and `StatisticsFragment.forEntry` after the first relapse |
 | `Timeline` | list of all attempts; tap an attempt to move / delete its relapse, + adds a past relapse |
 | `DailyNotes`, `Savings`, `Milestones` | the "more" menu of a card |
 | `Settings` | preferences, export / import, opens the tutorials |

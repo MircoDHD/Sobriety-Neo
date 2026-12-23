@@ -114,12 +114,7 @@ fun AppCompatActivity.showRelapseSheet(addiction: Addiction, onLogged: () -> Uni
             // otherwise it looks as if nothing happened.
             if (addiction.history.keys.last() != picked) toast(R.string.relapse_added_to_history)
         }
-        // Only whether a time was picked is logged, never the time itself (privacy).
-        DiagnosticsLog.event(
-            "relapse_logged",
-            "with_costs" to (money > 0 || hours > 0 || minutes > 0),
-            "picked_time" to (picked != null)
-        )
+        // Not recorded in the diagnostics log: its time stamp would tell when the relapse was (privacy).
         CacheHandler(this).write()
         onLogged()
         dialog.dismiss()

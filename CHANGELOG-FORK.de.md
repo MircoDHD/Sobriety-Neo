@@ -63,6 +63,10 @@ Neueste Einträge zuerst.
   Namen).
 
 ### Behoben
+- **Diagnoseprotokoll und Rückfälle:** Das Protokoll hielt mit Uhrzeit fest, dass ein Rückfall
+  eingetragen oder der Verlauf bearbeitet wurde. Das wird nicht mehr aufgezeichnet, und die App
+  entfernt solche Zeilen aus vorhandenen Protokollen. Früher exportierte Protokolle können sie noch
+  enthalten.
 - Gesparte Zeit hieß auf Deutsch, Spanisch und Polnisch „Uhrzeit“.
 - **Check-in-Erinnerung kam doppelt** auf Handys, die Alarme ein paar Minuten zu früh zustellen. Sie
   konnte auch ausfallen, wenn die App kurz nach der Uhrzeit geöffnet wurde, bevor die Erinnerung da

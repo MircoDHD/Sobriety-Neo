@@ -105,7 +105,7 @@
     <string name="tutorial_topic_widget_title">Виджет на главном экране</string>
     <string name="tutorial_topic_widget_summary">Ваша серия на главном экране — в нескольких размерах.</string>
     <string name="tutorial_widget_p1_title">Добавление виджета</string>
-    <string name="tutorial_widget_p1_body">Удерживайте пустое место на главном экране, выберите «Виджеты» и найдите Sobriety Neo. Выберите размер, а затем запись, которую нужно показывать.</string>
+    <string name="tutorial_widget_p1_body">Удерживайте пустое место на главном экране, выберите «Виджеты» и найдите Sobriety Neo. Выберите размер, а затем запись, которую нужно показывать. Есть и виджет, в котором можно отмечать полезные привычки.</string>
     <string name="tutorial_widget_p2_title">Приватность по умолчанию</string>
     <string name="tutorial_widget_p2_body">Виджет виден всем, кто смотрит на ваш главный экран. Он не показывает название, если вы сами этого не захотите; вы также можете задать подпись, понятную только вам.</string>
     <string name="tutorial_privacy_lock_title">Блокировка приложения</string>

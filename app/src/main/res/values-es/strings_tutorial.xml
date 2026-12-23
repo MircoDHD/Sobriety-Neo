@@ -106,7 +106,7 @@
     <string name="tutorial_topic_widget_title">Widget de la pantalla de inicio</string>
     <string name="tutorial_topic_widget_summary">Consulta tu racha en la pantalla de inicio, en varios tamaños.</string>
     <string name="tutorial_widget_p1_title">Añadir un widget</string>
-    <string name="tutorial_widget_p1_body">Mantén presionado un espacio vacío de la pantalla de inicio, elige Widgets y busca Sobriety Neo. Elige un tamaño y, después, la entrada que mostrará.</string>
+    <string name="tutorial_widget_p1_body">Mantén presionado un espacio vacío de la pantalla de inicio, elige Widgets y busca Sobriety Neo. Elige un tamaño y, después, la entrada que mostrará. También hay un widget para marcar tus hábitos saludables.</string>
     <string name="tutorial_widget_p2_title">Privado de forma predeterminada</string>
     <string name="tutorial_widget_p2_body">Cualquiera que vea tu pantalla de inicio ve el widget. No muestra ningún nombre a menos que tú quieras; también puedes ponerle una etiqueta que solo tú entiendas.</string>
     <string name="tutorial_privacy_lock_title">Bloquear la app</string>

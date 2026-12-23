@@ -105,7 +105,7 @@
     <string name="tutorial_topic_widget_title">Widget für den Startbildschirm</string>
     <string name="tutorial_topic_widget_summary">Dein Streak auf dem Startbildschirm, in verschiedenen Größen.</string>
     <string name="tutorial_widget_p1_title">Widget hinzufügen</string>
-    <string name="tutorial_widget_p1_body">Halte eine freie Stelle auf deinem Startbildschirm gedrückt, wähle „Widgets“ und suche nach Sobriety Neo. Wähle eine Größe und dann den Eintrag, den es anzeigen soll.</string>
+    <string name="tutorial_widget_p1_body">Halte eine freie Stelle auf deinem Startbildschirm gedrückt, wähle „Widgets“ und suche nach Sobriety Neo. Wähle eine Größe und dann den Eintrag, den es anzeigen soll. Es gibt auch ein Widget, mit dem du deine gesunden Gewohnheiten abhaken kannst.</string>
     <string name="tutorial_widget_p2_title">Standardmäßig privat</string>
     <string name="tutorial_widget_p2_body">Alle, die deinen Startbildschirm sehen, sehen auch das Widget. Es zeigt nur dann einen Namen, wenn du das möchtest; du kannst ihm auch eine Beschriftung geben, die nur du verstehst.</string>
     <string name="tutorial_privacy_lock_title">App sperren</string>

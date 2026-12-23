@@ -24,6 +24,11 @@ Newest entries first.
   - **On Help now:** a new card suggests your habits, the most helpful ones first.
   - **Reminders** (off by default), one time per habit, with "Done" and "Skip" in the notification.
     The lock screen version contains no name.
+  - **Home screen widget** "Healthy habits": today's habits as a list; tap the gray cross and it
+    becomes a green check, tap again to take it back. It shows the names of the habits.
+  - **End of the day** (Settings → Entries and screens): midnight by default, or 1, 2 or 3 o'clock.
+    A habit done at 0:30 then still counts for the day before. Only for the habits; counters, moods
+    and notes keep the calendar day.
   - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
 
 ### Changed

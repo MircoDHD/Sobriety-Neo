@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.text.InputType
+import android.text.format.DateFormat
 import android.view.View
 import android.widget.FrameLayout
 import androidx.annotation.StringRes
@@ -31,9 +32,13 @@ import com.katiearose.sobriety.shared.withHabit
 import com.katiearose.sobriety.shared.withSkipped
 import com.katiearose.sobriety.shared.withoutMark
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.toKotlinLocalDate
 import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.format.TextStyle
+import java.util.Calendar
+import java.util.GregorianCalendar
 import java.util.Locale
 
 /*
@@ -84,6 +89,25 @@ fun Context.habitAmount(habit: Habit, date: LocalDate): String {
     val day = habit.days[date]
     val goal = day?.goal ?: habit.target ?: 1.0
     return "${habitNumber(day?.amount ?: 0.0)} / ${habitNumber(goal)} ${habit.unit}".trim()
+}
+
+/** A time of day (minutes after midnight) in the phone's 12 or 24 hour format. */
+fun Context.timeOfDay(minutes: Int): String = DateFormat.getTimeFormat(this).format(
+    // A fixed day in January, so a daylight saving change today can not shift the hour.
+    GregorianCalendar(2000, Calendar.JANUARY, 15, minutes / 60, minutes % 60).time
+)
+
+/**
+ * After midnight with a later end of the day (setting): "Still counts for Monday (until 3:00)",
+ * so nobody has to wonder about yesterday's list. Otherwise null.
+ */
+fun Context.habitDayHint(): String? {
+    val day = currentHabitDay()
+    if (day == java.time.LocalDate.now().toKotlinLocalDate()) return null
+    return getString(
+        R.string.habit_day_hint,
+        weekdayName(day.dayOfWeek.isoDayNumber, TextStyle.FULL_STANDALONE), timeOfDay(habitDayEndHour() * 60)
+    )
 }
 
 /** The answers to "did it help against the craving?", best first. */

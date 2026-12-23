@@ -427,12 +427,14 @@ Wyłącz części aplikacji, których nie potrzebujesz: oszczędności, kamienie
 <b>Długość ćwiczenia oddechowego:</b> 1 (domyślnie), 2, 3 lub 5 minut. Ćwiczenie zawsze kończy się po wydechu.<br>
 <b>Kształt ćwiczenia oddechowego:</b> pierścień, który się wypełnia, z sekundami w środku, albo kwadrat, po którym wędruje punkt (przy oddychaniu kwadratowym każdy bok to jedna faza). Kolor zmienia się z każdą fazą: wdech, zatrzymanie, wydech, pauza.<br><br>
 
+<b><u>Zdrowe nawyki</u></b><br>
+<b>Koniec dnia:</b> północ (domyślnie) albo 1, 2 lub 3 w nocy. Do tej pory odhaczony nawyk liczy się jeszcze do poprzedniego dnia, podobnie jak jego przypomnienie. Dotyczy to tylko zdrowych nawyków; liczniki, nastroje i notatki trzymają się dnia kalendarzowego.<br><br>
 <b><u>Blokada aplikacji</u></b><br>
 <b>Blokuj aplikację kodem PIN:</b> przy otwieraniu aplikacja prosi o PIN (od 4 do 8 cyfr). Sam PIN nigdy nie jest zapisywany – tylko jego zabezpieczony odcisk (skrót z solą). Po 5 nieudanych próbach trzeba odczekać, a po każdym kolejnym błędzie coraz dłużej. Gdy blokada jest włączona, aplikacja jest ukryta na liście ostatnich aplikacji, a zrzuty ekranu są zablokowane. Domyślnie wyłączone.<br>
 <b>Odblokowywanie odciskiem palca:</b> zamiast kodu PIN używa odcisku palca lub rozpoznawania twarzy z twojego telefonu. PIN też zawsze działa.<br>
 <b>Blokuj ponownie:</b> od razu po wyjściu z aplikacji albo po 1 lub 5 minutach w tle.<br>
 <b>Zmień PIN:</b> ustawia nowy PIN.<br>
-<b>Warto wiedzieć:</b> zapomnianego kodu PIN nie da się odzyskać (pomaga tylko wyczyszczenie danych aplikacji w ustawieniach Androida, co usuwa wszystkie wpisy), więc najpierw wyeksportuj kopię zapasową. Widżet na ekranie głównym i powiadomienia o kamieniach milowych są wyświetlane przez Androida poza aplikacją i nie są blokowane; nie pokazują nazw, chyba że tak ustawisz.<br><br>
+<b>Warto wiedzieć:</b> zapomnianego kodu PIN nie da się odzyskać (pomaga tylko wyczyszczenie danych aplikacji w ustawieniach Androida, co usuwa wszystkie wpisy), więc najpierw wyeksportuj kopię zapasową. Widżet na ekranie głównym i powiadomienia o kamieniach milowych są wyświetlane przez Androida poza aplikacją i nie są blokowane; nie pokazują nazw, chyba że tak ustawisz. Widżet „Zdrowe nawyki” zawsze pokazuje nazwy twoich nawyków.<br><br>
 <b><u>Udostępnianie ekranu</u></b><br>
 <b>Ukrywaj podczas udostępniania ekranu:</b> gdy udostępniasz lub nagrywasz cały ekran, na przykład podczas rozmowy wideo, inni widzą ekrany aplikacji jako puste. Ty nadal widzisz wszystko normalnie na telefonie. Nie dotyczy to zrzutów ekranu (przed nimi chroni blokada aplikacji). Android 15 i nowszy; domyślnie włączone.<br><br>
 <b><u>Powiadomienia</u></b><br>

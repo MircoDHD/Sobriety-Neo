@@ -188,6 +188,44 @@ class HabitsTest {
         assertEquals(0, HabitData(habits = listOf(h.copy(archived = true))).remindersFor(monday, 480).size)
     }
 
+    // --- End of the day ---
+
+    @Test
+    fun theDayCanEndAfterMidnight() {
+        val halfPastMidnight = at(berlin, 2026, 6, 2, 0, 30)
+        assertEquals(day(1), habitDay(halfPastMidnight, berlin, 0))
+        assertEquals(monday, habitDay(halfPastMidnight, berlin, 1))
+        assertEquals(monday, habitDay(at(berlin, 2026, 6, 2, 2, 59), berlin, 3))
+        assertEquals(day(1), habitDay(at(berlin, 2026, 6, 2, 3), berlin, 3))
+        // Never later than 3 o'clock, whatever the setting contains.
+        assertEquals(day(1), habitDay(at(berlin, 2026, 6, 2, 3), berlin, 9))
+    }
+
+    @Test
+    fun theNextDayBeginsAtTheChosenHour() {
+        assertEquals(at(berlin, 2026, 6, 2), nextHabitDayAt(at(berlin, 2026, 6, 1, 12), berlin, 0))
+        assertEquals(at(berlin, 2026, 6, 2, 3), nextHabitDayAt(at(berlin, 2026, 6, 1, 12), berlin, 3))
+        assertEquals(at(berlin, 2026, 6, 2, 3), nextHabitDayAt(at(berlin, 2026, 6, 2, 0, 30), berlin, 3))
+        // Exactly at the change the new day has begun, so the next one is a day later.
+        assertEquals(at(berlin, 2026, 6, 3, 3), nextHabitDayAt(at(berlin, 2026, 6, 2, 3), berlin, 3))
+        // Clock changes: 2 o'clock is skipped on 29 March and comes twice on 25 October.
+        for (now in listOf(at(berlin, 2026, 3, 28, 23), at(berlin, 2026, 3, 29, 1, 30), at(berlin, 2026, 10, 25, 1))) {
+            for (hour in 0..3) assertTrue(nextHabitDayAt(now, berlin, hour) > now, "$now $hour")
+        }
+    }
+
+    @Test
+    fun shownAreOpenAndMarkedHabitsButNotArchivedOnes() {
+        val everyThree = HabitSchedule(HabitFrequency.EVERY_N_DAYS, count = 3)
+        val data = HabitData(habits = listOf(
+            habit(id = "daily"),
+            habit(everyThree, id = "resting").doneOn(0),
+            habit(everyThree, id = "marked").doneOn(0, 1),
+            habit(id = "old").copy(archived = true)
+        ))
+        assertEquals(listOf("daily", "marked"), data.shownOn(day(1)).map { it.id })
+    }
+
     // --- References to entries ---
 
     private fun linked(): HabitData {

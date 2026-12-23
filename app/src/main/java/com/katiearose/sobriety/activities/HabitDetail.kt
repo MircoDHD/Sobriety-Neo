@@ -36,8 +36,9 @@ import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.appLocale
 import com.katiearose.sobriety.utils.applyThemes
-import com.katiearose.sobriety.utils.currentDay
+import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.habitAmount
+import com.katiearose.sobriety.utils.habitDayEndHour
 import com.katiearose.sobriety.utils.habitNumber
 import com.katiearose.sobriety.utils.habitPercent
 import com.katiearose.sobriety.utils.habitPlan
@@ -76,7 +77,7 @@ class HabitDetail : AppCompatActivity() {
 
     private lateinit var binding: ActivityHabitDetailBinding
     private lateinit var habitId: String
-    private var month: YearMonth = YearMonth.now()
+    private lateinit var month: YearMonth
 
     /** The shown days, so a tap only changes one of them and the focus stays where it is. */
     private val dayViews = LinkedHashMap<LocalDate, TextView>()
@@ -89,7 +90,7 @@ class HabitDetail : AppCompatActivity() {
         habitId = intent.getStringExtra(EXTRA_HABIT_ID).orEmpty()
         // Mood and relapses come from the entries (not loaded yet if opened from a reminder).
         if (Trackers.ensureLoaded(this)) CacheHandler(this).write()
-        savedInstanceState?.getString(STATE_MONTH)?.let { month = YearMonth.parse(it) }
+        month = savedInstanceState?.getString(STATE_MONTH)?.let { YearMonth.parse(it) } ?: currentMonth()
 
         binding.btnMonthBack.setOnClickListener { showMonth(month.minusMonths(1)) }
         binding.btnMonthNext.setOnClickListener { showMonth(month.plusMonths(1)) }
@@ -112,6 +113,8 @@ class HabitDetail : AppCompatActivity() {
         invalidateOptionsMenu()
     }
 
+    private fun currentMonth(): YearMonth = YearMonth.from(currentHabitDay().toJavaLocalDate())
+
     private fun habit(): Habit? = HabitStore.load(this).habit(habitId)
 
     // --- Numbers and insights ---------------------------------------------------------------------
@@ -119,7 +122,7 @@ class HabitDetail : AppCompatActivity() {
     private fun showHabit() {
         val habit = habit() ?: return
         val data = HabitStore.load(this)
-        val today = currentDay()
+        val today = currentHabitDay()
         title = habit.name
         binding.habitTitle.text = "${habit.symbol} ${habit.name}"
 
@@ -140,7 +143,7 @@ class HabitDetail : AppCompatActivity() {
     /** One text per observation; hints while there is too little data for one. */
     private fun insights(habit: Habit): List<String> {
         val data = HabitStore.load(this)
-        val today = currentDay()
+        val today = currentHabitDay()
         val lines = mutableListOf<String>()
 
         val summaries = habit.helpSummaries()
@@ -164,7 +167,7 @@ class HabitDetail : AppCompatActivity() {
         val markedDays = data.markedDays()
         var relapses = false
         for (addiction in Main.addictions.filter { it.name in entries }) {
-            val r = habit.relapseComparison(addiction, markedDays, today, zone) ?: continue
+            val r = habit.relapseComparison(addiction, markedDays, today, zone, habitDayEndHour()) ?: continue
             relapses = true
             lines += getString(
                 R.string.habit_relapse_comparison, addiction.name, r.doneBefore, r.relapses, r.doneOther, r.otherDays
@@ -185,7 +188,7 @@ class HabitDetail : AppCompatActivity() {
         binding.habitMonth.text = month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale))
             .replaceFirstChar { it.titlecase(locale) }
         // Days in the future can not be marked, so there is nothing to see in later months.
-        val isCurrent = month >= YearMonth.now()
+        val isCurrent = month >= currentMonth()
         binding.btnMonthNext.isEnabled = !isCurrent
         binding.btnMonthNext.alpha = if (isCurrent) 0.3f else 1f
         binding.habitCalendarHint.setText(
@@ -212,7 +215,7 @@ class HabitDetail : AppCompatActivity() {
             val date = month.atDay(number).toKotlinLocalDate()
             text = habitNumber(number.toDouble())
             dayViews[date] = this
-            if (date <= currentDay()) setOnClickListener { onDayTapped(date) } else alpha = 0.35f
+            if (date <= currentHabitDay()) setOnClickListener { onDayTapped(date) } else alpha = 0.35f
             showDay(habit, date)
         }
     }
@@ -253,7 +256,7 @@ class HabitDetail : AppCompatActivity() {
         }
         view.background = if (day == null) null else InsetDrawable(circle, (4 * density).toInt())
         view.setTextColor(if (done) MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnPrimary) else normal)
-        view.typeface = if (date == currentDay()) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
+        view.typeface = if (date == currentHabitDay()) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
 
         val state = when {
             day == null -> getString(R.string.habit_not_marked)

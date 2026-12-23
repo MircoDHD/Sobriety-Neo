@@ -181,6 +181,28 @@
                 android:name="com.samsung.android.appwidget.provider"
                 android:resource="@xml/samsung_streak_widget_cover" />
         </receiver>
+        <!--
+          Healthy habits widget. The service gives the launcher the rows of the list (only the system
+          may connect to it); the receiver gets the taps and is not exported.
+        -->
+        <receiver
+            android:name=".widget.HabitsWidget"
+            android:exported="true"
+            android:label="@string/habits">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/habits_widget_info" />
+        </receiver>
+        <service
+            android:name=".widget.HabitsWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver
+            android:name=".widget.HabitsWidgetReceiver"
+            android:exported="false" />
         <activity
             android:name=".widget.StreakWidgetConfigure"
             android:exported="true"

@@ -425,12 +425,14 @@ Desactiva las partes de la app que no necesites: ahorros, hitos, registro diario
 <b>Duración del ejercicio de respiración:</b> 1 (predeterminado), 2, 3 o 5 minutos. El ejercicio siempre termina después de exhalar.<br>
 <b>Forma del ejercicio de respiración:</b> un anillo que se llena, con los segundos en el centro, o un cuadrado con un punto que lo recorre (en la respiración en caja cada lado es una fase). El color cambia en cada fase: inhalar, mantener, exhalar, pausa.<br><br>
 
+<b><u>Hábitos saludables</u></b><br>
+<b>Fin del día:</b> medianoche (predeterminado) o la 1, las 2 o las 3 de la madrugada. Hasta entonces, un hábito que marques aún cuenta para el día anterior, igual que su recordatorio. Solo se aplica a los hábitos saludables; los contadores, los estados de ánimo y las notas siguen el día del calendario.<br><br>
 <b><u>Bloqueo de la app</u></b><br>
 <b>Bloquear la app con un PIN:</b> la app pide tu PIN (de 4 a 8 dígitos) al abrirla. El PIN nunca se guarda tal cual, solo una huella criptográfica protegida (un hash con sal). Después de 5 intentos fallidos tienes que esperar, y la espera se alarga con cada nuevo error. Mientras el bloqueo está activado, la app se oculta en la lista de apps recientes y se bloquean las capturas de pantalla. Desactivado de forma predeterminada.<br>
 <b>Desbloquear con huella digital:</b> usa la huella digital o el desbloqueo facial de tu teléfono en lugar del PIN. El PIN también funciona siempre.<br>
 <b>Volver a bloquear:</b> en cuanto sales de la app, o tras 1 o 5 minutos en segundo plano.<br>
 <b>Cambiar PIN:</b> establece un PIN nuevo.<br>
-<b>Conviene saber:</b> un PIN olvidado no se puede recuperar (solo ayuda borrar los datos de la app en los ajustes de Android, lo que elimina todas las entradas), así que exporta antes una copia de seguridad. Android muestra el widget de la pantalla de inicio y las notificaciones de hitos fuera de la app, así que no se bloquean; no muestran nombres a menos que tú lo elijas.<br><br>
+<b>Conviene saber:</b> un PIN olvidado no se puede recuperar (solo ayuda borrar los datos de la app en los ajustes de Android, lo que elimina todas las entradas), así que exporta antes una copia de seguridad. Android muestra el widget de la pantalla de inicio y las notificaciones de hitos fuera de la app, así que no se bloquean; no muestran nombres a menos que tú lo elijas. El widget «Hábitos saludables» siempre muestra los nombres de tus hábitos.<br><br>
 <b><u>Compartir pantalla</u></b><br>
 <b>Ocultar al compartir pantalla:</b> cuando compartes o grabas toda la pantalla, por ejemplo, en una videollamada, los demás ven las pantallas de la app en blanco. Tú sigues viéndolo todo con normalidad en tu teléfono. Esto no afecta a las capturas de pantalla (de eso se encarga el bloqueo de la app). Android 15 y versiones posteriores; activado de forma predeterminada.<br><br>
 <b><u>Notificaciones</u></b><br>

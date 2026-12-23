@@ -25,6 +25,12 @@ Neueste Einträge zuerst.
   - **In der Soforthilfe:** Eine neue Karte schlägt deine Gewohnheiten vor, die hilfreichsten zuerst.
   - **Erinnerungen** (standardmäßig aus), eine Uhrzeit pro Gewohnheit, mit „Erledigt“ und
     „Auslassen“ in der Benachrichtigung. Die Version für den Sperrbildschirm enthält keinen Namen.
+  - **Startbildschirm-Widget** „Gesunde Gewohnheiten“: die Gewohnheiten von heute als Liste; ein Tipp
+    auf das graue Kreuz macht daraus einen grünen Haken, ein weiterer nimmt ihn zurück. Es zeigt die
+    Namen der Gewohnheiten.
+  - **Ende des Tages** (Einstellungen → Einträge und Ansichten): standardmäßig Mitternacht, oder 1,
+    2 oder 3 Uhr. Eine Gewohnheit um 0:30 Uhr zählt dann noch für den Tag davor. Nur für die
+    Gewohnheiten; Zähler, Stimmungen und Tagebuch richten sich weiter nach dem Kalendertag.
   - Ausschaltbar unter Einstellungen → Funktionen. Erklärt hinter den ⓘ-Buttons und in den
     Anleitungen.
 

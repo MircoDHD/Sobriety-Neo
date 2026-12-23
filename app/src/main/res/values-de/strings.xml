@@ -429,12 +429,14 @@ Schalte die Teile der App aus, die du nicht brauchst: Ersparnisse, Meilensteine,
 <b>Dauer der Atemübung:</b> 1 (Standard), 2, 3 oder 5 Minuten. Die Übung endet immer nach dem Ausatmen.<br>
 <b>Form der Atemübung:</b> ein Ring, der sich füllt, mit den Sekunden in der Mitte, oder ein Quadrat, um das ein Punkt wandert (bei der Box-Atmung ist jede Seite eine Phase). Die Farbe wechselt mit jeder Phase: einatmen, halten, ausatmen, Pause.<br><br>
 
+<b><u>Gesunde Gewohnheiten</u></b><br>
+<b>Ende des Tages:</b> Mitternacht (Standard) oder 1, 2 oder 3 Uhr nachts. Bis dahin zählt eine Gewohnheit, die du abhakst, noch für den Tag davor, ebenso ihre Erinnerung. Das gilt nur für die gesunden Gewohnheiten; Zähler, Stimmungen und Tagebuch richten sich weiter nach dem Kalendertag.<br><br>
 <b><u>App-Sperre</u></b><br>
 <b>App mit PIN sperren:</b> Die App fragt beim Öffnen nach deiner PIN (4 bis 8 Ziffern). Die PIN selbst wird nie gespeichert, nur ein geschützter digitaler Fingerabdruck davon (ein gesalzener Hash). Nach 5 falschen Eingaben musst du warten, nach jedem weiteren Fehler länger. Solange die Sperre aktiv ist, wird die App in der Liste der zuletzt verwendeten Apps ausgeblendet und Screenshots von ihr werden blockiert. Standardmäßig aus.<br>
 <b>Mit Fingerabdruck entsperren:</b> verwendet statt der PIN den Fingerabdruck oder die Gesichtsentsperrung deines Handys. Die PIN funktioniert trotzdem immer.<br>
 <b>Erneut sperren nach:</b> sofort beim Verlassen der App oder nach 1 oder 5 Minuten im Hintergrund.<br>
 <b>PIN ändern:</b> legt eine neue PIN fest.<br>
-<b>Gut zu wissen:</b> Eine vergessene PIN lässt sich nicht wiederherstellen (dann hilft nur, die App-Daten in den Android-Einstellungen zu löschen, wodurch alle Einträge gelöscht werden). Mach deshalb vorher ein Backup. Das Widget auf dem Startbildschirm und die Meilenstein-Benachrichtigungen zeigt Android außerhalb der App an, daher sind sie nicht gesperrt; Namen zeigen sie nur, wenn du das so eingestellt hast.<br><br>
+<b>Gut zu wissen:</b> Eine vergessene PIN lässt sich nicht wiederherstellen (dann hilft nur, die App-Daten in den Android-Einstellungen zu löschen, wodurch alle Einträge gelöscht werden). Mach deshalb vorher ein Backup. Das Widget auf dem Startbildschirm und die Meilenstein-Benachrichtigungen zeigt Android außerhalb der App an, daher sind sie nicht gesperrt; Namen zeigen sie nur, wenn du das so eingestellt hast. Das Widget „Gesunde Gewohnheiten“ zeigt immer die Namen deiner Gewohnheiten.<br><br>
 <b><u>Bildschirmfreigabe</u></b><br>
 <b>Bei Bildschirmfreigabe ausblenden:</b> Wenn du deinen ganzen Bildschirm teilst oder aufnimmst, zum Beispiel in einem Videoanruf, erscheint die App für die anderen leer. Auf deinem Handy siehst du weiterhin alles wie gewohnt. Screenshots sind davon nicht betroffen (die blockiert die App-Sperre). Ab Android 15; standardmäßig an.<br><br>
 <b><u>Benachrichtigungen</u></b><br>

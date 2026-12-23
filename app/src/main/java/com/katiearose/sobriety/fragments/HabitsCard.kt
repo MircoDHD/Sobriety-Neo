@@ -9,12 +9,13 @@ import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.Habits
 import com.katiearose.sobriety.databinding.ItemHabitRowBinding
 import com.katiearose.sobriety.databinding.ListItemHabitsCardBinding
-import com.katiearose.sobriety.shared.isDue
+import com.katiearose.sobriety.shared.shownOn
 import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.addHabit
 import com.katiearose.sobriety.utils.bindHabit
+import com.katiearose.sobriety.utils.currentHabitDay
+import com.katiearose.sobriety.utils.habitDayHint
 import com.katiearose.sobriety.utils.offerHabitRating
-import kotlinx.datetime.LocalDate
 
 /**
  * The "Healthy habits" card of the check-in section (Sobriety Neo): the habits that are planned
@@ -33,27 +34,29 @@ class HabitsCard(private val b: ListItemHabitsCardBinding) : RecyclerView.ViewHo
         b.btnHabitsAdd.setOnClickListener { it.context.addHabit() }
     }
 
-    fun bind(today: LocalDate) {
+    fun bind() {
         val context = b.root.context
-        val all = HabitStore.load(context).habits
-        val active = all.filter { !it.archived }
-        val shown = active.filter { it.isDue(today) || it.days[today] != null }
+        // Not the calendar day of the moods: the habits' day may end later (setting).
+        val today = context.currentHabitDay()
+        val data = HabitStore.load(context)
+        val shown = data.shownOn(today)
 
         // Skipped habits are out of today's count.
         val counted = shown.filter { !it.isSkipped(today) }
-        b.habitsSummary.text = when {
-            active.isEmpty() -> context.getString(R.string.habits_invitation)
-            shown.isEmpty() -> context.getString(R.string.habits_none_today)
+        val summary = when {
+            data.habits.all { it.archived } -> context.getString(R.string.habits_invitation)
+            counted.isEmpty() -> context.getString(R.string.habits_none_today)
             else -> context.getString(R.string.habits_done_today, counted.count { it.isDone(today) }, counted.size)
         }
-        b.btnHabitsAll.visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
+        b.habitsSummary.text = listOfNotNull(summary, context.habitDayHint()).joinToString("\n")
+        b.btnHabitsAll.visibility = if (data.isEmpty) View.GONE else View.VISIBLE
 
         b.habitsRows.removeAllViews()
         for (habit in shown) {
             val row = ItemHabitRowBinding.inflate(LayoutInflater.from(context), b.habitsRows, true)
             row.bindHabit(habit, today) { justDone ->
-                bind(today)
-                if (justDone) b.root.offerHabitRating(habit.id) { bind(today) }
+                bind()
+                if (justDone) b.root.offerHabitRating(habit.id) { bind() }
             }
         }
     }

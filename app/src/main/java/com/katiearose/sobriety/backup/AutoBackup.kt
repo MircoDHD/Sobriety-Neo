@@ -21,6 +21,7 @@ import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.HabitFile
 import com.katiearose.sobriety.utils.DiagnosticsLog
+import com.katiearose.sobriety.utils.HabitStore
 import kotlinx.datetime.TimeZone
 import java.io.File
 import java.security.KeyStore
@@ -283,15 +284,10 @@ object AutoBackup {
     private fun backupContent(context: Context): ByteArray? {
         val file = File(context.filesDir, CacheHandler.CACHE_FILE_NAME)
         val entries = if (file.exists()) AtomicFile(file).readFully() else null
-        // Read and written again instead of copied, so that a damaged habits file can never make
-        // the whole backup unreadable: the backup of the entries is then made without it.
-        val habits = try {
-            HabitFile(context).read()?.takeIf { !it.isEmpty }
-        } catch (e: Exception) {
-            DiagnosticsLog.event("auto_backup_habits_unreadable", "type" to e.javaClass.simpleName)
-            null
-        }
-        if (habits == null) return entries
+        // From the app's data instead of the file, so that a damaged habits file can never make
+        // the whole backup unreadable: the store is empty then, and the entries are backed up.
+        val habits = HabitStore.load(context)
+        if (habits.isEmpty) return entries
         val entriesText = entries?.let { String(it, Charsets.UTF_8) } ?: "[]"
         entries?.fill(0)
         return BackupBundle.join(entriesText, HabitFile.toJson(habits)).toByteArray(Charsets.UTF_8)

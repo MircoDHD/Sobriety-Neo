@@ -265,6 +265,8 @@ class SystemEventsReceiver : BroadcastReceiver() {
                 // The daily check-in reminder is lost or shifted by the same events.
                 CheckInReminder.reschedule(context)
                 HabitReminder.reschedule(context, force = true)
+                // A new clock time or zone can also mean another day.
+                com.katiearose.sobriety.widget.HabitsWidget.updateAll(context)
                 // Automatic backups: their alarm is lost after a reboot as well.
                 com.katiearose.sobriety.backup.AutoBackup.reschedule(context)
             }

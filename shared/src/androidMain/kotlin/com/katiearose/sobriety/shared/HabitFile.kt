@@ -1,6 +1,8 @@
 package com.katiearose.sobriety.shared
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.AtomicFile
 import android.widget.Toast
 import java.io.File
@@ -11,6 +13,9 @@ import java.io.FileNotFoundException
  *
  * Works like [CacheHandler] (atomic writing, a damaged file is kept aside and never crashes the
  * app), but the two are independent: a problem with one file never touches the other.
+ *
+ * Reading while another thread writes can lose the write (a property of [AtomicFile] on older
+ * Android versions). In the app only `HabitStore` uses this class; it lets one thread in at a time.
  */
 class HabitFile(private val context: Context) {
 
@@ -39,16 +44,15 @@ class HabitFile(private val context: Context) {
         } catch (_: Exception) {
             // Nothing more we can do. The important thing is that the app still starts.
         }
-        Toast.makeText(context, R.string.cache_corrupt, Toast.LENGTH_LONG).show()
+        // Posted, because a toast can only be shown from the main thread.
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(context, R.string.cache_corrupt, Toast.LENGTH_LONG).show()
+        }
         HabitData()
     }
 
-    /**
-     * The saved habits, or null if there is no file. May be called on any thread.
-     *
-     * @throws Exception if the file is damaged
-     */
-    fun read(): HabitData? = try {
+    /** The saved habits, or null if there is no file. Throws if the file is damaged. */
+    private fun read(): HabitData? = try {
         // openRead() also brings back the previous version if the app was killed while writing.
         parse(AtomicFile(file).openRead().bufferedReader(Charsets.UTF_8).use { it.readText() })
     } catch (_: FileNotFoundException) {

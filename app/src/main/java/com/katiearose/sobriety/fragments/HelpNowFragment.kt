@@ -39,7 +39,7 @@ import com.katiearose.sobriety.utils.FactTopic
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.HelpCard
-import com.katiearose.sobriety.utils.currentDay
+import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.markHabit
 import com.katiearose.sobriety.utils.showHabitAmountDialog
 import com.katiearose.sobriety.utils.showRateHabitDialog
@@ -303,7 +303,7 @@ class HelpNowFragment : Fragment(), SectionPage {
             .setTitle("${habit.symbol} ${habit.name}")
             .setMessage(R.string.help_habit_message)
             .setPositiveButton(R.string.habit_done) { _, _ ->
-                val today = currentDay()
+                val today = context.currentHabitDay()
                 val done = HabitStore.load(context).habit(habit.id)?.isDone(today) == true
                 when {
                     done -> rate()

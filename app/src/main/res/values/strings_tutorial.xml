@@ -106,7 +106,7 @@
     <string name="tutorial_topic_widget_title">Home screen widget</string>
     <string name="tutorial_topic_widget_summary">See your streak on the home screen, in several sizes.</string>
     <string name="tutorial_widget_p1_title">Add a widget</string>
-    <string name="tutorial_widget_p1_body">Hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo. Pick a size, then choose the entry it shows.</string>
+    <string name="tutorial_widget_p1_body">Hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo. Pick a size, then choose the entry it shows. There is also a widget for checking off your healthy habits.</string>
     <string name="tutorial_widget_p2_title">Private by default</string>
     <string name="tutorial_widget_p2_body">Everyone who sees your home screen sees the widget. It shows no name unless you want it to; you can also give it a label only you understand.</string>
     <string name="tutorial_privacy_lock_title">Lock the app</string>

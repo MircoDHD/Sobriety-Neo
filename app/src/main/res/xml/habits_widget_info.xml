@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home screen widget "Healthy habits" (Sobriety Neo): today's habits with marks to tap. No set-up
+  screen, it always shows all habits of today. The app redraws it after every change and at the
+  start of a new day; updatePeriodMillis is only a safety net.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_habits_description"
+    android:initialLayout="@layout/widget_habits"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="80dp"
+    android:previewLayout="@layout/widget_habits_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen|not_keyguard" />

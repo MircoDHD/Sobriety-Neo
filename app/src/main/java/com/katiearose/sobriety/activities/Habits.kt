@@ -16,7 +16,7 @@ import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.addHabit
 import com.katiearose.sobriety.utils.applyThemes
 import com.katiearose.sobriety.utils.bindHabit
-import com.katiearose.sobriety.utils.currentDay
+import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import com.katiearose.sobriety.utils.offerHabitRating
 import com.katiearose.sobriety.utils.write
@@ -56,7 +56,7 @@ class Habits : AppCompatActivity() {
     private fun fill(list: LinearLayout, habits: List<Habit>) {
         list.removeAllViews()
         for (habit in habits) {
-            ItemHabitRowBinding.inflate(layoutInflater, list, true).bindHabit(habit, currentDay()) { justDone ->
+            ItemHabitRowBinding.inflate(layoutInflater, list, true).bindHabit(habit, currentHabitDay()) { justDone ->
                 showHabits()
                 if (justDone) binding.root.offerHabitRating(habit.id) { showHabits() }
             }

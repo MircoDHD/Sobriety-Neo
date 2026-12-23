@@ -91,7 +91,12 @@ Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about i
   is unknown, not "not done".
 - **UI:** `fragments/HabitsCard.kt` (check-in section), activities `Habits`, `HabitDetail`, `HabitEdit`, the card
   in `HelpNowFragment`, shared parts in `utils/HabitUi.kt`.
+- **"Today":** always `Context.currentHabitDay()` (`HabitStore.kt`), never the calendar day: the user can let
+  the day end up to 3 hours after midnight (`habitDay` in `HabitStats.kt`, setting `habit_day_end`).
 - **Reminders:** `notifications/HabitReminder.kt`, one alarm for the next reminder of all habits.
+- **Widget:** `widget/HabitsWidget.kt`: a list whose rows come from `HabitsWidgetService`; taps arrive at
+  `HabitsWidgetReceiver` and carry the wanted state and the shown day. Redrawn by `HabitStore.update` and by
+  an alarm at the start of a new day.
 - **Backup:** `shared/.../BackupBundle.kt` puts the files together into one export
   (`{"sobrietyNeoBackup":1,"entries":[...],"habits":{...}}`); without habits it stays the plain list. A new
   module with its own file adds a section there and in `AutoBackup.backupContent`.

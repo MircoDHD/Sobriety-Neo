@@ -430,12 +430,14 @@ Turn off the parts of the app you do not need: savings, milestones, daily check-
 <b>Length of the breathing exercise:</b> 1 (default), 2, 3 or 5 minutes. The exercise always ends after breathing out.<br>
 <b>Shape of the breathing exercise:</b> a ring that fills up with the seconds in the middle, or a square with a dot that travels around it (each side is one phase in box breathing). The color changes with each phase: breathe in, hold, breathe out, pause.<br><br>
 
+<b><u>Healthy habits</u></b><br>
+<b>End of the day:</b> midnight (default) or 1, 2 or 3 o\'clock at night. Until then, a habit you check off still counts for the day before, and so does its reminder. Only the healthy habits use this; counters, moods and notes keep the calendar day.<br><br>
 <b><u>App lock</u></b><br>
 <b>Lock the app with a PIN:</b> the app asks for your PIN (4 to 8 digits) when it is opened. The PIN itself is never stored, only a protected fingerprint of it (a salted hash). After 5 wrong tries you have to wait, longer after each further mistake. While the lock is on, the app is hidden in the list of recent apps and screenshots of it are blocked. Off by default.<br>
 <b>Unlock with fingerprint:</b> uses the fingerprint or face unlock of your phone instead of the PIN. The PIN always works too.<br>
 <b>Lock again after:</b> right away when you leave the app, or after 1 or 5 minutes in the background.<br>
 <b>Change PIN:</b> sets a new PIN.<br>
-<b>Good to know:</b> a forgotten PIN can not be recovered (only clearing the app data in Android\'s settings helps, which deletes all entries), so export a backup first. The home screen widget and the milestone notifications are shown by Android outside the app and are not locked; they do not show names unless you chose so.<br><br>
+<b>Good to know:</b> a forgotten PIN can not be recovered (only clearing the app data in Android\'s settings helps, which deletes all entries), so export a backup first. The home screen widget and the milestone notifications are shown by Android outside the app and are not locked; they do not show names unless you chose so. The widget \"Healthy habits\" always shows the names of your habits.<br><br>
 <b><u>Screen sharing</u></b><br>
 <b>Hide while sharing the screen:</b> when you share or record your whole screen, for example in a video call, the app\'s screens appear blank to the others. You still see everything normally on your phone. Screenshots are not affected (the app lock blocks those). Android 15 and newer; on by default.<br><br>
 <b><u>Notifications</u></b><br>

@@ -14,6 +14,7 @@ import androidx.core.content.edit
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.HabitDetail
 import com.katiearose.sobriety.shared.Habit
+import com.katiearose.sobriety.shared.habitDay
 import com.katiearose.sobriety.shared.nextReminderAt
 import com.katiearose.sobriety.shared.remindersFor
 import com.katiearose.sobriety.shared.withDone
@@ -21,7 +22,9 @@ import com.katiearose.sobriety.shared.withSkipped
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.HabitStore
+import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.getSharedPref
+import com.katiearose.sobriety.utils.habitDayEndHour
 import com.katiearose.sobriety.utils.isFeatureOn
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -55,9 +58,6 @@ object HabitReminder {
     private const val EXTRA_PLANNED = "planned"
     private const val EXTRA_HABIT = "habit"
     private const val EXTRA_DAY = "day"
-
-    private fun dayOf(millis: Long) =
-        Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault())
 
     /**
      * Sets the alarm for the next reminder, or cancels it if there is none. Called after every
@@ -105,11 +105,13 @@ object HabitReminder {
     internal fun onAlarm(context: Context, intent: Intent) {
         val now = System.currentTimeMillis()
         val planned = intent.getLongExtra(EXTRA_PLANNED, now)
-        val moment = dayOf(planned)
-        // Delivered after midnight (phone in deep sleep): that day is over, say nothing.
-        if (context.isFeatureOn(Feature.HABITS) && moment.date == dayOf(now).date) {
-            val minute = moment.hour * 60 + moment.minute
-            HabitStore.load(context).remindersFor(moment.date, minute).forEach { post(context, it, moment.date) }
+        val zone = TimeZone.currentSystemDefault()
+        // The day the reminder is about; with a later end of the day, 0:30 belongs to the day before.
+        val day = habitDay(planned, zone, context.habitDayEndHour())
+        // Delivered too late (phone in deep sleep): that day is over, say nothing.
+        if (context.isFeatureOn(Feature.HABITS) && day == context.currentHabitDay()) {
+            val time = Instant.fromEpochMilliseconds(planned).toLocalDateTime(zone)
+            HabitStore.load(context).remindersFor(day, time.hour * 60 + time.minute).forEach { post(context, it, day) }
         }
         // Continue after the planned moment, not after now: another habit's time may have passed
         // while this alarm was late. Much older ones are not made up for.

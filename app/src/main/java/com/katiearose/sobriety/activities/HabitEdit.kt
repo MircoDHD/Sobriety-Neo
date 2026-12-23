@@ -35,15 +35,14 @@ import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.appLocale
 import com.katiearose.sobriety.utils.applyThemes
-import com.katiearose.sobriety.utils.currentDay
+import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.handleInfoMenuItem
+import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.utils.toDoubleLenient
 import com.katiearose.sobriety.utils.weekdayName
 import com.katiearose.sobriety.utils.write
 import java.text.NumberFormat
 import java.time.temporal.WeekFields
-import java.util.Calendar
-import java.util.GregorianCalendar
 
 /**
  * Adds a healthy habit, or changes the one in the extra [HabitDetail.EXTRA_HABIT_ID]
@@ -245,9 +244,7 @@ class HabitEdit : AppCompatActivity() {
     private fun showReminder() {
         binding.btnHabitReminderOff.visibility = if (reminder == NO_REMINDER) View.GONE else View.VISIBLE
         binding.btnHabitReminder.text = if (reminder == NO_REMINDER) getString(R.string.habit_reminder_none)
-            // A fixed day in January, so a daylight saving change today can not shift the hour.
-            else DateFormat.getTimeFormat(this)
-                .format(GregorianCalendar(2000, Calendar.JANUARY, 15, reminder / 60, reminder % 60).time)
+            else timeOfDay(reminder)
     }
 
     private fun pickReminder() {
@@ -321,7 +318,7 @@ class HabitEdit : AppCompatActivity() {
             // The current version, not the one from when the screen opened: a reminder may have
             // marked a day meanwhile.
             val base = original?.let { data.habit(it.id) ?: return@update data }
-                ?: Habit(id = newHabitId(), name = name, createdOn = currentDay())
+                ?: Habit(id = newHabitId(), name = name, createdOn = currentHabitDay())
             var all = data
             val ids = entries.map { entry ->
                 val (changed, id) = all.withEntry(entry)

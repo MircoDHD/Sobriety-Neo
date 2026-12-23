@@ -212,7 +212,7 @@ class CheckInFragment : Fragment(), SectionPage {
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             when (holder) {
-                is HabitsCard -> holder.bind(today)
+                is HabitsCard -> holder.bind()
                 // The habits card at the top moves the entries down by one.
                 is Holder -> holder.bind(entries[if (habitsPosition == 0) position - 1 else position])
             }

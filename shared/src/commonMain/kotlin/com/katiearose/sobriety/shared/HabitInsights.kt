@@ -4,8 +4,6 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
-import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Instant
 
 /*
  * What a healthy habit went along with: the user's own ratings, their mood, and relapses.
@@ -108,9 +106,11 @@ fun Habit.relapseComparison(
     addiction: Addiction,
     markedDays: Set<LocalDate>,
     today: LocalDate,
-    zone: TimeZone
+    zone: TimeZone,
+    dayEndHour: Int = 0
 ): RelapseComparison? {
-    fun Long.day() = Instant.fromEpochMilliseconds(this).toLocalDateTime(zone).date
+    // The same days as the marks, also if the user's day ends after midnight.
+    fun Long.day() = habitDay(this, zone, dayEndHour)
     val attempts = addiction.history.entries.toList()
     // Only real relapses: an attempt that starts where the last one ended. After a gap the user
     // had stopped tracking and started again, which is not a relapse.

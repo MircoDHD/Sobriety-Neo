@@ -102,7 +102,12 @@ Eigenes Datenmodul; `Sobriety.cache` und `AddictionSerializer` wissen nichts dav
   ganz ohne Markierung ist unbekannt, nicht „nicht erledigt“.
 - **Oberfläche:** `fragments/HabitsCard.kt` (Bereich „Check-in“), die Activities `Habits`, `HabitDetail`,
   `HabitEdit`, die Karte im `HelpNowFragment`, gemeinsame Teile in `utils/HabitUi.kt`.
+- **„Heute“:** immer `Context.currentHabitDay()` (`HabitStore.kt`), nie der Kalendertag: Der Tag kann auf Wunsch
+  bis zu 3 Stunden nach Mitternacht enden (`habitDay` in `HabitStats.kt`, Einstellung `habit_day_end`).
 - **Erinnerungen:** `notifications/HabitReminder.kt`, ein Alarm für die nächste Erinnerung aller Gewohnheiten.
+- **Widget:** `widget/HabitsWidget.kt`: eine Liste, deren Zeilen aus `HabitsWidgetService` kommen; Tipps gehen
+  an `HabitsWidgetReceiver` und enthalten den gewünschten Zustand und den angezeigten Tag. Neu gezeichnet von
+  `HabitStore.update` und von einem Alarm zu Beginn eines neuen Tages.
 - **Backup:** `shared/.../BackupBundle.kt` fügt die Dateien zu einem Export zusammen
   (`{"sobrietyNeoBackup":1,"entries":[...],"habits":{...}}`); ohne Gewohnheiten bleibt es die einfache Liste.
   Ein neues Modul mit eigener Datei ergänzt dort und in `AutoBackup.backupContent` einen Abschnitt.

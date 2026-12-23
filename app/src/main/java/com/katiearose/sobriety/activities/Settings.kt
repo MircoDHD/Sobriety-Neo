@@ -18,6 +18,7 @@ import com.katiearose.sobriety.notifications.HabitReminder
 import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.PREF_BREATH_VIBRATION
+import com.katiearose.sobriety.widget.HabitsWidget
 import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.notifications.MilestoneNotifier
@@ -36,7 +37,10 @@ import com.katiearose.sobriety.BuildConfig
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.MAX_DAY_END_HOUR
 import com.katiearose.sobriety.shared.withImported
+import com.katiearose.sobriety.utils.PREF_HABIT_DAY_END
+import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.backup.AutoBackup
 import android.provider.DocumentsContract
@@ -182,6 +186,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             setUpCheckInReminder()
             setUpHelpNowPreferences()
             setUpFeatures()
+            setUpHabits()
             setUpDiagnostics()
             setUpDefaultMilestones()
             setUpNewUiPreferences()
@@ -902,9 +907,36 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     if (feature == Feature.HELP_NOW && !newValue) WaitTimerNotification.cancel(ctx)
                     // Widgets show the next milestone and must follow the switch.
                     StreakWidget.updateAll(ctx)
+                    HabitsWidget.updateAll(ctx)
                     DiagnosticsLog.event("feature", "name" to feature.name, "on" to newValue)
                     false
                 }
+            }
+        }
+
+        /**
+         * Sobriety Neo: when the day of the healthy habits ends: at midnight (default) or up to
+         * [MAX_DAY_END_HOUR] hours later, so a habit done at 0:30 still counts for the day before.
+         */
+        private fun setUpHabits() {
+            val pref = findPreference<ListPreference>(PREF_HABIT_DAY_END) ?: return
+            val hours = 0..MAX_DAY_END_HOUR
+            pref.entryValues = hours.map { it.toString() }.toTypedArray()
+            pref.entries = hours.map {
+                if (it == 0) getString(R.string.habit_day_end_midnight)
+                else getString(R.string.habit_day_end_later, requireContext().timeOfDay(it * 60))
+            }.toTypedArray()
+            pref.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+            if (!requireContext().isFeatureOn(Feature.HABITS)) {
+                pref.isEnabled = false
+                pref.summaryProvider = null
+                pref.summary = getString(R.string.feature_off_hint)
+            }
+            pref.setOnPreferenceChangeListener { _, newValue ->
+                // Stored first, so the widget is drawn with the new day.
+                pref.value = newValue as String
+                HabitsWidget.updateAll(requireContext())
+                false
             }
         }
 

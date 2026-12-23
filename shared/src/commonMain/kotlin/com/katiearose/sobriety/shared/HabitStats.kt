@@ -45,6 +45,33 @@ private fun HabitSchedule.perDay(): Double {
     return if (frequency == HabitFrequency.WEEKDAYS && weekdays.isNotEmpty()) weekdays.size / 7.0 else 1.0
 }
 
+// --- Days -------------------------------------------------------------------------------------------
+
+/** The latest hour to which the user can move the end of a day, see [habitDay]. */
+const val MAX_DAY_END_HOUR = 3
+
+/**
+ * The day that a moment counts for. Normally the calendar day. With [dayEndHour] 1 to 3 the day
+ * goes on after midnight: with 3, something done at 0:30 still belongs to the day before.
+ *
+ * Only healthy habits use this; counters, moods and notes keep the calendar day.
+ */
+fun habitDay(millis: Long, zone: TimeZone, dayEndHour: Int): LocalDate {
+    val local = Instant.fromEpochMilliseconds(millis).toLocalDateTime(zone)
+    return if (local.hour < dayEndHour.coerceIn(0, MAX_DAY_END_HOUR)) local.date.minus(1, DateTimeUnit.DAY) else local.date
+}
+
+/** The moment after [millis] at which the next [habitDay] begins, to refresh what shows "today". */
+fun nextHabitDayAt(millis: Long, zone: TimeZone, dayEndHour: Int): Long {
+    val hour = dayEndHour.coerceIn(0, MAX_DAY_END_HOUR)
+    val next = habitDay(millis, zone, hour).plus(1, DateTimeUnit.DAY)
+    return LocalDateTime(next, LocalTime(hour, 0)).toInstant(zone).toEpochMilliseconds()
+}
+
+/** The habits to show for [date]: active ones that are planned for it or already marked. */
+fun HabitData.shownOn(date: LocalDate): List<Habit> =
+    habits.filter { !it.archived && (it.isDue(date) || it.days[date] != null) }
+
 /** How often the habit was done in the [days] days up to and including [last]. */
 fun Habit.doneWithin(last: LocalDate, days: Int): Int =
     (0 until days).count { isDone(last.minus(it, DateTimeUnit.DAY)) }

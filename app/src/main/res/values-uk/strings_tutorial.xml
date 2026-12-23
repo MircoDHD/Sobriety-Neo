@@ -104,7 +104,7 @@
     <string name="tutorial_topic_widget_title">Віджет на головному екрані</string>
     <string name="tutorial_topic_widget_summary">Ваша серія на головному екрані у кількох розмірах.</string>
     <string name="tutorial_widget_p1_title">Додайте віджет</string>
-    <string name="tutorial_widget_p1_body">Утримуйте порожнє місце на головному екрані, виберіть «Віджети» й знайдіть Sobriety Neo. Виберіть розмір, а потім укажіть запис, який він показуватиме.</string>
+    <string name="tutorial_widget_p1_body">Утримуйте порожнє місце на головному екрані, виберіть «Віджети» й знайдіть Sobriety Neo. Виберіть розмір, а потім укажіть запис, який він показуватиме. Є й віджет, у якому можна відмічати корисні звички.</string>
     <string name="tutorial_widget_p2_title">Приватність за замовчуванням</string>
     <string name="tutorial_widget_p2_body">Кожен, хто бачить ваш головний екран, бачить і віджет. За замовчуванням він не показує назву, якщо ви самі цього не захочете; також можна додати власний підпис, зрозумілий лише вам.</string>
     <string name="tutorial_privacy_lock_title">Заблокуйте застосунок</string>

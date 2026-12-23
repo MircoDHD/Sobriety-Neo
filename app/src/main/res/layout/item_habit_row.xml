@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One healthy habit with today's mark (Sobriety Neo), see utils/HabitUi.kt (bindHabitRow).
+  Used in the check-in section and in the list of all habits. Yes / no habits have the check box;
+  habits with an amount and skipped days have the button with the amount or "Skipped" instead.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="4dp">
+
+    <!-- Emoji, only decoration: the name says the same. -->
+    <TextView
+        android:id="@+id/habit_symbol"
+        android:layout_width="36dp"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:textSize="22sp"
+        tools:text="🏃" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/habit_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            tools:text="Go for a run" />
+
+        <TextView
+            android:id="@+id/habit_line"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp"
+            tools:text="3 times a week · strength 72 %" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/habit_amount"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:minWidth="0dp"
+        android:textAllCaps="false"
+        android:visibility="gone"
+        tools:text="20 / 30 min"
+        tools:visibility="visible" />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/habit_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:minWidth="48dp"
+        android:minHeight="48dp" />
+</LinearLayout>

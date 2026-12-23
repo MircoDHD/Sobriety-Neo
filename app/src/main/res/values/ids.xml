@@ -12,4 +12,6 @@
     <!-- Accessibility actions of the "Arrange cards" dialog of Help now (utils/HelpCards.kt). -->
     <item name="accessibility_action_move_up" type="id" />
     <item name="accessibility_action_move_down" type="id" />
+    <!-- Bottom bar of the new main screen; declared here so shared code can look for it. -->
+    <item name="bottom_nav" type="id" />
 </resources>

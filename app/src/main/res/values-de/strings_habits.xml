@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Gesunde Gewohnheiten</string>
+    <string name="feature_habits_summary">Abhaken, was dir guttut, und sehen, was gegen Cravings hilft</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Gesunde Gewohnheiten</string>
+    <string name="habits_all">Alle Gewohnheiten</string>
+    <string name="habit_new">Neue Gewohnheit</string>
+    <string name="habit_edit">Gewohnheit bearbeiten</string>
+    <string name="habits_invitation">Was tut dir gut? Füge eine Gewohnheit hinzu, zum Beispiel einen Spaziergang oder eine kalte Dusche, und finde heraus, was dir gegen Cravings hilft.</string>
+    <string name="habits_none_today">Für heute ist nichts geplant.</string>
+    <string name="habits_done_today">Heute erledigt: %1$d von %2$d</string>
+    <string name="habits_empty">Keine aktiven Gewohnheiten. Tippe auf +, um eine hinzuzufügen.</string>
+    <string name="habits_archived">Archiviert</string>
+    <string name="habit_row_line">%1$s · Stärke %2$s</string>
+    <string name="habit_check_description">%s: heute erledigt</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Erledigt</string>
+    <string name="habit_skip">Auslassen</string>
+    <string name="habit_skipped">Ausgelassen</string>
+    <string name="habit_skip_today">Heute auslassen</string>
+    <string name="habit_remove_mark">Markierung entfernen</string>
+    <string name="habit_not_marked">nicht markiert</string>
+    <string name="habit_amount">Menge</string>
+    <string name="habit_amount_hint">Leer lassen, um die Markierung zu entfernen</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Stärke: %s</string>
+    <string name="habit_numbers">In Folge: %1$d · insgesamt erledigt: %2$d</string>
+    <string name="habit_helps_with">Soll helfen bei: %s</string>
+    <string name="habit_month_before">Vorheriger Monat</string>
+    <string name="habit_month_after">Nächster Monat</string>
+    <string name="habit_calendar_hint">Tippe auf einen Tag: einmal = erledigt (gefüllt), zweimal = ausgelassen (gestrichelt), dreimal = keine Markierung.</string>
+    <string name="habit_calendar_hint_measured">Tippe auf einen Tag, um eine Menge einzutragen. Gefüllt = Ziel erreicht, umrandet = ein Teil davon, gestrichelt = ausgelassen.</string>
+    <string name="habit_archive">Archivieren</string>
+    <string name="habit_unarchive">Wieder verwenden</string>
+    <string name="habit_delete_confirm">„%s“ mit allen Tagen und Bewertungen löschen? Wenn du die Gewohnheit nur ausblenden möchtest, archiviere sie.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">Hilft es?</string>
+    <string name="habit_insights_note">Das sind deine eigenen Angaben, einfach gezählt. Sie können Muster zeigen, beweisen aber nicht, was woran lag.</string>
+    <string name="habit_helped_summary">%1$s: hat bei %2$d von %3$d Cravings geholfen (davon sehr: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d von %3$d Bewertungen, die für eine Auswertung nötig sind</string>
+    <string name="habit_not_rated">Noch nicht bewertet. Wenn du sie bei einem Craving genutzt hast, tippe auf „Bewerten“ und halte fest, wie gut es geholfen hat.</string>
+    <string name="habit_mood_comparison">Durchschnittliche Stimmung an Tagen mit dieser Gewohnheit: %1$s (Tage: %2$d), an Tagen ohne sie: %3$s (Tage: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: am Tag vor %2$d von %3$d Rückfällen erledigt, und an %4$d von %5$d anderen Tagen</string>
+    <string name="habit_insights_early">Für einen Vergleich mit deiner Stimmung oder Rückfällen ist es noch zu früh. Die App wartet, bis es genug Tage gibt (mindestens %1$d mit Stimmung, jeweils mit und ohne diese Gewohnheit; bei Rückfällen mindestens %2$d), denn weniger würden nur Zufall zeigen.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Bewerten</string>
+    <string name="habit_rate_question">Hat es gegen ein Craving geholfen?</string>
+    <string name="habit_rate_title">%1$s\nWie gut hat es beim Craving geholfen? (%2$s)</string>
+    <string name="habit_helped_a_lot">Hat sehr geholfen</string>
+    <string name="habit_helped_a_bit">Hat etwas geholfen</string>
+    <string name="habit_helped_not">Hat nicht geholfen</string>
+    <string name="habit_helped_unsure">Schwer zu sagen</string>
+    <string name="habit_rated">Gespeichert. Gut, dass du es festgehalten hast.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Vorschläge</string>
+    <string name="habit_name">Name</string>
+    <string name="habit_symbol">Symbol</string>
+    <string name="habit_how_often">Wie oft?</string>
+    <string name="habit_every_day">Jeden Tag</string>
+    <string name="habit_on_weekdays">An bestimmten Wochentagen</string>
+    <string name="habit_times_in_week">Mehrmals pro Woche, egal an welchem Tag</string>
+    <string name="habit_in_interval">Alle paar Tage</string>
+    <string name="habit_times_hint">Wie oft pro Woche (1 bis 6)</string>
+    <string name="habit_interval_hint">Alle wie viele Tage? (2 bis %d)</string>
+    <string name="habit_measured">Eine Menge messen (zum Beispiel 30 min)</string>
+    <string name="habit_target">Ziel pro Tag</string>
+    <string name="habit_unit">Einheit</string>
+    <string name="habit_unit_default">min</string>
+    <string name="habit_helps_with_title">Wobei soll sie helfen?</string>
+    <string name="habit_reminder">Erinnerung</string>
+    <string name="habit_reminder_none">Keine Erinnerung</string>
+    <string name="habit_reminder_remove">Entfernen</string>
+    <string name="habit_error_weekdays">Wähle mindestens einen Tag</string>
+    <string name="habit_error_count">Gib eine ganze Zahl von %1$d bis %2$d ein</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">Zeit für deine Gewohnheit, wenn es gerade passt.</string>
+    <string name="habit_reminder_public">Du hast eine Erinnerung.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">Was dir guttut</string>
+    <string name="help_habits_text">Deine gesunden Gewohnheiten – was dir am meisten geholfen hat, steht oben. Such dir eine aus und leg los.</string>
+    <string name="help_habit_message">Nimm dir so viel Zeit, wie du brauchst. Wenn du fertig bist, komm zurück und tippe auf „Erledigt“: Die Gewohnheit wird für heute abgehakt und du kannst festhalten, wie gut es geholfen hat.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Gesunde Gewohnheiten</string>
+    <string name="tutorial_help_p4_body">Füge hinzu, was dir guttut, zum Beispiel einen Spaziergang, Meditation oder eine kalte Dusche, und hake es jeden Tag ab. Halte nach einem Craving fest, wie gut es geholfen hat. Die Soforthilfe schlägt dir dann vor, was dir am meisten geholfen hat. Du findest deine Gewohnheiten im Bereich „Check-in“ (in der klassischen Oberfläche: oben im Menü).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Gesunde Gewohnheiten sind Dinge, die du regelmäßig tun möchtest, weil sie dir guttun. Sie gelten für alle deine Einträge, du hakst sie also nur einmal ab.\n\nMit dem Kästchen markierst du eine Gewohnheit als heute erledigt. Bei einer Gewohnheit mit Menge tippst du auf den Button und trägst ein, wie viel du geschafft hast. Halte eine Gewohnheit gedrückt, um sie heute auszulassen, zum Beispiel wenn du krank bist: Ausgelassene Tage zählen weder für noch gegen dich.\n\nDie „Stärke“ zeigt, wie fest eine Gewohnheit sitzt. Sie wächst mit jedem Tag, an dem du dranbleibst, und sinkt nur wenig, wenn du mal einen verpasst. Ein schlechter Tag macht deine Arbeit also nicht zunichte.\n\nTippe auf eine Gewohnheit, um ihren Kalender zu sehen und ob sie dir hilft. Archivierte Gewohnheiten behalten ihre Daten, stehen aber nicht mehr an.\n\nDeine Gewohnheiten sind im Export und in den automatischen Backups enthalten. Ausschalten kannst du sie unter Einstellungen → Funktionen.</string>
+    <string name="info_habit_detail" formatted="false">Die „Stärke“ zeigt, wie fest die Gewohnheit sitzt, von 0 bis 100 %. Neuere Tage zählen mehr als alte. Eine tägliche Gewohnheit erreicht nach einem Monat ohne Lücke etwa 80 %; ein verpasster Tag senkt den Wert nur wenig. Ausgelassene Tage ändern nichts, und heute zählt erst, wenn es erledigt ist.\n\n„In Folge“ zählt die Tage, an denen du deinen Plan eingehalten hast. Ausgelassene Tage unterbrechen die Zählung nicht.\n\nIm Kalender kannst du jeden vergangenen Tag markieren oder korrigieren.\n\n„Hilft es?“ zählt, was du eingetragen hast:\n• deine Bewertungen nach einem Craving, für jeden Eintrag (ab 3 Bewertungen)\n• deine durchschnittliche Stimmung an Tagen mit und ohne die Gewohnheit\n• wie oft du sie am Tag vor einem Rückfall erledigt hast, verglichen mit anderen Tagen\n\nBei den Rückfällen zählen nur Tage, an denen du irgendeine Gewohnheit markiert hast, denn an anderen Tagen kann die App nicht wissen, was du gemacht hast. Bei zu wenigen Tagen wird nichts angezeigt. Die Zahlen beweisen nicht, dass das eine am anderen lag.</string>
+    <string name="info_habit_edit">Nur der Name ist nötig.\n\n• Wie oft: an bestimmten Tagen, mehrmals innerhalb von 7 beliebigen Tagen oder alle paar Tage. Ein neuer Plan gilt auch für die vergangenen Tage.\n• Eine Menge messen: Die Gewohnheit gilt als erledigt, wenn du das Tagesziel erreichst. Ein neues Ziel gilt erst ab jetzt.\n• Wobei soll sie helfen: verknüpft die Gewohnheit mit deinen Einträgen. Nach dem Abhaken kannst du sie dann bewerten, und die Soforthilfe zeigt sie bei diesen Einträgen zuerst.\n• Erinnerung: eine Benachrichtigung zu dieser Uhrzeit an jedem Tag, an dem die Gewohnheit ansteht und noch offen ist. Um Akku zu sparen, kann sie bis zu 15 Minuten später kommen. Du kannst direkt dort „Erledigt“ oder „Auslassen“ antworten. Der Sperrbildschirm zeigt den Namen nicht, wenn vertrauliche Benachrichtigungen in den Android-Einstellungen ausgeblendet sind.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d-mal pro Woche</item>
+        <item quantity="other">%d-mal pro Woche</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">alle %d Tage</item>
+        <item quantity="other">alle %d Tage</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Joggen</item>
+        <item>Spazieren gehen</item>
+        <item>Meditieren</item>
+        <item>Kalt duschen</item>
+        <item>Lesen</item>
+        <item>Jemanden anrufen</item>
+        <item>Tagebuch schreiben</item>
+        <item>Musik hören</item>
+        <item>Genug Wasser trinken</item>
+        <item>Rechtzeitig schlafen gehen</item>
+    </string-array>
+</resources>

@@ -17,7 +17,8 @@ import java.io.InputStream
  *  - the **cache** file `Sobriety.cache` in the private app storage. This is where the app keeps
  *    its data between starts ([loadFromDisk] / [writeCache]).
  *  - **export / import** files chosen by the user through the system file picker
- *    ([exportData] / [importData]). They use exactly the same JSON format.
+ *    ([writeExport] / [parseImport]). They contain the same JSON; with healthy habits, which have
+ *    their own file ([HabitFile]), both are put into one export file, see [BackupBundle].
  */
 class CacheHandler(val context: Context) {
 
@@ -100,29 +101,14 @@ class CacheHandler(val context: Context) {
         }
     }
 
-    /**
-     * Writes all data to a file the user picked.
-     *
-     * @return true on success. On failure a message is shown and false is returned.
-     */
-    fun exportData(addictions: List<Addiction>, output: Uri): Boolean {
-        return try {
-            val json = JsonSerializer.encodeToString(listSerializer, addictions)
-            // Mode "wt" = write and truncate. Without it, overwriting a longer existing file can
-            // leave old text at the end, which makes the exported JSON invalid.
-            val stream = context.contentResolver.openOutputStream(output, "wt")
-                ?: throw FileNotFoundException("No output stream for $output")
-            stream.bufferedWriter(Charsets.UTF_8).use { it.write(json) }
-            true
-        } catch (e: Exception) {
-            Toast.makeText(context, R.string.cant_export_data, Toast.LENGTH_SHORT).show()
-            false
-        }
-    }
+    /** What an import file contains. [habits] is null for files without healthy habits. */
+    class Imported(val addictions: List<Addiction>, val habits: HabitData?)
 
-    /** The export JSON of [addictions] (the same text as the cache file and a plain export). */
-    fun exportText(addictions: List<Addiction>): String =
-        JsonSerializer.encodeToString(listSerializer, addictions)
+    /** The export JSON: the entries, plus a section for the healthy [habits] if there are any. */
+    fun exportText(addictions: List<Addiction>, habits: HabitData): String = BackupBundle.join(
+        JsonSerializer.encodeToString(listSerializer, addictions),
+        if (habits.isEmpty) null else HabitFile.toJson(habits)
+    )
 
     /**
      * Writes an export to [output], encrypted with [password] when it is not null (see
@@ -131,10 +117,11 @@ class CacheHandler(val context: Context) {
      *
      * @throws Exception if the file could not be written
      */
-    fun writeExport(addictions: List<Addiction>, output: Uri, password: CharArray?) {
-        val json = exportText(addictions)
+    fun writeExport(addictions: List<Addiction>, habits: HabitData, output: Uri, password: CharArray?) {
+        val json = exportText(addictions, habits)
         val text = if (password == null) json else BackupCrypto.encrypt(json.toByteArray(Charsets.UTF_8), password)
-        // Mode "wt" = write and truncate (see exportData).
+        // Mode "wt" = write and truncate. Without it, overwriting a longer existing file can
+        // leave old text at the end, which makes the exported JSON invalid.
         val stream = context.contentResolver.openOutputStream(output, "wt")
             ?: throw FileNotFoundException("No output stream for $output")
         stream.bufferedWriter(Charsets.UTF_8).use { it.write(text) }
@@ -153,42 +140,23 @@ class CacheHandler(val context: Context) {
     }
 
     /**
-     * Turns the text of an import file into entries; [password] is needed for encrypted files.
-     * Slow for encrypted files, so call it off the main thread.
+     * Turns the text of an import file into entries and habits; [password] is needed for
+     * encrypted files. Slow for encrypted files, so call it off the main thread.
      *
      * @throws BackupCrypto.WrongPasswordException if the password is wrong or the file changed
      * @throws Exception if the content is not valid data
      */
-    fun parseImport(text: String, password: CharArray?): List<Addiction> {
+    fun parseImport(text: String, password: CharArray?): Imported {
         val json = if (BackupCrypto.isEncrypted(text)) {
             requireNotNull(password) { "Password needed" }
             String(BackupCrypto.decrypt(text, password), Charsets.UTF_8)
         } else {
             text
         }
-        return JsonSerializer.decodeFromString(listSerializer, json)
-    }
-
-    /**
-     * Reads data from a file the user picked and hands the result to [resultConsumer].
-     * A file with invalid content is rejected with a message instead of crashing the app.
-     * Merging the result into the existing list is up to the caller.
-     *
-     * @return true if the file was read successfully and [resultConsumer] was called
-     */
-    fun importData(input: Uri, resultConsumer: (List<Addiction>) -> Unit): Boolean {
-        val stream = context.contentResolver.openInputStream(input)
-        if (stream == null) {
-            Toast.makeText(context, R.string.cant_import_data, Toast.LENGTH_SHORT).show()
-            return false
-        }
-        val imported = try {
-            readCache(stream)
-        } catch (e: Exception) {
-            Toast.makeText(context, R.string.cant_import_data, Toast.LENGTH_SHORT).show()
-            return false
-        }
-        resultConsumer(imported)
-        return true
+        val sections = BackupBundle.split(json)
+        return Imported(
+            JsonSerializer.decodeFromString(listSerializer, sections.entries),
+            sections.habits?.let { HabitFile.parse(it) }
+        )
     }
 }

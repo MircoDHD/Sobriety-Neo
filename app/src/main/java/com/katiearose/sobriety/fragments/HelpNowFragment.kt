@@ -26,12 +26,23 @@ import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityHelpNowBinding
 import com.katiearose.sobriety.databinding.ItemBreathChipBinding
+import com.katiearose.sobriety.databinding.ItemHelpHabitBinding
 import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.Habit
+import com.katiearose.sobriety.shared.entryId
+import com.katiearose.sobriety.shared.habitsForCraving
+import com.katiearose.sobriety.shared.withDone
+import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.FactTopic
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.HelpCard
+import com.katiearose.sobriety.utils.currentDay
+import com.katiearose.sobriety.utils.markHabit
+import com.katiearose.sobriety.utils.showHabitAmountDialog
+import com.katiearose.sobriety.utils.showRateHabitDialog
 import com.katiearose.sobriety.utils.HelpFact
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
@@ -74,8 +85,9 @@ import kotlin.random.Random
  * Parts, top to bottom: "Good to know" (rotating encouraging facts about quitting, for the
  * topics the user picked, see HelpFacts.kt), a 15 minute "wait it out" timer, a slow breathing
  * exercise (five rhythms, ring or square, 1 to 5 minutes, see Breathing.kt and BreathingView),
- * the user's own reasons for quitting, ideas to do something else, and a quick way to log the
- * craving. The user can reorder and hide the cards (HelpCards.kt).
+ * the user's own reasons for quitting, ideas to do something else, the user's healthy habits
+ * (the most helpful first), and a quick way to log the craving. The user can reorder and hide
+ * the cards (HelpCards.kt).
  *
  * Shown for one entry (argument [ARG_POSITION], from the summary screen or the relapse sheet) or
  * for all entries (no argument: the main screen). With all entries the
@@ -104,6 +116,8 @@ class HelpNowFragment : Fragment(), SectionPage {
         /** A new fact appears this often while the section is visible (not with a screen reader). */
         private const val FACT_ROTATE_MS = 15_000L
 
+        /** Most healthy habits shown as ideas. */
+        private const val MAX_HABITS = 5
     }
 
     private lateinit var binding: ActivityHelpNowBinding
@@ -240,12 +254,15 @@ class HelpNowFragment : Fragment(), SectionPage {
 
     /**
      * Puts the cards in the user's order and hides the ones they turned off (see HelpCards.kt).
-     * The craving card is also hidden while the craving log is turned off (Settings → Features).
+     * The craving card is also hidden while the craving log is turned off (Settings → Features),
+     * the habits card while healthy habits are turned off or there are none.
      */
     private fun arrangeCards() {
         val content = binding.helpContent
         val hidden = requireContext().hiddenHelpCards()
         val cravingsOn = requireContext().isFeatureOn(Feature.CRAVINGS)
+        val habitsOn = requireContext().isFeatureOn(Feature.HABITS) &&
+            HabitStore.load(requireContext()).habits.any { !it.archived }
         val ordered = requireContext().helpCardOrder().mapNotNull { card ->
             content.findViewById<View>(card.viewId)?.let { it to card }
         }
@@ -253,9 +270,58 @@ class HelpNowFragment : Fragment(), SectionPage {
         ordered.forEach { (view, _) -> content.removeView(view) }
         ordered.forEachIndexed { index, (view, card) ->
             content.addView(view, index)
-            val show = card !in hidden && (card != HelpCard.CRAVING || cravingsOn)
+            val show = card !in hidden && when (card) {
+                HelpCard.CRAVING -> cravingsOn
+                HelpCard.HABITS -> habitsOn
+                else -> true
+            }
             view.visibility = if (show) View.VISIBLE else View.GONE
         }
+    }
+
+    /**
+     * The user's healthy habits as buttons, the most helpful ones first (`habitsForCraving` in the
+     * shared module). Few on purpose: a long list is no help in a hard moment.
+     */
+    private fun showHabits() {
+        if (view == null) return
+        binding.helpHabitButtons.removeAllViews()
+        val data = HabitStore.load(requireContext())
+        val entry = addiction?.let { data.entryId(it.name) }
+        for (habit in data.habitsForCraving(entry).take(MAX_HABITS)) {
+            val button = ItemHelpHabitBinding.inflate(layoutInflater, binding.helpHabitButtons, true).root
+            button.text = "${habit.symbol} ${habit.name}"
+            button.setOnClickListener { useHabit(habit) }
+        }
+    }
+
+    /** Encourages to do [habit] now; "Done" marks it for today and asks how well it helped. */
+    private fun useHabit(habit: Habit) {
+        val context = requireContext()
+        fun rate() = context.showRateHabitDialog(habit.id, inCraving = true, preset = addiction) { showHabits() }
+        val dialog = MaterialAlertDialogBuilder(context)
+            .setTitle("${habit.symbol} ${habit.name}")
+            .setMessage(R.string.help_habit_message)
+            .setPositiveButton(R.string.habit_done) { _, _ ->
+                val today = currentDay()
+                val done = HabitStore.load(context).habit(habit.id)?.isDone(today) == true
+                when {
+                    done -> rate()
+                    habit.isMeasured -> context.showHabitAmountDialog(habit, today) {
+                        // Also a part of the target may have helped; skipped or nothing did not.
+                        val day = HabitStore.load(context).habit(habit.id)?.days?.get(today)
+                        if (day != null && !day.skipped) rate()
+                    }
+                    else -> {
+                        context.markHabit(habit.id) { it.withDone(today) }
+                        rate()
+                    }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        AppLock.secureDialog(dialog)
+        dialog.show()
     }
 
     override fun onStart() {
@@ -280,6 +346,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         // Order, hidden cards and the craving log switch (Settings → Features) may have changed.
         arrangeCards()
         showReasons()
+        showHabits()
     }
 
     override fun onPause() {

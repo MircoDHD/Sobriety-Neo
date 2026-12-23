@@ -9,7 +9,7 @@ All user-visible texts are in English in `app/src/main/res/values/strings.xml`.
 
 | Module | Contains | Depends on Android? |
 |---|---|---|
-| `shared/` (Kotlin Multiplatform) | data model, time calculation, JSON conversion, unit tests | only `androidMain/CacheHandler.kt` |
+| `shared/` (Kotlin Multiplatform) | data model, time calculation, JSON conversion, unit tests | only `androidMain` (`CacheHandler.kt`, `HabitFile.kt`, `BackupCrypto.kt`) |
 | `app/` | all screens (activities), list adapters, layouts, settings | yes |
 
 The iOS port in the upstream project reuses `shared/`. Keep everything that does not need Android there.
@@ -42,8 +42,9 @@ Shared Sobriety Neo additions in the data model (shared module):
 
 ## Data
 
-Everything is one `List<Addiction>` that is stored as a single JSON file `Sobriety.cache` in the private
-app storage.
+The entries are one `List<Addiction>` that is stored as a single JSON file `Sobriety.cache` in the private
+app storage. Healthy habits are a module of their own with their own file, see
+[Healthy habits](#healthy-habits).
 
 - `Addiction` (`shared/.../Addiction.kt`): name, status (Ongoing / Stopped / Future), `history`,
   priority, notes, savings, milestones.
@@ -70,6 +71,31 @@ app storage.
 - `AddictionSerializer`: hand written JSON format. It also reads the keys of older app versions
   (`last_relapse`, `is_stopped`). **Do not change existing keys**, existing user files depend on them.
 - `CacheHandler` (`shared/androidMain`): load / save (atomic) and export / import through the file picker.
+
+## Healthy habits
+
+Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about it.
+
+- **File:** `Habits.json` (`shared/androidMain/HabitFile.kt`, atomic like `CacheHandler`; a damaged file is
+  kept as `Habits.json.corrupt`). `utils/HabitStore.kt` holds the data for all screens; `update { }` changes,
+  saves and sets the next reminder. All data classes are immutable.
+- **Model** (`shared/commonMain/Habit.kt`): `HabitData` -> `Habit` (schedule, target, `days`, `ratings`). Only
+  append keys, always with a default; unknown keys and enum values are tolerated.
+- **References by id:** entries have no id in the main file, only a unique name. `HabitData.entries`
+  (`EntryRef`) maps an id to the name; habits and ratings store only the id. Code that deletes an entry must
+  call `HabitStore.forgetEntry(name)`; code that renames one must change the name in its `EntryRef`.
+- `HabitEdit.kt`: all changes, repair (`normalized`) and import (`withImported`: same id = complete, never
+  overwrite; ids are translated through the names the entries got during the import).
+- `HabitStats.kt`: due days, strength (exponential smoothing), streak, next reminder.
+- `HabitInsights.kt`: ratings, mood, relapses. Raw counts with minimum amounts (`MIN_*`); a day without any mark
+  is unknown, not "not done".
+- **UI:** `fragments/HabitsCard.kt` (check-in section), activities `Habits`, `HabitDetail`, `HabitEdit`, the card
+  in `HelpNowFragment`, shared parts in `utils/HabitUi.kt`.
+- **Reminders:** `notifications/HabitReminder.kt`, one alarm for the next reminder of all habits.
+- **Backup:** `shared/.../BackupBundle.kt` puts the files together into one export
+  (`{"sobrietyNeoBackup":1,"entries":[...],"habits":{...}}`); without habits it stays the plain list. A new
+  module with its own file adds a section there and in `AutoBackup.backupContent`.
+- Tests: `HabitsTest.kt`.
 
 ## Time
 

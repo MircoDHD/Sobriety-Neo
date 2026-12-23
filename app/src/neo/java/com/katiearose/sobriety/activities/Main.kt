@@ -40,6 +40,7 @@ import com.katiearose.sobriety.utils.DefaultMilestones
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.TabStore
+import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.animationsEnabled
 import com.katiearose.sobriety.utils.applyThemes
@@ -298,11 +299,13 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
 
     /**
      * The sections whose feature is on, in their order. "Progress" stays while statistics OR
-     * badges are on (it shows whichever of the two is on).
+     * badges are on, "Check-in" while the check-in OR healthy habits are on (they show whichever
+     * of the two is on).
      */
     private fun enabledSections(): List<Section> = Section.values().filter {
         when {
             it == Section.PROGRESS -> isFeatureOn(Feature.STATISTICS) || isFeatureOn(Feature.BADGES)
+            it == Section.CHECK_IN -> isFeatureOn(Feature.CHECK_IN) || isFeatureOn(Feature.HABITS)
             it.feature == null -> true
             else -> isFeatureOn(it.feature)
         }
@@ -443,6 +446,7 @@ class Main : AppCompatActivity(), TrackerCardAdapter.Actions {
         showConfirmDialog(getString(R.string.delete), getString(R.string.delete_confirm, addiction.name)) {
             if (addictions.remove(addiction)) {
                 TabStore.forget(this, addiction.name)
+                HabitStore.forgetEntry(this, addiction.name)
                 cacheHandler.write()
                 refreshAll()
             }

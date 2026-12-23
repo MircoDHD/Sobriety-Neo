@@ -6,6 +6,31 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
+## Next version
+
+### Added
+- **Healthy habits:** log what is good for you (for example a run, meditation, a cold shower) once,
+  for all entries. Every day, on certain weekdays, some times a week or every few days; as a simple
+  check box or with an amount ("30 min"). A day can be skipped on purpose and then counts neither
+  for nor against you. Today's habits are a card in the check-in section (Sobriety Neo Classic:
+  "Healthy habits" in the menu of the main screen).
+  - **Strength instead of only a streak:** a value from 0 to 100 % that grows with every day and
+    drops only a little after a missed one; plus days in a row, the total and a calendar in which
+    past days can be marked.
+  - **Does it help?** Rate how well a habit helped against a craving, for each entry. The habit's
+    screen counts these ratings, compares the mood on days with and without the habit, and shows
+    how often it was done on the day before a relapse and on other days. Only counts, no claims
+    about causes, and nothing is shown while there is too little data.
+  - **On Help now:** a new card suggests your habits, the most helpful ones first.
+  - **Reminders** (off by default), one time per habit, with "Done" and "Skip" in the notification.
+    The lock screen version contains no name.
+  - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
+
+### Changed
+- **Backups include the healthy habits.** Export and automatic backup are still one file. Without
+  habits its format is the same as before. With habits, the file can only be imported by this
+  version or a newer one. All older backups can still be imported.
+
 ## v12.2.0 - good to know, arrangeable help, new breathing, tidier cards, motion
 
 ### Added

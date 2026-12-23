@@ -40,6 +40,13 @@
             <SwitchPreferenceCompat
                 app:defaultValue="true"
                 app:iconSpaceReserved="false"
+                app:key="feature_habits"
+                app:summary="@string/feature_habits_summary"
+                app:title="@string/feature_habits" />
+
+            <SwitchPreferenceCompat
+                app:defaultValue="true"
+                app:iconSpaceReserved="false"
                 app:key="feature_help_now"
                 app:summary="@string/feature_help_now_summary"
                 app:title="@string/feature_help_now" />

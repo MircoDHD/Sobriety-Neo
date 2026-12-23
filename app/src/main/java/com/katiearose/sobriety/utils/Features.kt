@@ -27,6 +27,9 @@ enum class Feature(val prefKey: String, @StringRes val title: Int, @StringRes va
     /** Daily check-in: mood and daily notes, the note after a relapse, the reminder. */
     CHECK_IN("feature_check_in", R.string.feature_check_in, R.string.feature_check_in_summary),
 
+    /** Healthy habits: card in the check-in section, their screens, card on Help now, reminders. */
+    HABITS("feature_habits", R.string.feature_habits, R.string.feature_habits_summary),
+
     /** "Help now" with the personal reasons. */
     HELP_NOW("feature_help_now", R.string.feature_help_now, R.string.feature_help_now_summary),
 

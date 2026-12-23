@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Корисні звички</string>
+    <string name="feature_habits_summary">Відмічайте те, що вам на користь, і дивіться, що допомагає від тяги</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Корисні звички</string>
+    <string name="habits_all">Усі звички</string>
+    <string name="habit_new">Нова звичка</string>
+    <string name="habit_edit">Змінити звичку</string>
+    <string name="habits_invitation">Що вам на користь? Додайте звичку, наприклад прогулянку чи холодний душ, і дізнайтеся, що допомагає вам від тяги.</string>
+    <string name="habits_none_today">На сьогодні нічого не заплановано.</string>
+    <string name="habits_done_today">Зроблено сьогодні: %1$d із %2$d</string>
+    <string name="habits_empty">Активних звичок немає. Торкніться +, щоб додати.</string>
+    <string name="habits_archived">В архіві</string>
+    <string name="habit_row_line">%1$s · сила: %2$s</string>
+    <string name="habit_check_description">%s: зроблено сьогодні</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Зроблено</string>
+    <string name="habit_skip">Пропустити</string>
+    <string name="habit_skipped">Пропущено</string>
+    <string name="habit_skip_today">Пропустити сьогодні</string>
+    <string name="habit_remove_mark">Прибрати позначку</string>
+    <string name="habit_not_marked">не позначено</string>
+    <string name="habit_amount">Кількість</string>
+    <string name="habit_amount_hint">Залиште порожнім, щоб прибрати позначку</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Сила: %s</string>
+    <string name="habit_numbers">Поспіль: %1$d · усього зроблено: %2$d</string>
+    <string name="habit_helps_with">Має допомагати з: %s</string>
+    <string name="habit_month_before">Попередній місяць</string>
+    <string name="habit_month_after">Наступний місяць</string>
+    <string name="habit_calendar_hint">Торкніться дня: один раз — зроблено (зафарбовано), двічі — пропущено (пунктир), тричі — без позначки.</string>
+    <string name="habit_calendar_hint_measured">Торкніться дня, щоб ввести кількість. Зафарбовано — ціль досягнуто, контур — частина цілі, пунктир — пропущено.</string>
+    <string name="habit_archive">В архів</string>
+    <string name="habit_unarchive">Повернути з архіву</string>
+    <string name="habit_delete_confirm">Видалити «%s» з усіма днями й оцінками? Щоб лише приховати звичку, перемістіть її в архів.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">Чи це допомагає?</string>
+    <string name="habit_insights_note">Це ваші власні позначки, просто підраховані. Вони можуть показати закономірності, але не доводять, що було причиною.</string>
+    <string name="habit_helped_summary">%1$s: допомогло від тяги %2$d із %3$d разів (дуже: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d із %3$d оцінок, потрібних для підсумку</string>
+    <string name="habit_not_rated">Оцінок поки немає. Якщо звичка стала в пригоді під час тяги, торкніться «Оцінити» й позначте, наскільки вона допомогла.</string>
+    <string name="habit_mood_comparison">Середній настрій у дні з цією звичкою: %1$s (днів: %2$d), у дні без неї: %3$s (днів: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: зроблено напередодні зриву: %2$d із %3$d, в інші дні: %4$d із %5$d</string>
+    <string name="habit_insights_early">Порівнювати з настроєм чи зривами поки зарано. Застосунок чекає, доки набереться достатньо днів (щонайменше %1$d з настроєм — як із цією звичкою, так і без неї; для зривів — щонайменше %2$d), бо менша кількість показала б лише випадковість.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Оцінити</string>
+    <string name="habit_rate_question">Це допомогло від тяги?</string>
+    <string name="habit_rate_title">%1$s\nНаскільки це допомогло від тяги? (%2$s)</string>
+    <string name="habit_helped_a_lot">Дуже допомогло</string>
+    <string name="habit_helped_a_bit">Трохи допомогло</string>
+    <string name="habit_helped_not">Не допомогло</string>
+    <string name="habit_helped_unsure">Важко сказати</string>
+    <string name="habit_rated">Збережено. Добре, що ви це занотували.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Ідеї</string>
+    <string name="habit_name">Назва</string>
+    <string name="habit_symbol">Значок</string>
+    <string name="habit_how_often">Як часто?</string>
+    <string name="habit_every_day">Щодня</string>
+    <string name="habit_on_weekdays">У певні дні тижня</string>
+    <string name="habit_times_in_week">Кілька разів на тиждень, у будь-які дні</string>
+    <string name="habit_in_interval">Раз на кілька днів</string>
+    <string name="habit_times_hint">Скільки разів на тиждень (від 1 до 6)</string>
+    <string name="habit_interval_hint">Раз на скільки днів? (від 2 до %d)</string>
+    <string name="habit_measured">Вимірювати кількість (наприклад, 30 хв)</string>
+    <string name="habit_target">Ціль на день</string>
+    <string name="habit_unit">Одиниця</string>
+    <string name="habit_unit_default">хв</string>
+    <string name="habit_helps_with_title">З чим вона має допомагати?</string>
+    <string name="habit_reminder">Нагадування</string>
+    <string name="habit_reminder_none">Без нагадування</string>
+    <string name="habit_reminder_remove">Прибрати</string>
+    <string name="habit_error_weekdays">Виберіть принаймні один день</string>
+    <string name="habit_error_count">Введіть ціле число від %1$d до %2$d</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">Час для вашої звички, якщо зараз зручно.</string>
+    <string name="habit_reminder_public">У вас є нагадування.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">Те, що вам на користь</string>
+    <string name="help_habits_text">Ваші корисні звички: спочатку ті, що допомогли найбільше. Виберіть одну й займіться нею зараз.</string>
+    <string name="help_habit_message">Не поспішайте. Коли закінчите, поверніться й торкніться «Зроблено»: звичку буде відмічено на сьогодні, і ви зможете вказати, наскільки це допомогло.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Корисні звички</string>
+    <string name="tutorial_help_p4_body">Додайте те, що вам на користь, наприклад прогулянку, медитацію чи холодний душ, і відмічайте це щодня. Після тяги вкажіть, наскільки це допомогло. Тоді «Допомога зараз» запропонує те, що допомогло вам найбільше. Звички розташовані в розділі «Відмітка» (у класичному вигляді — у меню вгорі).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Корисні звички — це те, що ви хочете робити регулярно, бо це вам на користь. Вони стосуються всіх ваших записів, тож відмічати їх потрібно лише один раз.\n\nПрапорець позначає звичку як зроблену сьогодні. Якщо звичка має кількість, торкніться кнопки й введіть, скільки ви зробили. Утримуйте звичку, щоб пропустити її сьогодні, наприклад через хворобу: пропущені дні не зараховуються ні в плюс, ні в мінус.\n\n«Сила» показує, наскільки міцно закріпилася звичка. Вона зростає з кожним днем, коли ви її виконуєте, і лише трохи знижується, якщо один день випав, тож невдалий день не перекреслює вашу працю.\n\nТоркніться звички, щоб побачити її календар і дізнатися, чи вона вам допомагає. Звички в архіві зберігають свої дані, але більше не заплановані.\n\nЗвички входять до експорту й автоматичних резервних копій. Вимкнути їх можна в меню Налаштування → Функції.</string>
+    <string name="info_habit_detail" formatted="false">«Сила» показує, наскільки міцно закріпилася звичка, від 0 до 100 %. Недавні дні важать більше, ніж давні. Щоденна звичка досягає приблизно 80 % через місяць без перерв; один день без неї знижує силу лише трохи. Пропущені дні нічого не змінюють, а сьогоднішній день зараховується, лише коли звичку виконано.\n\n«Поспіль» — це дні, коли ви дотрималися свого плану. Пропущені дні не переривають лік.\n\nУ календарі можна позначити або виправити будь-який минулий день.\n\n«Чи це допомагає?» підраховує те, що ви занотували:\n• ваші оцінки після тяги, окремо для кожного запису (від 3 оцінок)\n• ваш середній настрій у дні зі звичкою та без неї\n• як часто ви виконували її напередодні зриву порівняно з іншими днями\n\nДля зривів враховуються лише дні, коли ви позначили хоча б одну звичку: про решту днів застосунок нічого не знає. Якщо днів замало, нічого не показується. Цифри не доводять, що одне стало причиною іншого.</string>
+    <string name="info_habit_edit">Обов’язкова лише назва.\n\n• Як часто: у певні дні, кілька разів за будь-які 7 днів або раз на кілька днів. Новий план діє і для минулих днів.\n• Вимірювати кількість: звичка вважається виконаною, коли досягнуто цілі дня. Нова ціль діє лише від цього моменту.\n• З чим вона має допомагати: пов’язує звичку з вашими записами. Після відмітки її можна буде оцінити, а «Допомога зараз» покаже її для цих записів першою.\n• Нагадування: сповіщення в цей час кожного дня, коли звичка запланована й ще не виконана. Щоб заощадити заряд, воно може надійти із запізненням до 15 хвилин. Просто в ньому можна відповісти «Зроблено» або «Пропустити». Екран блокування не показує назву, якщо в налаштуваннях Android приховано конфіденційні сповіщення.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d раз на тиждень</item>
+        <item quantity="few">%d рази на тиждень</item>
+        <item quantity="many">%d разів на тиждень</item>
+        <item quantity="other">%d разу на тиждень</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">раз на %d день</item>
+        <item quantity="few">раз на %d дні</item>
+        <item quantity="many">раз на %d днів</item>
+        <item quantity="other">раз на %d дня</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Пробіжка</item>
+        <item>Прогулянка</item>
+        <item>Медитація</item>
+        <item>Холодний душ</item>
+        <item>Читання</item>
+        <item>Зателефонувати комусь</item>
+        <item>Вести щоденник</item>
+        <item>Слухати музику</item>
+        <item>Пити достатньо води</item>
+        <item>Лягати вчасно</item>
+    </string-array>
+</resources>

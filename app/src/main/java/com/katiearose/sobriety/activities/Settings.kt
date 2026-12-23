@@ -1,6 +1,7 @@
 package com.katiearose.sobriety.activities
 
 import android.graphics.Typeface
+import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.showArrangeHelpCardsDialog
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.ScreenShareProtection
@@ -13,6 +14,7 @@ import android.view.WindowManager
 import android.view.View
 import android.text.InputFilter
 import com.katiearose.sobriety.notifications.CheckInReminder
+import com.katiearose.sobriety.notifications.HabitReminder
 import com.katiearose.sobriety.notifications.WaitTimerNotification
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.PREF_BREATH_VIBRATION
@@ -34,6 +36,7 @@ import com.katiearose.sobriety.BuildConfig
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.withImported
 import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.backup.AutoBackup
 import android.provider.DocumentsContract
@@ -486,9 +489,10 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
         private fun writeExport(uri: Uri, password: CharArray?) {
             // Copy the list on the main thread; the slow part (key derivation) runs in the background.
             val snapshot = Main.addictions.toList()
+            val habits = HabitStore.load(requireContext())
             runWithProgress(if (password != null) R.string.backup_encrypting else R.string.backup_working, {
                 try {
-                    cacheHandler.writeExport(snapshot, uri, password)
+                    cacheHandler.writeExport(snapshot, habits, uri, password)
                 } finally {
                     password?.fill('\u0000')
                 }
@@ -511,7 +515,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                 else ImportStep.Done(cacheHandler.parseImport(text, null))
             }) { result ->
                 when (val step = result.getOrNull()) {
-                    is ImportStep.Done -> finishImport(step.addictions)
+                    is ImportStep.Done -> finishImport(step.imported)
                     is ImportStep.NeedsPassword -> askImportPassword(step.text, wrongBefore = false)
                     null -> Toast.makeText(requireContext(), R.string.backup_import_failed, Toast.LENGTH_SHORT).show()
                 }
@@ -520,7 +524,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
 
         /** Result of reading an import file. */
         private sealed class ImportStep {
-            class Done(val addictions: List<Addiction>) : ImportStep()
+            class Done(val imported: CacheHandler.Imported) : ImportStep()
             class NeedsPassword(val text: String) : ImportStep()
         }
 
@@ -563,9 +567,15 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             }
         }
 
-        /** Adds the imported entries; the screen closes and the main screen sorts and saves them. */
-        private fun finishImport(imported: List<Addiction>) {
-            addImported(imported)
+        /**
+         * Adds the imported entries and habits. The habits are saved here; for the entries the
+         * screen closes and the main screen sorts and saves them.
+         */
+        private fun finishImport(imported: CacheHandler.Imported) {
+            val newNames = addImported(imported.addictions)
+            imported.habits?.let { habits ->
+                HabitStore.update(requireContext()) { it.withImported(habits, newNames) }
+            }
             requireActivity().setResult(Activity.RESULT_OK, Intent().putExtra("import", true))
             requireActivity().finish()
         }
@@ -888,6 +898,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     if (feature == Feature.MILESTONES && newValue && MilestoneNotifier.isEnabled(ctx)) MilestoneNotifier.onEnabled(ctx)
                     else MilestoneNotifier.reschedule(ctx)
                     CheckInReminder.reschedule(ctx)
+                    HabitReminder.reschedule(ctx)
                     if (feature == Feature.HELP_NOW && !newValue) WaitTimerNotification.cancel(ctx)
                     // Widgets show the next milestone and must follow the switch.
                     StreakWidget.updateAll(ctx)
@@ -1052,8 +1063,11 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
          * name already exists gets a number: "Smoking" becomes "Smoking (2)". Nothing is
          * overwritten or lost. Importing the same file twice therefore creates copies instead of
          * silently producing two entries with the same name, as the old version did.
+         *
+         * @return name in the file -> name in the app, so that the habits can follow a new name
          */
-        private fun addImported(imported: List<Addiction>) {
+        private fun addImported(imported: List<Addiction>): Map<String, String> {
+            val newNames = HashMap<String, String>()
             val usedNames = Main.addictions.mapTo(HashSet()) { it.name }
             for (addiction in imported) {
                 var name = addiction.name
@@ -1063,8 +1077,10 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     counter++
                 }
                 usedNames.add(name)
+                newNames[addiction.name] = name
                 Main.addictions.add(if (name == addiction.name) addiction else addiction.copy(name = name))
             }
+            return newNames
         }
     }
 }

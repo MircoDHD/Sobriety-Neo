@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Healthy habits</string>
+    <string name="feature_habits_summary">Check off what is good for you and see what helps against cravings</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Healthy habits</string>
+    <string name="habits_all">All habits</string>
+    <string name="habit_new">New habit</string>
+    <string name="habit_edit">Edit habit</string>
+    <string name="habits_invitation">What is good for you? Add a habit, for example a walk or a cold shower, and find out what helps you against cravings.</string>
+    <string name="habits_none_today">Nothing planned for today.</string>
+    <string name="habits_done_today">Done today: %1$d of %2$d</string>
+    <string name="habits_empty">No active habits. Tap + to add one.</string>
+    <string name="habits_archived">Archived</string>
+    <string name="habit_row_line">%1$s · strength %2$s</string>
+    <string name="habit_check_description">%s: done today</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Done</string>
+    <string name="habit_skip">Skip</string>
+    <string name="habit_skipped">Skipped</string>
+    <string name="habit_skip_today">Skip today</string>
+    <string name="habit_remove_mark">Remove mark</string>
+    <string name="habit_not_marked">not marked</string>
+    <string name="habit_amount">Amount</string>
+    <string name="habit_amount_hint">Leave empty to remove the mark</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Strength: %s</string>
+    <string name="habit_numbers">In a row: %1$d · done in total: %2$d</string>
+    <string name="habit_helps_with">Meant to help with: %s</string>
+    <string name="habit_month_before">Previous month</string>
+    <string name="habit_month_after">Next month</string>
+    <string name="habit_calendar_hint">Tap a day: once = done (filled), twice = skipped (dashed), three times = no mark.</string>
+    <string name="habit_calendar_hint_measured">Tap a day to enter an amount. Filled = target reached, outlined = a part of it, dashed = skipped.</string>
+    <string name="habit_archive">Archive</string>
+    <string name="habit_unarchive">Use again</string>
+    <string name="habit_delete_confirm">Delete \"%s\" with all its days and ratings? To only hide it, archive it instead.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">Does it help?</string>
+    <string name="habit_insights_note">These are your own notes, simply counted. They can show patterns, but they do not prove what caused what.</string>
+    <string name="habit_helped_summary">%1$s: helped %2$d of %3$d times against a craving (a lot: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d of %3$d ratings needed for a summary</string>
+    <string name="habit_not_rated">Not rated yet. After doing it during a craving, tap \"Rate\" and note how well it helped.</string>
+    <string name="habit_mood_comparison">Average mood on days with this habit: %1$s (days: %2$d), on days without it: %3$s (days: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: done on the day before %2$d of %3$d relapses, and on %4$d of %5$d other days</string>
+    <string name="habit_insights_early">It is too early for a comparison with your mood or relapses. The app waits until there are enough days (at least %1$d with a mood, both with and without this habit; for relapses at least %2$d of them), because fewer would only show chance.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Rate</string>
+    <string name="habit_rate_question">Did it help against a craving?</string>
+    <string name="habit_rate_title">%1$s\nHow well did it help with the craving? (%2$s)</string>
+    <string name="habit_helped_a_lot">It helped a lot</string>
+    <string name="habit_helped_a_bit">It helped a bit</string>
+    <string name="habit_helped_not">It did not help</string>
+    <string name="habit_helped_unsure">Hard to tell</string>
+    <string name="habit_rated">Saved. Thank you for noting it.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Suggestions</string>
+    <string name="habit_name">Name</string>
+    <string name="habit_symbol">Symbol</string>
+    <string name="habit_how_often">How often?</string>
+    <string name="habit_every_day">Every day</string>
+    <string name="habit_on_weekdays">On certain days of the week</string>
+    <string name="habit_times_in_week">Several times a week, on any day</string>
+    <string name="habit_in_interval">Every few days</string>
+    <string name="habit_times_hint">Times per week (1 to 6)</string>
+    <string name="habit_interval_hint">Every how many days? (2 to %d)</string>
+    <string name="habit_measured">Measure an amount (for example 30 min)</string>
+    <string name="habit_target">Target per day</string>
+    <string name="habit_unit">Unit</string>
+    <string name="habit_unit_default">min</string>
+    <string name="habit_helps_with_title">What should it help with?</string>
+    <string name="habit_reminder">Reminder</string>
+    <string name="habit_reminder_none">No reminder</string>
+    <string name="habit_reminder_remove">Remove</string>
+    <string name="habit_error_weekdays">Choose at least one day</string>
+    <string name="habit_error_count">Enter a whole number from %1$d to %2$d</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">It is time for your habit, if it suits you now.</string>
+    <string name="habit_reminder_public">You have a reminder.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">What is good for you</string>
+    <string name="help_habits_text">Your healthy habits, the ones that helped you most first. Pick one and do it now.</string>
+    <string name="help_habit_message">Take all the time you need. When you are finished, come back and tap \"Done\": it is marked for today, and you can note how well it helped.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Healthy habits</string>
+    <string name="tutorial_help_p4_body">Add what is good for you, for example a walk, meditation or a cold shower, and check it off each day. After a craving, note how well it helped. Help now then suggests what has helped you most. You find your habits in the check-in section (in the classic look: in the menu at the top).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Healthy habits are things you want to do regularly because they are good for you. They count for all your entries, so you check them off only once.\n\nThe check box marks a habit as done today. For a habit with an amount, tap the button and enter how much you did. Press and hold a habit to skip it today, for example when you are ill: skipped days count neither for nor against you.\n\n\"Strength\" shows how firmly a habit is established. It grows with every day you do it and drops only a little when you miss one, so a bad day does not undo your work.\n\nTap a habit to see its calendar and whether it helps you. Archived habits keep their data but are no longer due.\n\nYour habits are part of the export and the automatic backups. You can turn them off in Settings → Features.</string>
+    <string name="info_habit_detail" formatted="false">\"Strength\" shows how firmly the habit is established, from 0 to 100 %. Recent days count more than old ones. A daily habit reaches about 80 % after a month without a gap; one missed day lowers it only a little. Skipped days change nothing, and today only counts once it is done.\n\n\"In a row\" counts the days on which you kept your plan. Skipped days do not break it.\n\nIn the calendar you can mark or correct every past day.\n\n\"Does it help?\" counts what you noted:\n• your ratings after a craving, for each entry (from 3 ratings on)\n• your average mood on days with and without the habit\n• how often you did it on the day before a relapse, compared with other days\n\nFor the relapses, only days on which you marked any habit count, because on other days the app can not know what you did. With too few days nothing is shown. The numbers do not prove that one thing caused the other.</string>
+    <string name="info_habit_edit">Only the name is required.\n\n• How often: on certain days, a number of times within any 7 days, or every few days. A new plan also applies to the past days.\n• Measure an amount: the habit counts as done when you reach the target of the day. A new target only applies from now on.\n• What should it help with: links the habit to your entries. You are then offered to rate it after checking it off, and Help now shows it first for these entries.\n• Reminder: a notification at this time on every day the habit is due and still open. It can arrive up to 15 minutes late to save battery. You can answer \"Done\" or \"Skip\" right there. The lock screen does not show the name if sensitive notifications are hidden in Android\'s settings.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d time a week</item>
+        <item quantity="other">%d times a week</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">every %d day</item>
+        <item quantity="other">every %d days</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Go for a run</item>
+        <item>Go for a walk</item>
+        <item>Meditate</item>
+        <item>Cold shower</item>
+        <item>Read</item>
+        <item>Call someone</item>
+        <item>Write in a diary</item>
+        <item>Listen to music</item>
+        <item>Drink enough water</item>
+        <item>Go to bed on time</item>
+    </string-array>
+</resources>

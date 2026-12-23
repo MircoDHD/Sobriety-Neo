@@ -264,6 +264,7 @@ class SystemEventsReceiver : BroadcastReceiver() {
                 else MilestoneNotifier.reschedule(context)
                 // The daily check-in reminder is lost or shifted by the same events.
                 CheckInReminder.reschedule(context)
+                HabitReminder.reschedule(context, force = true)
                 // Automatic backups: their alarm is lost after a reboot as well.
                 com.katiearose.sobriety.backup.AutoBackup.reschedule(context)
             }

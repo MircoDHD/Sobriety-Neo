@@ -35,6 +35,7 @@ enum class HelpCard(val key: String, @StringRes val title: Int, @IdRes val viewI
     WAIT("wait", R.string.help_wait_title, R.id.wait_card),
     BREATHE("breathe", R.string.help_breathe_title, R.id.breathe_card),
     IDEAS("ideas", R.string.help_ideas_title, R.id.ideas_card),
+    HABITS("habits", R.string.help_habits_title, R.id.habits_card),
     CRAVING("craving", R.string.help_craving_title, R.id.craving_card);
 
     companion object {

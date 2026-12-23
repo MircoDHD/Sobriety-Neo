@@ -67,7 +67,7 @@ object TutorialContent {
         privacyAndBackup()
     )
 
-    /** Topic (Sobriety Neo, stage 5): "Help now", craving log, reasons and badges. */
+    /** Topic (Sobriety Neo): "Help now", craving log, reasons, healthy habits and badges. */
     private fun hardMoments() = TutorialTopic(
         id = "hard_moments",
         iconRes = R.drawable.favorite_24px,
@@ -83,6 +83,11 @@ object TutorialContent {
                 iconRes = R.drawable.edit_note_24px,
                 titleRes = R.string.tutorial_help_p2_title,
                 bodyRes = R.string.tutorial_help_p2_body
+            ),
+            TutorialPage(
+                iconRes = R.drawable.check_24px,
+                titleRes = R.string.tutorial_help_p4_title,
+                bodyRes = R.string.tutorial_help_p4_body
             ),
             TutorialPage(
                 iconRes = R.drawable.emoji_flags,

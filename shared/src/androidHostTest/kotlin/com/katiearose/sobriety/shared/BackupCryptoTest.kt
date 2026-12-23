@@ -29,6 +29,16 @@ class BackupCryptoTest {
         assertContentEquals(plain, BackupCrypto.decrypt(file, password.copyOf()))
     }
 
+    /** A backup with healthy habits is a JSON object, too, and must not ask for a password. */
+    @Test
+    fun plainBackupWithHabitsIsNotTakenForEncrypted() {
+        val bundle = BackupBundle.join(String(plain), HabitJson.encodeToString(HabitData()))
+        assertFalse(BackupCrypto.isEncrypted(bundle))
+        val file = BackupCrypto.encrypt(bundle.toByteArray(), password.copyOf(), iterations)
+        assertTrue(BackupCrypto.isEncrypted(file))
+        assertContentEquals(bundle.toByteArray(), BackupCrypto.decrypt(file, password.copyOf()))
+    }
+
     @Test
     fun roundTripWithStoredKeyUsesNewIvEachTime() {
         val key = BackupCrypto.deriveNewKey(password.copyOf(), iterations)

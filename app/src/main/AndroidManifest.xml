@@ -49,6 +49,20 @@
             android:name=".activities.Cravings"
             android:exported="false"
             android:label="@string/cravings" />
+        <!-- Sobriety Neo: healthy habits (list, one habit with its calendar, edit). -->
+        <activity
+            android:name=".activities.Habits"
+            android:exported="false"
+            android:label="@string/habits" />
+        <activity
+            android:name=".activities.HabitDetail"
+            android:exported="false"
+            android:label="@string/habits" />
+        <activity
+            android:name=".activities.HabitEdit"
+            android:exported="false"
+            android:label="@string/habit_new"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".activities.Badges"
             android:exported="false"
@@ -185,6 +199,10 @@
         <!-- Sobriety Neo: daily check-in reminder (notifications/CheckInReminder.kt). -->
         <receiver
             android:name=".notifications.CheckInReminderReceiver"
+            android:exported="false" />
+        <!-- Sobriety Neo: reminders of the healthy habits and their "Done" / "Skip" buttons. -->
+        <receiver
+            android:name=".notifications.HabitReminderReceiver"
             android:exported="false" />
         <!-- Stores the language chosen in the app's settings on Android 12 and older (AppCompat). -->
         <service

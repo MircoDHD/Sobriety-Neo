@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Hábitos saludables</string>
+    <string name="feature_habits_summary">Marca lo que te hace bien y descubre qué ayuda contra las ansias</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Hábitos saludables</string>
+    <string name="habits_all">Todos los hábitos</string>
+    <string name="habit_new">Nuevo hábito</string>
+    <string name="habit_edit">Editar hábito</string>
+    <string name="habits_invitation">¿Qué te hace bien? Añade un hábito, por ejemplo, un paseo o una ducha fría, y descubre qué te ayuda contra las ansias.</string>
+    <string name="habits_none_today">No hay nada previsto para hoy.</string>
+    <string name="habits_done_today">Hechos hoy: %1$d de %2$d</string>
+    <string name="habits_empty">No hay hábitos activos. Toca + para añadir uno.</string>
+    <string name="habits_archived">Archivados</string>
+    <string name="habit_row_line">%1$s · solidez: %2$s</string>
+    <string name="habit_check_description">%s: hecho hoy</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Hecho</string>
+    <string name="habit_skip">Saltar</string>
+    <string name="habit_skipped">Saltado</string>
+    <string name="habit_skip_today">Saltar hoy</string>
+    <string name="habit_remove_mark">Quitar la marca</string>
+    <string name="habit_not_marked">sin marcar</string>
+    <string name="habit_amount">Cantidad</string>
+    <string name="habit_amount_hint">Déjalo vacío para quitar la marca</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Solidez: %s</string>
+    <string name="habit_numbers">Seguidos: %1$d · hechos en total: %2$d</string>
+    <string name="habit_helps_with">Para ayudar con: %s</string>
+    <string name="habit_month_before">Mes anterior</string>
+    <string name="habit_month_after">Mes siguiente</string>
+    <string name="habit_calendar_hint">Toca un día: una vez = hecho (relleno), dos = saltado (discontinuo), tres = sin marca.</string>
+    <string name="habit_calendar_hint_measured">Toca un día para anotar una cantidad. Relleno = objetivo alcanzado, con borde = una parte, discontinuo = saltado.</string>
+    <string name="habit_archive">Archivar</string>
+    <string name="habit_unarchive">Volver a usar</string>
+    <string name="habit_delete_confirm">¿Eliminar «%s» con todos sus días y valoraciones? Si solo quieres ocultarlo, archívalo.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">¿Ayuda?</string>
+    <string name="habit_insights_note">Son tus propias anotaciones, simplemente contadas. Pueden mostrar patrones, pero no demuestran qué causó qué.</string>
+    <string name="habit_helped_summary">%1$s: ayudó %2$d de %3$d veces contra las ansias (mucho: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d de las %3$d valoraciones necesarias para un resumen</string>
+    <string name="habit_not_rated">Aún sin valorar. Si lo has usado en un momento de ansia, toca «Valorar» y anota cuánto ayudó.</string>
+    <string name="habit_mood_comparison">Estado de ánimo promedio en los días con este hábito: %1$s (días: %2$d); en los días sin él: %3$s (días: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: hecho el día anterior a %2$d de %3$d recaídas y en %4$d de %5$d días restantes</string>
+    <string name="habit_insights_early">Aún es pronto para comparar con tu estado de ánimo o las recaídas. La app espera hasta que haya suficientes días (al menos %1$d con estado de ánimo, tanto con este hábito como sin él; en el caso de las recaídas, al menos %2$d), porque con menos solo se vería el azar.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Valorar</string>
+    <string name="habit_rate_question">¿Te ayudó contra el ansia?</string>
+    <string name="habit_rate_title">%1$s\n¿Cuánto ayudó con el ansia? (%2$s)</string>
+    <string name="habit_helped_a_lot">Ayudó mucho</string>
+    <string name="habit_helped_a_bit">Ayudó un poco</string>
+    <string name="habit_helped_not">No ayudó</string>
+    <string name="habit_helped_unsure">Difícil de decir</string>
+    <string name="habit_rated">Guardado. Qué bien que lo hayas anotado.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Sugerencias</string>
+    <string name="habit_name">Nombre</string>
+    <string name="habit_symbol">Símbolo</string>
+    <string name="habit_how_often">¿Con qué frecuencia?</string>
+    <string name="habit_every_day">Cada día</string>
+    <string name="habit_on_weekdays">Ciertos días de la semana</string>
+    <string name="habit_times_in_week">Varias veces por semana, cualquier día</string>
+    <string name="habit_in_interval">Cada pocos días</string>
+    <string name="habit_times_hint">Veces por semana (de 1 a 6)</string>
+    <string name="habit_interval_hint">¿Cada cuántos días? (de 2 a %d)</string>
+    <string name="habit_measured">Medir una cantidad (por ejemplo, 30 min)</string>
+    <string name="habit_target">Objetivo por día</string>
+    <string name="habit_unit">Unidad</string>
+    <string name="habit_unit_default">min</string>
+    <string name="habit_helps_with_title">¿Con qué debería ayudar?</string>
+    <string name="habit_reminder">Recordatorio</string>
+    <string name="habit_reminder_none">Sin recordatorio</string>
+    <string name="habit_reminder_remove">Quitar</string>
+    <string name="habit_error_weekdays">Elige al menos un día</string>
+    <string name="habit_error_count">Escribe un número entero de %1$d a %2$d</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">Es hora de tu hábito, si te viene bien ahora.</string>
+    <string name="habit_reminder_public">Tienes un recordatorio.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">Lo que te hace bien</string>
+    <string name="help_habits_text">Tus hábitos saludables; primero, los que más te han ayudado. Elige uno y hazlo ahora.</string>
+    <string name="help_habit_message">Tómate todo el tiempo que necesites. Cuando termines, vuelve y toca «Hecho»: quedará marcado para hoy y podrás anotar cuánto ayudó.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Hábitos saludables</string>
+    <string name="tutorial_help_p4_body">Añade lo que te hace bien, por ejemplo, un paseo, la meditación o una ducha fría, y márcalo cada día. Después de un momento de ansia, anota cuánto ayudó. Ayuda ahora te propondrá lo que más te ha ayudado. Encontrarás tus hábitos en la sección Registro (en el aspecto clásico, en el menú de arriba).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Los hábitos saludables son cosas que quieres hacer con regularidad porque te hacen bien. Valen para todas tus entradas, así que solo los marcas una vez.\n\nLa casilla marca un hábito como hecho hoy. Si el hábito tiene una cantidad, toca el botón y escribe cuánto hiciste. Mantén pulsado un hábito para saltarlo hoy, por ejemplo, por enfermedad: los días saltados no cuentan ni a favor ni en contra.\n\nLa «solidez» muestra lo asentado que está un hábito. Crece con cada día que lo haces y baja solo un poco cuando falta uno, así que un mal día no echa a perder tu esfuerzo.\n\nToca un hábito para ver su calendario y si te ayuda. Los hábitos archivados conservan sus datos, pero ya no aparecen como pendientes.\n\nTus hábitos se incluyen en la exportación y en las copias de seguridad automáticas. Puedes desactivarlos en Ajustes → Funciones.</string>
+    <string name="info_habit_detail" formatted="false">La «solidez» muestra lo asentado que está el hábito, de 0 a 100 %. Los días recientes cuentan más que los antiguos. Un hábito diario llega a un 80 % aproximadamente tras un mes sin huecos; un día sin hacerlo lo baja solo un poco. Los días saltados no cambian nada y hoy solo cuenta cuando está hecho.\n\n«Seguidos» cuenta los días en que cumpliste tu plan. Los días saltados no lo interrumpen.\n\nEn el calendario puedes marcar o corregir cualquier día pasado.\n\n«¿Ayuda?» cuenta lo que has anotado:\n• tus valoraciones después de un momento de ansia, por entrada (a partir de 3)\n• tu estado de ánimo promedio en los días con y sin el hábito\n• cuántas veces lo hiciste el día anterior a una recaída, en comparación con otros días\n\nPara las recaídas solo cuentan los días en que marcaste algún hábito, porque en los demás la app no puede saber qué hiciste. Con muy pocos días no se muestra nada. Las cifras no demuestran que una cosa causara la otra.</string>
+    <string name="info_habit_edit">Solo es necesario el nombre.\n\n• Con qué frecuencia: ciertos días, un número de veces en 7 días cualesquiera o cada pocos días. Un plan nuevo también se aplica a los días pasados.\n• Medir una cantidad: el hábito cuenta como hecho cuando alcanzas el objetivo del día. Un objetivo nuevo solo se aplica a partir de ahora.\n• Con qué debería ayudar: vincula el hábito con tus entradas. Así podrás valorarlo después de marcarlo, y Ayuda ahora lo mostrará primero para esas entradas.\n• Recordatorio: una notificación a esta hora cada día en que el hábito toque y siga pendiente. Puede llegar hasta 15 minutos tarde para ahorrar batería. Puedes responder «Hecho» o «Saltar» ahí mismo. La pantalla de bloqueo no muestra el nombre si las notificaciones confidenciales están ocultas en los ajustes de Android.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d vez por semana</item>
+        <item quantity="many">%d veces por semana</item>
+        <item quantity="other">%d veces por semana</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">cada %d día</item>
+        <item quantity="many">cada %d días</item>
+        <item quantity="other">cada %d días</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Salir a correr</item>
+        <item>Dar un paseo</item>
+        <item>Meditar</item>
+        <item>Ducha fría</item>
+        <item>Leer</item>
+        <item>Llamar a alguien</item>
+        <item>Escribir un diario</item>
+        <item>Escuchar música</item>
+        <item>Beber suficiente agua</item>
+        <item>Acostarse a su hora</item>
+    </string-array>
+</resources>

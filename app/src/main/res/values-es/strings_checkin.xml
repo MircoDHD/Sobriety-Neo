@@ -18,7 +18,7 @@
     <string name="check_in_question_with_mood">¿Cómo te sientes hoy? %s</string>
     <string name="check_in_question_open">¿Cómo te sientes hoy?</string>
     <string name="check_in_saved">Guardado para hoy.</string>
-    <string name="info_section_check_in">Tu registro diario para cada entrada: toca una cara para guardar al instante el estado de ánimo de hoy y vuelve a tocarla para quitarlo.\n\n«Escribir una nota» añade una nota para hoy y «Todos los días» muestra todos los registros de la entrada con sus notas.\n\nDebajo de las caras ves cuántos días seguidos has hecho el registro y tu estado de ánimo promedio de los últimos 7 días. En los ajustes puedes activar un recordatorio diario opcional.</string>
+    <string name="info_section_check_in">Tu registro diario para cada entrada: toca una cara para guardar al instante el estado de ánimo de hoy y vuelve a tocarla para quitarlo.\n\n«Escribir una nota» añade una nota para hoy y «Todos los días» muestra todos los registros de la entrada con sus notas.\n\nDebajo de las caras ves cuántos días seguidos has hecho el registro y tu estado de ánimo promedio de los últimos 7 días. En los ajustes puedes activar un recordatorio diario opcional.\n\nLa tarjeta «Hábitos saludables» muestra lo que tienes previsto para hoy. Marca un hábito con un toque, mantenlo pulsado para saltarlo hoy o tócalo para ver su calendario y si te ayuda. Los hábitos valen para todas las entradas.</string>
 
     <!-- Reminder (Settings → Notifications) -->
     <string name="check_in_reminder">Recordatorio del registro diario</string>

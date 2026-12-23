@@ -6,6 +6,34 @@ Diese Datei listet auf, worin sich dieser Fork vom Upstream-Projekt unterscheide
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), letzter Upstream-Commit `ad94ed6`).
 Neueste Einträge zuerst.
 
+## Nächste Version
+
+### Neu
+- **Gesunde Gewohnheiten:** Halte fest, was dir guttut (zum Beispiel Joggen, Meditation, kalt
+  duschen), einmal für alle Einträge. Jeden Tag, an bestimmten Wochentagen, mehrmals pro Woche oder
+  alle paar Tage; als einfaches Kästchen oder mit einer Menge („30 min“). Ein Tag lässt sich bewusst
+  auslassen und zählt dann weder für noch gegen dich. Die Gewohnheiten von heute sind eine Karte im
+  Bereich „Check-in“ (Sobriety Neo Classic: „Gesunde Gewohnheiten“ im Menü des Hauptbildschirms).
+  - **Stärke statt nur Streak:** ein Wert von 0 bis 100 %, der mit jedem Tag wächst und nach einem
+    verpassten Tag nur wenig sinkt; dazu Tage in Folge, die Gesamtzahl und ein Kalender, in dem sich
+    vergangene Tage markieren lassen.
+  - **Hilft es?** Bewerte für jeden Eintrag, wie gut eine Gewohnheit gegen ein Craving geholfen hat.
+    Der Bildschirm der Gewohnheit zählt diese Bewertungen, vergleicht die Stimmung an Tagen mit und
+    ohne die Gewohnheit und zeigt, wie oft sie am Tag vor einem Rückfall und an anderen Tagen
+    erledigt wurde. Nur gezählt, ohne Aussagen über Ursachen, und bei zu wenigen Daten wird nichts
+    angezeigt.
+  - **In der Soforthilfe:** Eine neue Karte schlägt deine Gewohnheiten vor, die hilfreichsten zuerst.
+  - **Erinnerungen** (standardmäßig aus), eine Uhrzeit pro Gewohnheit, mit „Erledigt“ und
+    „Auslassen“ in der Benachrichtigung. Die Version für den Sperrbildschirm enthält keinen Namen.
+  - Ausschaltbar unter Einstellungen → Funktionen. Erklärt hinter den ⓘ-Buttons und in den
+    Anleitungen.
+
+### Geändert
+- **Backups enthalten die gesunden Gewohnheiten.** Export und automatisches Backup sind weiterhin
+  eine Datei. Ohne Gewohnheiten ist ihr Format dasselbe wie bisher. Mit Gewohnheiten kann die Datei
+  nur diese oder eine neuere Version importieren. Alle älteren Backups lassen sich weiterhin
+  importieren.
+
 ## v12.2.0 - Gut zu wissen, anordenbare Soforthilfe, neue Atemübung, aufgeräumte Karten, Bewegung
 
 ### Neu

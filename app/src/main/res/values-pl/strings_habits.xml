@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Zdrowe nawyki</string>
+    <string name="feature_habits_summary">Odhaczaj to, co ci służy, i sprawdzaj, co pomaga na głód</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Zdrowe nawyki</string>
+    <string name="habits_all">Wszystkie nawyki</string>
+    <string name="habit_new">Nowy nawyk</string>
+    <string name="habit_edit">Edytuj nawyk</string>
+    <string name="habits_invitation">Co ci służy? Dodaj nawyk, na przykład spacer albo zimny prysznic, i sprawdź, co pomaga ci na głód.</string>
+    <string name="habits_none_today">Na dziś nic nie zaplanowano.</string>
+    <string name="habits_done_today">Zrobione dziś: %1$d z %2$d</string>
+    <string name="habits_empty">Brak aktywnych nawyków. Dotknij +, aby dodać pierwszy.</string>
+    <string name="habits_archived">Zarchiwizowane</string>
+    <string name="habit_row_line">%1$s · siła: %2$s</string>
+    <string name="habit_check_description">%s: zrobione dziś</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Zrobione</string>
+    <string name="habit_skip">Pomiń</string>
+    <string name="habit_skipped">Pominięte</string>
+    <string name="habit_skip_today">Pomiń dziś</string>
+    <string name="habit_remove_mark">Usuń oznaczenie</string>
+    <string name="habit_not_marked">nieoznaczone</string>
+    <string name="habit_amount">Ilość</string>
+    <string name="habit_amount_hint">Zostaw puste, aby usunąć oznaczenie</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Siła: %s</string>
+    <string name="habit_numbers">Z rzędu: %1$d · zrobione łącznie: %2$d</string>
+    <string name="habit_helps_with">Ma pomagać przy: %s</string>
+    <string name="habit_month_before">Poprzedni miesiąc</string>
+    <string name="habit_month_after">Następny miesiąc</string>
+    <string name="habit_calendar_hint">Dotknij dnia: raz = zrobione (wypełnione), dwa razy = pominięte (linia przerywana), trzy razy = bez oznaczenia.</string>
+    <string name="habit_calendar_hint_measured">Dotknij dnia, aby wpisać ilość. Wypełnione = cel osiągnięty, obwódka = część celu, linia przerywana = pominięte.</string>
+    <string name="habit_archive">Archiwizuj</string>
+    <string name="habit_unarchive">Używaj ponownie</string>
+    <string name="habit_delete_confirm">Usunąć „%s” ze wszystkimi dniami i ocenami? Aby tylko ukryć ten nawyk, zarchiwizuj go.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">Czy to pomaga?</string>
+    <string name="habit_insights_note">To twoje własne zapiski, po prostu policzone. Mogą pokazać powtarzające się wzorce, ale nie dowodzą, co było przyczyną.</string>
+    <string name="habit_helped_summary">%1$s: pomoc na głód %2$d na %3$d razy (duża: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d z %3$d ocen potrzebnych do podsumowania</string>
+    <string name="habit_not_rated">Jeszcze bez oceny. Gdy użyjesz tego nawyku w chwili głodu, dotknij „Oceń” i zapisz, na ile pomógł.</string>
+    <string name="habit_mood_comparison">Średni nastrój w dni z tym nawykiem: %1$s (dni: %2$d), w dni bez niego: %3$s (dni: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: zrobione w dniu przed nawrotem: %2$d z %3$d, w pozostałe dni: %4$d z %5$d</string>
+    <string name="habit_insights_early">Na porównanie z nastrojem lub nawrotami jest jeszcze za wcześnie. Aplikacja czeka, aż zbierze się dość dni (co najmniej %1$d z nastrojem, zarówno z tym nawykiem, jak i bez niego; w przypadku nawrotów co najmniej %2$d), bo mniejsza liczba pokazałaby tylko przypadek.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Oceń</string>
+    <string name="habit_rate_question">Czy to pomogło na głód?</string>
+    <string name="habit_rate_title">%1$s\nNa ile to pomogło na głód? (%2$s)</string>
+    <string name="habit_helped_a_lot">Bardzo pomogło</string>
+    <string name="habit_helped_a_bit">Trochę pomogło</string>
+    <string name="habit_helped_not">Nie pomogło</string>
+    <string name="habit_helped_unsure">Trudno powiedzieć</string>
+    <string name="habit_rated">Zapisano. Dobrze, że to notujesz.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Propozycje</string>
+    <string name="habit_name">Nazwa</string>
+    <string name="habit_symbol">Symbol</string>
+    <string name="habit_how_often">Jak często?</string>
+    <string name="habit_every_day">Codziennie</string>
+    <string name="habit_on_weekdays">W wybrane dni tygodnia</string>
+    <string name="habit_times_in_week">Kilka razy w tygodniu, w dowolne dni</string>
+    <string name="habit_in_interval">Co kilka dni</string>
+    <string name="habit_times_hint">Ile razy w tygodniu (od 1 do 6)</string>
+    <string name="habit_interval_hint">Co ile dni? (od 2 do %d)</string>
+    <string name="habit_measured">Mierz ilość (na przykład 30 min)</string>
+    <string name="habit_target">Cel na dzień</string>
+    <string name="habit_unit">Jednostka</string>
+    <string name="habit_unit_default">min</string>
+    <string name="habit_helps_with_title">W czym ma pomagać?</string>
+    <string name="habit_reminder">Przypomnienie</string>
+    <string name="habit_reminder_none">Bez przypomnienia</string>
+    <string name="habit_reminder_remove">Usuń</string>
+    <string name="habit_error_weekdays">Wybierz co najmniej jeden dzień</string>
+    <string name="habit_error_count">Wpisz liczbę całkowitą od %1$d do %2$d</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">Pora na twój nawyk, jeśli to dobry moment.</string>
+    <string name="habit_reminder_public">Masz przypomnienie.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">To, co ci służy</string>
+    <string name="help_habits_text">Twoje zdrowe nawyki – najpierw te, które pomogły ci najbardziej. Wybierz jeden i zrób to teraz.</string>
+    <string name="help_habit_message">Daj sobie tyle czasu, ile potrzebujesz. Na koniec wróć tu i dotknij „Zrobione”: nawyk zostanie odhaczony na dziś, a ty możesz zapisać, na ile to pomogło.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Zdrowe nawyki</string>
+    <string name="tutorial_help_p4_body">Dodaj to, co ci służy, na przykład spacer, medytację albo zimny prysznic, i odhaczaj to każdego dnia. Po epizodzie głodu zapisz, na ile to pomogło. Szybka pomoc podpowie wtedy to, co pomogło ci najbardziej. Swoje nawyki znajdziesz w sekcji „Check-in” (w klasycznym wyglądzie: w menu u góry).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Zdrowe nawyki to rzeczy, które chcesz robić regularnie, bo ci służą. Dotyczą wszystkich twoich wpisów, więc odhaczasz je tylko raz.\n\nPole wyboru oznacza nawyk jako zrobiony dziś. W przypadku nawyku z ilością dotknij przycisku i wpisz, ile udało się zrobić. Przytrzymaj nawyk, aby pominąć go dziś, na przykład z powodu choroby: pominięte dni nie liczą się ani na plus, ani na minus.\n\n„Siła” pokazuje, jak mocno nawyk się utrwalił. Rośnie z każdym dniem, w którym go wykonujesz, i spada tylko trochę, gdy jeden dzień wypadnie, więc gorszy dzień nie przekreśla twojej pracy.\n\nDotknij nawyku, aby zobaczyć jego kalendarz i sprawdzić, czy ci pomaga. Zarchiwizowane nawyki zachowują swoje dane, ale nie są już planowane.\n\nNawyki są częścią eksportu i automatycznych kopii zapasowych. Możesz je wyłączyć w Ustawieniach → Funkcje.</string>
+    <string name="info_habit_detail" formatted="false">„Siła” pokazuje, jak mocno nawyk się utrwalił, od 0 do 100%. Nowsze dni liczą się bardziej niż starsze. Codzienny nawyk osiąga około 80% po miesiącu bez przerw; jeden opuszczony dzień obniża ją tylko trochę. Pominięte dni niczego nie zmieniają, a dzisiejszy dzień liczy się dopiero po wykonaniu.\n\n„Z rzędu” liczy dni, w których plan został zrealizowany. Pominięte dni nie przerywają tej liczby.\n\nW kalendarzu możesz oznaczyć lub poprawić każdy miniony dzień.\n\n„Czy to pomaga?” liczy to, co notujesz:\n• twoje oceny po epizodzie głodu, osobno dla każdego wpisu (od 3 ocen)\n• twój średni nastrój w dni z nawykiem i bez niego\n• jak często nawyk był wykonany w dniu przed nawrotem w porównaniu z innymi dniami\n\nPrzy nawrotach liczą się tylko dni, w których oznaczono jakikolwiek nawyk, bo o pozostałych aplikacja nic nie wie. Gdy dni jest za mało, nic się nie wyświetla. Liczby nie dowodzą, że jedno było przyczyną drugiego.</string>
+    <string name="info_habit_edit">Wymagana jest tylko nazwa.\n\n• Jak często: w wybrane dni, określoną liczbę razy w ciągu dowolnych 7 dni albo co kilka dni. Nowy plan dotyczy też minionych dni.\n• Mierz ilość: nawyk liczy się jako zrobiony po osiągnięciu celu na dany dzień. Nowy cel obowiązuje dopiero od teraz.\n• W czym ma pomagać: łączy nawyk z twoimi wpisami. Po odhaczeniu możesz go wtedy ocenić, a Szybka pomoc pokazuje go przy tych wpisach jako pierwszy.\n• Przypomnienie: powiadomienie o tej godzinie w każdym dniu, na który nawyk jest zaplanowany i jeszcze niezrobiony. Aby oszczędzać baterię, może przyjść do 15 minut później. Od razu możesz odpowiedzieć „Zrobione” lub „Pomiń”. Ekran blokady nie pokazuje nazwy, jeśli w ustawieniach Androida ukryto poufne powiadomienia.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d raz w tygodniu</item>
+        <item quantity="few">%d razy w tygodniu</item>
+        <item quantity="many">%d razy w tygodniu</item>
+        <item quantity="other">%d razu w tygodniu</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">co %d dzień</item>
+        <item quantity="few">co %d dni</item>
+        <item quantity="many">co %d dni</item>
+        <item quantity="other">co %d dnia</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Bieganie</item>
+        <item>Spacer</item>
+        <item>Medytacja</item>
+        <item>Zimny prysznic</item>
+        <item>Czytanie</item>
+        <item>Telefon do kogoś</item>
+        <item>Pisanie dziennika</item>
+        <item>Słuchanie muzyki</item>
+        <item>Picie dość wody</item>
+        <item>Sen o stałej porze</item>
+    </string-array>
+</resources>

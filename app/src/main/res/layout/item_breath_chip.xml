@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One breathing rhythm to choose on Help now (utils/Breathing.kt). -->
+<!-- One choice: a breathing rhythm on Help now (utils/Breathing.kt), a symbol or weekday of a habit. -->
 <com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Widget.MaterialComponents.Chip.Choice"
     android:layout_width="wrap_content"

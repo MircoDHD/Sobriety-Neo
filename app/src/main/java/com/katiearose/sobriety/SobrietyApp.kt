@@ -9,6 +9,7 @@ import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.katiearose.sobriety.notifications.CheckInReminder
+import com.katiearose.sobriety.notifications.HabitReminder
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import com.katiearose.sobriety.utils.AppLock
 import com.katiearose.sobriety.utils.ScreenShareProtection
@@ -37,6 +38,8 @@ class SobrietyApp : Application() {
         if (MilestoneNotifier.isEnabled(this)) MilestoneNotifier.check(this)
         // Same for the daily check-in reminder (also after a restore of a backup).
         if (CheckInReminder.isEnabled(this)) CheckInReminder.reschedule(this)
+        // And for the reminders of the healthy habits (reads one small file).
+        HabitReminder.reschedule(this, force = true)
         // And for automatic backups (the alarm also runs while the app process is started for it).
         if (com.katiearose.sobriety.backup.AutoBackup.isEnabled(this)) com.katiearose.sobriety.backup.AutoBackup.reschedule(this)
 

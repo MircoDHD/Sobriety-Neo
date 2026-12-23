@@ -24,7 +24,10 @@ import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.Mood
 import com.katiearose.sobriety.shared.checkInSummary
 import com.katiearose.sobriety.shared.setMood
+import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.isFeatureOn
 import com.katiearose.sobriety.utils.PRESS_SCALE_CARD
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.addMoodButtons
@@ -61,6 +64,8 @@ import kotlin.time.Clock
  * tap on the chosen face removes it again (the note of the day is kept). Below: the check-in
  * streak and the average mood of the last 7 days, and buttons for today's note and for all days
  * (both open the daily notes screen of the entry). See CheckIns.kt in the shared module.
+ *
+ * The healthy habits of today have a card here, too ([HabitsCard]).
  */
 class CheckInFragment : Fragment(), SectionPage {
 
@@ -70,6 +75,9 @@ class CheckInFragment : Fragment(), SectionPage {
 
         /** Fade of the faces that step back or come forward (speed "medium"). */
         const val RECEDE_MS = 220L
+
+        const val TYPE_ENTRY = 0
+        const val TYPE_HABITS = 1
     }
 
     private lateinit var binding: FragmentCheckInBinding
@@ -110,10 +118,18 @@ class CheckInFragment : Fragment(), SectionPage {
     override fun refreshContent() {
         if (view == null) return
         if (Trackers.ensureLoaded(requireContext())) CacheHandler(requireContext()).write()
-        adapter.entries = Main.addictions.filter { it.status != Addiction.Status.Future }
+        // The section is shown while the check-in OR healthy habits are on; each shows its part.
+        val moodsOn = requireContext().isFeatureOn(Feature.CHECK_IN)
+        adapter.entries = if (moodsOn) Main.addictions.filter { it.status != Addiction.Status.Future } else emptyList()
+        adapter.habitsPosition = when {
+            !requireContext().isFeatureOn(Feature.HABITS) -> RecyclerView.NO_POSITION
+            // First with habits (something to check off), otherwise last (only an invitation).
+            HabitStore.load(requireContext()).habits.any { !it.archived } -> 0
+            else -> adapter.entries.size
+        }
         adapter.today = today()
         adapter.notifyDataSetChanged()
-        binding.checkInEmpty.visibility = if (adapter.entries.isEmpty()) View.VISIBLE else View.GONE
+        binding.checkInEmpty.visibility = if (adapter.itemCount == 0) View.VISIBLE else View.GONE
         binding.checkInEmpty.setGentleFloat(isResumed)
     }
 
@@ -121,7 +137,7 @@ class CheckInFragment : Fragment(), SectionPage {
         super.onResume()
         if (animateFirstResume) {
             animateFirstResume = false
-            if (adapter.entries.isNotEmpty()) {
+            if (adapter.itemCount > 0) {
                 pendingEnter?.removeListener()
                 pendingEnter = binding.checkInList.runStaggeredEnter()
                 // First visit: the "in a row" numbers count up while the cards come in.
@@ -178,16 +194,29 @@ class CheckInFragment : Fragment(), SectionPage {
         )
     }
 
-    private inner class EntryAdapter : RecyclerView.Adapter<EntryAdapter.Holder>() {
+    /** The mood cards of the entries, plus the card of the healthy habits ([HabitsCard]). */
+    private inner class EntryAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         var entries: List<Addiction> = emptyList()
         var today: LocalDate = today()
 
-        override fun getItemCount() = entries.size
+        /** Place of the habits card in the list, [RecyclerView.NO_POSITION] = not shown. */
+        var habitsPosition = RecyclerView.NO_POSITION
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-            Holder(ListItemCheckInBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        override fun getItemCount() = entries.size + if (habitsPosition == RecyclerView.NO_POSITION) 0 else 1
 
-        override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(entries[position])
+        override fun getItemViewType(position: Int) = if (position == habitsPosition) TYPE_HABITS else TYPE_ENTRY
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
+            if (viewType == TYPE_HABITS) HabitsCard.create(parent)
+            else Holder(ListItemCheckInBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            when (holder) {
+                is HabitsCard -> holder.bind(today)
+                // The habits card at the top moves the entries down by one.
+                is Holder -> holder.bind(entries[if (habitsPosition == 0) position - 1 else position])
+            }
+        }
 
         inner class Holder(private val b: ListItemCheckInBinding) : RecyclerView.ViewHolder(b.root) {
             private val buttons: Map<Int, MaterialButton> = requireContext().addMoodButtons(b.checkInMoods)

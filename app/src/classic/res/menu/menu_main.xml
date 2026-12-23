@@ -23,6 +23,12 @@
         android:icon="@drawable/bar_chart_24px"
         app:showAsAction="ifRoom"/>
 
+    <!-- Sobriety Neo: healthy habits. In the overflow menu, the bar has no room for a fifth icon. -->
+    <item
+        android:id="@+id/habits"
+        android:title="@string/habits"
+        app:showAsAction="never"/>
+
     <item
         android:id="@+id/go_to_settings"
         android:title="@string/settings"

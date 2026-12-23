@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the healthy habits (Sobriety Neo), see utils/HabitUi.kt and shared/Habit.kt. -->
+<resources>
+
+    <!-- Feature switch (utils/Features.kt) -->
+    <string name="feature_habits">Полезные привычки</string>
+    <string name="feature_habits_summary">Отмечайте то, что вам на пользу, и смотрите, что помогает от тяги</string>
+
+    <!-- Lists: check-in section and all habits -->
+    <string name="habits">Полезные привычки</string>
+    <string name="habits_all">Все привычки</string>
+    <string name="habit_new">Новая привычка</string>
+    <string name="habit_edit">Изменить привычку</string>
+    <string name="habits_invitation">Что вам на пользу? Добавьте привычку, например прогулку или холодный душ, и узнайте, что помогает вам от тяги.</string>
+    <string name="habits_none_today">На сегодня ничего не запланировано.</string>
+    <string name="habits_done_today">Сделано сегодня: %1$d из %2$d</string>
+    <string name="habits_empty">Активных привычек нет. Нажмите +, чтобы добавить.</string>
+    <string name="habits_archived">В архиве</string>
+    <string name="habit_row_line">%1$s · сила: %2$s</string>
+    <string name="habit_check_description">%s: сделано сегодня</string>
+
+    <!-- Marks of a day -->
+    <string name="habit_done">Сделано</string>
+    <string name="habit_skip">Пропустить</string>
+    <string name="habit_skipped">Пропущено</string>
+    <string name="habit_skip_today">Пропустить сегодня</string>
+    <string name="habit_remove_mark">Убрать отметку</string>
+    <string name="habit_not_marked">не отмечено</string>
+    <string name="habit_amount">Количество</string>
+    <string name="habit_amount_hint">Оставьте пустым, чтобы убрать отметку</string>
+
+    <!-- One habit -->
+    <string name="habit_strength">Сила: %s</string>
+    <string name="habit_numbers">Подряд: %1$d · всего сделано: %2$d</string>
+    <string name="habit_helps_with">Должна помогать с: %s</string>
+    <string name="habit_month_before">Предыдущий месяц</string>
+    <string name="habit_month_after">Следующий месяц</string>
+    <string name="habit_calendar_hint">Нажмите на день: один раз — сделано (закрашено), два — пропущено (пунктир), три — без отметки.</string>
+    <string name="habit_calendar_hint_measured">Нажмите на день, чтобы ввести количество. Закрашено — цель достигнута, контур — часть цели, пунктир — пропущено.</string>
+    <string name="habit_archive">В архив</string>
+    <string name="habit_unarchive">Вернуть из архива</string>
+    <string name="habit_delete_confirm">Удалить «%s» со всеми днями и оценками? Чтобы просто скрыть привычку, отправьте её в архив.</string>
+
+    <!-- What the habit went along with (counts only, no claims about causes) -->
+    <string name="habit_insights">Помогает ли это?</string>
+    <string name="habit_insights_note">Это ваши собственные отметки, просто подсчитанные. Они могут показать закономерности, но не доказывают, что было причиной.</string>
+    <string name="habit_helped_summary">%1$s: помогло от тяги %2$d из %3$d раз (сильно: %4$d)</string>
+    <string name="habit_helped_early">%1$s: %2$d из %3$d оценок, нужных для сводки</string>
+    <string name="habit_not_rated">Оценок пока нет. Если привычка пригодилась во время тяги, нажмите «Оценить» и отметьте, насколько она помогла.</string>
+    <string name="habit_mood_comparison">Среднее настроение в дни с этой привычкой: %1$s (дней: %2$d), в дни без неё: %3$s (дней: %4$d)</string>
+    <string name="habit_relapse_comparison">%1$s: сделано накануне срыва: %2$d из %3$d, в остальные дни: %4$d из %5$d</string>
+    <string name="habit_insights_early">Сравнивать с настроением или срывами пока рано. Приложение ждёт, пока наберётся достаточно дней (не менее %1$d с настроением — как с этой привычкой, так и без неё; для срывов — не менее %2$d), потому что меньшее число показало бы лишь случайность.</string>
+
+    <!-- Rating -->
+    <string name="habit_rate">Оценить</string>
+    <string name="habit_rate_question">Это помогло от тяги?</string>
+    <string name="habit_rate_title">%1$s\nНасколько это помогло от тяги? (%2$s)</string>
+    <string name="habit_helped_a_lot">Очень помогло</string>
+    <string name="habit_helped_a_bit">Немного помогло</string>
+    <string name="habit_helped_not">Не помогло</string>
+    <string name="habit_helped_unsure">Трудно сказать</string>
+    <string name="habit_rated">Сохранено. Хорошо, что вы это отметили.</string>
+
+    <!-- Add and edit -->
+    <string name="habit_ideas_title">Идеи</string>
+    <string name="habit_name">Название</string>
+    <string name="habit_symbol">Значок</string>
+    <string name="habit_how_often">Как часто?</string>
+    <string name="habit_every_day">Каждый день</string>
+    <string name="habit_on_weekdays">В определённые дни недели</string>
+    <string name="habit_times_in_week">Несколько раз в неделю, в любые дни</string>
+    <string name="habit_in_interval">Раз в несколько дней</string>
+    <string name="habit_times_hint">Сколько раз в неделю (от 1 до 6)</string>
+    <string name="habit_interval_hint">Раз во сколько дней? (от 2 до %d)</string>
+    <string name="habit_measured">Измерять количество (например, 30 мин)</string>
+    <string name="habit_target">Цель на день</string>
+    <string name="habit_unit">Единица</string>
+    <string name="habit_unit_default">мин</string>
+    <string name="habit_helps_with_title">С чем она должна помогать?</string>
+    <string name="habit_reminder">Напоминание</string>
+    <string name="habit_reminder_none">Без напоминания</string>
+    <string name="habit_reminder_remove">Убрать</string>
+    <string name="habit_error_weekdays">Выберите хотя бы один день</string>
+    <string name="habit_error_count">Введите целое число от %1$d до %2$d</string>
+
+    <!-- Reminder notification -->
+    <string name="habit_reminder_text">Время для вашей привычки, если сейчас удобно.</string>
+    <string name="habit_reminder_public">У вас есть напоминание.</string>
+
+    <!-- Card on Help now -->
+    <string name="help_habits_title">То, что вам на пользу</string>
+    <string name="help_habits_text">Ваши полезные привычки: сначала те, что помогли больше всего. Выберите одну и займитесь ею сейчас.</string>
+    <string name="help_habit_message">Не торопитесь. Когда закончите, вернитесь и нажмите «Сделано»: привычка будет отмечена на сегодня, и вы сможете указать, насколько это помогло.</string>
+
+    <!-- Tutorial page (utils/TutorialContent.kt) -->
+    <string name="tutorial_help_p4_title">Полезные привычки</string>
+    <string name="tutorial_help_p4_body">Добавьте то, что вам на пользу, например прогулку, медитацию или холодный душ, и отмечайте это каждый день. После приступа тяги укажите, насколько это помогло. Тогда «Помощь сейчас» предложит то, что помогло вам больше всего. Привычки находятся в разделе «Отметка» (в классическом виде — в меню вверху).</string>
+
+    <!-- Explanations behind the (i) buttons -->
+    <string name="info_habits">Полезные привычки — это то, что вы хотите делать регулярно, потому что это вам на пользу. Они относятся ко всем вашим записям, поэтому отмечать их нужно только один раз.\n\nФлажок отмечает привычку как сделанную сегодня. Если у привычки есть количество, нажмите кнопку и введите, сколько вы сделали. Удерживайте привычку, чтобы пропустить её сегодня, например из-за болезни: пропущенные дни не засчитываются ни в плюс, ни в минус.\n\n«Сила» показывает, насколько прочно закрепилась привычка. Она растёт с каждым днём, когда вы её выполняете, и лишь немного снижается, если один день выпал, поэтому неудачный день не перечёркивает ваш труд.\n\nНажмите на привычку, чтобы увидеть её календарь и узнать, помогает ли она вам. Привычки в архиве сохраняют свои данные, но больше не запланированы.\n\nПривычки входят в экспорт и автоматические резервные копии. Отключить их можно в разделе Настройки → Функции.</string>
+    <string name="info_habit_detail" formatted="false">«Сила» показывает, насколько прочно закрепилась привычка, от 0 до 100 %. Недавние дни значат больше, чем давние. Ежедневная привычка достигает примерно 80 % через месяц без перерывов; один выпавший день снижает силу лишь немного. Пропущенные дни ничего не меняют, а сегодняшний день засчитывается, только когда привычка выполнена.\n\n«Подряд» — это дни, когда вы следовали своему плану. Пропущенные дни не прерывают счёт.\n\nВ календаре можно отметить или исправить любой прошедший день.\n\n«Помогает ли это?» подсчитывает то, что вы отметили:\n• ваши оценки после тяги, отдельно для каждой записи (начиная с 3 оценок)\n• ваше среднее настроение в дни с привычкой и без неё\n• как часто вы выполняли её накануне срыва по сравнению с другими днями\n\nДля срывов учитываются только дни, когда вы отметили хотя бы одну привычку: об остальных днях приложение ничего не знает. Если дней слишком мало, ничего не показывается. Цифры не доказывают, что одно стало причиной другого.</string>
+    <string name="info_habit_edit">Обязательно только название.\n\n• Как часто: в определённые дни, несколько раз за любые 7 дней или раз в несколько дней. Новый план действует и для прошедших дней.\n• Измерять количество: привычка считается выполненной, когда достигнута цель дня. Новая цель действует только с этого момента.\n• С чем она должна помогать: связывает привычку с вашими записями. После отметки её можно будет оценить, а «Помощь сейчас» покажет её для этих записей первой.\n• Напоминание: уведомление в это время в каждый день, когда привычка запланирована и ещё не выполнена. Для экономии заряда оно может прийти с опозданием до 15 минут. Прямо в нём можно ответить «Сделано» или «Пропустить». Экран блокировки не показывает название, если в настройках Android скрыты конфиденциальные уведомления.</string>
+
+    <!-- How often a habit is planned -->
+    <plurals name="habit_times_a_week">
+        <item quantity="one">%d раз в неделю</item>
+        <item quantity="few">%d раза в неделю</item>
+        <item quantity="many">%d раз в неделю</item>
+        <item quantity="other">%d раза в неделю</item>
+    </plurals>
+    <plurals name="habit_every_n_days">
+        <item quantity="one">раз в %d день</item>
+        <item quantity="few">раз в %d дня</item>
+        <item quantity="many">раз в %d дней</item>
+        <item quantity="other">раз в %d дня</item>
+    </plurals>
+
+    <!-- Suggestions for a new habit; same order as HABIT_IDEA_SYMBOLS in utils/HabitUi.kt -->
+    <string-array name="habit_ideas">
+        <item>Пробежка</item>
+        <item>Прогулка</item>
+        <item>Медитация</item>
+        <item>Холодный душ</item>
+        <item>Чтение</item>
+        <item>Позвонить кому-нибудь</item>
+        <item>Вести дневник</item>
+        <item>Слушать музыку</item>
+        <item>Пить достаточно воды</item>
+        <item>Ложиться вовремя</item>
+    </string-array>
+</resources>

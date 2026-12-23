@@ -16,8 +16,10 @@ import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.katiearose.sobriety.BuildConfig
 import com.katiearose.sobriety.shared.AutoBackupSchedule
+import com.katiearose.sobriety.shared.BackupBundle
 import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.shared.CacheHandler
+import com.katiearose.sobriety.shared.HabitFile
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import kotlinx.datetime.TimeZone
 import java.io.File
@@ -34,7 +36,8 @@ import javax.crypto.spec.GCMParameterSpec
 /**
  * Automatic local backups (both variants, off by default; Settings → Data).
  *
- * **What:** the app's data file is copied into a folder the user picked (for example on the
+ * **What:** the app's data (entries and healthy habits, one file) is copied into a folder the
+ * user picked (for example on the
  * phone's storage or an SD card), as a normal export file, by default protected with a password
  * ([BackupCrypto]). Only the newest [keepCount] backups of this app are kept in the folder.
  *
@@ -249,10 +252,7 @@ object AutoBackup {
     private fun backUp(context: Context): Result {
         val tree = folder(context)
         if (tree == null || !hasFolderAccess(context)) return Result.NO_FOLDER
-        // The data file is written with AtomicFile, so this reads a complete version.
-        val file = File(context.filesDir, CacheHandler.CACHE_FILE_NAME)
-        if (!file.exists()) return Result.NO_DATA
-        val plain = AtomicFile(file).readFully()
+        val plain = backupContent(context) ?: return Result.NO_DATA
         val content = if (isEncrypted(context)) {
             val key = storedKey(context) ?: return Result.KEY_LOST
             try {
@@ -274,6 +274,27 @@ object AutoBackup {
         stream.bufferedWriter(Charsets.UTF_8).use { it.write(content) }
         deleteOldBackups(context, tree)
         return Result.OK
+    }
+
+    /**
+     * Everything the app stores as one JSON text (see [BackupBundle]), or null if there is nothing.
+     * The files are written with AtomicFile, so this reads a complete version of each.
+     */
+    private fun backupContent(context: Context): ByteArray? {
+        val file = File(context.filesDir, CacheHandler.CACHE_FILE_NAME)
+        val entries = if (file.exists()) AtomicFile(file).readFully() else null
+        // Read and written again instead of copied, so that a damaged habits file can never make
+        // the whole backup unreadable: the backup of the entries is then made without it.
+        val habits = try {
+            HabitFile(context).read()?.takeIf { !it.isEmpty }
+        } catch (e: Exception) {
+            DiagnosticsLog.event("auto_backup_habits_unreadable", "type" to e.javaClass.simpleName)
+            null
+        }
+        if (habits == null) return entries
+        val entriesText = entries?.let { String(it, Charsets.UTF_8) } ?: "[]"
+        entries?.fill(0)
+        return BackupBundle.join(entriesText, HabitFile.toJson(habits)).toByteArray(Charsets.UTF_8)
     }
 
     /**

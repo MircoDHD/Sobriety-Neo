@@ -41,6 +41,7 @@ import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.showRelapseSheet
 import com.katiearose.sobriety.utils.showNoteAfterRelapseIfEnabled
 import com.katiearose.sobriety.utils.DefaultMilestones
+import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.showDisplayOptionsDialog
 import com.katiearose.sobriety.utils.handleInfoMenuItem
@@ -193,6 +194,7 @@ class Main : AppCompatActivity() {
                 val index = addictions.indexOf(it)
                 if (index >= 0) {
                     addictions.removeAt(index)
+                    HabitStore.forgetEntry(this, it.name)
                     adapterAddictions.notifyItemRemoved(index)
                     updatePromptVisibility()
                     cacheHandler.write()
@@ -428,6 +430,7 @@ class Main : AppCompatActivity() {
     /** Hides the entries of feature groups that are turned off (checked every time it opens). */
     override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
         menu?.findItem(R.id.help_now)?.isVisible = isFeatureOn(Feature.HELP_NOW)
+        menu?.findItem(R.id.habits)?.isVisible = isFeatureOn(Feature.HABITS)
         menu?.findItem(R.id.statistics)?.isVisible = isFeatureOn(Feature.STATISTICS)
         return super.onPrepareOptionsMenu(menu)
     }
@@ -437,6 +440,10 @@ class Main : AppCompatActivity() {
         if (handleInfoMenuItem(id, R.string.app_name, R.string.info_main)) return true
         if (id == R.id.help_now) {
             openHelpNow()
+            return true
+        }
+        if (id == R.id.habits) {
+            startActivity(Intent(this, Habits::class.java))
             return true
         }
         if (id == R.id.statistics) {

@@ -15,7 +15,7 @@ import kotlinx.datetime.plus
  *  - A day without any mark is unknown, not "not done": the user may simply not have opened the app.
  */
 
-/** Fewest ratings (without "hard to tell") before a summary is shown. */
+/** Fewest ratings (without "no craving") before a summary is shown. */
 const val MIN_RATINGS = 3
 
 /** Fewest days with a mood on each side (with and without the habit). */
@@ -28,9 +28,9 @@ const val MIN_OTHER_DAYS = 14
 /**
  * The user's ratings of one habit for one entry.
  *
- * @property unsure "hard to tell", shown separately and not part of [rated]
+ * @property noCraving how often there was no craving, shown separately and not part of [rated]
  */
-data class HelpSummary(val entryId: String, val aLot: Int, val aBit: Int, val not: Int, val unsure: Int) {
+data class HelpSummary(val entryId: String, val aLot: Int, val aBit: Int, val not: Int, val noCraving: Int) {
     val rated: Int get() = aLot + aBit + not
     val helped: Int get() = aLot + aBit
     val enough: Boolean get() = rated >= MIN_RATINGS
@@ -39,31 +39,29 @@ data class HelpSummary(val entryId: String, val aLot: Int, val aBit: Int, val no
 /** The ratings per entry, the most rated entry first. */
 fun Habit.helpSummaries(): List<HelpSummary> = ratings.groupBy { it.entryId }.map { (entry, list) ->
     fun count(help: HabitHelp) = list.count { it.help == help }
-    HelpSummary(entry, count(HabitHelp.A_LOT), count(HabitHelp.A_BIT), count(HabitHelp.NOT), count(HabitHelp.UNSURE))
+    HelpSummary(entry, count(HabitHelp.A_LOT), count(HabitHelp.A_BIT), count(HabitHelp.NOT), count(HabitHelp.NO_CRAVING))
 }.sortedByDescending { it.rated }
 
 /**
- * Order of the habits on "Help now": first the ones that are meant for this entry or have helped
- * with it, most helpful first. A habit without ratings starts in the middle, so one bad rating
- * does not count more than none at all.
+ * Order of the habits on "Help now": the ones that have helped most with this entry first. A habit
+ * without ratings starts in the middle, so one bad rating does not count more than none at all.
  *
  * @param entryId the entry the screen is about, or null for all entries
  */
 fun HabitData.habitsForCraving(entryId: String?): List<Habit> {
     fun score(habit: Habit): Double {
-        val relevant = habit.ratings.filter { entryId == null || it.entryId == entryId }
+        val relevant = habit.ratings.filter {
+            it.help != HabitHelp.NO_CRAVING && (entryId == null || it.entryId == entryId)
+        }
         val points = relevant.sumOf {
             when (it.help) {
                 HabitHelp.A_LOT -> 1.0
                 HabitHelp.A_BIT -> 0.6
-                HabitHelp.UNSURE -> 0.5
-                HabitHelp.NOT -> 0.0
+                HabitHelp.NOT, HabitHelp.NO_CRAVING -> 0.0
             }
         }
         // Two imagined "in the middle" ratings keep a single real one from deciding everything.
-        val rating = (points + 1.0) / (relevant.size + 2.0)
-        val linked = entryId != null && entryId in habit.helpsWith
-        return rating + if (linked) 1.0 else 0.0
+        return (points + 1.0) / (relevant.size + 2.0)
     }
     return habits.filter { !it.archived }.sortedByDescending { score(it) }
 }

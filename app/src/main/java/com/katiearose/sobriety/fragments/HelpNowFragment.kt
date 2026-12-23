@@ -307,7 +307,7 @@ class HelpNowFragment : Fragment(), SectionPage {
     /** Encourages to do [habit] now; "Done" marks it for today and asks how well it helped. */
     private fun useHabit(habit: Habit) {
         val context = requireContext()
-        fun rate() = context.showRateHabitDialog(habit.id, inCraving = true, preset = addiction) { showHabits(animate = true) }
+        fun rate() = context.showRateHabitDialog(habit.id, inCraving = true, only = addiction) { showHabits(animate = true) }
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle("${habit.symbol} ${habit.name}")
             .setMessage(R.string.help_habit_message)

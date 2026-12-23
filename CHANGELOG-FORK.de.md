@@ -17,8 +17,9 @@ Neueste Einträge zuerst.
   - **Stärke statt nur Streak:** ein Wert von 0 bis 100 %, der mit jedem Tag wächst und nach einem
     verpassten Tag nur wenig sinkt; dazu Tage in Folge, die Gesamtzahl und ein Kalender, in dem sich
     vergangene Tage markieren lassen.
-  - **Hilft es?** Bewerte für jeden Eintrag, wie gut eine Gewohnheit gegen ein Craving geholfen hat.
-    Der Bildschirm der Gewohnheit zählt diese Bewertungen, vergleicht die Stimmung an Tagen mit und
+  - **Hilft es?** Eine Gewohnheit ist an keinen Eintrag gebunden. Nach dem Abhaken fragt die App für
+    jeden Eintrag, ob es gegen ein Craving geholfen hat (kein Craving, nein, etwas, sehr); mit einem
+    Kästchen gilt eine Antwort für alle Einträge. Der Bildschirm der Gewohnheit zählt diese Bewertungen, vergleicht die Stimmung an Tagen mit und
     ohne die Gewohnheit und zeigt, wie oft sie am Tag vor einem Rückfall und an anderen Tagen
     erledigt wurde. Nur gezählt, ohne Aussagen über Ursachen, und bei zu wenigen Daten wird nichts
     angezeigt.
@@ -37,12 +38,26 @@ Neueste Einträge zuerst.
   - Ausschaltbar unter Einstellungen → Funktionen. Erklärt hinter den ⓘ-Buttons und in den
     Anleitungen.
 
+- **Automatische Backups können sich melden** (Einstellungen → Daten, beides standardmäßig aus): eine
+  lautlose Benachrichtigung, wenn ein Backup erstellt wurde, und eine, wenn der eingestellte Zeitraum
+  ohne Backup vorbei ist.
+
 ### Geändert
+- **Meilenstein-Benachrichtigungen sind jetzt lautlos**, ohne Ton und Vibration. Hast du ihren Kanal
+  in den Android-Einstellungen geändert, bleibt deine Wahl.
 - **Startbildschirm-Widgets:** schmale, runde Fortschrittsbalken in den Farben des Widgets.
 - **Backups enthalten die gesunden Gewohnheiten.** Export und automatisches Backup sind weiterhin
   eine Datei. Ohne Gewohnheiten ist ihr Format dasselbe wie bisher. Mit Gewohnheiten kann die Datei
   nur diese oder eine neuere Version importieren. Alle älteren Backups lassen sich weiterhin
   importieren.
+- **Diagnoseprotokoll** (weiterhin standardmäßig aus): zeichnet auch auf, wie pünktlich Erinnerungen
+  kommen, ob automatische Backups geklappt haben, und technische Daten zu den Gewohnheiten (nie ihre
+  Namen).
+
+### Behoben
+- **Check-in-Erinnerung kam doppelt** auf Handys, die Alarme ein paar Minuten zu früh zustellen. Sie
+  konnte auch ausfallen, wenn die App kurz nach der Uhrzeit geöffnet wurde, bevor die Erinnerung da
+  war.
 
 ## v12.2.0 - Gut zu wissen, anordenbare Soforthilfe, neue Atemübung, aufgeräumte Karten, Bewegung
 

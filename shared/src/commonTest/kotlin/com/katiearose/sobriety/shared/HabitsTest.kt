@@ -231,7 +231,7 @@ class HabitsTest {
     private fun linked(): HabitData {
         val (data, id) = HabitData().withEntry("Smoking") { "e1" }
         return data.withHabit(
-            habit().doneOn(0).copy(helpsWith = listOf(id), ratings = listOf(HabitRating(5, id, HabitHelp.A_LOT)))
+            habit().doneOn(0).copy(ratings = listOf(HabitRating(5, id, HabitHelp.A_LOT)))
         )
     }
 
@@ -243,11 +243,10 @@ class HabitsTest {
     }
 
     @Test
-    fun deletingAnEntryRemovesLinksAndRatingsButNotTheHabit() {
+    fun deletingAnEntryRemovesItsRatingsButNotTheHabit() {
         val data = linked().withoutEntry("Smoking")
         val h = assertNotNull(data.habit("h1"))
         assertTrue(h.isDone(monday))
-        assertEquals(emptyList(), h.helpsWith)
         assertEquals(emptyList(), h.ratings)
         // A new entry with the same name is another one.
         assertEquals("e2", data.withEntry("Smoking") { "e2" }.second)
@@ -258,6 +257,32 @@ class HabitsTest {
     @Test
     fun deletingAHabitForgetsUnusedEntries() {
         assertEquals(HabitData(), linked().withoutHabit("h1"))
+    }
+
+    // --- Answers to "did it help?" ---
+
+    @Test
+    fun answersAreSavedForEachEntry() {
+        var ids = 0
+        val data = HabitData().withHabit(habit()).withRatings(
+            "h1", mapOf("Smoking" to HabitHelp.A_LOT, "Alcohol" to HabitHelp.NO_CRAVING, "Coffee" to null), 7, false,
+            newId = { "e${++ids}" }
+        )
+        val ratings = data.habit("h1")!!.ratings.associate { data.entryName(it.entryId) to it.help }
+        assertEquals(mapOf<String?, HabitHelp>("Smoking" to HabitHelp.A_LOT, "Alcohol" to HabitHelp.NO_CRAVING), ratings)
+        assertNull(data.entryId("Coffee"), "nothing was answered for it")
+    }
+
+    @Test
+    fun answeringAgainReplacesOnlyTheSameDayAndEntry() {
+        val old = linked().withRatings("h1", mapOf("Smoking" to HabitHelp.NOT, "Alcohol" to HabitHelp.NOT), 100, false)
+        val new = old.withRatings("h1", mapOf("Smoking" to HabitHelp.A_BIT), 101, false) { it.timeMillis >= 100 }
+        fun helps(name: String) = new.habit("h1")!!.ratings.filter { it.entryId == new.entryId(name) }.map { it.help }
+        assertEquals(listOf(HabitHelp.A_LOT, HabitHelp.A_BIT), helps("Smoking"))
+        assertEquals(listOf(HabitHelp.NOT), helps("Alcohol"))
+        // Taking the answer back removes it.
+        val none = new.withRatings("h1", mapOf("Alcohol" to null), 102, false) { it.timeMillis >= 100 }
+        assertNull(none.entryId("Alcohol"))
     }
 
     // --- File format and import ---
@@ -279,18 +304,17 @@ class HabitsTest {
         val h = HabitJson.decodeFromString<HabitData>(text).normalized().habits.single()
         assertEquals(HabitSchedule(), h.schedule)
         assertTrue(h.isDone(monday))
-        assertEquals(HabitHelp.UNSURE, h.ratings.single().help)
+        assertEquals(HabitHelp.NO_CRAVING, h.ratings.single().help)
     }
 
     @Test
     fun normalizedDropsUnknownReferencesAndBadValues() {
         val h = habit(target = -1.0).copy(
-            helpsWith = listOf("ghost"), ratings = listOf(HabitRating(1, "ghost")), reminderMinute = 9999
+            ratings = listOf(HabitRating(1, "ghost")), reminderMinute = 9999
         )
         val clean = HabitData(habits = listOf(h, h)).normalized().habits.single()
         assertNull(clean.target)
         assertNull(clean.reminderMinute)
-        assertEquals(emptyList(), clean.helpsWith)
         assertEquals(emptyList(), clean.ratings)
     }
 
@@ -298,7 +322,7 @@ class HabitsTest {
     fun importIntoAnEmptyAppKeepsEverything() {
         val result = HabitData().withImported(linked(), mapOf("Smoking" to "Smoking")) { "new" }
         val h = result.habits.single()
-        assertEquals("Smoking", result.entryName(h.helpsWith.single()))
+        assertEquals("Smoking", result.entryName(h.ratings.single().entryId))
         assertEquals(HabitHelp.A_LOT, h.ratings.single().help)
         assertTrue(h.isDone(monday))
     }
@@ -307,11 +331,11 @@ class HabitsTest {
     fun importFollowsARenamedEntry() {
         // "Smoking" exists already with id e1 but means another entry; the import became "Smoking (2)".
         val here = HabitData().withEntry("Smoking") { "e1" }.first.let {
-            it.withHabit(habit(id = "mine").copy(helpsWith = listOf("e1")))
+            it.withHabit(habit(id = "mine").copy(ratings = listOf(HabitRating(1, "e1"))))
         }
         val result = here.withImported(linked(), mapOf("Smoking" to "Smoking (2)")) { "e2" }
-        assertEquals("Smoking", result.entryName(result.habit("mine")!!.helpsWith.single()))
-        assertEquals("Smoking (2)", result.entryName(result.habit("h1")!!.helpsWith.single()))
+        assertEquals("Smoking", result.entryName(result.habit("mine")!!.ratings.single().entryId))
+        assertEquals("Smoking (2)", result.entryName(result.habit("h1")!!.ratings.single().entryId))
         assertEquals("e2", result.habit("h1")!!.ratings.single().entryId)
     }
 
@@ -332,7 +356,7 @@ class HabitsTest {
     fun helpNeedsThreeClearRatings() {
         fun rated(vararg help: HabitHelp) =
             habit().copy(ratings = help.mapIndexed { i, h -> HabitRating(i.toLong(), "e", h) }).helpSummaries().single()
-        assertFalse(rated(HabitHelp.A_LOT, HabitHelp.A_BIT, HabitHelp.UNSURE).enough)
+        assertFalse(rated(HabitHelp.A_LOT, HabitHelp.A_BIT, HabitHelp.NO_CRAVING).enough)
         val s = rated(HabitHelp.A_LOT, HabitHelp.A_BIT, HabitHelp.NOT)
         assertTrue(s.enough)
         assertEquals(2, s.helped)
@@ -340,12 +364,13 @@ class HabitsTest {
     }
 
     @Test
-    fun cravingListPutsLinkedAndHelpfulHabitsFirst() {
+    fun cravingListPutsHelpfulHabitsFirst() {
         val good = habit(id = "good").copy(ratings = List(3) { HabitRating(it.toLong(), "e", HabitHelp.A_LOT) })
         val bad = habit(id = "bad").copy(ratings = List(3) { HabitRating(it.toLong(), "e", HabitHelp.NOT) })
-        val linked = habit(id = "linked").copy(helpsWith = listOf("e"))
-        val data = HabitData(habits = listOf(bad, habit(id = "new"), good, linked, habit(id = "old").copy(archived = true)))
-        assertEquals(listOf("linked", "good", "new", "bad"), data.habitsForCraving("e").map { it.id })
+        // "No craving" says nothing about the habit: same place as one without ratings.
+        val calm = habit(id = "calm").copy(ratings = List(5) { HabitRating(it.toLong(), "e", HabitHelp.NO_CRAVING) })
+        val data = HabitData(habits = listOf(bad, habit(id = "new"), good, calm, habit(id = "old").copy(archived = true)))
+        assertEquals(listOf("good", "new", "calm", "bad"), data.habitsForCraving("e").map { it.id })
         assertEquals("good", data.habitsForCraving(null).first().id)
     }
 

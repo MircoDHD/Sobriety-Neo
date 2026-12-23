@@ -53,6 +53,12 @@
     <string name="auto_backup_done">Резервная копия сохранена</string>
     <string name="auto_backup_nothing">Пока нет данных для резервного копирования</string>
     <string name="auto_backup_failed">Не удалось создать резервную копию</string>
+    <string name="auto_backup_notify_done">Сообщать о созданной копии</string>
+    <string name="auto_backup_notify_done_summary">Беззвучное уведомление со временем</string>
+    <string name="auto_backup_notify_missed">Сообщать, если копии нет</string>
+    <string name="auto_backup_notify_missed_summary">Беззвучное уведомление, если заданное время прошло без копии</string>
+    <string name="auto_backup_missed">Автоматическая копия не создана</string>
+    <string name="auto_backup_missed_conditions">Заданные условия не были выполнены вовремя. Приложение продолжит попытки.</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Каждый день</item>

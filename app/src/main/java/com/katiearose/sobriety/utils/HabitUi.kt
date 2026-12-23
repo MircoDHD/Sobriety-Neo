@@ -1,6 +1,5 @@
 package com.katiearose.sobriety.utils
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.text.InputType
@@ -9,19 +8,28 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.edit
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
 import androidx.core.view.children
+import androidx.lifecycle.Lifecycle
 import androidx.core.widget.CompoundButtonCompat
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.HabitDetail
 import com.katiearose.sobriety.activities.HabitEdit
 import com.katiearose.sobriety.activities.Main
+import com.katiearose.sobriety.databinding.DialogRateHabitBinding
+import com.katiearose.sobriety.databinding.ItemBreathChipBinding
 import com.katiearose.sobriety.databinding.ItemHabitRowBinding
+import com.katiearose.sobriety.databinding.ItemRateEntryBinding
 import com.katiearose.sobriety.notifications.HabitReminder
 import com.katiearose.sobriety.shared.Addiction
 import com.katiearose.sobriety.shared.Habit
@@ -29,13 +37,14 @@ import com.katiearose.sobriety.shared.HabitFrequency
 import com.katiearose.sobriety.shared.HabitHelp
 import com.katiearose.sobriety.shared.HabitRating
 import com.katiearose.sobriety.shared.entryId
+import com.katiearose.sobriety.shared.habitDay
 import com.katiearose.sobriety.shared.strength
 import com.katiearose.sobriety.shared.withDone
-import com.katiearose.sobriety.shared.withEntry
-import com.katiearose.sobriety.shared.withHabit
+import com.katiearose.sobriety.shared.withRatings
 import com.katiearose.sobriety.shared.withSkipped
 import com.katiearose.sobriety.shared.withoutMark
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.toKotlinLocalDate
 import java.text.NumberFormat
@@ -60,6 +69,12 @@ val HABIT_SYMBOLS = listOf(Habit.DEFAULT_SYMBOL) + HABIT_IDEA_SYMBOLS +
 
 /** How far the symbol of a habit grows when it has just been done. */
 private const val DONE_POP_SCALE = 1.25f
+
+/** The question whether a habit helped waits until its check mark has been drawn. */
+private const val RATE_DELAY_MS = 450L
+
+/** Remembers whether one answer was used for all entries. */
+private const val PREF_RATE_ALL = "habit_rate_all"
 
 /** The language of the app (it can differ from the phone's). */
 fun Context.appLocale(): Locale = resources.configuration.locales[0]
@@ -117,23 +132,28 @@ fun Context.habitDayHint(): String? {
     )
 }
 
-/** The answers to "did it help against the craving?", best first. */
+/** The answers to "did it help against a craving?". */
 @StringRes
 fun HabitHelp.label(): Int = when (this) {
-    HabitHelp.A_LOT -> R.string.habit_helped_a_lot
-    HabitHelp.A_BIT -> R.string.habit_helped_a_bit
+    HabitHelp.NO_CRAVING -> R.string.habit_no_craving
     HabitHelp.NOT -> R.string.habit_helped_not
-    HabitHelp.UNSURE -> R.string.habit_helped_unsure
+    HabitHelp.A_BIT -> R.string.habit_helped_a_bit
+    HabitHelp.A_LOT -> R.string.habit_helped_a_lot
 }
 
 // --- Marking a day ----------------------------------------------------------------------------------
 
+/** Where a habit was marked; only for the diagnostics log. */
+enum class HabitMarkSource { APP, WIDGET, NOTIFICATION }
+
 /**
  * Changes the mark of a habit, saves it and removes a reminder that is still shown (it is
- * answered now). All marks made in the app go through here.
+ * answered now). All marks go through here, also those of the widget and the notifications.
  */
-fun Context.markHabit(id: String, change: (Habit) -> Habit) {
+fun Context.markHabit(id: String, source: HabitMarkSource = HabitMarkSource.APP, change: (Habit) -> Habit) {
     HabitStore.updateHabit(this, id, change)
+    // Neither the habit nor its new state is recorded (privacy).
+    DiagnosticsLog.event("habit_marked", "source" to source)
     HabitReminder.cancel(this, id)
 }
 
@@ -222,8 +242,13 @@ private fun ItemHabitRowBinding.bindHabit(
     }
 
     habitAmount.visibility = if (!habit.archived && (habit.isMeasured || skipped)) View.VISIBLE else View.GONE
-    habitAmount.text = if (skipped) context.getString(R.string.habit_skipped) else context.habitAmount(habit, today)
-    habitAmount.contentDescription = "${habit.name}: ${habitAmount.text}"
+    val amount = if (skipped) context.getString(R.string.habit_skipped) else context.habitAmount(habit, today)
+    // The target is reached: the same green check as the mark of a habit without an amount.
+    habitAmount.text = if (!done) amount
+        else buildSpannedString { color(context.getColor(R.color.habit_done)) { append("✓ ").append(amount) } }
+    habitAmount.contentDescription = listOfNotNull(
+        "${habit.name}: $amount", if (done) context.getString(R.string.habit_done) else null
+    ).joinToString(", ")
     habitAmount.setOnClickListener {
         if (skipped) {
             context.markHabit(habit.id) { it.withoutMark(today) }
@@ -305,51 +330,95 @@ fun Context.showHabitAmountDialog(habit: Habit, date: LocalDate, onChanged: (jus
 // --- Rating ------------------------------------------------------------------------------------------
 
 /**
- * After a habit was checked off: a short, unobtrusive offer to rate it. Only for habits the user
- * linked with an entry, and it goes away by itself; nobody has to rate anything.
+ * After a habit was checked off in the app: asks whether it helped, for every entry. The mark is
+ * already saved, so the question can simply be closed.
  */
-fun View.offerHabitRating(habitId: String, onSaved: () -> Unit) {
-    val habit = HabitStore.load(context).habit(habitId) ?: return
-    if (habit.helpsWith.isEmpty()) return
-    // Above the bottom bar of the new main screen, so the bar stays usable.
-    val bar = (context as? Activity)?.findViewById<View>(R.id.bottom_nav)?.takeIf { it.isShown }
-    Snackbar.make(this, R.string.habit_rate_question, Snackbar.LENGTH_LONG)
-        .setAnchorView(bar)
-        .setAction(R.string.habit_rate) { context.showRateHabitDialog(habitId, inCraving = false, onSaved = onSaved) }
-        .show()
+fun View.askHabitRating(habitId: String, onSaved: () -> Unit) {
+    postDelayed({
+        // The screen may have been left meanwhile.
+        val screen = context as? ComponentActivity
+        if (isAttachedToWindow && screen?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true)
+            screen.showRateHabitDialog(habitId, inCraving = false, onSaved = onSaved)
+    }, RATE_DELAY_MS)
 }
 
+/** The entries a habit can be rated for: everything that is running. */
+fun ratableEntries(): List<Addiction> = Main.addictions.filter { it.status == Addiction.Status.Ongoing }
+
 /**
- * Asks how well a habit helped against a craving and saves the answer.
+ * Asks how well a habit helped against a craving, with one row of answers for every running entry.
+ * The check box "same answer for all" copies each tap to all rows and is remembered. Rows without
+ * an answer are fine: nothing is saved for them.
  *
- * @param inCraving true from Help now, see [HabitRating.inCraving]
- * @param preset the entry the craving was about; null = asks, if there are several (the ones the
- *   habit is meant for, otherwise all)
+ * @param inCraving true from Help now, see [HabitRating.inCraving]: each time is a rating of its
+ *   own. Otherwise there is one answer per entry and day; today's answers are shown and can be changed.
+ * @param only asks for this entry alone (Help now for one entry); null = all running ones
  */
 fun Context.showRateHabitDialog(
-    habitId: String, inCraving: Boolean, preset: Addiction? = null, onSaved: () -> Unit = {}
+    habitId: String, inCraving: Boolean, only: Addiction? = null, onSaved: () -> Unit = {}
 ) {
     val data = HabitStore.load(this)
     val habit = data.habit(habitId) ?: return
-    val started = Main.addictions.filter { it.status != Addiction.Status.Future }
-    val linked = started.filter { a -> data.entryId(a.name)?.let { it in habit.helpsWith } == true }
-    withChosenTracker(preset, linked.ifEmpty { started }) { addiction ->
-        val answers = listOf(HabitHelp.A_LOT, HabitHelp.A_BIT, HabitHelp.NOT, HabitHelp.UNSURE)
-        val dialog = MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.habit_rate_title, "${habit.symbol} ${habit.name}", addiction.name))
-            .setItems(answers.map { getString(it.label()) }.toTypedArray()) { _, which ->
-                HabitStore.update(this) { all ->
-                    val (changed, entry) = all.withEntry(addiction.name)
-                    val current = changed.habit(habitId) ?: return@update all
-                    val rating = HabitRating(System.currentTimeMillis(), entry, answers[which], inCraving)
-                    changed.withHabit(current.copy(ratings = current.ratings + rating))
-                }
-                toast(R.string.habit_rated)
-                onSaved()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .create()
-        AppLock.secureDialog(dialog)
-        dialog.show()
+    val entries = if (only != null) listOf(only) else ratableEntries()
+    if (entries.isEmpty()) return
+    val today = currentHabitDay()
+    val zone = TimeZone.currentSystemDefault()
+    val dayEndHour = habitDayEndHour()
+    fun ofToday(rating: HabitRating) =
+        !inCraving && !rating.inCraving && habitDay(rating.timeMillis, zone, dayEndHour) == today
+
+    val binding = DialogRateHabitBinding.inflate(LayoutInflater.from(this))
+    val groups = entries.map { entry ->
+        val row = ItemRateEntryBinding.inflate(LayoutInflater.from(this), binding.rateEntries, true)
+        row.rateEntryName.text = entry.name
+        val old = habit.ratings.lastOrNull { ofToday(it) && it.entryId == data.entryId(entry.name) }?.help
+        for (help in HabitHelp.entries) {
+            val chip = ItemBreathChipBinding.inflate(LayoutInflater.from(this), row.rateAnswers, false).root
+            chip.id = View.generateViewId()
+            chip.setText(help.label())
+            chip.tag = help
+            row.rateAnswers.addView(chip)
+            if (help == old) row.rateAnswers.check(chip.id)
+        }
+        row.rateAnswers
     }
+
+    fun ChipGroup.answer(): HabitHelp? = children.filterIsInstance<Chip>().firstOrNull { it.isChecked }?.tag as? HabitHelp
+    fun ChipGroup.choose(help: HabitHelp?) {
+        val chip = children.firstOrNull { it.tag == help }
+        if (chip == null) clearCheck() else check(chip.id)
+    }
+
+    val prefs = getSharedPref()
+    binding.rateAll.visibility = if (entries.size > 1) View.VISIBLE else View.GONE
+    binding.rateAll.isChecked = entries.size > 1 && prefs.getBoolean(PREF_RATE_ALL, false)
+    binding.rateAll.setOnCheckedChangeListener { _, all ->
+        prefs.edit { putBoolean(PREF_RATE_ALL, all) }
+        // The first answer that was already given is taken over at once.
+        val given = groups.firstNotNullOfOrNull { it.answer() }
+        if (all && given != null) groups.forEach { it.choose(given) }
+    }
+    // A click listener, not a change listener: copying the answer must not call itself again.
+    for (group in groups) for (chip in group.children) chip.setOnClickListener {
+        if (binding.rateAll.isChecked) group.answer().let { answer -> groups.forEach { it.choose(answer) } }
+    }
+
+    val dialog = MaterialAlertDialogBuilder(this)
+        .setTitle("${habit.symbol} ${habit.name}")
+        .setView(binding.root)
+        .setPositiveButton(R.string.save) { _, _ ->
+            val answers = entries.map { it.name }.zip(groups.map { it.answer() }).toMap()
+            val before = HabitStore.load(this)
+            HabitStore.update(this) {
+                it.withRatings(habitId, answers, System.currentTimeMillis(), inCraving, replaces = ::ofToday)
+            }
+            if (HabitStore.load(this) == before) return@setPositiveButton
+            DiagnosticsLog.event("habit_rated", "in_craving" to inCraving, "entries" to answers.values.count { it != null })
+            toast(R.string.habit_rated)
+            onSaved()
+        }
+        .setNegativeButton(R.string.habit_rate_not, null)
+        .create()
+    AppLock.secureDialog(dialog)
+    dialog.show()
 }

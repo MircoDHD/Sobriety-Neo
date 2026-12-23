@@ -53,6 +53,12 @@
     <string name="auto_backup_done">Backup saved</string>
     <string name="auto_backup_nothing">There is no data to back up yet</string>
     <string name="auto_backup_failed">Backup failed</string>
+    <string name="auto_backup_notify_done">Tell me when a backup was made</string>
+    <string name="auto_backup_notify_done_summary">A silent notification with the time</string>
+    <string name="auto_backup_notify_missed">Tell me when a backup is missing</string>
+    <string name="auto_backup_notify_missed_summary">A silent notification when the set time is over without a backup</string>
+    <string name="auto_backup_missed">No automatic backup was made</string>
+    <string name="auto_backup_missed_conditions">The conditions you set were not met in time. The app keeps trying.</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Every day</item>

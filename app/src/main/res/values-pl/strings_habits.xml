@@ -32,7 +32,6 @@
     <!-- One habit -->
     <string name="habit_strength">Siła: %s</string>
     <string name="habit_numbers">Z rzędu: %1$d · zrobione łącznie: %2$d</string>
-    <string name="habit_helps_with">Ma pomagać przy: %s</string>
     <string name="habit_month_before">Poprzedni miesiąc</string>
     <string name="habit_month_after">Następny miesiąc</string>
     <string name="habit_calendar_hint">Dotknij dnia: raz = zrobione (wypełnione), dwa razy = pominięte (linia przerywana), trzy razy = bez oznaczenia.</string>
@@ -46,7 +45,8 @@
     <string name="habit_insights_note">To twoje własne zapiski, po prostu policzone. Mogą pokazać powtarzające się wzorce, ale nie dowodzą, co było przyczyną.</string>
     <string name="habit_helped_summary">%1$s: pomoc na głód %2$d na %3$d razy (duża: %4$d)</string>
     <string name="habit_helped_early">%1$s: %2$d z %3$d ocen potrzebnych do podsumowania</string>
-    <string name="habit_not_rated">Jeszcze bez oceny. Gdy użyjesz tego nawyku w chwili głodu, dotknij „Oceń” i zapisz, na ile pomógł.</string>
+    <string name="habit_no_craving_count">bez głodu: %d</string>
+    <string name="habit_not_rated">Jeszcze bez oceny. Po odhaczeniu możesz zapisać przy każdym wpisie, czy to pomogło na głód.</string>
     <string name="habit_mood_comparison">Średni nastrój w dni z tym nawykiem: %1$s (dni: %2$d), w dni bez niego: %3$s (dni: %4$d)</string>
     <string name="habit_relapse_comparison">%1$s: zrobione w dniu przed nawrotem: %2$d z %3$d, w pozostałe dni: %4$d z %5$d</string>
     <string name="habit_insights_early">Na porównanie z nastrojem lub nawrotami jest jeszcze za wcześnie. Aplikacja czeka, aż zbierze się dość dni (co najmniej %1$d z nastrojem, zarówno z tym nawykiem, jak i bez niego; w przypadku nawrotów co najmniej %2$d), bo mniejsza liczba pokazałaby tylko przypadek.</string>
@@ -54,11 +54,12 @@
     <!-- Rating -->
     <string name="habit_rate">Oceń</string>
     <string name="habit_rate_question">Czy to pomogło na głód?</string>
-    <string name="habit_rate_title">%1$s\nNa ile to pomogło na głód? (%2$s)</string>
-    <string name="habit_helped_a_lot">Bardzo pomogło</string>
-    <string name="habit_helped_a_bit">Trochę pomogło</string>
-    <string name="habit_helped_not">Nie pomogło</string>
-    <string name="habit_helped_unsure">Trudno powiedzieć</string>
+    <string name="habit_rate_all">Ta sama odpowiedź dla wszystkich wpisów</string>
+    <string name="habit_rate_not">Nie oceniaj</string>
+    <string name="habit_no_craving">Bez głodu</string>
+    <string name="habit_helped_a_lot">Bardzo</string>
+    <string name="habit_helped_a_bit">Trochę</string>
+    <string name="habit_helped_not">Nie</string>
     <string name="habit_rated">Zapisano. Dobrze, że to notujesz.</string>
 
     <!-- Add and edit -->
@@ -76,7 +77,6 @@
     <string name="habit_target">Cel na dzień</string>
     <string name="habit_unit">Jednostka</string>
     <string name="habit_unit_default">min</string>
-    <string name="habit_helps_with_title">W czym ma pomagać?</string>
     <string name="habit_reminder">Przypomnienie</string>
     <string name="habit_reminder_none">Bez przypomnienia</string>
     <string name="habit_reminder_remove">Usuń</string>
@@ -97,9 +97,9 @@
     <string name="tutorial_help_p4_body">Dodaj to, co ci służy, na przykład spacer, medytację albo zimny prysznic, i odhaczaj to każdego dnia. Po epizodzie głodu zapisz, na ile to pomogło. Szybka pomoc podpowie wtedy to, co pomogło ci najbardziej. Swoje nawyki znajdziesz w sekcji „Check-in” (w klasycznym wyglądzie: w menu u góry).</string>
 
     <!-- Explanations behind the (i) buttons -->
-    <string name="info_habits">Zdrowe nawyki to rzeczy, które chcesz robić regularnie, bo ci służą. Dotyczą wszystkich twoich wpisów, więc odhaczasz je tylko raz.\n\nPole wyboru oznacza nawyk jako zrobiony dziś. W przypadku nawyku z ilością dotknij przycisku i wpisz, ile udało się zrobić. Przytrzymaj nawyk, aby pominąć go dziś, na przykład z powodu choroby: pominięte dni nie liczą się ani na plus, ani na minus.\n\n„Siła” pokazuje, jak mocno nawyk się utrwalił. Rośnie z każdym dniem, w którym go wykonujesz, i spada tylko trochę, gdy jeden dzień wypadnie, więc gorszy dzień nie przekreśla twojej pracy.\n\nDotknij nawyku, aby zobaczyć jego kalendarz i sprawdzić, czy ci pomaga. Zarchiwizowane nawyki zachowują swoje dane, ale nie są już planowane.\n\nNawyki są częścią eksportu i automatycznych kopii zapasowych. Możesz je wyłączyć w Ustawieniach → Funkcje.\n\nWidżet: przytrzymaj puste miejsce na ekranie głównym, wybierz Widżety i znajdź Sobriety Neo → „Zdrowe nawyki”. Pokazuje dzisiejsze nawyki; dotknij szarego krzyżyka, a zmieni się w zielony znaczek, dotknij znaczka, aby to cofnąć. Kreska oznacza pominięcie. Nazwy widzi każdy, kto widzi twój ekran główny, także gdy aplikacja jest zablokowana.\n\nPóźno chodzisz spać? W Ustawieniach → Wpisy i ekrany możesz ustawić koniec dnia na 1, 2 lub 3 w nocy zamiast o północy. Nawyk wykonany pół godziny po północy liczy się wtedy jeszcze do poprzedniego dnia.</string>
-    <string name="info_habit_detail" formatted="false">„Siła” pokazuje, jak mocno nawyk się utrwalił, od 0 do 100%. Nowsze dni liczą się bardziej niż starsze. Codzienny nawyk osiąga około 80% po miesiącu bez przerw; jeden opuszczony dzień obniża ją tylko trochę. Pominięte dni niczego nie zmieniają, a dzisiejszy dzień liczy się dopiero po wykonaniu.\n\n„Z rzędu” liczy dni, w których plan został zrealizowany. Pominięte dni nie przerywają tej liczby.\n\nW kalendarzu możesz oznaczyć lub poprawić każdy miniony dzień.\n\n„Czy to pomaga?” liczy to, co notujesz:\n• twoje oceny po epizodzie głodu, osobno dla każdego wpisu (od 3 ocen)\n• twój średni nastrój w dni z nawykiem i bez niego\n• jak często nawyk był wykonany w dniu przed nawrotem w porównaniu z innymi dniami\n\nPrzy nawrotach liczą się tylko dni, w których oznaczono jakikolwiek nawyk, bo o pozostałych aplikacja nic nie wie. Gdy dni jest za mało, nic się nie wyświetla. Liczby nie dowodzą, że jedno było przyczyną drugiego.</string>
-    <string name="info_habit_edit">Wymagana jest tylko nazwa.\n\n• Jak często: w wybrane dni, określoną liczbę razy w ciągu dowolnych 7 dni albo co kilka dni. Nowy plan dotyczy też minionych dni.\n• Mierz ilość: nawyk liczy się jako zrobiony po osiągnięciu celu na dany dzień. Nowy cel obowiązuje dopiero od teraz.\n• W czym ma pomagać: łączy nawyk z twoimi wpisami. Po odhaczeniu możesz go wtedy ocenić, a Szybka pomoc pokazuje go przy tych wpisach jako pierwszy.\n• Przypomnienie: powiadomienie o tej godzinie w każdym dniu, na który nawyk jest zaplanowany i jeszcze niezrobiony. Aby oszczędzać baterię, może przyjść do 15 minut później. Od razu możesz odpowiedzieć „Zrobione” lub „Pomiń”. Ekran blokady nie pokazuje nazwy, jeśli w ustawieniach Androida ukryto poufne powiadomienia.</string>
+    <string name="info_habits">Zdrowe nawyki to rzeczy, które chcesz robić regularnie, bo ci służą. Dotyczą wszystkich twoich wpisów, więc odhaczasz je tylko raz.\n\nPole wyboru oznacza nawyk jako zrobiony dziś. W przypadku nawyku z ilością dotknij przycisku i wpisz, ile udało się zrobić. Przytrzymaj nawyk, aby pominąć go dziś, na przykład z powodu choroby: pominięte dni nie liczą się ani na plus, ani na minus.\n\nPo odhaczeniu nawyku w aplikacji pojawia się pytanie, czy pomógł na głód, osobno dla każdego wpisu. Zaznacz „Ta sama odpowiedź dla wszystkich wpisów”, aby odpowiedzieć na wszystkie jednym dotknięciem, na przykład „Bez głodu”. Możesz też zostawić puste wiersze lub zamknąć pytanie. Po odhaczeniu w widżecie lub powiadomieniu pytania nie ma; użyj wtedy „Oceń” na ekranie nawyku.\n\n„Siła” pokazuje, jak mocno nawyk się utrwalił. Rośnie z każdym dniem, w którym go wykonujesz, i spada tylko trochę, gdy jeden dzień wypadnie, więc gorszy dzień nie przekreśla twojej pracy.\n\nDotknij nawyku, aby zobaczyć jego kalendarz i sprawdzić, czy ci pomaga. Zarchiwizowane nawyki zachowują swoje dane, ale nie są już planowane.\n\nNawyki są częścią eksportu i automatycznych kopii zapasowych. Możesz je wyłączyć w Ustawieniach → Funkcje.\n\nWidżet: przytrzymaj puste miejsce na ekranie głównym, wybierz Widżety i znajdź Sobriety Neo → „Zdrowe nawyki”. Pokazuje dzisiejsze nawyki; dotknij szarego krzyżyka, a zmieni się w zielony znaczek, dotknij znaczka, aby to cofnąć. Kreska oznacza pominięcie. Nazwy widzi każdy, kto widzi twój ekran główny, także gdy aplikacja jest zablokowana.\n\nPóźno chodzisz spać? W Ustawieniach → Wpisy i ekrany możesz ustawić koniec dnia na 1, 2 lub 3 w nocy zamiast o północy. Nawyk wykonany pół godziny po północy liczy się wtedy jeszcze do poprzedniego dnia.</string>
+    <string name="info_habit_detail" formatted="false">„Siła” pokazuje, jak mocno nawyk się utrwalił, od 0 do 100%. Nowsze dni liczą się bardziej niż starsze. Codzienny nawyk osiąga około 80% po miesiącu bez przerw; jeden opuszczony dzień obniża ją tylko trochę. Pominięte dni niczego nie zmieniają, a dzisiejszy dzień liczy się dopiero po wykonaniu.\n\n„Z rzędu” liczy dni, w których plan został zrealizowany. Pominięte dni nie przerywają tej liczby.\n\nW kalendarzu możesz oznaczyć lub poprawić każdy miniony dzień.\n\n„Czy to pomaga?” liczy to, co notujesz:\n• twoje oceny, osobno dla każdego wpisu (od 3 ocen; „Bez głodu” liczy się oddzielnie)\n• twój średni nastrój w dni z nawykiem i bez niego\n• jak często nawyk był wykonany w dniu przed nawrotem w porównaniu z innymi dniami\n\nPrzy nawrotach liczą się tylko dni, w których oznaczono jakikolwiek nawyk, bo o pozostałych aplikacja nic nie wie. Gdy dni jest za mało, nic się nie wyświetla. Liczby nie dowodzą, że jedno było przyczyną drugiego.</string>
+    <string name="info_habit_edit">Wymagana jest tylko nazwa.\n\n• Jak często: w wybrane dni, określoną liczbę razy w ciągu dowolnych 7 dni albo co kilka dni. Nowy plan dotyczy też minionych dni.\n• Mierz ilość: nawyk liczy się jako zrobiony po osiągnięciu celu na dany dzień. Nowy cel obowiązuje dopiero od teraz.\n• Przypomnienie: powiadomienie o tej godzinie w każdym dniu, na który nawyk jest zaplanowany i jeszcze niezrobiony. Aby oszczędzać baterię, może przyjść do 15 minut później. Od razu możesz odpowiedzieć „Zrobione” lub „Pomiń”. Ekran blokady nie pokazuje nazwy, jeśli w ustawieniach Androida ukryto poufne powiadomienia.</string>
 
     <!-- End of the day (setting, see habitDay in shared/HabitStats.kt) -->
     <string name="habit_day_end">Koniec dnia</string>

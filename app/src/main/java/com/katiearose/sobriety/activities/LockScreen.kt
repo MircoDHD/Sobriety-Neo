@@ -87,7 +87,7 @@ class LockScreen : AppCompatActivity() {
         if (AppLock.secondsBlocked(this) > 0) return
         val pin = binding.pinInput.text?.toString().orEmpty()
         if (AppLock.checkPin(this, pin)) {
-            DiagnosticsLog.event("app_unlocked", "method" to "pin")
+            DiagnosticsLog.event("app_unlocked", "biometric" to false)
             finish()
         } else {
             DiagnosticsLog.event("app_unlock_failed")
@@ -104,7 +104,7 @@ class LockScreen : AppCompatActivity() {
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     AppLock.markUnlocked()
-                    DiagnosticsLog.event("app_unlocked", "method" to "biometric")
+                    DiagnosticsLog.event("app_unlocked", "biometric" to true)
                     finish()
                 }
                 // Errors and cancels: the PIN field stays available, nothing else to do.

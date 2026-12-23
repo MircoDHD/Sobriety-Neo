@@ -170,10 +170,8 @@ class HabitDetail : AppCompatActivity() {
         title = habit.name
         binding.habitTitle.text = "${habit.symbol} ${habit.name}"
 
-        val helpsWith = habit.helpsWith.mapNotNull { data.entryName(it) }
         binding.habitPlan.text = buildList {
             add(habitPlan(habit))
-            if (helpsWith.isNotEmpty()) add(getString(R.string.habit_helps_with, helpsWith.joinToString(", ")))
             if (habit.archived) add(getString(R.string.habits_archived))
         }.joinToString("\n")
 
@@ -211,8 +209,15 @@ class HabitDetail : AppCompatActivity() {
         val summaries = habit.helpSummaries()
         for (summary in summaries) {
             val name = data.entryName(summary.entryId) ?: continue
-            lines += if (summary.enough) getString(R.string.habit_helped_summary, name, summary.helped, summary.rated, summary.aLot)
-                else getString(R.string.habit_helped_early, name, summary.rated, MIN_RATINGS)
+            lines += listOfNotNull(
+                when {
+                    summary.enough ->
+                        getString(R.string.habit_helped_summary, name, summary.helped, summary.rated, summary.aLot)
+                    summary.rated > 0 -> getString(R.string.habit_helped_early, name, summary.rated, MIN_RATINGS)
+                    else -> name
+                },
+                if (summary.noCraving > 0) getString(R.string.habit_no_craving_count, summary.noCraving) else null
+            ).joinToString(" · ")
         }
         if (summaries.isEmpty()) lines += getString(R.string.habit_not_rated)
 
@@ -223,12 +228,10 @@ class HabitDetail : AppCompatActivity() {
             habitNumber((mood.withoutHabit * 10).roundToInt() / 10.0), mood.withoutDays
         )
 
-        // Relapses only for the entries this habit has to do with.
-        val entries = (habit.helpsWith + summaries.map { it.entryId }).distinct().mapNotNull { data.entryName(it) }
         val zone = TimeZone.currentSystemDefault()
         val markedDays = data.markedDays()
         var relapses = false
-        for (addiction in Main.addictions.filter { it.name in entries }) {
+        for (addiction in Main.addictions) {
             val r = habit.relapseComparison(addiction, markedDays, today, zone, habitDayEndHour()) ?: continue
             relapses = true
             lines += getString(

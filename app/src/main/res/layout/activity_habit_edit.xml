@@ -168,21 +168,6 @@
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <!-- One check box per entry, filled in code; hidden without entries. -->
-            <TextView
-                android:id="@+id/habit_helps_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/habit_helps_with_title"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/habit_helps"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

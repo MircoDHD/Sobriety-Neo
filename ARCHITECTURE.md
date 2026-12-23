@@ -64,7 +64,8 @@ app storage. Healthy habits are a module of their own with their own file, see
 - **Daily check-in** (`CheckIns.kt`): `Addiction.moods` (`LocalDate` -> mood 1-5) together with the existing
   `dailyNotes`; `checkInSummary(today)` gives the 7-day average and the streak. The optional reminder is
   `app/.../notifications/CheckInReminder.kt` (one alarm with a 15 minute window, rescheduled by
-  `SystemEventsReceiver`).
+  `SystemEventsReceiver`). Android may deliver it early or late: `reminderSearchStart` (`ReminderTiming.kt`)
+  makes sure it comes neither twice nor never.
 - **Badges** (`Badges.kt`): `Addiction.badges(now, timeZone)` works out all `BadgeId`s from the history,
   cravings, reasons and notes each time; nothing is stored. Time badges use the same calendar arithmetic
   as the counter and count the longest attempt so far.
@@ -87,6 +88,9 @@ Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about i
 - `HabitEdit.kt`: all changes, repair (`normalized`) and import (`withImported`: same id = complete, never
   overwrite; ids are translated through the names the entries got during the import).
 - `HabitStats.kt`: due days, strength (exponential smoothing), streak, next reminder.
+- **Ratings:** a habit is not linked to entries. `showRateHabitDialog` (`utils/HabitUi.kt`) asks for every
+  running entry and saves with `HabitData.withRatings`: one answer per entry and day, or a new one each time
+  from Help now (`inCraving`). `NO_CRAVING` never counts for or against a habit.
 - `HabitInsights.kt`: ratings, mood, relapses. Raw counts with minimum amounts (`MIN_*`); a day without any mark
   is unknown, not "not done".
 - **UI:** `fragments/HabitsCard.kt` (check-in section), activities `Habits`, `HabitDetail`, `HabitEdit`, the card
@@ -96,9 +100,11 @@ Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about i
 - **Mark:** `drawable/habit_toggle.xml` (animated cross / check) is the button of the check box in the app
   (`item_habit_row.xml`) and, from Android 12 on, in the widget (`layout-v31/widget_habit_row.xml`); older
   versions get pictures (`habit_mark_*`). `showHabitRows()` updates rows in place so that it can animate.
-- **Reminders:** `notifications/HabitReminder.kt`, one alarm for the next reminder of all habits.
-- **Widget:** `widget/HabitsWidget.kt`: a list whose rows come from `HabitsWidgetService`; taps arrive at
-  `HabitsWidgetReceiver` and carry the wanted state and the shown day. Redrawn by `HabitStore.update` and by
+- **Reminders:** `notifications/HabitReminder.kt`, one alarm for the next reminder of all habits (timing as for
+  the check-in reminder).
+- **Widget:** `widget/HabitsWidget.kt`: a list. From Android 12 on the rows are sent together with the rest
+  (`RemoteCollectionItems`; do not call `notifyAppWidgetViewDataChanged` there, it brought back the old title
+  and count), before that they come from `HabitsWidgetService`. Taps arrive at `HabitsWidgetReceiver` and carry the wanted state and the shown day. Redrawn by `HabitStore.update` and by
   an alarm at the start of a new day.
 - **Backup:** `shared/.../BackupBundle.kt` puts the files together into one export
   (`{"sobrietyNeoBackup":1,"entries":[...],"habits":{...}}`); without habits it stays the plain list. A new
@@ -227,6 +233,9 @@ versions (`AppLocalesMetadataHolderService`, autoStoreLocales). Durations are jo
   `auto_backup_state` / `auto_backup_secret`, both excluded from Android backups. Timing is the pure
   `shared/.../AutoBackupSchedule.kt` (due with a 3 hour tolerance, night window over midnight), tested in
   commonTest. `SystemEventsReceiver` sets the alarm again after a reboot or clock change.
+- `notifications/BackupNotification.kt`: two optional silent notifications (made / missing).
+  `AutoBackup.checkMissed` has its own alarm at `AutoBackupSchedule.missedAt` (end of the night window);
+  call `AutoBackup.onSettingsChanged` after a change of the settings, so nothing older is reported.
 
 ## Wait timer notification
 
@@ -248,6 +257,7 @@ runs `check()` (announces milestones reached since the last check, max. 7 days b
 attempt via hashed keys in the preferences) and sets the next alarm. `SystemEventsReceiver` (boot,
 app update, time / time zone change), `SobrietyApp.onCreate` and `CacheHandler.write()` call it
 again. The pure logic is `Addiction.milestonesReachedBetween()` in the shared module (tested).
+The channel is silent (`IMPORTANCE_LOW`).
 
 ## App lock
 

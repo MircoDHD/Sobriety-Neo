@@ -9,9 +9,11 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.edit
 import com.katiearose.sobriety.R
 import com.katiearose.sobriety.activities.Main
 import com.katiearose.sobriety.shared.Addiction
+import com.katiearose.sobriety.shared.reminderSearchStart
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
 import com.katiearose.sobriety.utils.isFeatureOn
@@ -28,7 +30,8 @@ import java.time.ZonedDateTime
  *
  * Works like the milestone notifications ([MilestoneNotifier]): ONE alarm at the next reminder
  * time with a 15 minute window (no exact-alarm permission; it may come up to 15 minutes late, and
- * later while the phone sleeps deeply). When it goes off,
+ * later while the phone sleeps deeply; some phones also deliver it a few minutes early, see
+ * [reminderSearchStart]). When it goes off,
  * [CheckInReminderReceiver] posts the notification if a running entry has no check-in for today
  * yet (never without running entries, never for a day that is already over), and sets the alarm
  * for the next day. [SystemEventsReceiver] sets it again
@@ -53,6 +56,10 @@ object CheckInReminder {
     private const val REQUEST_OPEN = 4203
     private const val NOTIFICATION_ID = 4204
     private const val WINDOW_MILLIS = 15L * 60 * 1000
+
+    /** The moment the pending alarm is meant for, and the last one that went off (epoch millis). */
+    private const val PREF_PLANNED = "check_in_reminder_planned"
+    private const val PREF_HANDLED = "check_in_reminder_handled"
 
     /** On if the user turned the reminder on and did not turn the check-in feature off. */
     fun isEnabled(context: Context): Boolean =
@@ -81,26 +88,35 @@ object CheckInReminder {
             val alarms = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             // Extras do not matter for matching, so this cancels the alarm of any day.
             alarms.cancel(alarmIntent(context, -1))
-            if (!isEnabled(context)) return
-            val next = nextTrigger(System.currentTimeMillis(), minutes(context))
+            val prefs = context.getSharedPref()
+            if (!isEnabled(context)) return prefs.edit { remove(PREF_PLANNED) }
+            val from = reminderSearchStart(
+                System.currentTimeMillis(), prefs.getLong(PREF_PLANNED, 0L), prefs.getLong(PREF_HANDLED, 0L), WINDOW_MILLIS
+            )
+            val next = nextTrigger(from, minutes(context))
+            prefs.edit { putLong(PREF_PLANNED, next) }
             // A window of 15 minutes: still no exact-alarm permission needed, but Android may not
             // delay it by up to an hour as with a plain inexact alarm (seen on Android 12+).
             val day = java.time.Instant.ofEpochMilli(next).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
-            alarms.setWindow(AlarmManager.RTC_WAKEUP, next, WINDOW_MILLIS, alarmIntent(context, day))
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, next, WINDOW_MILLIS, alarmIntent(context, day, next))
         } catch (e: Exception) {
-            DiagnosticsLog.event("check_in_schedule_failed", "type" to e.javaClass.simpleName)
+            DiagnosticsLog.event("check_in_schedule_failed", "type" to e.javaClass)
         }
     }
 
     /** Called by the alarm: posts the reminder if a check-in is still missing, then reschedules. */
-    fun onAlarm(context: Context, targetEpochDay: Long) {
+    fun onAlarm(context: Context, targetEpochDay: Long, planned: Long) {
         if (!isEnabled(context)) return
+        val now = System.currentTimeMillis()
+        // Early AND still the day before (reminder time shortly after midnight): wait for the day.
+        if (now < planned && LocalDate.now().toEpochDay() < targetEpochDay) return reschedule(context)
+        if (planned > 0) context.getSharedPref().edit { putLong(PREF_HANDLED, planned) }
         Trackers.ensureLoaded(context)
         val running = Trackers.addictions.filter { it.status == Addiction.Status.Ongoing }
         // A late alarm (e.g. 23:50 delivered after midnight) belongs to the day before: skip it
         // instead of checking the wrong day. Without running entries there is nothing to remind.
         val stillThatDay = targetEpochDay < 0 || LocalDate.now().toEpochDay() == targetEpochDay
-        if (stillThatDay && missingToday(running).isNotEmpty()) post(context)
+        if (stillThatDay && missingToday(running).isNotEmpty()) post(context, if (planned > 0) (now - planned) / 1000 else 0)
         reschedule(context)
     }
 
@@ -111,7 +127,8 @@ object CheckInReminder {
         return entries.filter { today !in it.moods && it.dailyNotes[today].isNullOrBlank() }
     }
 
-    private fun post(context: Context) {
+    /** @param lateSeconds how late the alarm was (negative: early), only for the diagnostics log */
+    private fun post(context: Context, lateSeconds: Long) {
         if (!MilestoneNotifier.hasPermission(context)) return
         createChannel(context)
         val open = PendingIntent.getActivity(
@@ -131,7 +148,7 @@ object CheckInReminder {
             .build()
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-            DiagnosticsLog.event("check_in_reminded")
+            DiagnosticsLog.event("check_in_reminded", "late_s" to lateSeconds)
         } catch (_: SecurityException) {
             // Permission taken away in the meantime: nothing to do.
         }
@@ -150,20 +167,28 @@ object CheckInReminder {
         )
     }
 
-    /** The alarm's intent; [epochDay] is the day the reminder is meant for (-1 = unknown). */
-    private fun alarmIntent(context: Context, epochDay: Long): PendingIntent = PendingIntent.getBroadcast(
+    /** The alarm's intent; [epochDay] and [planned]: the day and moment it is meant for (-1, 0 = unknown). */
+    private fun alarmIntent(context: Context, epochDay: Long, planned: Long = 0L): PendingIntent = PendingIntent.getBroadcast(
         context, REQUEST_ALARM,
-        Intent(context, CheckInReminderReceiver::class.java).putExtra(EXTRA_TARGET_DAY, epochDay),
+        Intent(context, CheckInReminderReceiver::class.java)
+            .putExtra(EXTRA_TARGET_DAY, epochDay).putExtra(EXTRA_PLANNED, planned),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
     /** Long extra of the alarm: the day (epoch day) the reminder is meant for. */
     internal const val EXTRA_TARGET_DAY = "target_day"
+
+    /** Long extra of the alarm: the moment (epoch milliseconds) it is meant for. */
+    internal const val EXTRA_PLANNED = "planned"
 }
 
 /** Receives the daily check-in alarm set by [CheckInReminder.reschedule]. Not exported. */
 class CheckInReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        CheckInReminder.onAlarm(context, intent?.getLongExtra(CheckInReminder.EXTRA_TARGET_DAY, -1L) ?: -1L)
+        CheckInReminder.onAlarm(
+            context,
+            intent?.getLongExtra(CheckInReminder.EXTRA_TARGET_DAY, -1L) ?: -1L,
+            intent?.getLongExtra(CheckInReminder.EXTRA_PLANNED, 0L) ?: 0L
+        )
     }
 }

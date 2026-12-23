@@ -21,7 +21,7 @@ import com.katiearose.sobriety.utils.cancelHabitRowAnimations
 import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.handleInfoMenuItem
-import com.katiearose.sobriety.utils.offerHabitRating
+import com.katiearose.sobriety.utils.askHabitRating
 import com.katiearose.sobriety.utils.setGentleFloat
 import com.katiearose.sobriety.utils.showHabitRows
 import com.katiearose.sobriety.utils.staggerEnterViews
@@ -79,7 +79,7 @@ class Habits : AppCompatActivity() {
     private fun fill(list: LinearLayout, habits: List<Habit>, animate: Boolean) =
         list.showHabitRows(habits, currentHabitDay(), animate) { id, justDone ->
             showHabits(animate = true)
-            if (justDone) binding.root.offerHabitRating(id) { showHabits() }
+            if (justDone) binding.root.askHabitRating(id) { showHabits() }
         }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

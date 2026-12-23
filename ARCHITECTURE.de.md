@@ -71,7 +71,9 @@ App-Speicher abgelegt wird. Gesunde Gewohnheiten sind ein eigenes Modul mit eige
 - **Täglicher Check-in** (`CheckIns.kt`): `Addiction.moods` (`LocalDate` -> Stimmung 1-5) zusammen mit
   den vorhandenen `dailyNotes`; `checkInSummary(today)` liefert den 7-Tage-Durchschnitt und die Serie.
   Die optionale Erinnerung ist `app/.../notifications/CheckInReminder.kt` (ein Alarm mit einem
-  15-Minuten-Fenster, neu geplant durch `SystemEventsReceiver`).
+  15-Minuten-Fenster, neu geplant durch `SystemEventsReceiver`). Android kann ihn zu früh oder zu spät
+  zustellen: `reminderSearchStart` (`ReminderTiming.kt`) sorgt dafür, dass sie weder doppelt noch gar
+  nicht kommt.
 - **Abzeichen** (`Badges.kt`): `Addiction.badges(now, timeZone)` ermittelt jedes Mal alle `BadgeId`s
   aus dem Verlauf, den Verlangen, den Gründen und den Notizen; nichts wird gespeichert. Zeit-Abzeichen
   nutzen dieselbe Kalenderarithmetik wie der Zähler und zählen den bisher längsten Versuch.
@@ -98,6 +100,10 @@ Eigenes Datenmodul; `Sobriety.cache` und `AddictionSerializer` wissen nichts dav
 - `HabitEdit.kt`: alle Änderungen, Reparatur (`normalized`) und Import (`withImported`: gleiche ID =
   ergänzen, nie überschreiben; IDs werden über die Namen übersetzt, die die Einträge beim Import bekommen).
 - `HabitStats.kt`: fällige Tage, Stärke (exponentielle Glättung), Streak, nächste Erinnerung.
+- **Bewertungen:** Eine Gewohnheit ist nicht mit Einträgen verknüpft. `showRateHabitDialog`
+  (`utils/HabitUi.kt`) fragt für jeden laufenden Eintrag und speichert mit `HabitData.withRatings`: eine
+  Antwort pro Eintrag und Tag, oder aus der Soforthilfe jedes Mal eine neue (`inCraving`). `NO_CRAVING`
+  zählt nie für oder gegen eine Gewohnheit.
 - `HabitInsights.kt`: Bewertungen, Stimmung, Rückfälle. Reine Zählwerte mit Mindestmengen (`MIN_*`); ein Tag
   ganz ohne Markierung ist unbekannt, nicht „nicht erledigt“.
 - **Oberfläche:** `fragments/HabitsCard.kt` (Bereich „Check-in“), die Activities `Habits`, `HabitDetail`,
@@ -108,9 +114,11 @@ Eigenes Datenmodul; `Sobriety.cache` und `AddictionSerializer` wissen nichts dav
   (`item_habit_row.xml`) und ab Android 12 im Widget (`layout-v31/widget_habit_row.xml`); ältere Versionen
   bekommen Bilder (`habit_mark_*`). `showHabitRows()` aktualisiert Zeilen an Ort und Stelle, damit sie sich
   animieren lassen.
-- **Erinnerungen:** `notifications/HabitReminder.kt`, ein Alarm für die nächste Erinnerung aller Gewohnheiten.
-- **Widget:** `widget/HabitsWidget.kt`: eine Liste, deren Zeilen aus `HabitsWidgetService` kommen; Tipps gehen
-  an `HabitsWidgetReceiver` und enthalten den gewünschten Zustand und den angezeigten Tag. Neu gezeichnet von
+- **Erinnerungen:** `notifications/HabitReminder.kt`, ein Alarm für die nächste Erinnerung aller Gewohnheiten
+  (Zeitplanung wie bei der Check-in-Erinnerung).
+- **Widget:** `widget/HabitsWidget.kt`: eine Liste. Ab Android 12 werden die Zeilen zusammen mit dem Rest
+  geschickt (`RemoteCollectionItems`; dort kein `notifyAppWidgetViewDataChanged` aufrufen, das brachte den
+  alten Titel und Stand zurück), davor kommen sie aus `HabitsWidgetService`. Tipps gehen an `HabitsWidgetReceiver` und enthalten den gewünschten Zustand und den angezeigten Tag. Neu gezeichnet von
   `HabitStore.update` und von einem Alarm zu Beginn eines neuen Tages.
 - **Backup:** `shared/.../BackupBundle.kt` fügt die Dateien zu einem Export zusammen
   (`{"sobrietyNeoBackup":1,"entries":[...],"habits":{...}}`); ohne Gewohnheiten bleibt es die einfache Liste.
@@ -257,6 +265,10 @@ gespeichert (`AppLocalesMetadataHolderService`, autoStoreLocales). Zeitdauern we
   ausgenommen. Die Zeitplanung ist die reine Logik in `shared/.../AutoBackupSchedule.kt` (fällig mit
   3 Stunden Toleranz, Nachtfenster über Mitternacht), getestet in commonTest. `SystemEventsReceiver`
   setzt den Alarm nach einem Neustart oder einer Uhrzeitänderung erneut.
+- `notifications/BackupNotification.kt`: zwei optionale lautlose Benachrichtigungen (erstellt / fehlt).
+  `AutoBackup.checkMissed` hat einen eigenen Alarm bei `AutoBackupSchedule.missedAt` (Ende des
+  Nachtfensters); nach einer Änderung der Einstellungen `AutoBackup.onSettingsChanged` aufrufen, damit
+  nichts Älteres gemeldet wird.
 
 ## Benachrichtigung des Warte-Timers
 
@@ -279,7 +291,8 @@ nach der Benachrichtigungsberechtigung.
 wurden, max. 7 Tage zurück, einmal pro Versuch über gehashte Schlüssel in den Einstellungen) und setzt
 den nächsten Alarm. `SystemEventsReceiver` (Neustart, App-Update, Änderung von Uhrzeit / Zeitzone),
 `SobrietyApp.onCreate` und `CacheHandler.write()` rufen ihn erneut auf. Die reine Logik ist
-`Addiction.milestonesReachedBetween()` im gemeinsamen Modul (getestet).
+`Addiction.milestonesReachedBetween()` im gemeinsamen Modul (getestet). Der Kanal ist lautlos
+(`IMPORTANCE_LOW`).
 
 ## App-Sperre
 

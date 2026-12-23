@@ -570,6 +570,23 @@
                 app:dependency="auto_backup"
                 app:iconSpaceReserved="false" />
 
+            <!-- Silent notifications (notifications/BackupNotification.kt). -->
+            <SwitchPreferenceCompat
+                app:key="auto_backup_notify_done"
+                app:defaultValue="false"
+                app:title="@string/auto_backup_notify_done"
+                app:summary="@string/auto_backup_notify_done_summary"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
+            <SwitchPreferenceCompat
+                app:key="auto_backup_notify_missed"
+                app:defaultValue="false"
+                app:title="@string/auto_backup_notify_missed"
+                app:summary="@string/auto_backup_notify_missed_summary"
+                app:dependency="auto_backup"
+                app:iconSpaceReserved="false" />
+
         </PreferenceCategory>
     </PreferenceScreen>
 

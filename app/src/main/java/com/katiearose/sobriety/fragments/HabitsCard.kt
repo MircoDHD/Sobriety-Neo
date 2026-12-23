@@ -22,7 +22,7 @@ import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.habitDayHint
 import com.katiearose.sobriety.utils.hapticConfirm
 import com.katiearose.sobriety.utils.highlightBriefly
-import com.katiearose.sobriety.utils.offerHabitRating
+import com.katiearose.sobriety.utils.askHabitRating
 import com.katiearose.sobriety.utils.showHabitRows
 
 /**
@@ -74,7 +74,7 @@ class HabitsCard(private val b: ListItemHabitsCardBinding) : RecyclerView.ViewHo
 
         b.habitsRows.showHabitRows(shown, today, animate) { id, justDone ->
             bind(animate = true)
-            if (justDone) b.root.offerHabitRating(id) { bind() }
+            if (justDone) b.root.askHabitRating(id) { bind() }
         }
 
         val open = counted.size - done

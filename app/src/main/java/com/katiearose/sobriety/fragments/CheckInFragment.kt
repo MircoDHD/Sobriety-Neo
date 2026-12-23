@@ -121,6 +121,7 @@ class CheckInFragment : Fragment(), SectionPage {
         // The section is shown while the check-in OR healthy habits are on; each shows its part.
         val moodsOn = requireContext().isFeatureOn(Feature.CHECK_IN)
         adapter.entries = if (moodsOn) Main.addictions.filter { it.status != Addiction.Status.Future } else emptyList()
+        val oldPosition = adapter.habitsPosition
         adapter.habitsPosition = when {
             !requireContext().isFeatureOn(Feature.HABITS) -> RecyclerView.NO_POSITION
             // First with habits (something to check off), otherwise last (only an invitation).
@@ -129,6 +130,8 @@ class CheckInFragment : Fragment(), SectionPage {
         }
         adapter.today = today()
         adapter.notifyDataSetChanged()
+        // The first habit was added: its card moved from the end to the top, so show it there.
+        if (oldPosition > 0 && adapter.habitsPosition == 0) binding.checkInList.scrollToPosition(0)
         binding.checkInEmpty.visibility = if (adapter.itemCount == 0) View.VISIBLE else View.GONE
         binding.checkInEmpty.setGentleFloat(isResumed)
     }

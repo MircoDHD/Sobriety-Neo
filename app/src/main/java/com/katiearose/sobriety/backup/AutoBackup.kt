@@ -12,9 +12,12 @@ import android.provider.DocumentsContract
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
+import androidx.annotation.StringRes
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import com.katiearose.sobriety.BuildConfig
+import com.katiearose.sobriety.R
+import com.katiearose.sobriety.notifications.BackupNotification
 import com.katiearose.sobriety.shared.AutoBackupSchedule
 import com.katiearose.sobriety.shared.BackupBundle
 import com.katiearose.sobriety.shared.BackupCrypto
@@ -54,7 +57,8 @@ import javax.crypto.spec.GCMParameterSpec
  * run at night without asking, and the files can be imported anywhere with the password. The key
  * is never part of an Android backup (see the backup rules in res/xml).
  *
- * Status (last success, last problem) is shown in the settings; no notifications.
+ * Status (last success, last problem) is shown in the settings; notifications are optional
+ * ([BackupNotification]).
  */
 object AutoBackup {
 
@@ -85,6 +89,9 @@ object AutoBackup {
     private const val STATE_LAST_RESULT = "last_result"
     private const val STATE_ENCRYPTED = "encrypted"
 
+    /** From when on a missed backup is looked for, see [AutoBackupSchedule.missedAt]. */
+    private const val STATE_WATCH_SINCE = "watch_since"
+
     private const val SECRET_WRAPPED_KEY = "wrapped_key"
     private const val SECRET_WRAP_IV = "wrap_iv"
     private const val SECRET_SALT = "salt"
@@ -92,6 +99,7 @@ object AutoBackup {
     private const val KEYSTORE_ALIAS = "sobriety_auto_backup"
 
     private const val REQUEST_ALARM = 4310
+    private const val REQUEST_MISSED = 4311
 
     /** Outcome of a backup attempt, stored for the settings screen. */
     enum class Result { OK, NO_DATA, NO_FOLDER, KEY_LOST, WRITE_FAILED }
@@ -170,6 +178,16 @@ object AutoBackup {
     fun lastResult(context: Context): Result? =
         state(context).getString(STATE_LAST_RESULT, null)?.let { runCatching { Result.valueOf(it) }.getOrNull() }
 
+    /** What went wrong at the last attempt, or null if it worked or there was none since a success. */
+    @StringRes
+    fun lastProblem(context: Context): Int? = if (lastAttempt(context) <= lastSuccess(context)) null else
+        when (lastResult(context)) {
+            Result.NO_FOLDER -> R.string.auto_backup_problem_folder
+            Result.KEY_LOST -> R.string.auto_backup_problem_key
+            Result.WRITE_FAILED -> R.string.auto_backup_problem_write
+            else -> null
+        }
+
     // --- Scheduling ------------------------------------------------------------------------
 
     /**
@@ -190,12 +208,50 @@ object AutoBackup {
             // Inexact but allowed in Doze: no exact-alarm permission, at most a few minutes late.
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarmIntent(context))
         } catch (e: Exception) {
-            DiagnosticsLog.event("auto_backup_schedule_failed", "type" to e.javaClass.simpleName)
+            DiagnosticsLog.event("auto_backup_schedule_failed", "type" to e.javaClass)
+        }
+        checkMissed(context)
+    }
+
+    /** The user changed a setting: a missed backup is only counted from now on. */
+    fun onSettingsChanged(context: Context) {
+        state(context).edit { putLong(STATE_WATCH_SINCE, System.currentTimeMillis()) }
+        reschedule(context)
+    }
+
+    /**
+     * Notifies if the time for the backup is over and there is none, and sets the alarm for the
+     * next time to look. That alarm does not wake the phone: the message can wait until it is used.
+     */
+    fun checkMissed(context: Context) {
+        try {
+            val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+            val intent = alarmIntent(context, REQUEST_MISSED, AutoBackupReceiver.ACTION_MISSED)
+            alarms.cancel(intent)
+            if (!isEnabled(context) || !BackupNotification.wantsMissed(context)) return
+            val now = System.currentTimeMillis()
+            fun missedAt(since: Long) = AutoBackupSchedule.missedAt(
+                since, lastSuccess(context), frequencyDays(context),
+                nightOnly(context), nightFrom(context), nightTo(context), TimeZone.currentSystemDefault()
+            )
+            val since = state(context).getLong(STATE_WATCH_SINCE, 0L)
+            // Not known yet, or the clock was set back: start watching now.
+            val start = if (since in 1..now) since else now
+            var next = missedAt(start)
+            if (next <= now) {
+                BackupNotification.onMissed(context)
+                // Not reported again before the next night is over, too.
+                next = missedAt(now)
+                state(context).edit { putLong(STATE_WATCH_SINCE, now) }
+            } else if (start != since) state(context).edit { putLong(STATE_WATCH_SINCE, start) }
+            alarms.set(AlarmManager.RTC, next, intent)
+        } catch (e: Exception) {
+            DiagnosticsLog.event("auto_backup_schedule_failed", "type" to e.javaClass)
         }
     }
 
-    private fun alarmIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
-        context, REQUEST_ALARM, Intent(context, AutoBackupReceiver::class.java),
+    private fun alarmIntent(context: Context, request: Int = REQUEST_ALARM, action: String? = null) = PendingIntent.getBroadcast(
+        context, request, Intent(context, AutoBackupReceiver::class.java).setAction(action),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
@@ -207,7 +263,7 @@ object AutoBackup {
         val due = now >= AutoBackupSchedule.dueAt(lastSuccess(context), frequencyDays(context))
         val inWindow = !nightOnly(context) || AutoBackupSchedule.inWindow(now, nightFrom(context), nightTo(context), zone)
         if (due && inWindow && conditionsMet(context)) {
-            run(context)
+            if (run(context) == Result.OK) BackupNotification.onDone(context)
         }
         // Not done (conditions not met or the backup failed): look again after the interval.
         // Done: reschedule() waits until the next one is due.
@@ -237,7 +293,7 @@ object AutoBackup {
         val result = try {
             backUp(context)
         } catch (e: Exception) {
-            DiagnosticsLog.event("auto_backup_error", "type" to e.javaClass.simpleName)
+            DiagnosticsLog.event("auto_backup_error", "type" to e.javaClass)
             Result.WRITE_FAILED
         }
         val now = System.currentTimeMillis()
@@ -246,7 +302,9 @@ object AutoBackup {
             putString(STATE_LAST_RESULT, result.name)
             if (result == Result.OK || result == Result.NO_DATA) putLong(STATE_LAST_SUCCESS, now)
         }
-        DiagnosticsLog.event("auto_backup", "result" to result.name)
+        // Also after "Back up now": a message that there is no backup is out of date.
+        if (result == Result.OK) BackupNotification.cancel(context)
+        DiagnosticsLog.event("auto_backup", "result" to result)
         return result
     }
 
@@ -362,12 +420,18 @@ object AutoBackup {
 
 /** Receives the backup alarm; the work runs on a background thread (goAsync). */
 class AutoBackupReceiver : BroadcastReceiver() {
+
+    companion object {
+        /** The time for the backup is over; without an action it is the time to look at the conditions. */
+        const val ACTION_MISSED = "com.katiearose.sobriety.AUTO_BACKUP_MISSED"
+    }
+
     override fun onReceive(context: Context, intent: Intent?) {
         val pending = goAsync()
         val app = context.applicationContext
         Thread {
             try {
-                AutoBackup.onAlarm(app)
+                if (intent?.action == ACTION_MISSED) AutoBackup.checkMissed(app) else AutoBackup.onAlarm(app)
             } finally {
                 pending.finish()
             }

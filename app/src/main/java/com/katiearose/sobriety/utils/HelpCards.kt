@@ -77,6 +77,9 @@ private fun Context.saveHelpCards(order: List<HelpCard>, hidden: Set<HelpCard>) 
     }
 }
 
+/** How much of the screen's height the list in the dialog below may take. */
+private const val ARRANGE_LIST_SHARE = 0.42f
+
 /**
  * Dialog to reorder (drag the handle) and show / hide the cards of Help now. [onSaved] runs after
  * "Save" or "Reset", so the screen can sort its cards again.
@@ -85,7 +88,15 @@ private fun Context.saveHelpCards(order: List<HelpCard>, hidden: Set<HelpCard>) 
 fun Context.showArrangeHelpCardsDialog(onSaved: () -> Unit) {
     val order = helpCardOrder().toMutableList()
     val hidden = hiddenHelpCards().toMutableSet()
-    val list = RecyclerView(this).apply {
+    // Limited height: with a longer list Android would cut the three buttons below it instead.
+    val maxHeight = (resources.displayMetrics.heightPixels * ARRANGE_LIST_SHARE).toInt()
+    val list = object : RecyclerView(this) {
+        override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+            val limit = if (MeasureSpec.getMode(heightSpec) == MeasureSpec.UNSPECIFIED) maxHeight
+                else minOf(maxHeight, MeasureSpec.getSize(heightSpec))
+            super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(limit, MeasureSpec.AT_MOST))
+        }
+    }.apply {
         layoutManager = LinearLayoutManager(this@showArrangeHelpCardsDialog)
         setPadding(0, (8 * resources.displayMetrics.density).toInt(), 0, 0)
     }

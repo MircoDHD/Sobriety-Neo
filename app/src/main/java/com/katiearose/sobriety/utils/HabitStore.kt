@@ -1,6 +1,7 @@
 package com.katiearose.sobriety.utils
 
 import android.content.Context
+import android.os.SystemClock
 import com.katiearose.sobriety.notifications.HabitReminder
 import com.katiearose.sobriety.shared.Habit
 import com.katiearose.sobriety.shared.HabitData
@@ -26,8 +27,17 @@ object HabitStore {
 
     /** The habits, read from the file the first time (also after Android ended the process). */
     @Synchronized
-    fun load(context: Context): HabitData =
-        data ?: HabitFile(context.applicationContext).load().also { data = it }
+    fun load(context: Context): HabitData = data ?: run {
+        val start = SystemClock.elapsedRealtime()
+        HabitFile(context.applicationContext).load().also {
+            data = it
+            logTime("habits_load", start, it)
+        }
+    }
+
+    /** How long reading or writing took and how many habits there are, for the diagnostics log. */
+    private fun logTime(event: String, start: Long, data: HabitData) =
+        DiagnosticsLog.event(event, "ms" to (SystemClock.elapsedRealtime() - start), "habits" to data.habits.size)
 
     /** Changes the habits with [change], saves them, sets the next reminder, redraws the widget. */
     @Synchronized
@@ -35,8 +45,10 @@ object HabitStore {
         val old = load(context)
         val new = change(old)
         if (new == old) return
+        val start = SystemClock.elapsedRealtime()
         HabitFile(context.applicationContext).write(new)
         data = new
+        logTime("habits_save", start, new)
         HabitReminder.reschedule(context.applicationContext)
         HabitsWidget.updateAll(context.applicationContext)
     }

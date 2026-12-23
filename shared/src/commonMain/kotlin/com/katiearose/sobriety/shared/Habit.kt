@@ -76,7 +76,6 @@ data class EntryRef(val id: String, val name: String)
  * @property reminderMinute time of the daily reminder in minutes after midnight, null = none
  * @property createdOn the day the habit was added; statistics start here or at an earlier mark
  * @property archived hidden from "today" and without reminder, all data is kept
- * @property helpsWith ids ([EntryRef.id]) of the entries this habit is meant to help with
  * @property days what happened on each day; a day that is missing here was not marked
  * @property ratings how well the habit helped against cravings, oldest first
  */
@@ -91,7 +90,6 @@ data class Habit(
     @SerialName("reminder_minute") val reminderMinute: Int? = null,
     @SerialName("created_on") val createdOn: LocalDate,
     val archived: Boolean = false,
-    @SerialName("helps_with") val helpsWith: List<String> = emptyList(),
     val days: Map<LocalDate, HabitDay> = emptyMap(),
     val ratings: List<HabitRating> = emptyList()
 ) {
@@ -160,9 +158,12 @@ data class HabitDay(val skipped: Boolean = false, val amount: Double = 1.0, val 
     val isDone: Boolean get() = !skipped && amount >= goal
 }
 
-/** How well a habit helped against a craving. The names are stored in the file. */
+/**
+ * How well a habit helped against a craving. [NO_CRAVING]: there was none, so it could not help;
+ * such an answer never counts for or against the habit. The names are stored in the file.
+ */
 @Serializable
-enum class HabitHelp { NOT, A_BIT, A_LOT, UNSURE }
+enum class HabitHelp { NO_CRAVING, NOT, A_BIT, A_LOT }
 
 /**
  * One answer to "did it help against the craving?".
@@ -177,7 +178,7 @@ enum class HabitHelp { NOT, A_BIT, A_LOT, UNSURE }
 data class HabitRating(
     @SerialName("time") val timeMillis: Long,
     @SerialName("entry") val entryId: String,
-    val help: HabitHelp = HabitHelp.UNSURE,
+    val help: HabitHelp = HabitHelp.NO_CRAVING,
     @SerialName("in_craving") val inCraving: Boolean = false
 )
 

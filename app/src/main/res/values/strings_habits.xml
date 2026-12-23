@@ -32,7 +32,6 @@
     <!-- One habit -->
     <string name="habit_strength">Strength: %s</string>
     <string name="habit_numbers">In a row: %1$d · done in total: %2$d</string>
-    <string name="habit_helps_with">Meant to help with: %s</string>
     <string name="habit_month_before">Previous month</string>
     <string name="habit_month_after">Next month</string>
     <string name="habit_calendar_hint">Tap a day: once = done (filled), twice = skipped (dashed), three times = no mark.</string>
@@ -46,7 +45,8 @@
     <string name="habit_insights_note">These are your own notes, simply counted. They can show patterns, but they do not prove what caused what.</string>
     <string name="habit_helped_summary">%1$s: helped %2$d of %3$d times against a craving (a lot: %4$d)</string>
     <string name="habit_helped_early">%1$s: %2$d of %3$d ratings needed for a summary</string>
-    <string name="habit_not_rated">Not rated yet. After doing it during a craving, tap \"Rate\" and note how well it helped.</string>
+    <string name="habit_no_craving_count">no craving: %d</string>
+    <string name="habit_not_rated">Not rated yet. After checking it off, you can note for each entry whether it helped against a craving.</string>
     <string name="habit_mood_comparison">Average mood on days with this habit: %1$s (days: %2$d), on days without it: %3$s (days: %4$d)</string>
     <string name="habit_relapse_comparison">%1$s: done on the day before %2$d of %3$d relapses, and on %4$d of %5$d other days</string>
     <string name="habit_insights_early">It is too early for a comparison with your mood or relapses. The app waits until there are enough days (at least %1$d with a mood, both with and without this habit; for relapses at least %2$d of them), because fewer would only show chance.</string>
@@ -54,11 +54,12 @@
     <!-- Rating -->
     <string name="habit_rate">Rate</string>
     <string name="habit_rate_question">Did it help against a craving?</string>
-    <string name="habit_rate_title">%1$s\nHow well did it help with the craving? (%2$s)</string>
-    <string name="habit_helped_a_lot">It helped a lot</string>
-    <string name="habit_helped_a_bit">It helped a bit</string>
-    <string name="habit_helped_not">It did not help</string>
-    <string name="habit_helped_unsure">Hard to tell</string>
+    <string name="habit_rate_all">Same answer for all entries</string>
+    <string name="habit_rate_not">Do not rate</string>
+    <string name="habit_no_craving">No craving</string>
+    <string name="habit_helped_a_lot">A lot</string>
+    <string name="habit_helped_a_bit">A bit</string>
+    <string name="habit_helped_not">No</string>
     <string name="habit_rated">Saved. Thank you for noting it.</string>
 
     <!-- Add and edit -->
@@ -76,7 +77,6 @@
     <string name="habit_target">Target per day</string>
     <string name="habit_unit">Unit</string>
     <string name="habit_unit_default">min</string>
-    <string name="habit_helps_with_title">What should it help with?</string>
     <string name="habit_reminder">Reminder</string>
     <string name="habit_reminder_none">No reminder</string>
     <string name="habit_reminder_remove">Remove</string>
@@ -97,9 +97,9 @@
     <string name="tutorial_help_p4_body">Add what is good for you, for example a walk, meditation or a cold shower, and check it off each day. After a craving, note how well it helped. Help now then suggests what has helped you most. You find your habits in the check-in section (in the classic look: in the menu at the top).</string>
 
     <!-- Explanations behind the (i) buttons -->
-    <string name="info_habits">Healthy habits are things you want to do regularly because they are good for you. They count for all your entries, so you check them off only once.\n\nThe check box marks a habit as done today. For a habit with an amount, tap the button and enter how much you did. Press and hold a habit to skip it today, for example when you are ill: skipped days count neither for nor against you.\n\n\"Strength\" shows how firmly a habit is established. It grows with every day you do it and drops only a little when you miss one, so a bad day does not undo your work.\n\nTap a habit to see its calendar and whether it helps you. Archived habits keep their data but are no longer due.\n\nYour habits are part of the export and the automatic backups. You can turn them off in Settings → Features.\n\nWidget: hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo → \"Healthy habits\". It lists today\'s habits; tap the gray cross and it becomes a green check, tap the check to take it back. A dash means skipped. The names are visible to everyone who sees your home screen, also while the app is locked.\n\nUp late? In Settings → Entries and screens you can let the day end at 1, 2 or 3 o\'clock instead of midnight. A habit you do at half past midnight then still counts for the day before.</string>
-    <string name="info_habit_detail" formatted="false">\"Strength\" shows how firmly the habit is established, from 0 to 100 %. Recent days count more than old ones. A daily habit reaches about 80 % after a month without a gap; one missed day lowers it only a little. Skipped days change nothing, and today only counts once it is done.\n\n\"In a row\" counts the days on which you kept your plan. Skipped days do not break it.\n\nIn the calendar you can mark or correct every past day.\n\n\"Does it help?\" counts what you noted:\n• your ratings after a craving, for each entry (from 3 ratings on)\n• your average mood on days with and without the habit\n• how often you did it on the day before a relapse, compared with other days\n\nFor the relapses, only days on which you marked any habit count, because on other days the app can not know what you did. With too few days nothing is shown. The numbers do not prove that one thing caused the other.</string>
-    <string name="info_habit_edit">Only the name is required.\n\n• How often: on certain days, a number of times within any 7 days, or every few days. A new plan also applies to the past days.\n• Measure an amount: the habit counts as done when you reach the target of the day. A new target only applies from now on.\n• What should it help with: links the habit to your entries. You are then offered to rate it after checking it off, and Help now shows it first for these entries.\n• Reminder: a notification at this time on every day the habit is due and still open. It can arrive up to 15 minutes late to save battery. You can answer \"Done\" or \"Skip\" right there. The lock screen does not show the name if sensitive notifications are hidden in Android\'s settings.</string>
+    <string name="info_habits">Healthy habits are things you want to do regularly because they are good for you. They count for all your entries, so you check them off only once.\n\nThe check box marks a habit as done today. For a habit with an amount, tap the button and enter how much you did. Press and hold a habit to skip it today, for example when you are ill: skipped days count neither for nor against you.\n\nAfter you check off a habit in the app, it asks whether it helped against a craving, for each entry. Tick \"Same answer for all entries\" to answer all of them with one tap, for example \"No craving\". You can also leave rows empty or close the question. After a check in the widget or a notification it does not ask; use \"Rate\" on the habit\'s screen.\n\n\"Strength\" shows how firmly a habit is established. It grows with every day you do it and drops only a little when you miss one, so a bad day does not undo your work.\n\nTap a habit to see its calendar and whether it helps you. Archived habits keep their data but are no longer due.\n\nYour habits are part of the export and the automatic backups. You can turn them off in Settings → Features.\n\nWidget: hold an empty spot on your home screen, choose Widgets and look for Sobriety Neo → \"Healthy habits\". It lists today\'s habits; tap the gray cross and it becomes a green check, tap the check to take it back. A dash means skipped. The names are visible to everyone who sees your home screen, also while the app is locked.\n\nUp late? In Settings → Entries and screens you can let the day end at 1, 2 or 3 o\'clock instead of midnight. A habit you do at half past midnight then still counts for the day before.</string>
+    <string name="info_habit_detail" formatted="false">\"Strength\" shows how firmly the habit is established, from 0 to 100 %. Recent days count more than old ones. A daily habit reaches about 80 % after a month without a gap; one missed day lowers it only a little. Skipped days change nothing, and today only counts once it is done.\n\n\"In a row\" counts the days on which you kept your plan. Skipped days do not break it.\n\nIn the calendar you can mark or correct every past day.\n\n\"Does it help?\" counts what you noted:\n• your ratings, for each entry (from 3 ratings on; \"No craving\" is counted separately)\n• your average mood on days with and without the habit\n• how often you did it on the day before a relapse, compared with other days\n\nFor the relapses, only days on which you marked any habit count, because on other days the app can not know what you did. With too few days nothing is shown. The numbers do not prove that one thing caused the other.</string>
+    <string name="info_habit_edit">Only the name is required.\n\n• How often: on certain days, a number of times within any 7 days, or every few days. A new plan also applies to the past days.\n• Measure an amount: the habit counts as done when you reach the target of the day. A new target only applies from now on.\n• Reminder: a notification at this time on every day the habit is due and still open. It can arrive up to 15 minutes late to save battery. You can answer \"Done\" or \"Skip\" right there. The lock screen does not show the name if sensitive notifications are hidden in Android\'s settings.</string>
 
     <!-- End of the day (setting, see habitDay in shared/HabitStats.kt) -->
     <string name="habit_day_end">End of the day</string>

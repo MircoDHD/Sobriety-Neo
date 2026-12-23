@@ -16,16 +16,19 @@ import com.katiearose.sobriety.activities.HabitDetail
 import com.katiearose.sobriety.shared.Habit
 import com.katiearose.sobriety.shared.habitDay
 import com.katiearose.sobriety.shared.nextReminderAt
+import com.katiearose.sobriety.shared.reminderSearchStart
 import com.katiearose.sobriety.shared.remindersFor
 import com.katiearose.sobriety.shared.withDone
 import com.katiearose.sobriety.shared.withSkipped
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.HabitMarkSource
 import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.getSharedPref
 import com.katiearose.sobriety.utils.habitDayEndHour
 import com.katiearose.sobriety.utils.isFeatureOn
+import com.katiearose.sobriety.utils.markHabit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -52,6 +55,9 @@ object HabitReminder {
     /** The moment the pending alarm is meant for (epoch milliseconds), see [reschedule]. */
     private const val PREF_PLANNED = "habit_reminder_planned"
 
+    /** The moment the last alarm that went off was meant for, see [reminderSearchStart]. */
+    private const val PREF_HANDLED = "habit_reminder_handled"
+
     internal const val ACTION_REMIND = "com.katiearose.sobriety.HABIT_REMIND"
     internal const val ACTION_DONE = "com.katiearose.sobriety.HABIT_DONE"
     internal const val ACTION_SKIP = "com.katiearose.sobriety.HABIT_SKIP"
@@ -72,13 +78,10 @@ object HabitReminder {
     fun reschedule(context: Context, force: Boolean = false) {
         val now = System.currentTimeMillis()
         val planned = context.getSharedPref().getLong(PREF_PLANNED, 0L)
-        val overdue = now - planned in 0..WINDOW_MILLIS
-        when {
-            overdue && !force -> return
-            // "after" is exclusive: this sets the overdue alarm again, it then goes off at once.
-            overdue -> schedule(context, planned - 1)
-            else -> schedule(context, now)
-        }
+        val from = reminderSearchStart(now, planned, context.getSharedPref().getLong(PREF_HANDLED, 0L), WINDOW_MILLIS)
+        // Before "planned" means: that alarm is overdue. Set again, it goes off at once.
+        if (from == planned - 1 && !force) return
+        schedule(context, from)
     }
 
     private fun schedule(context: Context, after: Long) {
@@ -91,7 +94,7 @@ object HabitReminder {
             if (next == null) return
             alarms.setWindow(AlarmManager.RTC_WAKEUP, next, WINDOW_MILLIS, alarmIntent(context, next))
         } catch (e: Exception) {
-            DiagnosticsLog.event("habit_schedule_failed", "type" to e.javaClass.simpleName)
+            DiagnosticsLog.event("habit_schedule_failed", "type" to e.javaClass)
         }
     }
 
@@ -108,10 +111,15 @@ object HabitReminder {
         val zone = TimeZone.currentSystemDefault()
         // The day the reminder is about; with a later end of the day, 0:30 belongs to the day before.
         val day = habitDay(planned, zone, context.habitDayEndHour())
+        // Some phones deliver alarms a few minutes early. If the day has not even begun, wait for it.
+        if (now < planned && day > context.currentHabitDay()) return schedule(context, now)
+        context.getSharedPref().edit { putLong(PREF_HANDLED, planned) }
         // Delivered too late (phone in deep sleep): that day is over, say nothing.
         if (context.isFeatureOn(Feature.HABITS) && day == context.currentHabitDay()) {
             val time = Instant.fromEpochMilliseconds(planned).toLocalDateTime(zone)
-            HabitStore.load(context).remindersFor(day, time.hour * 60 + time.minute).forEach { post(context, it, day) }
+            val open = HabitStore.load(context).remindersFor(day, time.hour * 60 + time.minute)
+            open.forEach { post(context, it, day) }
+            DiagnosticsLog.event("habit_reminded", "count" to open.size, "late_s" to (now - planned) / 1000)
         }
         // Continue after the planned moment, not after now: another habit's time may have passed
         // while this alarm was late. Much older ones are not made up for.
@@ -123,10 +131,9 @@ object HabitReminder {
         val id = intent.getStringExtra(EXTRA_HABIT) ?: return
         // The day of the reminder, also if the button is tapped after midnight.
         val day = LocalDate.parse(intent.getStringExtra(EXTRA_DAY) ?: return)
-        HabitStore.updateHabit(context, id) {
+        context.markHabit(id, HabitMarkSource.NOTIFICATION) {
             if (intent.action == ACTION_DONE) it.withDone(day) else it.withSkipped(day)
         }
-        cancel(context, id)
     }
 
     /** Removes the notification of a habit, e.g. because it was marked in the app. */

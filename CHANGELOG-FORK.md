@@ -17,8 +17,9 @@ Newest entries first.
   - **Strength instead of only a streak:** a value from 0 to 100 % that grows with every day and
     drops only a little after a missed one; plus days in a row, the total and a calendar in which
     past days can be marked.
-  - **Does it help?** Rate how well a habit helped against a craving, for each entry. The habit's
-    screen counts these ratings, compares the mood on days with and without the habit, and shows
+  - **Does it help?** A habit is not tied to an entry. After you check it off, the app asks for each
+    entry whether it helped against a craving (no craving, no, a bit, a lot); a check box uses one
+    answer for all entries. The habit's screen counts these ratings, compares the mood on days with and without the habit, and shows
     how often it was done on the day before a relapse and on other days. Only counts, no claims
     about causes, and nothing is shown while there is too little data.
   - **On Help now:** a new card suggests your habits, the most helpful ones first.
@@ -33,11 +34,22 @@ Newest entries first.
     and notes keep the calendar day.
   - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
 
+- **Automatic backups can report** (Settings → Data, both off by default): a silent notification when
+  a backup was made, and one when the set time is over without a backup.
+
 ### Changed
+- **Milestone notifications are silent now**, without sound and vibration. If you changed their
+  channel in Android's settings, your choice stays.
 - **Home screen widgets:** slim, round progress bars in the widget's own colors.
 - **Backups include the healthy habits.** Export and automatic backup are still one file. Without
   habits its format is the same as before. With habits, the file can only be imported by this
   version or a newer one. All older backups can still be imported.
+- **Diagnostics log** (still off by default): also records how punctual reminders are, the result of
+  automatic backups and technical data about the habits (never their names).
+
+### Fixed
+- **Check-in reminder came twice** on phones that deliver alarms a few minutes early. It could also
+  be lost if the app was opened shortly after the reminder time, before the reminder had arrived.
 
 ## v12.2.0 - good to know, arrangeable help, new breathing, tidier cards, motion
 

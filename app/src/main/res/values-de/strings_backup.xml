@@ -53,6 +53,12 @@
     <string name="auto_backup_done">Backup gespeichert</string>
     <string name="auto_backup_nothing">Es gibt noch keine Daten für ein Backup</string>
     <string name="auto_backup_failed">Backup fehlgeschlagen</string>
+    <string name="auto_backup_notify_done">Melden, wenn ein Backup erstellt wurde</string>
+    <string name="auto_backup_notify_done_summary">Eine lautlose Benachrichtigung mit der Uhrzeit</string>
+    <string name="auto_backup_notify_missed">Melden, wenn ein Backup fehlt</string>
+    <string name="auto_backup_notify_missed_summary">Eine lautlose Benachrichtigung, wenn der eingestellte Zeitraum ohne Backup vorbei ist</string>
+    <string name="auto_backup_missed">Kein automatisches Backup erstellt</string>
+    <string name="auto_backup_missed_conditions">Die eingestellten Bedingungen waren nicht rechtzeitig erfüllt. Die App versucht es weiter.</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Täglich</item>

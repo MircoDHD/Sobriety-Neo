@@ -21,6 +21,7 @@ import com.katiearose.sobriety.utils.PREF_BREATH_VIBRATION
 import com.katiearose.sobriety.widget.HabitsWidget
 import com.katiearose.sobriety.widget.StreakWidget
 import com.katiearose.sobriety.utils.getSharedPref
+import com.katiearose.sobriety.utils.habitDayEndHour
 import com.katiearose.sobriety.notifications.MilestoneNotifier
 import android.Manifest
 import android.app.Activity
@@ -43,6 +44,7 @@ import com.katiearose.sobriety.utils.PREF_HABIT_DAY_END
 import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.shared.BackupCrypto
 import com.katiearose.sobriety.backup.AutoBackup
+import com.katiearose.sobriety.notifications.BackupNotification
 import android.provider.DocumentsContract
 import com.katiearose.sobriety.utils.askBackupPassword
 import com.katiearose.sobriety.utils.askNewBackupPassword
@@ -445,7 +447,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             }
             picker.setOnPreferenceChangeListener { _, newValue ->
                 val newTag = newValue as String
-                DiagnosticsLog.event("app_language", "tag" to newTag.ifEmpty { "system" })
+                DiagnosticsLog.event("app_language", "system" to newTag.isEmpty())
                 androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
                     if (newTag.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList()
                     else androidx.core.os.LocaleListCompat.forLanguageTags(newTag)
@@ -578,6 +580,9 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
          */
         private fun finishImport(imported: CacheHandler.Imported) {
             val newNames = addImported(imported.addictions)
+            DiagnosticsLog.event(
+                "data_import", "trackers" to imported.addictions.size, "habits" to (imported.habits?.habits?.size ?: 0)
+            )
             imported.habits?.let { habits ->
                 HabitStore.update(requireContext()) { it.withImported(habits, newNames) }
             }
@@ -663,19 +668,47 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             )) {
                 findPreference<Preference>(key)?.setOnPreferenceChangeListener { _, _ ->
                     // The new value is stored after this listener returns.
-                    view?.post { context?.let { AutoBackup.reschedule(it) } }
+                    view?.post { context?.let { AutoBackup.onSettingsChanged(it) } }
                     true
                 }
             }
             setUpBackupTime(AutoBackup.PREF_NIGHT_FROM, R.string.auto_backup_night_from) { AutoBackup.nightFrom(it) }
             setUpBackupTime(AutoBackup.PREF_NIGHT_TO, R.string.auto_backup_night_to) { AutoBackup.nightTo(it) }
+            setUpBackupNotifications()
             refreshAutoBackup()
+        }
+
+        /** The two optional messages; Android 13+ asks for the permission when one is turned on. */
+        private fun setUpBackupNotifications() {
+            val switches = listOf(BackupNotification.PREF_DONE, BackupNotification.PREF_MISSED)
+                .mapNotNull { findPreference<SwitchPreferenceCompat>(it) }
+            fun store(switch: SwitchPreferenceCompat, on: Boolean) {
+                switch.isChecked = on
+                // Turned on: only backups missed from now on are reported.
+                if (switch.key == BackupNotification.PREF_MISSED) AutoBackup.onSettingsChanged(requireContext())
+                DiagnosticsLog.event("auto_backup_notify", "missed" to (switch.key == BackupNotification.PREF_MISSED), "on" to on)
+            }
+            for (switch in switches) {
+                // One per switch, so the answer finds the right one also after a rotation.
+                val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                    if (granted) store(switch, true)
+                    else Toast.makeText(requireContext(), R.string.milestone_notifications_denied, Toast.LENGTH_LONG).show()
+                }
+                // The setting may still be on although the permission was taken away meanwhile.
+                if (switch.isChecked && !MilestoneNotifier.hasPermission(requireContext())) switch.isChecked = false
+                switch.setOnPreferenceChangeListener { _, newValue ->
+                    val on = newValue as Boolean
+                    if (!on || MilestoneNotifier.hasPermission(requireContext())) store(switch, on)
+                    else askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    false
+                }
+            }
         }
 
         private fun turnOnAutoBackup() {
             findPreference<SwitchPreferenceCompat>(AutoBackup.PREF_ENABLED)?.isChecked = true
             refreshAutoBackup()
-            AutoBackup.reschedule(requireContext())
+            AutoBackup.onSettingsChanged(requireContext())
             DiagnosticsLog.event("auto_backup_on", "on" to true, "encrypted" to AutoBackup.isEncrypted(requireContext()))
         }
 
@@ -725,7 +758,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     val ctx = context ?: return@addOnPositiveButtonClickListener
                     ctx.getSharedPref().edit().putInt(key, picker.hour * 60 + picker.minute).apply()
                     pref.summary = formatMinutes(picker.hour * 60 + picker.minute)
-                    AutoBackup.reschedule(ctx)
+                    AutoBackup.onSettingsChanged(ctx)
                 }
                 picker.show(parentFragmentManager, TAG_BACKUP_TIME)
                 true
@@ -755,23 +788,11 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     else -> R.string.auto_backup_password_lost
                 }
             )
-            val last = AutoBackup.lastSuccess(ctx)
-            val lastText = if (last > 0L) {
-                getString(R.string.auto_backup_last, android.text.format.DateUtils.formatDateTime(
-                    ctx, last,
-                    android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME
-                ))
-            } else getString(R.string.auto_backup_never)
-            val problem = when (AutoBackup.lastResult(ctx)) {
-                AutoBackup.Result.NO_FOLDER -> R.string.auto_backup_problem_folder
-                AutoBackup.Result.KEY_LOST -> R.string.auto_backup_problem_key
-                AutoBackup.Result.WRITE_FAILED -> R.string.auto_backup_problem_write
-                else -> null
-            }
+            val lastText = BackupNotification.lastBackup(ctx)
+            val problem = AutoBackup.lastProblem(ctx)
             findPreference<Preference>(AutoBackup.PREF_NOW)?.summary =
-                if (problem != null && AutoBackup.lastAttempt(ctx) > last) {
-                    lastText + "\n" + getString(R.string.auto_backup_last_problem, getString(problem))
-                } else lastText
+                if (problem != null) lastText + "\n" + getString(R.string.auto_backup_last_problem, getString(problem))
+                else lastText
         }
 
         /** The visible name of the chosen folder (falls back to the last part of its address). */
@@ -908,7 +929,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
                     // Widgets show the next milestone and must follow the switch.
                     StreakWidget.updateAll(ctx)
                     HabitsWidget.updateAll(ctx)
-                    DiagnosticsLog.event("feature", "name" to feature.name, "on" to newValue)
+                    DiagnosticsLog.event("feature", "name" to feature, "on" to newValue)
                     false
                 }
             }
@@ -935,6 +956,7 @@ class Settings : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStart
             pref.setOnPreferenceChangeListener { _, newValue ->
                 // Stored first, so the widget is drawn with the new day.
                 pref.value = newValue as String
+                DiagnosticsLog.event("habit_day_end", "hour" to requireContext().habitDayEndHour())
                 HabitsWidget.updateAll(requireContext())
                 false
             }

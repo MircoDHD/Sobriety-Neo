@@ -94,4 +94,37 @@ class AutoBackupScheduleTest {
         val gap = AutoBackupSchedule.nextWindowStart(at("2026-03-29T01:00"), 2 * 60 + 30, zone)
         assertTrue(AutoBackupSchedule.inWindow(gap, 2 * 60 + 30, 5 * 60, zone) || show(gap).startsWith("2026-03-29T03"))
     }
+
+    // --- Missed backups ---
+
+    private fun missed(last: String?, since: String, days: Int = 1, night: Boolean = true, start: Int = from, end: Int = to) =
+        show(AutoBackupSchedule.missedAt(at(since), last?.let { at(it) } ?: 0L, days, night, start, end, zone))
+
+    @Test
+    fun missedAtTheEndOfTheFirstNight() {
+        assertEquals("2026-12-18T06:00", missed(last = "2026-12-17T03:10", since = "2026-12-10T12:00"))
+        // Late in the last night: due at 02:50, still enough of the next one left.
+        assertEquals("2026-12-18T06:00", missed(last = "2026-12-17T05:50", since = "2026-12-10T12:00"))
+        // Every week.
+        assertEquals("2026-12-24T06:00", missed(last = "2026-12-17T03:10", since = "2026-12-10T12:00", days = 7))
+    }
+
+    @Test
+    fun aFewMinutesOfANightAreNoChance() {
+        // Backed up by hand at 08:55, so due at 05:55: the night after that counts.
+        assertEquals("2026-12-19T06:00", missed(last = "2026-12-17T08:55", since = "2026-12-10T12:00"))
+        // A night of only 30 minutes is a full chance if it is there from its start.
+        assertEquals("2026-12-18T01:30", missed("2026-12-17T01:10", "2026-12-10T12:00", start = 60, end = 90))
+    }
+
+    @Test
+    fun turnedOnOrReportedTodayWaitsForTheNextNight() {
+        assertEquals("2026-12-18T06:00", missed(last = null, since = "2026-12-17T14:00"))
+        assertEquals("2026-12-19T06:00", missed(last = "2026-12-10T03:00", since = "2026-12-18T06:00"))
+    }
+
+    @Test
+    fun withoutNightItIsMissedHalfADayAfterThePeriod() {
+        assertEquals("2026-12-19T02:00", missed(last = "2026-12-17T14:00", since = "2026-12-10T12:00", night = false))
+    }
 }

@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.children
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
-import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.timepicker.MaterialTimePicker
@@ -21,18 +20,14 @@ import com.katiearose.sobriety.R
 import com.katiearose.sobriety.databinding.ActivityHabitEditBinding
 import com.katiearose.sobriety.databinding.ItemBreathChipBinding
 import com.katiearose.sobriety.notifications.MilestoneNotifier
-import com.katiearose.sobriety.shared.CacheHandler
 import com.katiearose.sobriety.shared.Habit
 import com.katiearose.sobriety.shared.HabitFrequency
 import com.katiearose.sobriety.shared.HabitSchedule
-import com.katiearose.sobriety.shared.entryName
 import com.katiearose.sobriety.shared.newHabitId
-import com.katiearose.sobriety.shared.withEntry
 import com.katiearose.sobriety.shared.withHabit
 import com.katiearose.sobriety.utils.HABIT_IDEA_SYMBOLS
 import com.katiearose.sobriety.utils.HABIT_SYMBOLS
 import com.katiearose.sobriety.utils.HabitStore
-import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.appLocale
 import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
 import com.katiearose.sobriety.utils.applyPressFeedback
@@ -44,14 +39,12 @@ import com.katiearose.sobriety.utils.handleInfoMenuItem
 import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.utils.toDoubleLenient
 import com.katiearose.sobriety.utils.weekdayName
-import com.katiearose.sobriety.utils.write
 import java.text.NumberFormat
 import java.time.temporal.WeekFields
 
 /**
  * Adds a healthy habit, or changes the one in the extra [HabitDetail.EXTRA_HABIT_ID]
- * (Sobriety Neo): name, symbol, how often, an optional amount, the entries it helps with and an
- * optional reminder. Only the name is required.
+ * (Sobriety Neo): name, symbol, how often, an optional amount and an optional reminder. Only the name is required.
  *
  * Text fields, radio buttons and the "measured" check box restore themselves after a rotation;
  * everything created in code is kept in [onSaveInstanceState].
@@ -61,7 +54,6 @@ class HabitEdit : AppCompatActivity() {
     private companion object {
         const val STATE_SYMBOL = "symbol"
         const val STATE_WEEKDAYS = "weekdays"
-        const val STATE_HELPS = "helps"
         const val STATE_REMINDER = "reminder"
         const val TAG_TIME = "habit_reminder_time"
         const val DEFAULT_REMINDER = 18 * 60
@@ -87,7 +79,6 @@ class HabitEdit : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHabitEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        if (Trackers.ensureLoaded(this)) CacheHandler(this).write()
         val id = intent.getStringExtra(HabitDetail.EXTRA_HABIT_ID)
         val habit = id?.let { HabitStore.load(this).habit(it) }
         // Deleted meanwhile: there is nothing to change.
@@ -102,7 +93,6 @@ class HabitEdit : AppCompatActivity() {
         val state = savedInstanceState ?: Bundle()
         addSymbols(state.getString(STATE_SYMBOL) ?: habit?.symbol ?: Habit.DEFAULT_SYMBOL)
         addWeekdays(state.getIntArray(STATE_WEEKDAYS)?.toSet() ?: habit?.schedule?.weekdays.orEmpty())
-        addEntries(state.getStringArray(STATE_HELPS)?.toSet() ?: linkedNames(habit))
         reminder = state.getInt(STATE_REMINDER, habit?.reminderMinute ?: NO_REMINDER)
         if (habit == null) addIdeas() else {
             binding.habitIdeasTitle.visibility = View.GONE
@@ -113,9 +103,9 @@ class HabitEdit : AppCompatActivity() {
         binding.habitMeasured.setOnCheckedChangeListener { _, _ -> showFields(animate = true) }
         for (button in listOf(binding.btnHabitSave, binding.btnHabitReminder, binding.btnHabitReminderOff))
             button.applyPressFeedback(PRESS_SCALE_BUTTON)
-        binding.habitNameInput.doAfterTextChanged { binding.habitNameLayout.error = null }
-        binding.habitCountInput.doAfterTextChanged { binding.habitCountLayout.error = null }
-        binding.habitTargetInput.doAfterTextChanged { binding.habitTargetLayout.error = null }
+        binding.habitNameInput.doAfterTextChanged { binding.habitNameLayout.isErrorEnabled = false }
+        binding.habitCountInput.doAfterTextChanged { binding.habitCountLayout.isErrorEnabled = false }
+        binding.habitTargetInput.doAfterTextChanged { binding.habitTargetLayout.isErrorEnabled = false }
         binding.btnHabitReminder.setOnClickListener { pickReminder() }
         binding.btnHabitReminderOff.setOnClickListener {
             reminder = NO_REMINDER
@@ -136,7 +126,6 @@ class HabitEdit : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_SYMBOL, checkedTags(binding.habitSymbols).firstOrNull() as? String)
         outState.putIntArray(STATE_WEEKDAYS, checkedWeekdays().toIntArray())
-        outState.putStringArray(STATE_HELPS, checkedEntries().toTypedArray())
         outState.putInt(STATE_REMINDER, reminder)
     }
 
@@ -214,24 +203,6 @@ class HabitEdit : AppCompatActivity() {
 
     private fun checkedWeekdays(): Set<Int> = checkedTags(binding.habitWeekdayChips).filterIsInstance<Int>().toSet()
 
-    private fun linkedNames(habit: Habit?): Set<String> {
-        val data = HabitStore.load(this)
-        return habit?.helpsWith.orEmpty().mapNotNull { data.entryName(it) }.toSet()
-    }
-
-    private fun addEntries(chosen: Set<String>) {
-        binding.habitHelpsTitle.visibility = if (Main.addictions.isEmpty()) View.GONE else View.VISIBLE
-        for (addiction in Main.addictions) {
-            binding.habitHelps.addView(MaterialCheckBox(this).apply {
-                text = addiction.name
-                isChecked = addiction.name in chosen
-            })
-        }
-    }
-
-    private fun checkedEntries(): List<String> =
-        binding.habitHelps.children.filterIsInstance<MaterialCheckBox>().filter { it.isChecked }.map { it.text.toString() }.toList()
-
     /** Shows only the fields that belong to the chosen options; with [animate] new ones fade in. */
     private fun showFields(animate: Boolean = false) {
         fun View.showIf(condition: Boolean) {
@@ -247,7 +218,7 @@ class HabitEdit : AppCompatActivity() {
         binding.habitCountLayout.hint =
             if (frequency == R.id.habit_interval) getString(R.string.habit_interval_hint, HabitSchedule.MAX_INTERVAL)
             else getString(R.string.habit_times_hint)
-        binding.habitCountLayout.error = null
+        binding.habitCountLayout.isErrorEnabled = false
         binding.habitTargetRow.showIf(binding.habitMeasured.isChecked)
     }
 
@@ -325,27 +296,19 @@ class HabitEdit : AppCompatActivity() {
             }
             value
         }
-        val entries = checkedEntries()
         HabitStore.update(this) { data ->
             // The current version, not the one from when the screen opened: a reminder may have
             // marked a day meanwhile.
             val base = original?.let { data.habit(it.id) ?: return@update data }
                 ?: Habit(id = newHabitId(), name = name, createdOn = currentHabitDay())
-            var all = data
-            val ids = entries.map { entry ->
-                val (changed, id) = all.withEntry(entry)
-                all = changed
-                id
-            }
-            all.withHabit(
+            data.withHabit(
                 base.copy(
                     name = name,
                     symbol = checkedTags(binding.habitSymbols).firstOrNull() as? String ?: base.symbol,
                     schedule = schedule,
                     target = target,
                     unit = if (measured) binding.habitUnitInput.text?.toString().orEmpty().trim() else "",
-                    reminderMinute = reminder.takeIf { it != NO_REMINDER },
-                    helpsWith = ids
+                    reminderMinute = reminder.takeIf { it != NO_REMINDER }
                 )
             )
         }

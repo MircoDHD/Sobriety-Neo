@@ -104,14 +104,14 @@ class Timeline : AppCompatActivity() {
             labels += getString(R.string.timeline_edit_start_time)
             actions += {
                 pickMoment(start, R.string.pick_start_date, R.string.pick_start_time) { picked ->
-                    applyEdit("move_start", addiction.moveFirstStart(picked, System.currentTimeMillis()))
+                    applyEdit(HistoryEdit.MOVE_START, addiction.moveFirstStart(picked, System.currentTimeMillis()))
                 }
             }
         } else if (addiction.isEditableRelapse(start)) {
             labels += getString(R.string.timeline_edit_relapse_time)
             actions += {
                 pickMoment(start, R.string.pick_relapse_date, R.string.pick_relapse_time) { picked ->
-                    applyEdit("move_relapse", addiction.moveRelapse(start, picked, System.currentTimeMillis()))
+                    applyEdit(HistoryEdit.MOVE_RELAPSE, addiction.moveRelapse(start, picked, System.currentTimeMillis()))
                 }
             }
             labels += getString(R.string.timeline_delete_relapse)
@@ -121,7 +121,7 @@ class Timeline : AppCompatActivity() {
                     .setMessage(getString(R.string.timeline_delete_relapse_message, formatMoment(start), index, index + 1))
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(R.string.delete) { _, _ ->
-                        applyEdit("delete_relapse", addiction.deleteRelapse(start))
+                        applyEdit(HistoryEdit.DELETE_RELAPSE, addiction.deleteRelapse(start))
                     }
                     .show().also { AppLock.secureDialog(it) }
             }
@@ -145,19 +145,22 @@ class Timeline : AppCompatActivity() {
     private fun addPastRelapse() {
         pickMoment(System.currentTimeMillis(), R.string.pick_relapse_date, R.string.pick_relapse_time) { picked ->
             val result = addiction.relapseAt(picked, System.currentTimeMillis())
-            applyEdit("add_relapse", result)
+            applyEdit(HistoryEdit.ADD_RELAPSE, result)
             // "Your current streak did not change" only makes sense while there is a streak.
             if (result == HistoryEditResult.OK && addiction.status == Addiction.Status.Ongoing &&
                 addiction.history.keys.last() != picked) toast(R.string.relapse_added_to_history)
         }
     }
 
+    /** The kinds of edits, for the diagnostics log. */
+    private enum class HistoryEdit { MOVE_START, MOVE_RELAPSE, DELETE_RELAPSE, ADD_RELAPSE }
+
     /**
      * Saves and shows the history after a successful edit, or explains why it was refused (in
      * that case nothing was changed). Only the kind of edit goes into the diagnostics log, never
      * a date (privacy).
      */
-    private fun applyEdit(action: String, result: HistoryEditResult) {
+    private fun applyEdit(action: HistoryEdit, result: HistoryEditResult) {
         if (result != HistoryEditResult.OK) {
             showMessage(historyEditErrorText(result))
             return

@@ -22,8 +22,9 @@ import java.util.TimeZone
  *    the phone when the user exports it (Settings → Diagnostics → Export) and sends it to someone.
  *  - **Anonymous.** Only event names, numbers and true/false values are stored. Never store names
  *    of addictions, notes, amounts of money, savings names, dates of relapses, device model or any
- *    other free text. [event] only accepts numbers and booleans as values for this reason, and
- *    crashes are stored without the exception message (messages can contain user input).
+ *    other free text. For this reason [event] only accepts numbers, booleans and names that are
+ *    written in the code (enum constants, classes), never strings, and crashes are stored
+ *    without the exception message (messages can contain user input).
  *  - **Small.** The file is limited to [MAX_BYTES]; when it is full the older half is dropped.
  *
  * ## What is recorded
@@ -32,6 +33,11 @@ import java.util.TimeZone
  *  - `screen_<name>`: a screen was opened, and how long it took to appear (ms)
  *  - `ticks`: per visit of the main screen, how many counter updates ran and how many were slow
  *  - `relapse_logged`: whether costs were entered (true/false only)
+ *  - `habits_load` / `habits_save`: duration in ms and number of healthy habits
+ *  - `habit_marked`: a mark was changed, and where (app, widget or notification); not which habit
+ *  - `habit_reminded`, `check_in_reminded`: a reminder was shown, and how many seconds after its
+ *    planned time (negative: Android delivered it too early)
+ *  - `auto_backup`: the result of an automatic backup
  *  - `trim_memory`: Android asked the app to free memory (level number)
  *  - `crash`: exception type and the stack trace lines (no message)
  *
@@ -66,7 +72,9 @@ object DiagnosticsLog {
      * Records an event, if diagnostics are enabled.
      *
      * @param name a fixed event name written in the code (never user input)
-     * @param fields key/value pairs; values must be numbers or booleans (anything else is dropped)
+     * @param fields key/value pairs; values must be numbers, booleans, enum constants or classes
+     *   (the type of an error). Anything else is dropped, strings in particular: they could
+     *   contain something the user typed.
      */
     fun event(name: String, vararg fields: Pair<String, Any>) {
         val context = appContext ?: return
@@ -74,7 +82,13 @@ object DiagnosticsLog {
         val line = buildString {
             append(timeFormat.format(Date())).append(" event=").append(name)
             for ((key, value) in fields) {
-                if (value is Number || value is Boolean) append(' ').append(key).append('=').append(value)
+                val text = when (value) {
+                    is Number, is Boolean -> value.toString()
+                    is Enum<*> -> value.name
+                    is Class<*> -> value.simpleName
+                    else -> continue
+                }
+                append(' ').append(key).append('=').append(text)
             }
         }
         append(context, line)

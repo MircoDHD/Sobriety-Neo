@@ -88,7 +88,7 @@ open class StreakWidget : AppWidgetProvider() {
                 ids.forEach { update(context, manager, it) }
             } catch (e: Exception) {
                 // A widget problem must never break saving the data.
-                DiagnosticsLog.event("widget_update_failed", "type" to e.javaClass.simpleName)
+                DiagnosticsLog.event("widget_update_failed", "type" to e.javaClass)
             }
         }
 

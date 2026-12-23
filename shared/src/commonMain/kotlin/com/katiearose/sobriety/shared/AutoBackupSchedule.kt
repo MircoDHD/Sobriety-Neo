@@ -78,4 +78,37 @@ object AutoBackupSchedule {
         if (!nightOnly || inWindow(t, fromMinute, toMinute, zone)) return t
         return nextWindowStart(t, fromMinute, zone)
     }
+
+    /** With less of a night left than this (or half of a short one), the next night counts. */
+    private const val MIN_CHANCE = 60 * MINUTE
+
+    /** Without a night: time to meet the conditions (e.g. charging) after the full period is over. */
+    private const val DAY_GRACE = 12 * 60 * MINUTE
+
+    /**
+     * When a backup counts as missed if there still is none: at the end of the first night in
+     * which it was due, or without [nightOnly] half a day after the period is over.
+     *
+     * @param since not before this moment; when the backups were turned on or their settings
+     *   changed, or when a missed backup was last reported (the next night is a new chance)
+     */
+    fun missedAt(
+        since: Long,
+        lastSuccess: Long,
+        frequencyDays: Int,
+        nightOnly: Boolean,
+        fromMinute: Int,
+        toMinute: Int,
+        zone: TimeZone
+    ): Long {
+        val t = maxOf(since, dueAt(lastSuccess, frequencyDays))
+        if (!nightOnly || fromMinute == toMinute) return t + DUE_TOLERANCE_MILLIS + DAY_GRACE
+        // The end of a window is calculated like the start of one at that time of day.
+        fun endAfter(moment: Long) = nextWindowStart(moment + 1, toMinute, zone)
+        val start = if (inWindow(t, fromMinute, toMinute, zone)) t else nextWindowStart(t, fromMinute, zone)
+        val end = endAfter(start)
+        val length = ((toMinute - fromMinute + 24 * 60) % (24 * 60)) * MINUTE
+        if (end - start >= minOf(MIN_CHANCE, length / 2)) return end
+        return endAfter(nextWindowStart(end, fromMinute, zone))
+    }
 }

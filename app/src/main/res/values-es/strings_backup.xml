@@ -53,6 +53,12 @@
     <string name="auto_backup_done">Copia de seguridad guardada</string>
     <string name="auto_backup_nothing">Aún no hay datos para la copia de seguridad</string>
     <string name="auto_backup_failed">No se pudo hacer la copia de seguridad</string>
+    <string name="auto_backup_notify_done">Avisar cuando se haga una copia</string>
+    <string name="auto_backup_notify_done_summary">Una notificación silenciosa con la hora</string>
+    <string name="auto_backup_notify_missed">Avisar cuando falte una copia</string>
+    <string name="auto_backup_notify_missed_summary">Una notificación silenciosa si pasa el tiempo fijado sin ninguna copia</string>
+    <string name="auto_backup_missed">No se hizo la copia automática</string>
+    <string name="auto_backup_missed_conditions">Las condiciones elegidas no se cumplieron a tiempo. La app lo seguirá intentando.</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Cada día</item>

@@ -21,6 +21,7 @@ import com.katiearose.sobriety.shared.withDone
 import com.katiearose.sobriety.shared.withoutMark
 import com.katiearose.sobriety.utils.DiagnosticsLog
 import com.katiearose.sobriety.utils.Feature
+import com.katiearose.sobriety.utils.HabitMarkSource
 import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.currentHabitDay
 import com.katiearose.sobriety.utils.habitAmount
@@ -36,8 +37,9 @@ import kotlinx.datetime.TimeZone
  * habit has a mark that can be tapped: a gray cross (still open) becomes a green check (done), and
  * back. A dash means skipped. The title opens the list of all habits in the app.
  *
- * How it works: the launcher shows the list, so its rows come from a service
- * ([HabitsWidgetService]), and a tap arrives as a broadcast ([HabitsWidgetReceiver]). The widget is
+ * How it works: the launcher shows the list. On Android 12+ it gets all rows together with the
+ * rest of the widget; before that it asks a service for them ([HabitsWidgetService]). A tap arrives
+ * as a broadcast ([HabitsWidgetReceiver]). The widget is
  * redrawn after every change of the habits ([HabitStore.update]), at the start of a new day (an
  * alarm that does not wake the phone) and about every 30 minutes by Android.
  *
@@ -48,8 +50,13 @@ class HabitsWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) = updateAll(context)
 
+    override fun onEnabled(context: Context) = DiagnosticsLog.event("habits_widget", "on" to true)
+
     /** The last habits widget was removed: this cancels the alarm. */
-    override fun onDisabled(context: Context) = updateAll(context)
+    override fun onDisabled(context: Context) {
+        DiagnosticsLog.event("habits_widget", "on" to false)
+        updateAll(context)
+    }
 
     companion object {
         private const val REQUEST_OPEN = 4230
@@ -66,22 +73,26 @@ class HabitsWidget : AppWidgetProvider() {
                 val ids = manager.getAppWidgetIds(ComponentName(context, HabitsWidget::class.java))
                 scheduleNewDay(context, ids.isNotEmpty())
                 if (ids.isEmpty()) return
-                manager.updateAppWidget(ids, frame(context))
-                // The frame does not contain the rows; this makes the service build them again.
-                manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_habits_list)
+                manager.updateAppWidget(ids, build(context))
+                // Before Android 12 the rows are not part of that; this makes the service build them
+                // again. Not on newer versions: there it could bring back the old title and count.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S)
+                    manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_habits_list)
             } catch (e: Exception) {
-                DiagnosticsLog.event("habits_widget_failed", "type" to e.javaClass.simpleName)
+                DiagnosticsLog.event("habits_widget_failed", "type" to e.javaClass)
             }
         }
 
-        /** Everything but the rows: title, hint after midnight, text for an empty list, taps. */
-        private fun frame(context: Context): RemoteViews {
+        /** The whole widget: title, hint after midnight, rows, text for an empty list, taps. */
+        private fun build(context: Context): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_habits)
             val on = context.isFeatureOn(Feature.HABITS)
             val data = HabitStore.load(context)
             val today = context.currentHabitDay()
             val shown = if (on) data.shownOn(today) else emptyList()
 
+            // The launcher would show the text of the layout in the phone's language, not the app's.
+            views.setTextViewText(R.id.widget_habits_title, context.getString(R.string.habits))
             // Skipped habits are out of the count, like in the app.
             val counted = shown.filter { !it.isSkipped(today) }
             val done = counted.count { it.isDone(today) }
@@ -107,7 +118,11 @@ class HabitsWidget : AppWidgetProvider() {
                 )
             )
 
-            views.setRemoteAdapter(R.id.widget_habits_list, Intent(context, HabitsWidgetService::class.java))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(1)
+                for (habit in shown) rows.addItem(rowId(habit), row(context, habit, today))
+                views.setRemoteAdapter(R.id.widget_habits_list, rows.build())
+            } else views.setRemoteAdapter(R.id.widget_habits_list, Intent(context, HabitsWidgetService::class.java))
             views.setEmptyView(R.id.widget_habits_list, R.id.widget_habits_empty)
 
             val open = PendingIntent.getActivity(
@@ -132,47 +147,11 @@ class HabitsWidget : AppWidgetProvider() {
             return views
         }
 
-        /** Sets the alarm that shows the new day, or cancels it if there is no widget. */
-        private fun scheduleNewDay(context: Context, needed: Boolean) {
-            val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-            val intent = PendingIntent.getBroadcast(
-                context, REQUEST_NEW_DAY,
-                Intent(context, HabitsWidgetReceiver::class.java).setAction(HabitsWidgetReceiver.ACTION_NEW_DAY),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            if (!needed) return alarms.cancel(intent)
-            val next = nextHabitDayAt(System.currentTimeMillis(), TimeZone.currentSystemDefault(), context.habitDayEndHour())
-            // RTC without WAKEUP: nobody sees the widget while the screen is off, so it waits.
-            alarms.setWindow(AlarmManager.RTC, next, WINDOW_MILLIS, intent)
-        }
-    }
-}
+        /** Stays the same for a habit, so the launcher can keep its row (and the running animation). */
+        internal fun rowId(habit: Habit) = habit.id.hashCode().toLong()
 
-/** Builds the rows of [HabitsWidget] for the launcher. Only the system can connect to it. */
-class HabitsWidgetService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Rows(applicationContext)
-
-    /** The rows; Android calls these functions in the background. */
-    private class Rows(private val context: Context) : RemoteViewsFactory {
-        private var today: LocalDate = context.currentHabitDay()
-        private var habits: List<Habit> = emptyList()
-
-        override fun onCreate() = Unit
-        override fun onDestroy() = Unit
-
-        override fun onDataSetChanged() {
-            today = context.currentHabitDay()
-            habits = if (context.isFeatureOn(Feature.HABITS)) HabitStore.load(context).shownOn(today) else emptyList()
-        }
-
-        override fun getCount() = habits.size
-        override fun getViewTypeCount() = 1
-        override fun getLoadingView(): RemoteViews? = null
-        override fun hasStableIds() = true
-        override fun getItemId(position: Int) = habits.getOrNull(position)?.id.hashCode().toLong()
-
-        override fun getViewAt(position: Int): RemoteViews? {
-            val habit = habits.getOrNull(position) ?: return null
+        /** One habit of the list with the mark of [today]. */
+        internal fun row(context: Context, habit: Habit, today: LocalDate): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_habit_row)
             views.setTextViewText(R.id.widget_habit_symbol, habit.symbol)
             views.setTextViewText(R.id.widget_habit_name, habit.name)
@@ -219,6 +198,48 @@ class HabitsWidgetService : RemoteViewsService() {
             }
             return views
         }
+
+        /** Sets the alarm that shows the new day, or cancels it if there is no widget. */
+        private fun scheduleNewDay(context: Context, needed: Boolean) {
+            val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+            val intent = PendingIntent.getBroadcast(
+                context, REQUEST_NEW_DAY,
+                Intent(context, HabitsWidgetReceiver::class.java).setAction(HabitsWidgetReceiver.ACTION_NEW_DAY),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            if (!needed) return alarms.cancel(intent)
+            val next = nextHabitDayAt(System.currentTimeMillis(), TimeZone.currentSystemDefault(), context.habitDayEndHour())
+            // RTC without WAKEUP: nobody sees the widget while the screen is off, so it waits.
+            alarms.setWindow(AlarmManager.RTC, next, WINDOW_MILLIS, intent)
+        }
+    }
+}
+
+/** Builds the rows of [HabitsWidget] for launchers before Android 12. Only the system can connect to it. */
+class HabitsWidgetService : RemoteViewsService() {
+    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Rows(applicationContext)
+
+    /** The rows; Android calls these functions in the background. */
+    private class Rows(private val context: Context) : RemoteViewsFactory {
+        private var today: LocalDate = context.currentHabitDay()
+        private var habits: List<Habit> = emptyList()
+
+        override fun onCreate() = Unit
+        override fun onDestroy() = Unit
+
+        override fun onDataSetChanged() {
+            today = context.currentHabitDay()
+            habits = if (context.isFeatureOn(Feature.HABITS)) HabitStore.load(context).shownOn(today) else emptyList()
+        }
+
+        override fun getCount() = habits.size
+        override fun getViewTypeCount() = 1
+        override fun getLoadingView(): RemoteViews? = null
+        override fun hasStableIds() = true
+        override fun getItemId(position: Int) = habits.getOrNull(position)?.let { HabitsWidget.rowId(it) } ?: 0L
+
+        override fun getViewAt(position: Int): RemoteViews? =
+            habits.getOrNull(position)?.let { HabitsWidget.row(context, it, today) }
     }
 }
 
@@ -258,7 +279,7 @@ class HabitsWidgetReceiver : BroadcastReceiver() {
         // so it counts for today; a tap on yesterday's check must not take yesterday's mark away.
         val sameDay = intent.getStringExtra(EXTRA_DAY) == today.toString()
         if (!wantDone && !sameDay) return
-        context.markHabit(id) {
+        context.markHabit(id, HabitMarkSource.WIDGET) {
             when {
                 !wantDone -> it.withoutMark(today)
                 // Keeps a larger amount that was entered in the app meanwhile.

@@ -53,6 +53,12 @@
     <string name="auto_backup_done">Zapisano kopię zapasową</string>
     <string name="auto_backup_nothing">Nie ma jeszcze danych do zapisania w kopii</string>
     <string name="auto_backup_failed">Nie udało się utworzyć kopii zapasowej</string>
+    <string name="auto_backup_notify_done">Powiadom o utworzeniu kopii</string>
+    <string name="auto_backup_notify_done_summary">Ciche powiadomienie z godziną</string>
+    <string name="auto_backup_notify_missed">Powiadom o braku kopii</string>
+    <string name="auto_backup_notify_missed_summary">Ciche powiadomienie, gdy ustawiony czas minie bez kopii</string>
+    <string name="auto_backup_missed">Nie utworzono automatycznej kopii</string>
+    <string name="auto_backup_missed_conditions">Ustawione warunki nie zostały spełnione na czas. Aplikacja będzie próbować dalej.</string>
 
     <string-array name="auto_backup_frequency_entries">
         <item>Codziennie</item>

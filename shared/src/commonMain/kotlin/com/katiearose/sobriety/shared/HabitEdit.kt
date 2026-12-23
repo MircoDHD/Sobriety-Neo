@@ -60,7 +60,7 @@ fun HabitData.withEntry(name: String, newId: () -> String = ::newHabitId): Pair<
 }
 
 /**
- * The entry called [name] was deleted: forgets its id, every link to it and the ratings about
+ * The entry called [name] was deleted: forgets its id, and the ratings about
  * it. The habits themselves and their marks stay. A later entry with the same name is a new one.
  */
 fun HabitData.withoutEntry(name: String): HabitData {
@@ -68,14 +68,41 @@ fun HabitData.withoutEntry(name: String): HabitData {
     return copy(
         entries = entries.filter { it.id != id },
         habits = habits.map { habit ->
-            habit.copy(helpsWith = habit.helpsWith - id, ratings = habit.ratings.filter { it.entryId != id })
+            habit.copy(ratings = habit.ratings.filter { it.entryId != id })
         }
     )
 }
 
+/**
+ * Saves the answers to "did it help against a craving?" for one habit, one per entry.
+ *
+ * @param answers name of the entry -> answer; null = not answered
+ * @param replaces which ratings the answers take the place of, e.g. those of today, so an answer
+ *   can be corrected. Only for the entries in [answers]; nothing by default.
+ */
+fun HabitData.withRatings(
+    habitId: String,
+    answers: Map<String, HabitHelp?>,
+    timeMillis: Long,
+    inCraving: Boolean,
+    newId: () -> String = ::newHabitId,
+    replaces: (HabitRating) -> Boolean = { false }
+): HabitData {
+    var result = this
+    val new = answers.mapNotNull { (name, help) ->
+        val (changed, id) = result.withEntry(name, newId)
+        result = changed
+        help?.let { HabitRating(timeMillis, id, it, inCraving) }
+    }
+    val habit = result.habit(habitId) ?: return this
+    val asked = answers.keys.mapNotNull { result.entryId(it) }.toSet()
+    val kept = habit.ratings.filterNot { it.entryId in asked && replaces(it) }
+    return result.withHabit(habit.copy(ratings = kept + new)).withoutUnusedEntries()
+}
+
 /** Drops ids that no habit uses, so the list does not grow for ever. */
 private fun HabitData.withoutUnusedEntries(): HabitData {
-    val used = habits.flatMap { h -> h.helpsWith + h.ratings.map { it.entryId } }.toSet()
+    val used = habits.flatMap { h -> h.ratings.map { it.entryId } }.toSet()
     return copy(entries = entries.filter { it.id in used })
 }
 
@@ -97,7 +124,6 @@ fun HabitData.normalized(): HabitData {
                 schedule = habit.schedule.normalized(),
                 target = habit.target?.takeIf { it.isFinite() && it > 0.0 }?.coerceAtMost(Habit.MAX_AMOUNT),
                 reminderMinute = habit.reminderMinute?.takeIf { it in 0 until 24 * 60 },
-                helpsWith = habit.helpsWith.filter { it in known }.distinct(),
                 ratings = habit.ratings.filter { it.entryId in known }.sortedBy { it.timeMillis },
                 days = habit.days.mapValues { (_, day) ->
                     day.copy(
@@ -139,7 +165,6 @@ fun HabitData.withImported(
     }
     for (habit in source.habits) {
         val translated = habit.copy(
-            helpsWith = habit.helpsWith.mapNotNull { ids[it] }.distinct(),
             ratings = habit.ratings.mapNotNull { r -> ids[r.entryId]?.let { r.copy(entryId = it) } }
         )
         val existing = result.habit(habit.id)
@@ -147,7 +172,6 @@ fun HabitData.withImported(
             if (existing == null) translated
             else existing.copy(
                 createdOn = minOf(existing.createdOn, translated.createdOn),
-                helpsWith = (existing.helpsWith + translated.helpsWith).distinct(),
                 // The right side wins in a map sum, so what is already here comes last.
                 days = translated.days + existing.days,
                 ratings = (existing.ratings + translated.ratings).distinct().sortedBy { it.timeMillis }

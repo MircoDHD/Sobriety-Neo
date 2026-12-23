@@ -164,8 +164,9 @@ Sobriety Neo kann auf deinem Smartphone ein anonymes technisches Protokoll führ
 
 - Einschalten unter **Einstellungen → Diagnose → Diagnoseprotokolle aufzeichnen**.
 - Aufgezeichnet werden: Startzeit und Ladezeiten der Bildschirme, wie lange Speichern und Laden
-  dauern, die Anzahl der Einträge, ob der Zähler flüssig läuft, und Abstürze (nur Fehlertyp und
-  Codestelle).
+  dauern, die Anzahl der Einträge, ob der Zähler flüssig läuft, Abstürze (nur Fehlertyp und
+  Codestelle) und dass ein Craving eingetragen wurde („Craving 1“, „Craving 2“, ohne Uhrzeit und
+  Inhalt).
 - Nie aufgezeichnet werden: Namen deiner Einträge, Notizen, Beträge, Rückfalldaten oder irgendetwas,
   das dich oder dein Smartphone identifiziert.
 - Das Protokoll bleibt auf deinem Smartphone (max. 256 KB). Es verlässt dein Smartphone nur, wenn du es

@@ -56,9 +56,10 @@ Newest entries first.
   automatic backups and technical data about the habits (never their names).
 
 ### Fixed
-- **Diagnostics log and relapses:** the log noted, with a time stamp, that a relapse was logged or the
+- **Diagnostics log, relapses and cravings:** the log noted, with a time stamp, that a relapse was logged or the
   history was edited. This is no longer recorded, and the app removes such lines from existing logs.
-  Logs exported earlier can still contain them.
+  Cravings are only numbered now ("Craving 1", "Craving 2"), without a time. Logs exported earlier can
+  still contain the old lines.
 - Saved time was labeled "time of day" in German, Spanish and Polish.
 - **Check-in reminder came twice** on phones that deliver alarms a few minutes early. It could also
   be lost if the app was opened shortly after the reminder time, before the reminder had arrived.

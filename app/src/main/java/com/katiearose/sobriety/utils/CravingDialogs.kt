@@ -137,8 +137,8 @@ fun AppCompatActivity.showLogCravingSheet(addiction: Addiction, onSaved: () -> U
                 note = sheet.cravingNote.text?.toString().orEmpty()
             )
         )
-        // Only that a craving was logged, never its content or time (privacy).
-        DiagnosticsLog.event("craving_logged", "picked_time" to (pickedMillis != null))
+        // Only "Craving 1", "Craving 2", ...: neither its content nor its time (privacy).
+        DiagnosticsLog.craving()
         CacheHandler(this).write()
         sheet.btnCravingSave.hapticConfirm()
         toast(R.string.craving_saved)

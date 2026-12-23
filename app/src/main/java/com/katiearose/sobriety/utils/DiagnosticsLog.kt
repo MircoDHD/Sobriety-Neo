@@ -29,7 +29,10 @@ import kotlin.concurrent.thread
  *    without the exception message (messages can contain user input).
  *  - **Nothing about relapses.** Every line has a time stamp, so even a bare "a relapse was logged"
  *    or "the history was edited" would tell when it happened. Older versions recorded both; those
- *    lines are removed ([removeRelapseEvents]).
+ *    lines are removed ([removePrivateEvents]).
+ *  - **Cravings are only numbered** ("Craving 1", "Craving 2", see [craving]): that there was one,
+ *    without a time and without anything about it. They stand in a section of their own at the end
+ *    of an exported file, because the neighboring lines of the log would tell the time.
  *  - **Small.** The file is limited to [MAX_BYTES]; when it is full the older half is dropped.
  *
  * ## What is recorded
@@ -39,6 +42,8 @@ import kotlin.concurrent.thread
  *  - `ticks`: per visit of the main screen, how many counter updates ran and how many were slow
  *  - `habits_load` / `habits_save`: duration in ms and number of healthy habits
  *  - `habit_marked`: a mark was changed, and where (app, widget or notification); not which habit
+ *  - `habit_rated`: for how many entries a habit was rated; not which ones, not the answers, and not
+ *    whether there was a craving
  *  - `habit_reminded`, `check_in_reminded`: a reminder was shown, and how many seconds after its
  *    planned time (negative: Android delivered it too early)
  *  - `auto_backup`: the result of an automatic backup
@@ -55,8 +60,14 @@ object DiagnosticsLog {
     private const val FILE_NAME = "diagnostics.log"
     private const val MAX_BYTES = 256 * 1024
 
-    /** Set once the log of an older version was cleaned by [removeRelapseEvents]. */
-    private const val PREF_RELAPSES_REMOVED = "diagnostics_relapses_removed"
+    /** Set once the log of an older version was cleaned by [removePrivateEvents]. */
+    private const val PREF_CLEANED = "diagnostics_private_events_removed"
+
+    /** How many cravings were logged while diagnostics were on, see [craving]. */
+    private const val PREF_CRAVINGS = "diagnostics_cravings"
+
+    /** Event of older versions for a logged craving, with its time stamp. */
+    private const val CRAVING_EVENT = "craving_logged"
 
     /** Events of older versions (up to v12.2.0) that told when a relapse was logged or changed. */
     private val RELAPSE_EVENTS = setOf("relapse_logged", "history_edited")
@@ -70,30 +81,53 @@ object DiagnosticsLog {
     fun init(context: Context) {
         appContext = context.applicationContext
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        if (!prefs.getBoolean(PREF_RELAPSES_REMOVED, false)) thread {
-            if (removeRelapseEvents(context)) prefs.edit { putBoolean(PREF_RELAPSES_REMOVED, true) }
+        if (!prefs.getBoolean(PREF_CLEANED, false)) thread {
+            if (removePrivateEvents(context)) prefs.edit { putBoolean(PREF_CLEANED, true) }
         }
     }
 
     /**
-     * Deletes the lines about relapses that older versions wrote ([RELAPSE_EVENTS]), also when
-     * diagnostics are turned off by now. Everything else stays.
+     * Deletes the lines about relapses that older versions wrote ([RELAPSE_EVENTS]) and turns
+     * those about cravings into numbers without a time ([craving]), also when diagnostics are
+     * turned off by now. Everything else stays.
      *
      * @return true if the log is clean now
      */
     @Synchronized
-    private fun removeRelapseEvents(context: Context): Boolean = try {
+    private fun removePrivateEvents(context: Context): Boolean = try {
         val f = file(context)
         if (f.exists()) {
             val lines = f.readLines()
             // "2026-12-20T18:00:00Z event=name key=value": the name is the second word.
-            val kept = lines.filterNot { it.split(' ').getOrNull(1)?.removePrefix("event=") in RELAPSE_EVENTS }
-            if (kept.size < lines.size) f.writeText(kept.joinToString("") { it + "\n" })
+            fun eventOf(line: String) = line.split(' ').getOrNull(1)?.removePrefix("event=")
+            val kept = lines.filterNot { eventOf(it) in RELAPSE_EVENTS || eventOf(it) == CRAVING_EVENT }
+            if (kept.size < lines.size) {
+                f.writeText(kept.joinToString("") { it + "\n" })
+                countCravings(context, lines.count { eventOf(it) == CRAVING_EVENT })
+            }
         }
         true
     } catch (e: Exception) {
         Log.w(TAG, "Could not clean the log", e)
         false
+    }
+
+    /**
+     * Records that a craving was logged, if diagnostics are enabled: only as the next number
+     * ("Craving 3"), never when it was or anything about it.
+     */
+    @Synchronized
+    fun craving() {
+        val context = appContext ?: return
+        if (isEnabled(context)) countCravings(context, 1)
+    }
+
+    private fun cravings(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context).getInt(PREF_CRAVINGS, 0)
+
+    private fun countCravings(context: Context, more: Int) {
+        if (more > 0) PreferenceManager.getDefaultSharedPreferences(context)
+            .edit { putInt(PREF_CRAVINGS, cravings(context) + more) }
     }
 
     private fun file(context: Context) = File(context.filesDir, FILE_NAME)
@@ -174,6 +208,7 @@ object DiagnosticsLog {
     @Synchronized
     fun clear(context: Context) {
         file(context).delete()
+        PreferenceManager.getDefaultSharedPreferences(context).edit { remove(PREF_CRAVINGS) }
     }
 
     /** Header for an exported file: versions and screen size class only. */
@@ -197,13 +232,16 @@ object DiagnosticsLog {
      */
     @Synchronized
     fun export(context: Context, uri: Uri): Boolean = try {
-        // Normally done long ago; makes sure that nothing about relapses ever leaves the phone.
-        check(removeRelapseEvents(context))
+        // Normally done long ago; makes sure that such lines never leave the phone.
+        check(removePrivateEvents(context))
         val f = file(context)
         val body = if (f.exists()) f.readText() else ""
         context.contentResolver.openOutputStream(uri, "wt")?.bufferedWriter()?.use {
             it.write(header(context))
             it.write(body)
+            val cravings = cravings(context)
+            if (cravings > 0) it.write("# cravings, without time\n")
+            for (number in 1..cravings) it.write("Craving $number\n")
         } != null
     } catch (e: Exception) {
         Log.w(TAG, "Export failed", e)

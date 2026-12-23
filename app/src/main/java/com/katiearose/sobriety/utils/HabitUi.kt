@@ -413,7 +413,7 @@ fun Context.showRateHabitDialog(
                 it.withRatings(habitId, answers, System.currentTimeMillis(), inCraving, replaces = ::ofToday)
             }
             if (HabitStore.load(this) == before) return@setPositiveButton
-            DiagnosticsLog.event("habit_rated", "in_craving" to inCraving, "entries" to answers.values.count { it != null })
+            DiagnosticsLog.event("habit_rated", "entries" to answers.values.count { it != null })
             toast(R.string.habit_rated)
             onSaved()
         }

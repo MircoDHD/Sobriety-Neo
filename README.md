@@ -156,7 +156,8 @@ helps to find performance problems and crashes.
 
 - Turn it on in **Settings → Diagnostics → Collect diagnostic logs**.
 - Recorded: start-up and screen loading times, how long saving and loading take, the number of
-  entries, whether the counter runs smoothly, and crashes (error type and code location only).
+  entries, whether the counter runs smoothly, crashes (error type and code location only),
+  and that a craving was logged ("Craving 1", "Craving 2", without time or content).
 - Never recorded: names of your entries, notes, amounts, relapse dates, or anything that identifies
   you or your phone.
 - The log stays on your phone (max. 256 KB). It only leaves your phone if you export it

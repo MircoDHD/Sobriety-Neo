@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One habit in the "Healthy habits" widget (widget/HabitsWidget.kt), Android 12 and newer: widgets
+  may contain check boxes there, so the mark changes at once and with its animation. The picture is
+  only for skipped days. layout/widget_habit_row.xml is the variant for older versions.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/widget_row_background"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="2dp">
+
+    <TextView
+        android:id="@+id/widget_habit_symbol"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:importantForAccessibility="no"
+        android:textColor="@color/widget_text"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/widget_habit_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_text"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/widget_habit_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxLines="1"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <CheckBox
+        android:id="@+id/widget_habit_toggle"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:button="@drawable/habit_toggle"
+        android:contentDescription="@string/habit_not_marked"
+        android:visibility="gone" />
+
+    <!-- Gray cross, green check or gray dash; picture and description are set in code. -->
+    <ImageView
+        android:id="@+id/widget_habit_mark"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/habit_not_marked"
+        android:src="@drawable/habit_mark_open" />
+</LinearLayout>

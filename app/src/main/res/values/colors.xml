@@ -16,7 +16,12 @@
     <color name="widget_background">#F2F3EDF7</color>
     <color name="widget_text">#FF1C1B1F</color>
     <color name="widget_text_secondary">#FF5F5A66</color>
-    <!-- Marks of the habits widget: gray cross / dash and green check (at least 3:1 on the background). -->
-    <color name="widget_habit_open">#FF757575</color>
-    <color name="widget_habit_done">#FF2E7D32</color>
+    <color name="widget_track">#FFD6D0DE</color>
+    <color name="widget_row">#FFFFFFFF</color>
+    <!-- Marks of the healthy habits in the app and the widget: gray cross / dash and green check, each
+         in a soft circle of the same color (sign on circle at least 3:1). -->
+    <color name="habit_open">#FF757575</color>
+    <color name="habit_open_circle">#1F757575</color>
+    <color name="habit_done">#FF2E7D32</color>
+    <color name="habit_done_circle">#292E7D32</color>
 </resources>

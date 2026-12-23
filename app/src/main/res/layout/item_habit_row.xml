@@ -62,11 +62,15 @@
         tools:text="20 / 30 min"
         tools:visibility="visible" />
 
-    <com.google.android.material.checkbox.MaterialCheckBox
+    <!--
+      The same mark as in the home screen widget: a gray cross that turns into a green check. Not a
+      MaterialCheckBox, because that one would tint it in the theme's color.
+    -->
+    <androidx.appcompat.widget.AppCompatCheckBox
         android:id="@+id/habit_check"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="8dp"
-        android:minWidth="48dp"
-        android:minHeight="48dp" />
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:button="@drawable/habit_toggle" />
 </LinearLayout>

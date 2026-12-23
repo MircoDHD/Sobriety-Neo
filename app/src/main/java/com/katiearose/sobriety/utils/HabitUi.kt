@@ -5,10 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.text.InputType
 import android.text.format.DateFormat
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.children
+import androidx.core.widget.CompoundButtonCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
@@ -53,6 +57,9 @@ val HABIT_IDEA_SYMBOLS = listOf("🏃", "🚶", "🧘", "🚿", "📖", "📞", 
 /** Symbols offered when a habit is edited. Only emojis that Android 8 already knows. */
 val HABIT_SYMBOLS = listOf(Habit.DEFAULT_SYMBOL) + HABIT_IDEA_SYMBOLS +
     listOf("🚴", "🏊", "💪", "🌳", "🐕", "🎨", "🎮", "🍎", "🍵", "🙏", "🧠", "☀️", "❤️", "🎯")
+
+/** How far the symbol of a habit grows when it has just been done. */
+private const val DONE_POP_SCALE = 1.25f
 
 /** The language of the app (it can differ from the phone's). */
 fun Context.appLocale(): Locale = resources.configuration.locales[0]
@@ -138,26 +145,74 @@ fun Context.openHabit(id: String) =
 fun Context.addHabit() = startActivity(Intent(this, HabitEdit::class.java))
 
 /**
+ * Shows [habits] as rows with the marks of [today] in this (vertical) layout. Rows that are
+ * already there are only updated, so their check marks and texts can move and the focus stays;
+ * the list is built again only if other habits are shown.
+ *
+ * @param animate animate what changed (after a tap); false when the screen is filled
+ * @param onChanged runs after a mark was saved: the habit's id and whether it has just been done
+ */
+fun LinearLayout.showHabitRows(
+    habits: List<Habit>, today: LocalDate, animate: Boolean, onChanged: (id: String, justDone: Boolean) -> Unit
+) {
+    val rows = children.mapNotNull { it.getTag(R.id.tag_habit_row) as? ItemHabitRowBinding }.toList()
+    val sameHabits = rows.map { it.root.tag } == habits.map { it.id }
+    if (!sameHabits) removeAllViews()
+    habits.forEachIndexed { index, habit ->
+        val row = if (sameHabits) rows[index] else
+            ItemHabitRowBinding.inflate(LayoutInflater.from(context), this, true).also {
+                it.root.tag = habit.id
+                it.root.setTag(R.id.tag_habit_row, it)
+                it.root.applyPressFeedback(PRESS_SCALE_CARD)
+                it.habitAmount.applyPressFeedback(PRESS_SCALE_BUTTON)
+                // The mark brings its own colors (gray and green); a theme must not tint them.
+                CompoundButtonCompat.setButtonTintList(it.habitCheck, null)
+            }
+        row.bindHabit(habit, today, animate && sameHabits) { justDone -> onChanged(habit.id, justDone) }
+    }
+}
+
+/** Stops everything that moves in the rows of [showHabitRows] and shows their final state. */
+fun LinearLayout.cancelHabitRowAnimations() {
+    for (row in children.mapNotNull { it.getTag(R.id.tag_habit_row) as? ItemHabitRowBinding }) {
+        row.root.cancelEnter()
+        row.habitSymbol.cancelPop()
+        row.habitAmount.cancelPressFeedback()
+        row.habitLine.cancelFade()
+    }
+}
+
+/**
  * Shows [habit] with the mark of [today] in this row and handles all taps on it.
  *
- * Check box: done or not. Button (habit with an amount, or a skipped day): opens the amount
- * dialog, or takes back the skipping. Long press: menu to skip today. Tap: the habit's screen.
- *
- * @param onChanged runs after a mark was saved; true if the habit has just been done
+ * Mark: done or not. Button (habit with an amount, or a skipped day): opens the amount dialog, or
+ * takes back the skipping. Long press: menu to skip today. Tap: the habit's screen.
  */
-fun ItemHabitRowBinding.bindHabit(habit: Habit, today: LocalDate, onChanged: (justDone: Boolean) -> Unit) {
+private fun ItemHabitRowBinding.bindHabit(
+    habit: Habit, today: LocalDate, animate: Boolean, onChanged: (justDone: Boolean) -> Unit
+) {
     val context = root.context
     val skipped = habit.isSkipped(today)
+    val done = habit.isDone(today)
     habitSymbol.text = habit.symbol
     habitName.text = habit.name
-    habitLine.text = context.getString(
+    val line = context.getString(
         R.string.habit_row_line, context.habitPlan(habit), context.habitPercent(habit.strength(today))
     )
+    if (animate) habitLine.crossFadeText(line) else {
+        habitLine.cancelFade()
+        habitLine.text = line
+    }
+    // A small reward for a habit that has just been done.
+    if (animate && done && root.getTag(R.id.tag_habit_done) == false) habitSymbol.pop(DONE_POP_SCALE)
+    root.setTag(R.id.tag_habit_done, done)
     root.setOnClickListener { context.openHabit(habit.id) }
 
     habitCheck.setOnCheckedChangeListener(null)
     habitCheck.visibility = if (habit.archived || habit.isMeasured || skipped) View.GONE else View.VISIBLE
-    habitCheck.isChecked = habit.isDone(today)
+    habitCheck.isChecked = done
+    // Without this the mark would draw its change when a list is filled for the first time.
+    if (!animate) habitCheck.jumpDrawablesToCurrentState()
     habitCheck.contentDescription = context.getString(R.string.habit_check_description, habit.name)
     habitCheck.setOnCheckedChangeListener { view, checked ->
         context.markHabit(habit.id) { if (checked) it.withDone(today) else it.withoutMark(today) }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same bar for the cover screen widget: white on black. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="100dp" />
+            <solid android:color="#40FFFFFF" />
+        </shape>
+    </item>
+    <!-- "scale" instead of "clip", so that both ends of the bar stay round. -->
+    <item android:id="@android:id/progress">
+        <scale
+            android:scaleWidth="100%"
+            android:scaleGravity="start">
+            <shape android:shape="rectangle">
+                <corners android:radius="100dp" />
+                <solid android:color="#FFFFFFFF" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

@@ -537,6 +537,38 @@ fun Context.animateCountUp(durationMs: Long = COUNT_UP_MS, startDelay: Long = 0L
     }
 }
 
+/** Distance and length (speed "medium") of [slideInFrom]. */
+private const val SLIDE_IN_DP = 28f
+private const val SLIDE_IN_MS = 240L
+
+/**
+ * Lets this view, which already has its new content, slide in a short way with a fade: the next
+ * page of something (e.g. a month of a calendar) with [forward] = true from the end side, the
+ * previous one from the start side. Shows it right away when animations are turned off.
+ */
+fun View.slideInFrom(forward: Boolean) {
+    cancelSlideIn()
+    if (!context.animationsEnabled()) return
+    val towardsEnd = forward == (layoutDirection != View.LAYOUT_DIRECTION_RTL)
+    translationX = SLIDE_IN_DP * resources.displayMetrics.density * if (towardsEnd) 1f else -1f
+    alpha = 0f
+    animate()
+        .translationX(0f)
+        .alpha(1f)
+        .setStartDelay(0L)
+        .setDuration((SLIDE_IN_MS * context.animationSpeedFactor()).toLong())
+        .setInterpolator(FAST_OUT_SLOW_IN)
+        .withEndAction(null)
+        .start()
+}
+
+/** Cancels a running [slideInFrom] and puts the view in place. */
+fun View.cancelSlideIn() {
+    animate().withEndAction(null).cancel()
+    translationX = 0f
+    alpha = 1f
+}
+
 private const val GENTLE_FLOAT_PERIOD_MS = 3600L
 private const val GENTLE_FLOAT_DP = 4f
 

@@ -110,8 +110,8 @@
     <!-- Home screen widget (widget/HabitsWidget.kt) -->
     <string name="widget_habits_description">Отмечайте сегодняшние привычки прямо на главном экране</string>
     <string name="widget_habits_none">Привычек пока нет. Нажмите, чтобы добавить.</string>
-    <string name="widget_habits_preview_1">🏃 Пробежка</string>
-    <string name="widget_habits_preview_2">📖 Чтение</string>
+    <string name="widget_habits_preview_1">Пробежка</string>
+    <string name="widget_habits_preview_2">Чтение</string>
 
     <!-- How often a habit is planned -->
     <plurals name="habit_times_a_week">

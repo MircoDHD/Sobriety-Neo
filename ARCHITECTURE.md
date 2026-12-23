@@ -93,6 +93,9 @@ Own data module; `Sobriety.cache` and `AddictionSerializer` know nothing about i
   in `HelpNowFragment`, shared parts in `utils/HabitUi.kt`.
 - **"Today":** always `Context.currentHabitDay()` (`HabitStore.kt`), never the calendar day: the user can let
   the day end up to 3 hours after midnight (`habitDay` in `HabitStats.kt`, setting `habit_day_end`).
+- **Mark:** `drawable/habit_toggle.xml` (animated cross / check) is the button of the check box in the app
+  (`item_habit_row.xml`) and, from Android 12 on, in the widget (`layout-v31/widget_habit_row.xml`); older
+  versions get pictures (`habit_mark_*`). `showHabitRows()` updates rows in place so that it can animate.
 - **Reminders:** `notifications/HabitReminder.kt`, one alarm for the next reminder of all habits.
 - **Widget:** `widget/HabitsWidget.kt`: a list whose rows come from `HabitsWidgetService`; taps arrive at
   `HabitsWidgetReceiver` and carry the wanted state and the shown day. Redrawn by `HabitStore.update` and by
@@ -173,6 +176,7 @@ killed the process.
   the items become transparent and the row draws their shapes and the moving highlight as its
   background (statistics chips: style `Widget.Sobriety.StatisticsChip` without the surface layer).
 - More motion helpers in `utils/Animations.kt`: `animateCountUp()` (numbers counting up),
+  `slideInFrom()` (next / previous page, e.g. a month),
   `setGentleFloat()` (empty-state hints, only between onResume and onPause). Newly earned badges:
   `celebrateNewBadges()` in `utils/BadgeViews.kt` remembers seen badges in the setting `badges_seen`.
 - Large screens: `CountersFragment` switches to a `GridLayoutManager` with `R.integer.counter_columns`

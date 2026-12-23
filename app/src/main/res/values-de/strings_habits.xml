@@ -110,8 +110,8 @@
     <!-- Home screen widget (widget/HabitsWidget.kt) -->
     <string name="widget_habits_description">Hake die Gewohnheiten von heute direkt auf dem Startbildschirm ab</string>
     <string name="widget_habits_none">Noch keine Gewohnheiten. Tippe, um eine hinzuzufügen.</string>
-    <string name="widget_habits_preview_1">🏃 Joggen</string>
-    <string name="widget_habits_preview_2">📖 Lesen</string>
+    <string name="widget_habits_preview_1">Joggen</string>
+    <string name="widget_habits_preview_2">Lesen</string>
 
     <!-- How often a habit is planned -->
     <plurals name="habit_times_a_week">

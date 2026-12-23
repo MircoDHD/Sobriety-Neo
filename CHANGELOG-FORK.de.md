@@ -28,6 +28,9 @@ Neueste Einträge zuerst.
   - **Startbildschirm-Widget** „Gesunde Gewohnheiten“: die Gewohnheiten von heute als Liste; ein Tipp
     auf das graue Kreuz macht daraus einen grünen Haken, ein weiterer nimmt ihn zurück. Es zeigt die
     Namen der Gewohnheiten.
+  - **Animationen** im Stil der übrigen App: Aus dem Kreuz zeichnet sich ein Haken, Stärke und Zahlen
+    laufen zu ihrem neuen Wert, Monate gleiten herein, und die Karte leuchtet auf, wenn alles
+    erledigt ist.
   - **Ende des Tages** (Einstellungen → Einträge und Ansichten): standardmäßig Mitternacht, oder 1,
     2 oder 3 Uhr. Eine Gewohnheit um 0:30 Uhr zählt dann noch für den Tag davor. Nur für die
     Gewohnheiten; Zähler, Stimmungen und Tagebuch richten sich weiter nach dem Kalendertag.
@@ -35,6 +38,7 @@ Neueste Einträge zuerst.
     Anleitungen.
 
 ### Geändert
+- **Startbildschirm-Widgets:** schmale, runde Fortschrittsbalken in den Farben des Widgets.
 - **Backups enthalten die gesunden Gewohnheiten.** Export und automatisches Backup sind weiterhin
   eine Datei. Ohne Gewohnheiten ist ihr Format dasselbe wie bisher. Mit Gewohnheiten kann die Datei
   nur diese oder eine neuere Version importieren. Alle älteren Backups lassen sich weiterhin

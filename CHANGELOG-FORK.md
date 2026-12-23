@@ -26,12 +26,15 @@ Newest entries first.
     The lock screen version contains no name.
   - **Home screen widget** "Healthy habits": today's habits as a list; tap the gray cross and it
     becomes a green check, tap again to take it back. It shows the names of the habits.
+  - **Motion** in the style of the rest of the app: the cross draws itself into a check, strength and
+    numbers run to their new value, months slide in, the card glows when everything is done.
   - **End of the day** (Settings → Entries and screens): midnight by default, or 1, 2 or 3 o'clock.
     A habit done at 0:30 then still counts for the day before. Only for the habits; counters, moods
     and notes keep the calendar day.
   - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
 
 ### Changed
+- **Home screen widgets:** slim, round progress bars in the widget's own colors.
 - **Backups include the healthy habits.** Export and automatic backup are still one file. Without
   habits its format is the same as before. With habits, the file can only be imported by this
   version or a newer one. All older backups can still be imported.

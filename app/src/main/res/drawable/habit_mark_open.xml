@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mark of a habit that is still open: gray cross in a soft circle (app and widget). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:name="circle"
+        android:fillColor="@color/habit_open_circle"
+        android:pathData="M8,24a16,16 0 1,0 32,0a16,16 0 1,0 -32,0" />
+    <path
+        android:name="cross"
+        android:pathData="M19,19L29,29M29,19L19,29"
+        android:strokeWidth="2.75"
+        android:strokeColor="@color/habit_open"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

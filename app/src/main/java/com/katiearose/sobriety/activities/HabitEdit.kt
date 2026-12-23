@@ -34,8 +34,12 @@ import com.katiearose.sobriety.utils.HABIT_SYMBOLS
 import com.katiearose.sobriety.utils.HabitStore
 import com.katiearose.sobriety.utils.Trackers
 import com.katiearose.sobriety.utils.appLocale
+import com.katiearose.sobriety.utils.PRESS_SCALE_BUTTON
+import com.katiearose.sobriety.utils.applyPressFeedback
 import com.katiearose.sobriety.utils.applyThemes
+import com.katiearose.sobriety.utils.cancelFade
 import com.katiearose.sobriety.utils.currentHabitDay
+import com.katiearose.sobriety.utils.fadeIn
 import com.katiearose.sobriety.utils.handleInfoMenuItem
 import com.katiearose.sobriety.utils.timeOfDay
 import com.katiearose.sobriety.utils.toDoubleLenient
@@ -105,8 +109,10 @@ class HabitEdit : AppCompatActivity() {
             binding.habitIdeas.visibility = View.GONE
         }
 
-        binding.habitFrequency.setOnCheckedChangeListener { _, _ -> showFields() }
-        binding.habitMeasured.setOnCheckedChangeListener { _, _ -> showFields() }
+        binding.habitFrequency.setOnCheckedChangeListener { _, _ -> showFields(animate = true) }
+        binding.habitMeasured.setOnCheckedChangeListener { _, _ -> showFields(animate = true) }
+        for (button in listOf(binding.btnHabitSave, binding.btnHabitReminder, binding.btnHabitReminderOff))
+            button.applyPressFeedback(PRESS_SCALE_BUTTON)
         binding.habitNameInput.doAfterTextChanged { binding.habitNameLayout.error = null }
         binding.habitCountInput.doAfterTextChanged { binding.habitCountLayout.error = null }
         binding.habitTargetInput.doAfterTextChanged { binding.habitTargetLayout.error = null }
@@ -226,9 +232,15 @@ class HabitEdit : AppCompatActivity() {
     private fun checkedEntries(): List<String> =
         binding.habitHelps.children.filterIsInstance<MaterialCheckBox>().filter { it.isChecked }.map { it.text.toString() }.toList()
 
-    /** Shows only the fields that belong to the chosen options. */
-    private fun showFields() {
-        fun View.showIf(condition: Boolean) { visibility = if (condition) View.VISIBLE else View.GONE }
+    /** Shows only the fields that belong to the chosen options; with [animate] new ones fade in. */
+    private fun showFields(animate: Boolean = false) {
+        fun View.showIf(condition: Boolean) {
+            if (condition && animate && visibility != View.VISIBLE) return fadeIn()
+            // Already visible and still fading in: let it finish.
+            if (condition == (visibility == View.VISIBLE) && animate) return
+            cancelFade()
+            visibility = if (condition) View.VISIBLE else View.GONE
+        }
         val frequency = binding.habitFrequency.checkedRadioButtonId
         binding.habitWeekdayChips.showIf(frequency == R.id.habit_weekdays)
         binding.habitCountLayout.showIf(frequency == R.id.habit_times || frequency == R.id.habit_interval)

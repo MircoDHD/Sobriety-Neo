@@ -15,6 +15,7 @@
         android:layout_height="wrap_content">
 
         <LinearLayout
+            android:id="@+id/habit_cards"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -59,15 +60,17 @@
                         android:textStyle="bold"
                         tools:text="Strength: 72 %" />
 
-                    <ProgressBar
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/habit_strength_bar"
-                        style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
                         android:importantForAccessibility="no"
-                        android:max="100"
-                        tools:progress="72" />
+                        android:max="1000"
+                        app:trackCornerRadius="4dp"
+                        app:trackThickness="8dp"
+                        tools:progress="720" />
 
                     <TextView
                         android:id="@+id/habit_numbers"

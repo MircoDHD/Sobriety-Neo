@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import android.view.accessibility.AccessibilityManager
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.google.android.material.card.MaterialCardView
@@ -60,7 +61,9 @@ import com.katiearose.sobriety.utils.breathStyle
 import com.katiearose.sobriety.utils.setBreathPattern
 import com.katiearose.sobriety.utils.sessionEndMs
 import com.katiearose.sobriety.utils.stateAt
+import com.katiearose.sobriety.utils.cancelEnter
 import com.katiearose.sobriety.utils.cancelFade
+import com.katiearose.sobriety.utils.staggerEnterViews
 import com.katiearose.sobriety.utils.cancelPressFeedback
 import com.katiearose.sobriety.utils.chosenFactTopics
 import com.katiearose.sobriety.utils.crossFadeText
@@ -283,22 +286,28 @@ class HelpNowFragment : Fragment(), SectionPage {
      * The user's healthy habits as buttons, the most helpful ones first (`habitsForCraving` in the
      * shared module). Few on purpose: a long list is no help in a hard moment.
      */
-    private fun showHabits() {
+    private fun showHabits(animate: Boolean = false) {
         if (view == null) return
+        val before = binding.helpHabitButtons.children.map { it.tag }.toList()
         binding.helpHabitButtons.removeAllViews()
         val data = HabitStore.load(requireContext())
         val entry = addiction?.let { data.entryId(it.name) }
         for (habit in data.habitsForCraving(entry).take(MAX_HABITS)) {
             val button = ItemHelpHabitBinding.inflate(layoutInflater, binding.helpHabitButtons, true).root
             button.text = "${habit.symbol} ${habit.name}"
+            button.tag = habit.id
             button.setOnClickListener { useHabit(habit) }
+            button.applyPressFeedback(PRESS_SCALE_BUTTON)
         }
+        // A rating can change the order: the buttons then come in again one after another.
+        val buttons = binding.helpHabitButtons.children.toList()
+        if (animate && buttons.map { it.tag } != before) staggerEnterViews(buttons)
     }
 
     /** Encourages to do [habit] now; "Done" marks it for today and asks how well it helped. */
     private fun useHabit(habit: Habit) {
         val context = requireContext()
-        fun rate() = context.showRateHabitDialog(habit.id, inCraving = true, preset = addiction) { showHabits() }
+        fun rate() = context.showRateHabitDialog(habit.id, inCraving = true, preset = addiction) { showHabits(animate = true) }
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle("${habit.symbol} ${habit.name}")
             .setMessage(R.string.help_habit_message)
@@ -377,6 +386,7 @@ class HelpNowFragment : Fragment(), SectionPage {
         binding.waitStatus.cancelFade()
         helpCards().forEach { it.cancelPressFeedback() }
         helpButtons().forEach { it.cancelPressFeedback() }
+        binding.helpHabitButtons.children.forEach { it.cancelEnter() }
     }
 
     /** Every card inside the Help screen's vertical container. */

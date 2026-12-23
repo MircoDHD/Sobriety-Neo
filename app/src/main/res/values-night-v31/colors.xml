@@ -10,4 +10,7 @@
     <color name="widget_background">@android:color/system_accent2_800</color>
     <color name="widget_text">@android:color/system_accent1_200</color>
     <color name="widget_text_secondary">@android:color/system_neutral2_200</color>
+    <!-- Rows of the habits widget (tone 30): both text colors (tone 80) have ~5.5:1 on it. -->
+    <color name="widget_row">@android:color/system_accent2_700</color>
+    <color name="widget_track">@android:color/system_accent2_600</color>
 </resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slim round progress bar of the home screen widgets, in their colors. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="100dp" />
+            <solid android:color="@color/widget_track" />
+        </shape>
+    </item>
+    <!-- "scale" instead of "clip", so that both ends of the bar stay round. -->
+    <item android:id="@android:id/progress">
+        <scale
+            android:scaleWidth="100%"
+            android:scaleGravity="start">
+            <shape android:shape="rectangle">
+                <corners android:radius="100dp" />
+                <solid android:color="@color/widget_text" />
+            </shape>
+        </scale>
+    </item>
+</layer-list>

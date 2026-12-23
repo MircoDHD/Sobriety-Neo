@@ -110,8 +110,8 @@
     <!-- Home screen widget (widget/HabitsWidget.kt) -->
     <string name="widget_habits_description">Odhaczaj dzisiejsze nawyki prosto na ekranie głównym</string>
     <string name="widget_habits_none">Brak nawyków. Dotknij, aby dodać pierwszy.</string>
-    <string name="widget_habits_preview_1">🏃 Bieganie</string>
-    <string name="widget_habits_preview_2">📖 Czytanie</string>
+    <string name="widget_habits_preview_1">Bieganie</string>
+    <string name="widget_habits_preview_2">Czytanie</string>
 
     <!-- How often a habit is planned -->
     <plurals name="habit_times_a_week">

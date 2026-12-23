@@ -110,8 +110,8 @@
     <!-- Home screen widget (widget/HabitsWidget.kt) -->
     <string name="widget_habits_description">Check off today\'s habits right on the home screen</string>
     <string name="widget_habits_none">No habits yet. Tap to add one.</string>
-    <string name="widget_habits_preview_1">🏃 Go for a run</string>
-    <string name="widget_habits_preview_2">📖 Read</string>
+    <string name="widget_habits_preview_1">Go for a run</string>
+    <string name="widget_habits_preview_2">Read</string>
 
     <!-- How often a habit is planned -->
     <plurals name="habit_times_a_week">

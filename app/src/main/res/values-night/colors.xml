@@ -4,6 +4,10 @@
     <color name="widget_background">#F2201D24</color>
     <color name="widget_text">#FFE6E1E5</color>
     <color name="widget_text_secondary">#FFCAC4D0</color>
-    <color name="widget_habit_open">#FF9E9E9E</color>
-    <color name="widget_habit_done">#FF81C784</color>
+    <color name="widget_track">#FF4A4458</color>
+    <color name="widget_row">#FF2F2B35</color>
+    <color name="habit_open">#FFBDBDBD</color>
+    <color name="habit_open_circle">#29BDBDBD</color>
+    <color name="habit_done">#FF81C784</color>
+    <color name="habit_done_circle">#3381C784</color>
 </resources>

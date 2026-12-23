@@ -84,11 +84,15 @@ class HabitsWidget : AppWidgetProvider() {
 
             // Skipped habits are out of the count, like in the app.
             val counted = shown.filter { !it.isSkipped(today) }
-            views.setTextViewText(
-                R.id.widget_habits_title,
-                if (counted.isEmpty()) context.getString(R.string.habits)
-                else context.getString(R.string.habits_done_today, counted.count { it.isDone(today) }, counted.size)
+            val done = counted.count { it.isDone(today) }
+            val countVisibility = if (counted.isEmpty()) View.GONE else View.VISIBLE
+            views.setTextViewText(R.id.widget_habits_count, "$done/${counted.size}")
+            views.setContentDescription(
+                R.id.widget_habits_count, context.getString(R.string.habits_done_today, done, counted.size)
             )
+            views.setViewVisibility(R.id.widget_habits_count, countVisibility)
+            views.setProgressBar(R.id.widget_habits_progress, counted.size, done, false)
+            views.setViewVisibility(R.id.widget_habits_progress, countVisibility)
             val hint = if (shown.isEmpty()) null else context.habitDayHint()
             views.setTextViewText(R.id.widget_habits_hint, hint.orEmpty())
             views.setViewVisibility(R.id.widget_habits_hint, if (hint == null) View.GONE else View.VISIBLE)
@@ -170,30 +174,49 @@ class HabitsWidgetService : RemoteViewsService() {
         override fun getViewAt(position: Int): RemoteViews? {
             val habit = habits.getOrNull(position) ?: return null
             val views = RemoteViews(context.packageName, R.layout.widget_habit_row)
-            views.setTextViewText(R.id.widget_habit_name, "${habit.symbol} ${habit.name}")
+            views.setTextViewText(R.id.widget_habit_symbol, habit.symbol)
+            views.setTextViewText(R.id.widget_habit_name, habit.name)
             val skipped = habit.isSkipped(today)
             val done = habit.isDone(today)
             views.setTextViewText(R.id.widget_habit_amount, context.habitAmount(habit, today))
             views.setViewVisibility(R.id.widget_habit_amount, if (habit.isMeasured && !skipped) View.VISIBLE else View.GONE)
 
-            views.setImageViewResource(
-                R.id.widget_habit_mark,
-                when {
-                    done -> R.drawable.widget_habit_done
-                    skipped -> R.drawable.widget_habit_skipped
-                    else -> R.drawable.widget_habit_open
-                }
-            )
             val state = when {
                 done -> R.string.habit_done
                 skipped -> R.string.habit_skipped
                 else -> R.string.habit_not_marked
             }
-            views.setContentDescription(R.id.widget_habit_mark, "${habit.name}: ${context.getString(state)}")
             // Only the mark reacts, so scrolling over a name never changes anything.
-            views.setOnClickFillInIntent(
-                R.id.widget_habit_mark, HabitsWidgetReceiver.tapExtras(habit.id, today, wantDone = !done)
-            )
+            val tap = HabitsWidgetReceiver.tapExtras(habit.id, today, wantDone = !done)
+            val description = "${habit.name}: ${context.getString(state)}"
+
+            // Android 12+: a check box (layout-v31). It changes at once with its animation, before
+            // the app has even saved the mark. A skipped day has a third state, so it is a picture.
+            val checkBox = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !skipped
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                views.setViewVisibility(R.id.widget_habit_toggle, if (checkBox) View.VISIBLE else View.GONE)
+                views.setViewVisibility(R.id.widget_habit_mark, if (checkBox) View.GONE else View.VISIBLE)
+                if (checkBox) {
+                    views.setCompoundButtonChecked(R.id.widget_habit_toggle, done)
+                    // The box itself says "checked"; the description only needs the name.
+                    views.setContentDescription(R.id.widget_habit_toggle, habit.name)
+                    views.setOnCheckedChangeResponse(
+                        R.id.widget_habit_toggle, RemoteViews.RemoteResponse.fromFillInIntent(tap)
+                    )
+                }
+            }
+            if (!checkBox) {
+                views.setImageViewResource(
+                    R.id.widget_habit_mark,
+                    when {
+                        done -> R.drawable.habit_mark_done
+                        skipped -> R.drawable.habit_mark_skipped
+                        else -> R.drawable.habit_mark_open
+                    }
+                )
+                views.setContentDescription(R.id.widget_habit_mark, description)
+                views.setOnClickFillInIntent(R.id.widget_habit_mark, tap)
+            }
             return views
         }
     }
@@ -208,6 +231,9 @@ class HabitsWidgetReceiver : BroadcastReceiver() {
         private const val EXTRA_HABIT = "habit"
         private const val EXTRA_DAY = "day"
         private const val EXTRA_WANT_DONE = "want_done"
+
+        /** Same as [RemoteViews.EXTRA_CHECKED], which only exists since Android 12. */
+        private const val EXTRA_CHECKED = "android.widget.extra.CHECKED"
 
         /**
          * What a tap on a row means. The wanted state is part of it instead of "the opposite of
@@ -225,7 +251,8 @@ class HabitsWidgetReceiver : BroadcastReceiver() {
 
     private fun onTap(context: Context, intent: Intent) {
         val id = intent.getStringExtra(EXTRA_HABIT) ?: return
-        val wantDone = intent.getBooleanExtra(EXTRA_WANT_DONE, false)
+        // A check box adds its new state itself. It wins: the box may have been tapped twice.
+        val wantDone = intent.getBooleanExtra(EXTRA_CHECKED, intent.getBooleanExtra(EXTRA_WANT_DONE, false))
         val today = context.currentHabitDay()
         // The widget may still show the day that has just ended. A tap on a cross means "done now",
         // so it counts for today; a tap on yesterday's check must not take yesterday's mark away.

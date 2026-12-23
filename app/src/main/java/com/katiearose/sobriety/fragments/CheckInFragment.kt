@@ -181,6 +181,10 @@ class CheckInFragment : Fragment(), SectionPage {
         pendingCountUp = null
         binding.checkInList.resetElasticOverscroll()
         forEachHolder { it.cancelAnimations() }
+        for (i in 0 until binding.checkInList.childCount) {
+            val child = binding.checkInList.getChildAt(i) ?: continue
+            (binding.checkInList.getChildViewHolder(child) as? HabitsCard)?.cancelAnimations()
+        }
     }
 
     /** Opens the daily notes of [addiction]; with [writeToday] the sheet for today opens directly. */

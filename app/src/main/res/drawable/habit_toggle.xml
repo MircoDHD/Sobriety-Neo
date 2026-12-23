@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mark of a habit as the button of a check box: gray cross = open, green check = done, with a short
+  drawn transition. Used in the app (item_habit_row.xml) and in the widget from Android 12 on.
+-->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/habit_mark_done"
+        android:drawable="@drawable/habit_mark_done"
+        android:state_checked="true" />
+    <item
+        android:id="@+id/habit_mark_open"
+        android:drawable="@drawable/habit_mark_open" />
+    <transition
+        android:drawable="@drawable/habit_mark_open_to_done"
+        android:fromId="@id/habit_mark_open"
+        android:toId="@id/habit_mark_done" />
+    <transition
+        android:drawable="@drawable/habit_mark_done_to_open"
+        android:fromId="@id/habit_mark_done"
+        android:toId="@id/habit_mark_open" />
+</animated-selector>

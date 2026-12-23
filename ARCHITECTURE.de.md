@@ -104,6 +104,10 @@ Eigenes Datenmodul; `Sobriety.cache` und `AddictionSerializer` wissen nichts dav
   `HabitEdit`, die Karte im `HelpNowFragment`, gemeinsame Teile in `utils/HabitUi.kt`.
 - **„Heute“:** immer `Context.currentHabitDay()` (`HabitStore.kt`), nie der Kalendertag: Der Tag kann auf Wunsch
   bis zu 3 Stunden nach Mitternacht enden (`habitDay` in `HabitStats.kt`, Einstellung `habit_day_end`).
+- **Zeichen:** `drawable/habit_toggle.xml` (animiertes Kreuz / Haken) ist der Button des Kästchens in der App
+  (`item_habit_row.xml`) und ab Android 12 im Widget (`layout-v31/widget_habit_row.xml`); ältere Versionen
+  bekommen Bilder (`habit_mark_*`). `showHabitRows()` aktualisiert Zeilen an Ort und Stelle, damit sie sich
+  animieren lassen.
 - **Erinnerungen:** `notifications/HabitReminder.kt`, ein Alarm für die nächste Erinnerung aller Gewohnheiten.
 - **Widget:** `widget/HabitsWidget.kt`: eine Liste, deren Zeilen aus `HabitsWidgetService` kommen; Tipps gehen
   an `HabitsWidgetReceiver` und enthalten den gewünschten Zustand und den angezeigten Tag. Neu gezeichnet von
@@ -191,7 +195,7 @@ auch neu von der Festplatte lädt, falls Android den Prozess beendet hat.
   `MaterialButtonToggleGroup` gleiten: Die Einträge werden durchsichtig, und die Reihe zeichnet
   deren Formen und die wandernde Markierung als ihren Hintergrund (Statistik-Chips: Stil
   `Widget.Sobriety.StatisticsChip` ohne Surface-Ebene).
-- Weitere Bewegungs-Helfer in `utils/Animations.kt`: `animateCountUp()` (hochzählende Zahlen),
+- Weitere Bewegungs-Helfer in `utils/Animations.kt`: `animateCountUp()` (hochzählende Zahlen), `slideInFrom()` (nächste / vorige Seite, z. B. ein Monat),
   `setGentleFloat()` (Hinweise auf leeren Seiten, nur zwischen onResume und onPause). Neu erreichte
   Abzeichen: `celebrateNewBadges()` in `utils/BadgeViews.kt` merkt sich gesehene Abzeichen in der
   Einstellung `badges_seen`.

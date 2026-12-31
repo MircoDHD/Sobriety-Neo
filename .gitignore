@@ -215,3 +215,7 @@ fabric.properties
 
 # Local instructions for Claude Code (never commit, may contain working notes)
 CLAUDE.md
+
+# Python cache files: they contain the local path of the script they were made from.
+__pycache__/
+*.pyc

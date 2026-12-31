@@ -6,6 +6,23 @@ What earlier versions of Sobriety Neo brought, in short. The newest version is d
 [README](../README.md#whats-new-and-fixed); the full list with technical details is in
 [CHANGELOG-FORK.md](../CHANGELOG-FORK.md).
 
+## v12.2.0: help that fits you, a new breathing exercise and tidier cards
+- **Good to know.** Help now starts with short, encouraging facts about what gets better after
+  quitting, with a source for each. Pick your topics (smoking, alcohol, cannabis, cocaine,
+  gambling, porn, gaming and more); many facts are concrete milestones, like nicotine receptors
+  back to normal after 6 to 12 weeks.
+- **Your own Help now.** Drag the cards into your own order and hide the ones you do not use.
+- **New breathing exercise.** Five rhythms (Calm, Even, 4-7-8, Box, Sigh), shown as a ring or a
+  square whose colour changes with each phase; 1 to 5 minutes.
+- **Tidier counter cards.** Your savings in their own band, all actions with names under "More",
+  and one action of your choice as quick access on the card.
+- **Smoother motion.** A gliding bottom bar, growing chart bars, numbers that count up and more;
+  the speed can be set in the settings.
+- **More natural German.** All German texts now read like everyday German.
+
+**Fixed in v12.2.0**
+- The time on a card no longer breaks between a number and its unit ("6 hours" stays together).
+
 ## v12.1.0: your language, password-protected backups and automatic backups
 - **Seven languages.** English (US and UK), German, Spanish, Polish, Ukrainian and Russian,
   including all help texts and tutorials. Sobriety Neo uses the phone's language; on Android 13

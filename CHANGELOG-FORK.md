@@ -6,63 +6,42 @@ This file lists what differs from the upstream project
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), last upstream commit `ad94ed6`).
 Newest entries first.
 
-## Next version
+## [12.3.0](https://github.com/MircoDHD/Sobriety-Neo/compare/v12.2.0...v12.3.0) (2026-12-31)
 
-### Added
-- **Healthy habits:** log what is good for you (for example a run, meditation, a cold shower) once,
-  for all entries. Every day, on certain weekdays, some times a week or every few days; as a simple
-  check box or with an amount ("30 min"). A day can be skipped on purpose and then counts neither
-  for nor against you. Today's habits are a card in the check-in section (Sobriety Neo Classic:
-  "Healthy habits" in the menu of the main screen).
-  - **Strength instead of only a streak:** a value from 0 to 100 % that grows with every day and
-    drops only a little after a missed one; plus days in a row, the total and a calendar in which
-    past days can be marked.
-  - **Does it help?** A habit is not tied to an entry. After you check it off, the app asks for each
-    entry whether it helped against a craving (no craving, no, a bit, a lot); a check box uses one
-    answer for all entries. The habit's screen counts these ratings, compares the mood on days with and without the habit, and shows
-    how often it was done on the day before a relapse and on other days. Only counts, no claims
-    about causes, and nothing is shown while there is too little data.
-  - **On Help now:** a new card suggests your habits, the most helpful ones first.
-  - **Reminders** (off by default), one time per habit, with "Done" and "Skip" in the notification.
-    The lock screen version contains no name.
-  - **Home screen widget** "Healthy habits": today's habits as a list; tap the gray cross and it
-    becomes a green check, tap again to take it back. It shows the names of the habits.
-  - **Motion** in the style of the rest of the app: the cross draws itself into a check, strength and
-    numbers run to their new value, months slide in, the card glows when everything is done.
-  - **End of the day** (Settings → Entries and screens): midnight by default, or 1, 2 or 3 o'clock.
-    A habit done at 0:30 then still counts for the day before. Only for the habits; counters, moods
-    and notes keep the calendar day.
-  - Can be turned off in Settings → Features. Explained behind the ⓘ buttons and in the tutorials.
+### Features
 
-- **More on the summary of an entry** (tap its card): below the time you see what you saved, and after
-  the first relapse the statistics of this entry with their charts. The numbers count up and the
-  charts grow when you scroll to them.
-- **Time display** of the summary: bars, slim bars, rings, only the numbers, or off (menu of the
-  summary, or Settings → Entries and screens).
-- **Automatic backups can report** (Settings → Data, both off by default): a silent notification when
-  a backup was made, and one when the set time is over without a backup.
+* **Check-in:** Track healthy habits daily, on set weekdays, some times a week or every few days, as a check box or with an amount (Classic: menu of the main screen) ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Healthy habits:** Show strength, days in a row, total and a calendar in which past days can be marked ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Healthy habits:** Rate for each entry whether a habit helped against a craving, or use one answer for all ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Healthy habits:** Compare mood and relapses on days with and without a habit ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Help now:** Suggest your habits, the most helpful ones first ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Notifications:** Remind of a habit at a time you set, with "Done" and "Skip" (off by default) ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Widget:** Check off today's habits on the home screen ([60a5732](https://github.com/MircoDHD/Sobriety-Neo/commit/60a573216a3e74eb33df5c18404a9c221b032d1a))
+* **Settings → Entries and screens:** End the day for habits at midnight, 1, 2 or 3 o'clock ([60a5732](https://github.com/MircoDHD/Sobriety-Neo/commit/60a573216a3e74eb33df5c18404a9c221b032d1a))
+* **Summary:** Show what an entry saved and, after the first relapse, its statistics with charts ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Summary:** Choose the time display: bars, slim bars, rings, only numbers or off ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Settings → Data:** Report silently when an automatic backup was made or is missing (off by default) ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
 
-### Changed
-- **Total saved** (savings screen) is a list with symbols and large numbers that count up.
-- **Bars of the summary:** the text can be read on the filled and on the empty part, also in the dark
-  theme.
-- **Milestone notifications are silent now**, without sound and vibration. If you changed their
-  channel in Android's settings, your choice stays.
-- **Home screen widgets:** slim, round progress bars in the widget's own colors.
-- **Backups include the healthy habits.** Export and automatic backup are still one file. Without
-  habits its format is the same as before. With habits, the file can only be imported by this
-  version or a newer one. All older backups can still be imported.
-- **Diagnostics log** (still off by default): also records how punctual reminders are, the result of
-  automatic backups and technical data about the habits (never their names).
+### Improvements
 
-### Fixed
-- **Diagnostics log, relapses and cravings:** the log noted, with a time stamp, that a relapse was logged or the
-  history was edited. This is no longer recorded, and the app removes such lines from existing logs.
-  Cravings are only numbered now ("Craving 1", "Craving 2"), without a time. Logs exported earlier can
-  still contain the old lines.
-- Saved time was labeled "time of day" in German, Spanish and Polish.
-- **Check-in reminder came twice** on phones that deliver alarms a few minutes early. It could also
-  be lost if the app was opened shortly after the reminder time, before the reminder had arrived.
+* **Savings:** List the total with symbols and large numbers that count up ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Notifications:** Deliver milestones silently, unless you changed their channel in Android's settings ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Widgets:** Use slim, round progress bars in the colors of the widget ([15af5d6](https://github.com/MircoDHD/Sobriety-Neo/commit/15af5d65ef11d6a4c111790c24d490600a1a024a))
+* **Export and backups:** Include the healthy habits, still in one file ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Diagnostics:** Record how punctual reminders are and whether backups worked, never the names of habits ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+
+### Bug Fixes
+
+* **Check-in:** Stop the reminder from coming twice or getting lost when Android delivers it early ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Diagnostics:** Stop recording that a relapse was logged or the history was edited, and remove such lines from existing logs ([d9e9b79](https://github.com/MircoDHD/Sobriety-Neo/commit/d9e9b791c9287a93ce0a38fcf2e0280411406c71))
+* **Diagnostics:** Only number logged cravings, without a time ([afc138a](https://github.com/MircoDHD/Sobriety-Neo/commit/afc138ae60f4c29ba4cde49e6af1a65928f9518f))
+* **Summary:** Keep the text in the bars readable on the filled and on the empty part ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Savings:** Label saved time correctly in German, Spanish and Polish ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+
+### Upgrade Notes
+
+* Backups that contain healthy habits can only be imported by v12.3.0 or newer. All older backups can still be imported.
+* Diagnostics logs exported with an earlier version can still contain times of relapses and cravings. Delete them if you no longer need them.
 
 ## v12.2.0 - good to know, arrangeable help, new breathing, tidier cards, motion
 

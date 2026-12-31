@@ -6,72 +6,42 @@ Diese Datei listet auf, worin sich dieser Fork vom Upstream-Projekt unterscheide
 ([seaglade/Sobriety](https://github.com/seaglade/Sobriety), letzter Upstream-Commit `ad94ed6`).
 Neueste Einträge zuerst.
 
-## Nächste Version
+## [12.3.0](https://github.com/MircoDHD/Sobriety-Neo/compare/v12.2.0...v12.3.0) (2026-12-31)
 
-### Neu
-- **Gesunde Gewohnheiten:** Halte fest, was dir guttut (zum Beispiel Joggen, Meditation, kalt
-  duschen), einmal für alle Einträge. Jeden Tag, an bestimmten Wochentagen, mehrmals pro Woche oder
-  alle paar Tage; als einfaches Kästchen oder mit einer Menge („30 min“). Ein Tag lässt sich bewusst
-  auslassen und zählt dann weder für noch gegen dich. Die Gewohnheiten von heute sind eine Karte im
-  Bereich „Check-in“ (Sobriety Neo Classic: „Gesunde Gewohnheiten“ im Menü des Hauptbildschirms).
-  - **Stärke statt nur Streak:** ein Wert von 0 bis 100 %, der mit jedem Tag wächst und nach einem
-    verpassten Tag nur wenig sinkt; dazu Tage in Folge, die Gesamtzahl und ein Kalender, in dem sich
-    vergangene Tage markieren lassen.
-  - **Hilft es?** Eine Gewohnheit ist an keinen Eintrag gebunden. Nach dem Abhaken fragt die App für
-    jeden Eintrag, ob es gegen ein Craving geholfen hat (kein Craving, nein, etwas, sehr); mit einem
-    Kästchen gilt eine Antwort für alle Einträge. Der Bildschirm der Gewohnheit zählt diese Bewertungen, vergleicht die Stimmung an Tagen mit und
-    ohne die Gewohnheit und zeigt, wie oft sie am Tag vor einem Rückfall und an anderen Tagen
-    erledigt wurde. Nur gezählt, ohne Aussagen über Ursachen, und bei zu wenigen Daten wird nichts
-    angezeigt.
-  - **In der Soforthilfe:** Eine neue Karte schlägt deine Gewohnheiten vor, die hilfreichsten zuerst.
-  - **Erinnerungen** (standardmäßig aus), eine Uhrzeit pro Gewohnheit, mit „Erledigt“ und
-    „Auslassen“ in der Benachrichtigung. Die Version für den Sperrbildschirm enthält keinen Namen.
-  - **Startbildschirm-Widget** „Gesunde Gewohnheiten“: die Gewohnheiten von heute als Liste; ein Tipp
-    auf das graue Kreuz macht daraus einen grünen Haken, ein weiterer nimmt ihn zurück. Es zeigt die
-    Namen der Gewohnheiten.
-  - **Animationen** im Stil der übrigen App: Aus dem Kreuz zeichnet sich ein Haken, Stärke und Zahlen
-    laufen zu ihrem neuen Wert, Monate gleiten herein, und die Karte leuchtet auf, wenn alles
-    erledigt ist.
-  - **Ende des Tages** (Einstellungen → Einträge und Ansichten): standardmäßig Mitternacht, oder 1,
-    2 oder 3 Uhr. Eine Gewohnheit um 0:30 Uhr zählt dann noch für den Tag davor. Nur für die
-    Gewohnheiten; Zähler, Stimmungen und Tagebuch richten sich weiter nach dem Kalendertag.
-  - Ausschaltbar unter Einstellungen → Funktionen. Erklärt hinter den ⓘ-Buttons und in den
-    Anleitungen.
+### Neue Funktionen
 
-- **Mehr in der Übersicht eines Eintrags** (Karte antippen): Unter der Zeit siehst du, was du gespart
-  hast, und nach dem ersten Rückfall die Statistik dieses Eintrags mit ihren Diagrammen. Die Zahlen
-  zählen hoch und die Diagramme wachsen, wenn du zu ihnen scrollst.
-- **Zeitanzeige** der Übersicht: Balken, schmale Balken, Ringe, nur Zahlen oder aus (Menü der
-  Übersicht oder Einstellungen → Einträge und Ansichten).
-- **Automatische Backups können sich melden** (Einstellungen → Daten, beides standardmäßig aus): eine
-  lautlose Benachrichtigung, wenn ein Backup erstellt wurde, und eine, wenn der eingestellte Zeitraum
-  ohne Backup vorbei ist.
+* **Check-in:** Gesunde Gewohnheiten erfassen: täglich, an festen Wochentagen, mehrmals pro Woche oder alle paar Tage, als Kästchen oder mit einer Menge (Classic: Menü des Hauptbildschirms) ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Gesunde Gewohnheiten:** Stärke, Tage in Folge, Gesamtzahl und einen Kalender anzeigen, in dem sich vergangene Tage markieren lassen ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Gesunde Gewohnheiten:** Für jeden Eintrag bewerten, ob eine Gewohnheit gegen ein Craving geholfen hat, oder eine Antwort für alle nutzen ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Gesunde Gewohnheiten:** Stimmung und Rückfälle an Tagen mit und ohne Gewohnheit vergleichen ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Soforthilfe:** Deine Gewohnheiten vorschlagen, die hilfreichsten zuerst ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Benachrichtigungen:** Zu einer gewählten Uhrzeit an eine Gewohnheit erinnern, mit „Erledigt“ und „Auslassen“ (standardmäßig aus) ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Widget:** Die Gewohnheiten von heute auf dem Startbildschirm abhaken ([60a5732](https://github.com/MircoDHD/Sobriety-Neo/commit/60a573216a3e74eb33df5c18404a9c221b032d1a))
+* **Einstellungen → Einträge und Ansichten:** Den Tag für Gewohnheiten um Mitternacht, 1, 2 oder 3 Uhr enden lassen ([60a5732](https://github.com/MircoDHD/Sobriety-Neo/commit/60a573216a3e74eb33df5c18404a9c221b032d1a))
+* **Übersicht:** Ersparnisse eines Eintrags und nach dem ersten Rückfall seine Statistik mit Diagrammen anzeigen ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Übersicht:** Zeitanzeige wählen: Balken, schmale Balken, Ringe, nur Zahlen oder aus ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Einstellungen → Daten:** Lautlos melden, wenn ein automatisches Backup erstellt wurde oder fehlt (standardmäßig aus) ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
 
-### Geändert
-- **Insgesamt gespart** (Ersparnisse) ist eine Liste mit Symbolen und großen Zahlen, die hochzählen.
-- **Balken der Übersicht:** Der Text ist auf dem gefüllten und auf dem leeren Teil lesbar, auch im
-  dunklen Design.
-- **Meilenstein-Benachrichtigungen sind jetzt lautlos**, ohne Ton und Vibration. Hast du ihren Kanal
-  in den Android-Einstellungen geändert, bleibt deine Wahl.
-- **Startbildschirm-Widgets:** schmale, runde Fortschrittsbalken in den Farben des Widgets.
-- **Backups enthalten die gesunden Gewohnheiten.** Export und automatisches Backup sind weiterhin
-  eine Datei. Ohne Gewohnheiten ist ihr Format dasselbe wie bisher. Mit Gewohnheiten kann die Datei
-  nur diese oder eine neuere Version importieren. Alle älteren Backups lassen sich weiterhin
-  importieren.
-- **Diagnoseprotokoll** (weiterhin standardmäßig aus): zeichnet auch auf, wie pünktlich Erinnerungen
-  kommen, ob automatische Backups geklappt haben, und technische Daten zu den Gewohnheiten (nie ihre
-  Namen).
+### Verbesserungen
 
-### Behoben
-- **Diagnoseprotokoll, Rückfälle und Cravings:** Das Protokoll hielt mit Uhrzeit fest, dass ein Rückfall
-  eingetragen oder der Verlauf bearbeitet wurde. Das wird nicht mehr aufgezeichnet, und die App
-  entfernt solche Zeilen aus vorhandenen Protokollen. Cravings werden nur noch nummeriert
-  („Craving 1“, „Craving 2“), ohne Uhrzeit. Früher exportierte Protokolle können die alten Zeilen
-  noch enthalten.
-- Gesparte Zeit hieß auf Deutsch, Spanisch und Polnisch „Uhrzeit“.
-- **Check-in-Erinnerung kam doppelt** auf Handys, die Alarme ein paar Minuten zu früh zustellen. Sie
-  konnte auch ausfallen, wenn die App kurz nach der Uhrzeit geöffnet wurde, bevor die Erinnerung da
-  war.
+* **Ersparnisse:** Die Gesamtsumme als Liste mit Symbolen und großen, hochzählenden Zahlen anzeigen ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Benachrichtigungen:** Meilensteine lautlos melden, außer du hast ihren Kanal in den Android-Einstellungen geändert ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Widgets:** Schmale, runde Fortschrittsbalken in den Farben des Widgets nutzen ([15af5d6](https://github.com/MircoDHD/Sobriety-Neo/commit/15af5d65ef11d6a4c111790c24d490600a1a024a))
+* **Export und Backups:** Gesunde Gewohnheiten mitsichern, weiterhin in einer Datei ([fdb63bc](https://github.com/MircoDHD/Sobriety-Neo/commit/fdb63bc53610b35ad586c495fa351aaf45756961))
+* **Diagnose:** Aufzeichnen, wie pünktlich Erinnerungen kommen und ob Backups geklappt haben, nie die Namen der Gewohnheiten ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+
+### Fehlerbehebungen
+
+* **Check-in:** Die Erinnerung kommt nicht mehr doppelt und geht nicht mehr verloren, wenn Android sie zu früh zustellt ([7273dd9](https://github.com/MircoDHD/Sobriety-Neo/commit/7273dd9714507811ce403c73d8716133a477cdcd))
+* **Diagnose:** Nicht mehr aufzeichnen, dass ein Rückfall eingetragen oder der Verlauf bearbeitet wurde, und solche Zeilen aus vorhandenen Protokollen entfernen ([d9e9b79](https://github.com/MircoDHD/Sobriety-Neo/commit/d9e9b791c9287a93ce0a38fcf2e0280411406c71))
+* **Diagnose:** Eingetragene Cravings nur noch nummerieren, ohne Uhrzeit ([afc138a](https://github.com/MircoDHD/Sobriety-Neo/commit/afc138ae60f4c29ba4cde49e6af1a65928f9518f))
+* **Übersicht:** Den Text in den Balken auf dem gefüllten und auf dem leeren Teil lesbar halten ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+* **Ersparnisse:** Gesparte Zeit auf Deutsch, Spanisch und Polnisch richtig benennen ([9242eb9](https://github.com/MircoDHD/Sobriety-Neo/commit/9242eb98f5f99c89a893b08d119b433297e69c46))
+
+### Hinweise zum Update
+
+* Backups mit gesunden Gewohnheiten lassen sich nur mit v12.3.0 oder neuer importieren. Alle älteren Backups lassen sich weiterhin importieren.
+* Diagnoseprotokolle, die mit einer früheren Version exportiert wurden, können noch Uhrzeiten von Rückfällen und Cravings enthalten. Lösche sie, wenn du sie nicht mehr brauchst.
 
 ## v12.2.0 - Gut zu wissen, anordenbare Soforthilfe, neue Atemübung, aufgeräumte Karten, Bewegung
 

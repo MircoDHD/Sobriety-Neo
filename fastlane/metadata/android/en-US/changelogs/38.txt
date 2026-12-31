@@ -1,0 +1,2 @@
+New: healthy habits with strength, calendar, reminders and a home screen widget; rate whether they help against cravings. Tap a card to see savings and statistics, with a choice of time displays. Optional silent messages about automatic backups. Milestones are silent now.
+Fixed: the check-in reminder no longer comes twice or gets lost; the text in the bars is readable everywhere.

@@ -6,6 +6,25 @@ Was frühere Versionen von Sobriety Neo gebracht haben, in Kürze. Die neueste V
 [README](../README.de.md#neuerungen-und-fehlerbehebungen) beschrieben; die vollständige Liste mit
 technischen Details steht in [CHANGELOG-FORK.md](../CHANGELOG-FORK.de.md).
 
+## v12.2.0: Hilfe, die zu dir passt, eine neue Atemübung und aufgeräumte Karten
+- **Gut zu wissen.** Die Soforthilfe beginnt mit kurzen, ermutigenden Fakten darüber, was nach dem
+  Aufhören besser wird, jeweils mit Quelle. Wähle deine Themen (Rauchen, Alkohol, Cannabis, Kokain,
+  Glücksspiel, Pornos, Gaming und mehr); viele Fakten sind konkrete Etappen, zum Beispiel
+  Nikotin-Rezeptoren, die nach 6 bis 12 Wochen wieder normal sind.
+- **Deine eigene Soforthilfe.** Zieh die Karten in deine eigene Reihenfolge und blende aus, was du
+  nicht nutzt.
+- **Neue Atemübung.** Fünf Rhythmen (Ruhig, Gleichmäßig, 4-7-8, Box, Seufzer), als Ring oder
+  Quadrat, dessen Farbe mit jeder Phase wechselt; 1 bis 5 Minuten.
+- **Aufgeräumte Zählerkarten.** Deine Ersparnisse in einem eigenen Band, alle Aktionen mit Namen
+  unter „Mehr“ und eine Aktion deiner Wahl als Schnellzugriff auf der Karte.
+- **Flüssigere Bewegungen.** Eine gleitende Leiste unten, wachsende Balken, hochzählende Zahlen und
+  mehr; die Geschwindigkeit lässt sich in den Einstellungen wählen.
+- **Natürlicheres Deutsch.** Alle deutschen Texte klingen jetzt nach Alltagsdeutsch.
+
+**Behoben in v12.2.0**
+- Die Zeit auf einer Karte bricht nicht mehr zwischen Zahl und Einheit um („6 Stunden“ bleibt
+  zusammen).
+
 ## v12.1.0: deine Sprache, passwortgeschützte und automatische Sicherungen
 - **Sieben Sprachen.** Englisch (USA und Großbritannien), Deutsch, Spanisch, Polnisch, Ukrainisch
   und Russisch, mit allen Hilfetexten und Tutorials. Sobriety Neo nutzt die Sprache des Handys; ab

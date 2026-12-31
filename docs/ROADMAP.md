@@ -64,7 +64,7 @@ Done in v12.1.0 (see the [release history](RELEASE-HISTORY.md#v1210-your-languag
 - ✅ Sections no longer switch by accident while scrolling up or down (Sobriety Neo)
 
 ## Stage 5.2: Help that fits you
-Done in v12.2.0 (see the [README](../README.md#whats-new-and-fixed)).
+Done in v12.2.0 (see the [release history](RELEASE-HISTORY.md#v1220-help-that-fits-you-a-new-breathing-exercise-and-tidier-cards)).
 
 - ✅ "Good to know": encouraging facts with sources on Help now, for the topics you pick, many of
   them concrete recovery milestones; a switch for general facts
@@ -73,3 +73,16 @@ Done in v12.2.0 (see the [README](../README.md#whats-new-and-fixed)).
 - ✅ Tidier counter cards: savings band, "More" menu with names, optional quick access
 - ✅ Smoother motion with an animation speed setting
 - ✅ More natural German texts
+
+## Stage 5.3: Healthy habits
+Done in v12.3.0 (see the [README](../README.md#whats-new-and-fixed)).
+
+**Planned**
+- ✅ Healthy habits, logged once for all entries, with strength, days in a row and a calendar
+- ✅ Rate for each entry whether a habit helped against a craving
+- ✅ Compare mood and relapses on days with and without a habit
+
+**Also done**
+- ✅ Habits on Help now, as a home screen widget and with reminders; the day can end up to 3 o'clock
+- ✅ Summary of an entry with savings, statistics and a choice of time displays
+- ✅ Silent notifications for milestones and automatic backups

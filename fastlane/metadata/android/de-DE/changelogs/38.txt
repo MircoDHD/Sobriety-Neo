@@ -1,0 +1,2 @@
+Neu: gesunde Gewohnheiten mit Stärke, Kalender, Erinnerungen und Widget; bewerte, ob sie gegen Cravings helfen. Karte antippen zeigt Ersparnisse und Statistik, die Zeitanzeige ist wählbar. Auf Wunsch lautlose Meldungen zu automatischen Backups. Meilensteine sind jetzt lautlos.
+Behoben: Die Check-in-Erinnerung kommt nicht mehr doppelt und geht nicht verloren; der Text in den Balken ist überall lesbar.

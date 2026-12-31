@@ -18,9 +18,9 @@ android {
         applicationId = "io.github.mircodhd.sobrietyneo"
         // Increase versionCode with every build that is installed over an older one, otherwise
         // Android refuses the update. Version names: releases on GitHub are "v11.0.0", "v11.0.1";
-        // local test builds before a release are "v11.0.1-1", "v11.0.1-2", ... (never published).
-        versionCode = 37
-        versionName = "v12.3.0-1"
+        // test builds before a release are "v11.0.1-1", "v11.0.1-2", ... (GitHub pre-releases).
+        versionCode = 38
+        versionName = "v12.3.0"
         base.archivesName.set("Sobriety-Neo-$versionName")
     }
 

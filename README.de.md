@@ -94,24 +94,23 @@ wird der importierte umbenannt, zum Beispiel in „Rauchen (2)“, sodass nichts
 
 ## Neuerungen und Fehlerbehebungen
 
-**v12.2.0: Hilfe, die zu dir passt, eine neue Atemübung und aufgeräumte Karten**
-- **Gut zu wissen.** Die Soforthilfe beginnt mit kurzen, ermutigenden Fakten darüber, was nach dem
-  Aufhören besser wird, jeweils mit Quelle. Wähle deine Themen (Rauchen, Alkohol, Cannabis, Kokain,
-  Glücksspiel, Pornos, Gaming und mehr); viele Fakten sind konkrete Etappen, zum Beispiel
-  Nikotin-Rezeptoren, die nach 6 bis 12 Wochen wieder normal sind.
-- **Deine eigene Soforthilfe.** Zieh die Karten in deine eigene Reihenfolge und blende aus, was du
-  nicht nutzt.
-- **Neue Atemübung.** Fünf Rhythmen (Ruhig, Gleichmäßig, 4-7-8, Box, Seufzer), als Ring oder
-  Quadrat, dessen Farbe mit jeder Phase wechselt; 1 bis 5 Minuten.
-- **Aufgeräumte Zählerkarten.** Deine Ersparnisse in einem eigenen Band, alle Aktionen mit Namen
-  unter „Mehr“ und eine Aktion deiner Wahl als Schnellzugriff auf der Karte.
-- **Flüssigere Bewegungen.** Eine gleitende Leiste unten, wachsende Balken, hochzählende Zahlen und
-  mehr; die Geschwindigkeit lässt sich in den Einstellungen wählen.
-- **Natürlicheres Deutsch.** Alle deutschen Texte klingen jetzt nach Alltagsdeutsch.
+**v12.3.0: gesunde Gewohnheiten und mehr zu jedem Eintrag**
+- **Gesunde Gewohnheiten.** Halte einmal für alle Einträge fest, was dir guttut (zum Beispiel Joggen,
+  Meditation, kalt duschen). Eine Stärke wächst mit jedem Tag und sinkt nach einem verpassten nur wenig.
+- **Hilft es?** Nach dem Abhaken bewertest du für jeden Eintrag, ob die Gewohnheit gegen ein Craving
+  geholfen hat. Mit der Zeit siehst du Stimmung und Rückfälle an Tagen mit und ohne die Gewohnheit,
+  und die Soforthilfe schlägt die hilfreichsten zuerst vor.
+- **Gewohnheiten, wo du sie brauchst.** Ein Widget zum Abhaken auf dem Startbildschirm, Erinnerungen,
+  wenn du magst, und ein Tag, der erst um 3 Uhr enden kann.
+- **Mehr zu jedem Eintrag.** Tippe auf eine Karte und du siehst unter der Zeit deine Ersparnisse und
+  die Statistik. Die Zeit gibt es als Balken, schmale Balken, Ringe, nur Zahlen oder gar nicht.
+- **Leise Meldungen.** Meilensteine sind jetzt lautlos, und automatische Backups können melden, ob sie
+  geklappt haben.
 
 **Behoben**
-- Die Zeit auf einer Karte bricht nicht mehr zwischen Zahl und Einheit um („6 Stunden“ bleibt
-  zusammen).
+- Die Check-in-Erinnerung kommt nicht mehr doppelt und geht nicht mehr verloren.
+- Der Text in den Balken der Übersicht ist überall lesbar.
+- Das Diagnoseprotokoll zeichnet nichts mehr über Rückfälle auf, und Cravings nur noch als Nummer.
 
 Frühere Versionen: [Versionsgeschichte](docs/RELEASE-HISTORY.de.md). Alle Details:
 [CHANGELOG-FORK.md](CHANGELOG-FORK.de.md).
@@ -137,15 +136,9 @@ Abgeschlossene Stufen (Details in [docs/ROADMAP.md](docs/ROADMAP.de.md)):
 - ✅ [Stufe 5: Weitere Funktionen](docs/ROADMAP.de.md#stufe-5-weitere-funktionen) (v12.0.0)
 - ✅ [Stufe 5.1: Noch mehr Funktionen](docs/ROADMAP.de.md#stufe-51-noch-mehr-funktionen) (v12.1.0)
 - ✅ [Stufe 5.2: Hilfe, die zu dir passt](docs/ROADMAP.de.md#stufe-52-hilfe-die-zu-dir-passt) (v12.2.0)
+- ✅ [Stufe 5.3: Gesunde Gewohnheiten](docs/ROADMAP.de.md#stufe-53-gesunde-gewohnheiten) (v12.3.0)
 
 ### Was als Nächstes kommt
-
-**Bald**
-- **Gesunde Gewohnheiten, die dir helfen.** Erfasse gesunde Gewohnheiten (zum Beispiel Joggen,
-  Meditation, kalt duschen) einmal für alle Einträge. Für jeden Eintrag bewertest du, wie gut eine
-  Gewohnheit gegen Cravings hilft, zusammen mit deiner Stimmung. Mit der Zeit zeigt die App, ob eine
-  Gewohnheit vor einem Rückfall ausgeübt (oder ausgelassen) wurde und ob sie geholfen hat, sodass du
-  die Muster erkennen kannst, die zu einem Rückfall führen.
 
 **Irgendwann**
 - Weitere Übersetzungen

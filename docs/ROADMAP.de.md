@@ -67,7 +67,7 @@ Abgeschlossen in v12.1.0 (siehe die [Versionsgeschichte](RELEASE-HISTORY.de.md#v
 - ✅ Die Bereiche wechseln beim Scrollen nach oben oder unten nicht mehr versehentlich (Sobriety Neo)
 
 ## Stufe 5.2: Hilfe, die zu dir passt
-Abgeschlossen in v12.2.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+Abgeschlossen in v12.2.0 (siehe die [Versionsgeschichte](RELEASE-HISTORY.de.md#v1220-hilfe-die-zu-dir-passt-eine-neue-atemübung-und-aufgeräumte-karten)).
 
 - ✅ „Gut zu wissen“: ermutigende Fakten mit Quellen in der Soforthilfe, zu den Themen deiner Wahl,
   viele davon konkrete Etappen der Erholung; ein Schalter für allgemeine Fakten
@@ -76,3 +76,16 @@ Abgeschlossen in v12.2.0 (siehe die [README](../README.de.md#neuerungen-und-fehl
 - ✅ Aufgeräumte Zählerkarten: Ersparnis-Band, „Mehr“-Menü mit Namen, optionaler Schnellzugriff
 - ✅ Flüssigere Bewegungen mit einstellbarer Animationsgeschwindigkeit
 - ✅ Natürlichere deutsche Texte
+
+## Stufe 5.3: Gesunde Gewohnheiten
+Abgeschlossen in v12.3.0 (siehe die [README](../README.de.md#neuerungen-und-fehlerbehebungen)).
+
+**Geplant**
+- ✅ Gesunde Gewohnheiten, einmal für alle Einträge erfasst, mit Stärke, Tagen in Folge und Kalender
+- ✅ Für jeden Eintrag bewerten, ob eine Gewohnheit gegen ein Craving geholfen hat
+- ✅ Stimmung und Rückfälle an Tagen mit und ohne Gewohnheit vergleichen
+
+**Außerdem umgesetzt**
+- ✅ Gewohnheiten in der Soforthilfe, als Widget und mit Erinnerungen; der Tag kann bis 3 Uhr dauern
+- ✅ Übersicht eines Eintrags mit Ersparnissen, Statistik und wählbarer Zeitanzeige
+- ✅ Lautlose Benachrichtigungen für Meilensteine und automatische Backups
